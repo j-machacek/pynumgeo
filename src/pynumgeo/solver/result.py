@@ -57,7 +57,7 @@ class RunStatus(enum.StrEnum):
     #: numgeo reported an error (or exited with a non-zero status, or stopped without its end marker).
     FAILED = "FAILED"
     #: numgeo ended normally but a step did not reach its end time (e.g. ``inc=`` exhausted, which numgeo
-    #: does not report, src/main.f90:555) or a step was not run.
+    #: does not report, src/main.f90:683) or a step was not run.
     INCOMPLETE = "INCOMPLETE"
     #: the time limit was reached and the process tree was killed.
     TIMEOUT = "TIMEOUT"
@@ -131,12 +131,12 @@ class StepReport:
         name: step name (as written in the ``.sta``: upper case, blanks removed).
         t_end: end time of the step from the deck (``None`` if unknown or not a time, e.g. ``*Reduction``).
         t_reached: step time of the last accepted increment from the ``.sta`` (4 significant digits,
-            ``g11.4``, report_statistics.f90:207); ``None`` if not reported.
+            ``g11.4``, report_statistics.f90:248); ``None`` if not reported.
         increments: accepted increments.
         cutbacks: rejected attempts (a rejected attempt is followed by a line with the same increment
-            number, src/main.f90:574-579).
-        started: the step block exists in the ``.sta`` (``-> Step = ...``, report_statistics.f90:71).
-        terminated: the ``.sta`` has ``Step sucessfully terminated`` for it (report_statistics.f90:139);
+            number, src/main.f90:702-707).
+        started: the step block exists in the ``.sta`` (``-> Step = ...``, report_statistics.f90:76).
+        terminated: the ``.sta`` has ``Step sucessfully terminated`` for it (report_statistics.f90:144);
             numgeo prints it also when ``inc=`` was exhausted before ``t_end``.
         completed: terminated and (where verifiable) ``t_reached`` equals ``t_end`` (relative tolerance
             ``1e-3``, the ``.sta`` prints 4 significant digits).

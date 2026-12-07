@@ -22,7 +22,7 @@
 whether the run succeeded (:class:`RunStatus`): numgeo's exit status is 0 after most errors
 (``report%error`` ends with a plain ``stop``, src/report/report_error_.f90:62), so
 pynumgeo reads the ``.log``, ``.sta``, ``.msg``, the console and the dump files, and checks that every
-step reached its end time (a step whose ``inc=`` is exhausted ends silently, src/main.f90:555).
+step reached its end time (a step whose ``inc=`` is exhausted ends silently, src/main.f90:683).
 :func:`assess` judges a job folder that has already run.
 
 Example (needs numgeo; ``NUMGEO_EXE`` or ``numgeo`` on ``PATH``)::
@@ -33,7 +33,7 @@ Example (needs numgeo; ``NUMGEO_EXE`` or ``numgeo`` on ``PATH``)::
     for s in res.steps:
         print(s.name, s.t_reached, "/", s.t_end, s.increments, "increments", s.cutbacks, "cutbacks")
     for m in res.errors:
-        print(m.text, m.message_id)    # e.g. src/input/read_input.f90:543
+        print(m.text, m.message_id)    # e.g. src/input/read_input.f90:584
 
     res = run(deck, "runs/check", check_only=True)   # INPUT_ACCEPTED or FAILED with the input errors
 

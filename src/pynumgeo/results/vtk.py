@@ -51,11 +51,11 @@ Encodings as numgeo writes them:
 Arrays: ``PointData`` holds ``NodeLabel`` (``Int32``, node labels of the input), ``CellData``
 ``ElementLabel`` and ``TopologicalDimension`` (``VTK_write_results_.f90:1009-1075``). Names are stored
 with leading/trailing blanks removed: numgeo pads some names (``"Strain 11     "``,
-``VTK_write_strain_.f90:74-78``). Cells use numgeo's element node order without reordering
+``VTK_write_strain_.f90:75-79``). Cells use numgeo's element node order without reordering
 (``VTK_write_cells_.f90:87-104``); connectivity is 0-based into the dataset's own compact point list.
 
 Tensor arrays ``Stress``/``Strain`` (6 components) are in VTK order ``[11, 22, 33, 12, 23, 13]``
-(``VTK_write_stress_.f90:271``, ``VTK_write_strain_.f90:257``); the shear components of ``Strain`` are
+(``VTK_write_stress_.f90:271``, ``VTK_write_strain_.f90:258``); the shear components of ``Strain`` are
 **engineering** shear strains (gamma = 2 epsilon). The reader returns them unchanged; see
 :func:`pynumgeo.results.voigt_to_tensor`.
 

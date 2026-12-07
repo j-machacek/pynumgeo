@@ -33,6 +33,7 @@ Set this parameter equal to the mechanical model to be used for the calculation 
 [Hypoplasticity + ISA-SF](./hypoplasticity_isa-sf.md) | Hypoplastic model for sand according to von Wollfersdorff (1996)[@wolffersdorff1996] with intergranular strain anisotropy (ISA) and semi-fluidized state (SF) extension (Tafili et al., 2024)[@tafili2024hypoplastic]
 [Sanisand](./sanisand.md) | Critical state compatible bounding surface plasticity model according to Dafalias & Manzari (2004)[@dafalias2004] available in two different implementations
 [Sanisand-F](./sanisand_f.md) | Extension of the Sanisand model[@dafalias2004] to incorporate effects of fabric by Petalas et al (2019)[@petalas2020]
+[Sanisand-MS](./sanisand_ms.md) | Extension of the Sanisand model[@dafalias2004] by a memory surface for the accumulation of strains under cyclic loading (ratcheting) according to Liu et al. (2019)[@liu2019sanisandms]
 [Sanisand-MSf](./sanisand_msf.md) | Extension of the Sanisand model[@dafalias2004] to incorporate effects of memory surface and semi-fluidized states according to Yang et al. (2022)[@yang2022]
 [Ta-Ger](./ta-ger.md) | Elastoplastic sand model based on the Ta-Ger formulation of Tasiopoulou and Gerolymos [@tasiopoulou2016,@tasiopoulou2016a]
 **High-cycle accumulation models** | 

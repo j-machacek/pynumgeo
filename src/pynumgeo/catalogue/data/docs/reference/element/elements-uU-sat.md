@@ -50,7 +50,7 @@ Similar to the u-p elements, these elements are implemented for simulating the r
 \*   |  **nIP** = number of integration points
 ---|---
 (1) | Due to the full integration, the element will behave badly for isochoric material behavior. This shortcoming is more pronounced for linear interpolated elements and less pronounced for quadratic interpolated ones.
-(2) | Reduced integration: This element does not suffer from the same locking issues as fully integrated elements. However, due to the rank deficiency of the element stiffness matrix, hourglass stiffness has to be applied to prevent spurious zero-energy modes. For more information, see [*Material](../material/index.md), [*Hourglass](../material/hourglass.md), and the Theory Manual.
+(2) | Reduced integration: This element does not suffer from the same locking issues as fully integrated elements. However, due to the rank deficiency of the element stiffness matrix, hourglass stiffness has to be applied to prevent spurious zero-energy modes. For more information, see [*Material](../material/index.md), [*Hourglass](../material/hourglass.md), and the Theory Manual. The strain of the linear elements with one integration point is the mean strain of the element (uniform strain formulation, see [*Hourglass](../material/hourglass.md#elements-with-one-integration-point)).
 (3) | 3D-serendipity elements such as the element are not suitable for contact analysis. The option ``bi-quadratic``, however, can not be used for ``u20u20`` elements!
 
 For u-U elements it is strongly recommended to use reduced integration.

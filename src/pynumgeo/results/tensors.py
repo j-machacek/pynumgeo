@@ -18,9 +18,9 @@
 """Voigt vectors from numgeo results as 3x3 tensors, with the component order and shear made explicit.
 
 numgeo stores stresses and strains in the Voigt order ``[11, 22, 33, 12, 13, 23]``
-(``src/fem/fem_deformation_matrix_.f90:150-165``); print files use this order. The 6-component VTK arrays
+(``src/fem/fem_deformation_matrix_.f90:339-354``); print files use this order. The 6-component VTK arrays
 ``Stress``, ``Strain``, ``Stress-PhEl``, ``Stress-PhVis`` are reordered to VTK's ``[11, 22, 33, 12, 23, 13]``
-(``map_to_vtk``, ``src/output/VTK_write_stress_.f90:271``, ``src/output/VTK_write_strain_.f90:257``).
+(``map_to_vtk``, ``src/output/VTK_write_stress_.f90:271``, ``src/output/VTK_write_strain_.f90:258``).
 Strains carry **engineering** shear components gamma = 2 epsilon in both; readers return them
 unchanged and this function halves them only when asked to.
 

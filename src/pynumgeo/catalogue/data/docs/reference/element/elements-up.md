@@ -23,7 +23,7 @@
 
 These elements are implemented for simulating the response of a three-phase solid-fluid fully coupled material, based on Theory of Porous Media. The porous medium is assumed to be composed of one solid phase (e.g. the grain skeleton) and two pore-fluids (e.g. water and air). The following elements only allow to **control one pore-fuild** and is referred to as the **"reduced" formulation**.
 
-In the "reduced" formulation, only one pore-fluid is discretized at the nodes of the element, the second pore-fluid is thus not controllable during the analysis. Each node has 3 degrees of freedom, the solid displacements $u_1$ and $u_2$ as well as the pore-fluid pressure $p^w$. The capillary pressure is calculated using $p^c=-p^w$ and the volume fraction (as well as the mass) of the second pore-fluid is derived from the saturation constraint (see Theory Manual). The following elements are available:
+In the "reduced" formulation, only one pore-fluid is discretized at the nodes of the element, the second pore-fluid is thus not controllable during the analysis. Each node has 3 degrees of freedom, the solid displacements $u_1$ and $u_2$ as well as the pore-fluid pressure $p^w$. The capillary pressure is calculated using $p^c=-p^w$ and the volume fraction (as well as the mass) of the second pore-fluid is derived from the saturation constraint (see [Theory Manual](../../theory/elements/up-unsaturated.md)). The following elements are available:
 
 ----------------------------
 
@@ -76,7 +76,7 @@ In coupled poromechanics problems, finite elements sometimes exhibit pressure os
 **Element label**   | **Dim.** | **Shape** | **Nodes** | **Interpolation Order** | **nIP*** | **Remarks**  
 ---|---|---|---|---|---|---                                     
 ``u6p3``        | 2D            | triangle       | 6              | quadratic                    | 3             | (1), (2)   
-``u6p6``        | 2D            | triangle       | 6              | quadratic                    | 3             | (1), (3)        
+``u6p6``        | 2D            | triangle       | 6              | quadratic                    | 3             | (1), (3), (8)   
 ``u8p4``        | 2D            | rectangle      | 8              | quadratic                    | 9             | (1), (2)          
 ``u8p8``        | 2D            | rectangle      | 8              | quadratic                    | 9             | (1), (3)  
 
@@ -99,8 +99,9 @@ In coupled poromechanics problems, finite elements sometimes exhibit pressure os
 (3) | Unstabilised equal order interpolated elements which do not satisfy the LBB-condition. Significant pore water pressure oscillations near the undrained limit are to be expected.
 (4) | Reduced integration: This element does not suffer from the same locking issues as fully integrated elements.
 (5) | FPL-Stabilized equal order interpolated elements, stabilisation based on the Fluid Pressure Laplacian (FPL) approach
-(6) | This element uses 1-point reduced integration for the balance of linear momentum of the mixture and calculation of stress. For the integration of the mass balance of water and the evaluation of degree of saturation and relative permeability a 3-point or 4-point full integration scheme is used for such triangular and rectangular elements, respectively.
+(6) | This element uses 1-point reduced integration for the balance of linear momentum of the mixture and calculation of stress. For the integration of the mass balance of water and the evaluation of degree of saturation and relative permeability a 3-point or 4-point full integration scheme is used for such triangular and rectangular elements, respectively. The strain of the quadrilaterals and hexahedra is the mean strain of the element (uniform strain formulation, see [*Hourglass](../material/hourglass.md#elements-with-one-integration-point)).
 (7) | This element uses a selective augmented (or standard) integration rule for quadratic terms of the FPL stabilisation equation
+(8) | The balance of mass of the pore water, the degree of saturation and the relative permeability are integrated with a 6-point rule (exact for polynomials of degree 4). With the 3 points of the mechanical part, the storage matrix of the quadratic pore water pressure would have zero-energy modes.
 
 Notice that these elements require the definition of a three-phase material (``*Material,..., Phases=3``), as described in [*Material](../material/index.md) (although only two phases are active). In addition, a saturation-suction relation and relative permeability models have to be prescribed.
 

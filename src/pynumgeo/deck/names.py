@@ -32,7 +32,7 @@ set, ``*Nset, nset=BodenInstance.All`` as a set of an instance whose name is the
   ``read_material_``, ``read_amplitude_``);
 * interactions: their name stands in ``*Interaction, name=``, ``*Contact pair, interaction=`` and
   ``*Contact options, name=``, and each of these readers searches its own words in it
-  (``read_interaction_.f90:494-581``, ``read_contact_pairing_.f90:84-158``, ``read_contact_options_.f90:99-123``).
+  (``read_interaction_.f90:494-581``, ``read_contact_pairing_.f90:101-203``, ``read_contact_options_.f90:99-123``).
 
 Sets that pynumgeo creates when it flattens parts and instances are named ``<instance>.<set>`` like
 numgeo's internal names; written as a flat deck, an instance name such as ``BodenInstance`` puts the

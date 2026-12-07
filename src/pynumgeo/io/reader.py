@@ -793,7 +793,7 @@ class _Reader:
                 "error",
                 "name= must be the first option of *Step",
                 b,
-                source="src/input/read_step_.f90:279-286",
+                source="src/input/read_step_.f90:285-292",
             )
         name = (opts[0].value_cased or "") if opts else ""
         st: dict[str, object] = {}
@@ -808,7 +808,7 @@ class _Reader:
                         "error",
                         "scalefactor= must be the second option of *Step",
                         b,
-                        source="src/input/read_step_.f90:533-537",
+                        source="src/input/read_step_.f90:539-543",
                     )
             elif "MAXITER" in t:
                 st["maxiter"] = int(parse_real(o.value or "")) if o.value else None

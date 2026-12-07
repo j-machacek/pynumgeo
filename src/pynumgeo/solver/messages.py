@@ -19,7 +19,7 @@
 
 The catalogue's message inventory (``catalogue/data/messages.json``, generated from the numgeo source)
 holds one template per error, warning and stop site, e.g. ``"The following material was not defined:
-{mdb%section(isection)%mat_name}"`` at ``src/input/read_input.f90:543``. Each template is turned into a
+{mdb%section(isection)%mat_name}"`` at ``src/input/read_input.f90:584``. Each template is turned into a
 regular expression: ``{...}`` placeholders match any text, the literal text must match with any amount of
 white space between words (numgeo splits messages into 70-character chunks, report_.f90:205-238, and
 numbers are written with or without leading blanks). A message is matched against every template;
@@ -37,7 +37,7 @@ The matched source line is also mapped to the pynumgeo validator rules whose ``s
 Examples:
     >>> m = classify("The following material was not defined: NOMAT", "error")
     >>> m.message_id, m.routine
-    ('src/input/read_input.f90:543', 'read_input_file')
+    ('src/input/read_input.f90:584', 'read_input_file')
     >>> classify("this text is not a numgeo message", "error") is None
     True
 """

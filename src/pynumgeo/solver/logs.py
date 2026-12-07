@@ -25,27 +25,28 @@ Only what decides the outcome of a run is parsed; the formats are those of the s
 
 ``.log``
     banner with ``Version: ...`` (report_construct_.f90:68), ``-> NUMGEO *START*``
-    (report_start_end.f90:56), ``-> PREPROCESSING *END*`` (database.f90:1114, flushed :1117),
+    (report_start_end.f90:56), ``-> PREPROCESSING *END*`` (database.f90:1124, flushed :1127),
     ``-> NUMGEO *END*`` (report_start_end.f90:149; also written right before the dt < dtmin error,
     fem_global_estimate_current_dt_.f90:121-124), error blocks ``-> ERROR:`` / message / blank /
     ``-> ERROR: Calculation stopped due to an error! :-(`` (report_error_.f90:39-43), warning blocks
     ``-> WARNING:`` / message / blank (report_warning_.f90:39-42); messages are written in chunks of
     70 characters indented by 3 blanks, every chunk but the last ending with an inserted ``-``
     (report_.f90:205-238). Errors of ``complete_database`` are written directly as ``  ERROR: ...``
-    without the closing line (database.f90:506-1809), ``thermal_error`` writes its own ``-> ERROR:``
-    block (database.f90:1295-1301), the workload report writes ``Warning: ...`` lines
+    without the closing line (database.f90:516-1859), ``thermal_error`` writes its own ``-> ERROR:``
+    block (database.f90:1345-1351), the workload report writes ``Warning: ...`` lines
     (src/workload/workload_.f90:345-352).
 
 ``.sta``
-    per step ``-> Step = <NAME>`` (report_statistics.f90:71), ``Type = ...`` (:73-115), the increment
-    table with one line per attempt (format2 ``(4x,I6,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,2x,A)``, :207;
-    transient critical adds two columns, :210; explicit dynamic ``(1x,I7,5x,g11.4,2x,g11.4,2x,g11.4,
-    3x,g11.4)`` only every 60 s CPU, :208, :295), ``rejected (<reason>)`` on rejected attempts (:214-230),
-    ``Step sucessfully terminated, Date: ...`` (sic, :139) and ``Total number of iterations  = <n>``
-    (:142). A strength reduction step with arc-length control (``*Reduction, arc-length``, uncommitted
-    numgeo-src of 13.11.2026) adds the column ``Ctrl`` (``F`` or ``A``) before the rejection text (format6,
-    :248, :333) and writes a summary after the last increment that starts with ``Strength reduction with
-    arc-length control`` (src/fem/arc_length_.f90:1158-1225).
+    per step ``-> Step = <NAME>`` (report_statistics.f90:76), ``Type = ...`` (:78-120), the increment
+    table with one line per attempt (format2 ``(2x,I8,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,2x,A)``, :248;
+    transient critical adds two columns, :251; explicit dynamic ``(1x,I8,4x,g11.4,2x,g11.4,2x,g11.4,
+    3x,g11.4)`` only every 60 s CPU, :249, :349; increment numbers with eight digits since 29.11.2026,
+    before ``4x,I6`` and ``1x,I7,5x``), ``rejected (<reason>)`` on rejected attempts (:256-274),
+    ``Step sucessfully terminated, Date: ...`` (sic, :144) and ``Total number of iterations  = <n>``
+    (:147); line numbers of numgeo-src 415c09f. A strength reduction step with arc-length control
+    (``*Reduction, arc-length``, numgeo-src of 13.11.2026) adds the column ``Ctrl`` (``F`` or ``A``) before
+    the rejection text (format6, :252, :337) and writes a summary after the last increment that starts with
+    ``Strength reduction with arc-length control`` (src/fem/arc_length_.f90:1158-1225).
 
 Examples:
     >>> log = parse_log(["-> NUMGEO *START*", " ", "-> ERROR:", "   The following material was not defin-",
@@ -84,12 +85,12 @@ __all__ = [
 # ----------------------------------------------------------------------------- markers (source lines)
 _START = re.compile(r"^-> NUMGEO \*START\*\s*$")  # src/report/report_start_end.f90:56
 _END = re.compile(r"^-> NUMGEO \*END\*\s*$")  # src/report/report_start_end.f90:149, :223
-_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1114
-_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:40; src/database/database.f90:1296
-_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2418
+_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1124
+_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:40; src/database/database.f90:1346
+_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2468
 _ABNORMAL = re.compile(r"->\s*ERROR: Calculation stopped due to an error!")  # src/report/report_error_.f90:43,47,51,60
 _SEE_LOG = re.compile(r"^\s*See the \*\.log file for more information\.?\s*$")  # src/report/report_error_.f90:48,52,61
-_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:506-1809
+_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:516-1859
 _DIRECT_WARNING = re.compile(r"^\s*Warning:\s*(?P<text>\S.*)$")  # src/workload/workload_.f90:345-352
 _ANY_ERROR = re.compile(r"->\s*ERROR\b|^\s*ERROR:")  # runtime.json termination.recommended_success_test
 _VERSION = re.compile(r"^\s*\|\s+Version:\s+(?P<version>.+?)\s+\|\s*$")  # src/report/report_construct_.f90:68
@@ -97,16 +98,16 @@ _NATIVE_CHECK = re.compile(r"Input check completed")  # check-input flag propose
 _COUNTS = re.compile(
     r"^\s{3}(?P<n>\d+) (?P<what>parts|nodes|elements|node sets|surfaces|steps|sections|material definitions|"
     r"soil-water-retention curve definitions) have been identified\s*$"
-)  # src/input/read_input.f90:167-182
+)  # src/input/read_input.f90:180-195
 _TOTAL_TIME = re.compile(
     r"^\s*Total (?:CPU|wall-clock) time =\s*(?P<s>\S+)\s*seconds\s*$"
 )  # src/report/report_start_end.f90:152
 
-_STEP_START = re.compile(r"^-> Step = (?P<name>.*?)\s*$")  # src/report/report_statistics.f90:71
-_STEP_TYPE = re.compile(r"^\s{3}Type = (?P<type>[A-Z ]+?)\s*$")  # src/report/report_statistics.f90:73-115
-_STEP_SOLVER = re.compile(r"^\s{3}Solver = (?P<solver>.*?)\s*$")  # src/report/report_statistics.f90:129
-_STEP_END = re.compile(r"^\s*Step suc+es+ful+y terminated")  # src/report/report_statistics.f90:139 ('sucessfully')
-_STEP_ITERS = re.compile(r"^\s*Total number of iterations\s*=\s*(?P<n>\d+)")  # src/report/report_statistics.f90:142
+_STEP_START = re.compile(r"^-> Step = (?P<name>.*?)\s*$")  # src/report/report_statistics.f90:76
+_STEP_TYPE = re.compile(r"^\s{3}Type = (?P<type>[A-Z ]+?)\s*$")  # src/report/report_statistics.f90:78-120
+_STEP_SOLVER = re.compile(r"^\s{3}Solver = (?P<solver>.*?)\s*$")  # src/report/report_statistics.f90:134
+_STEP_END = re.compile(r"^\s*Step suc+es+ful+y terminated")  # src/report/report_statistics.f90:144 ('sucessfully')
+_STEP_ITERS = re.compile(r"^\s*Total number of iterations\s*=\s*(?P<n>\d+)")  # src/report/report_statistics.f90:147
 _TIME_STATS = re.compile(r"^-> Time Statistics\s*$")  # src/report/report_start_end.f90:159
 _STA_DISABLED = re.compile(
     r"Convergence report in the statistic \(sta\) file was deactivated"
@@ -116,13 +117,13 @@ _INC = re.compile(
     r"(?:\s+(?P<dtcrit>\S+)\s+(?P<elem>-?\d+|\*+))?"
     r"(?:\s+(?P<ctrl>[FA]))?"
     r"(?:\s+rejected \((?P<reason>.*)\))?\s*$"
-)  # src/report/report_statistics.f90:207 (format2), :210 (format5), :248 (format6, arc-length control)
+)  # src/report/report_statistics.f90:248 (format2), :251 (format5), :252 (format6, arc-length control)
 _ARC_SUMMARY = re.compile(
     r"^\s{3}Strength reduction with arc-length control\s*$"
 )  # src/fem/arc_length_.f90:1159 (numgeo-src e15b379)
 _INC_EXPLICIT = re.compile(
     r"^\s*(?P<inc>\d+|\*+)\s+(?P<cpu>\S+)\s+(?P<total>\S+)\s+(?P<step>\S+)\s+(?P<dt>\S+)\s*$"
-)  # src/report/report_statistics.f90:208 (format3)
+)  # src/report/report_statistics.f90:249 (format3)
 
 # console only (no .log): source lines of the messages, severity
 _CONSOLE_PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (
@@ -227,12 +228,13 @@ class StaStep:
         """The accepted attempts.
 
         An attempt is rejected when the next line repeats its increment number (iinc is only advanced
-        without a cutback, src/main.f90:574-579). For the last line: accepted if it carries no
+        without a cutback, src/main.f90:702-707). For the last line: accepted if it carries no
         ``rejected`` label; a ``rejected (niter > maxiter)`` label is also printed for increments
-        accepted at the last iteration (report_statistics.f90:216) - such a last line counts as
+        accepted at the last iteration by numgeo before 18.11.2026 (since then ``rejected (iteration limit)`` only
+        on a cutback, report_statistics.f90:270-271) - such a last line counts as
         accepted when the step terminated and either NOCUTBACK is set or its increment number does not
         exceed ``maxinc`` (a rejected attempt ends the increment loop only once ``iinc > maxinc``,
-        main.f90:555). In a strength reduction step the FoS logic sets the counter to ``maxinc + 1``
+        main.f90:683). In a strength reduction step the FoS logic sets the counter to ``maxinc + 1``
         to end the step (src/database/step_ty_.f90:345), so there only the label decides (also with
         arc-length control, column ``Ctrl``).
         """

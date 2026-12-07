@@ -90,3 +90,46 @@ $\kappa^{HG}$ are implemented, namely the `Stiffness` version and the
 
 If the keyword is not given for a material, no hourglass stiffness is applied to its elements. Elements
 with reduced integration then have no resistance against hourglass modes.
+
+## Hourglass shape vectors
+
+The hourglass shape vectors $\gamma_{\alpha I}$ of mode $\alpha$ and node $I$ follow Flanagan and Belytschko [@Flanagan1981]:
+
+$$
+\gamma_{\alpha I} = \frac{1}{n^{nodes}} \left( h_{\alpha I} - \sum_{k} \Big( \sum_{J} h_{\alpha J}\, x_{kJ} \Big) B_{Ik} \right)
+$$
+
+with the number of nodes $n^{nodes}$ of the element, the hourglass base vectors $h_{\alpha I}$ (one mode $(1,-1,1,-1)$ for the 4-node quadrilateral, four modes for the 8-node hexahedron), the nodal coordinates $x_{kJ}$ and the gradient operator $B_{Ik}$ of the element (node $I$, direction $k$, see below). The hourglass shape vectors are orthogonal to every linear displacement field,
+
+$$
+\sum_I \gamma_{\alpha I} = 0, \qquad \sum_I \gamma_{\alpha I}\, x_{kI} = 0 ,
+$$
+
+for every shape of the element. A homogeneous deformation and a rigid body motion therefore cause no hourglass force, and the solution of a problem with homogeneous strain (patch test) does not depend on $c^{HG}$. For parallelograms and parallelepipeds $\gamma_{\alpha I} = h_{\alpha I} / n^{nodes}$.
+
+The factor $\frac{\partial N_I}{\partial x_i} \frac{\partial N_I}{\partial x_i}$ of the equations above is evaluated with the same operator, $B_{Ik} B_{Ik}$ (sum over the nodes and the directions), and $\text{d}\Omega^e$ is the volume of the element.
+
+## Elements with one integration point
+
+The strain of the linear quadrilaterals and hexahedra with one integration point is the mean strain of the element (uniform strain formulation [@Flanagan1981]). The gradient operator is the mean gradient of the shape functions,
+
+$$
+B_{Ik} = \frac{1}{\Omega^e} \int_{\Omega^e} \frac{\partial N_I}{\partial x_k}\, \text{d}\Omega ,
+$$
+
+with the volume $\Omega^e$ of the element. With axial symmetry ($\text{d}\Omega = 2 \pi r\, \text{d}A$) the hoop strain is $\varepsilon_{\theta} = \sum_I c_I\, u_{rI}$ with $c_I = \int N_I\, \text{d}A / \int r\, \text{d}A$. With this operator a state of constant stress is in equilibrium for every shape of the element. For the plane quadrilateral the mean gradient is identical to the gradient at the element centre. For the axisymmetric quadrilateral (also for rectangles, because of the weight $r$) and for hexahedra which are not parallelepipeds it is not.
+
+Consistent with this operator,
+
+-   nodal values are interpolated to the integration point of the axisymmetric quadrilateral with the volume mean of the shape functions, $\bar{N}_I = \frac{1}{\Omega^e} \int_{\Omega^e} N_I\, \text{d}\Omega$ (body forces, inertia, pore fluid pressures). The coordinates of the integration point remain those of the element centre.
+-   distributed loads on the edges of axisymmetric elements with one integration point (quadrilaterals and linear triangles) are integrated with two integration points.
+
+!!! note
+    In earlier versions the hourglass shape vectors were orthogonal to linear displacement fields only for parallelograms and parallelepipeds, the axisymmetric quadrilateral and the hexahedron used the gradient at the element centre, and edge loads of axisymmetric elements with one integration point were integrated with one point. Results change for
+
+    -   models with `*Hourglass` and quadrilaterals which are not parallelograms or hexahedra which are not parallelepipeds,
+    -   axisymmetric models with quadrilaterals with one integration point,
+    -   axisymmetric models with distributed edge loads on elements with one integration point (quadrilaterals and linear triangles),
+    -   three-dimensional models with hexahedra with one integration point which are not parallelepipeds.
+
+    Plane models with parallelograms are not affected.

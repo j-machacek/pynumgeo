@@ -21,44 +21,46 @@
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for the status file ``<job>.sta`` and the step headers of ``<job>.msg``.
 
-Writers: ``src/report/report_statistics.f90`` (``report_step`` :45-160, ``report_increment`` :184-324),
-called from ``src/main.f90:322,337`` (step start/end) and ``src/main.f90:916`` (every increment
+Writers: ``src/report/report_statistics.f90`` (``report_step`` :49-192, ``report_increment`` :225-380),
+called from ``src/main.f90:352,370`` (step start/end) and ``src/main.f90:1118`` (every increment
 attempt). Each executed step starts with ``-> Step = <NAME>`` (upper case) and ``Type = <TYPE>``; one row
 is written per increment **attempt**, also for rejected attempts (cut-back retries keep the increment
-number, ``src/main.f90:574-579``):
+number, ``src/main.f90:702-707``):
 
 =====================  ===============================================================  ============
 step type              row (format)                                                     source
 =====================  ===============================================================  ============
-GEOSTATIC, STATIC,     inc, iterations, total time, step time, dt, rejection text        :207, :316
-TRANSIENT, DYNAMIC     ``(4x,I6,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,2x,A)``
-REDUCTION              inc, iterations, FoS, dFoS, max. displacement, rejection text     :207, :287
-REDUCTION with         inc, iterations, FoS, dFoS, max. displacement, control ``F`` or   :248, :333
+GEOSTATIC, STATIC,     inc, iterations, total time, step time, dt, rejection text        :248, :370
+TRANSIENT, DYNAMIC     ``(2x,I8,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,2x,A)``
+REDUCTION              inc, iterations, FoS, dFoS, max. displacement, rejection text     :248, :340
+REDUCTION with         inc, iterations, FoS, dFoS, max. displacement, control ``F`` or   :252, :337
 arc-length control     ``A`` (column ``Ctrl``), rejection text
-                       ``(4x,I6,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,4x,A1,2x,A)``
-EXPLICIT DYNAMIC       inc, CPU time, total time, step time, dt (first increment, then   :208, :298
-                       after each minute of CPU time) ``(1x,I7,5x,g11.4,...)``
-TRANSIENT CRITICAL     inc, iterations, total time, step time, dt, critical dt,          :210, :307
+                       ``(2x,I8,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,4x,A1,2x,A)``
+EXPLICIT DYNAMIC       inc, CPU time, total time, step time, dt (first increment, then   :249, :352
+                       after each minute of CPU time) ``(1x,I8,4x,g11.4,...)``
+TRANSIENT CRITICAL     inc, iterations, total time, step time, dt, critical dt,          :251, :361
                        critical element, rejection text
 =====================  ===============================================================  ============
 
-Times have 4 significant digits (``g11.4``). Overflowing integer fields (``***``) are read as ``None``.
-The rejection texts are set in :213-229; ``rejected (niter > maxiter)`` is also printed for
-attempts that converged in the last allowed iteration, so :attr:`StaRow.accepted` follows the
-rule given in :func:`read_sta`.
+Line numbers of numgeo-src 415c09f. Increment numbers have eight digits since 29.11.2026 (numgeo-src 50f2a4c;
+before ``4x,I6`` and ``1x,I7,5x``); both layouts are read. Times have 4 significant digits (``g11.4``).
+Overflowing integer fields (``***``) are read as ``None``. The rejection texts are set in :256-274; numgeo before
+18.11.2026 also printed ``rejected (niter > maxiter)`` for attempts that converged in the last allowed iteration
+(since then ``rejected (iteration limit)`` only marks an actual cutback, :270-271), so :attr:`StaRow.accepted`
+follows the rule given in :func:`read_sta`.
 
-A strength reduction step with arc-length control (``*Reduction, arc-length``, line numbers of numgeo-src
-e15b379 of 18.11.2026) writes the column ``Ctrl`` (``report_statistics.f90:289,333``), the rejection text
-``rejected (arc-length)`` (:255), its settings and notes at the start of the step
+A strength reduction step with arc-length control (``*Reduction, arc-length``, numgeo-src e15b379 of
+18.11.2026) writes the column ``Ctrl`` (``report_statistics.f90:293,337``), the rejection text
+``rejected (arc-length)`` (:259), its settings and notes at the start of the step
 (``src/fem/arc_length_.f90:290-317``, ``arc_length_initialize``) and a summary at the end of the step
 (``src/fem/arc_length_.f90:1158-1225``, ``arc_length_write_history``): :func:`read_arc_length_summaries`
 reads it as :class:`ArcLengthSummary`. The summaries of the numgeo-src of 13. and 14.11.2026 are read as well.
 
 ``<job>.msg`` starts every executed step with ``Step <n>: <NAME>`` (``src/report/report_convergence_.f90:68``,
-called once per step from ``src/main.f90:460``), the only place that gives the step *number* (restart
+called once per step from ``src/main.f90:541``), the only place that gives the step *number* (restart
 runs skip the first steps). :func:`read_msg_steps` reads these headers. The command-line options
 ``no-sta``/``no-msg`` suppress the rows/step headers (``src/report/report_start_end.f90:84-94``,
-``src/main.f90:460,915``); the readers then return no rows/steps.
+``src/main.f90:541,1117``); the readers then return no rows/steps.
 
 Examples:
     >>> import pathlib, tempfile
@@ -108,7 +110,7 @@ __all__ = ["ArcLengthSummary", "FosBasis", "StaRow", "read_arc_length_summaries"
 
 _STEP_RE = re.compile(r"^-> Step = (?P<name>.*?)\s*$")
 _TYPE_RE = re.compile(r"^\s+Type = (?P<type>[A-Z ]+?)\s*$")
-_END_RE = re.compile(r"^\s+Step sucessfully terminated")  # spelling as written, report_statistics.f90:139
+_END_RE = re.compile(r"^\s+Step sucessfully terminated")  # spelling as written, report_statistics.f90:144
 _STOP_RE = re.compile(r"^-> (Time Statistics|NUMGEO \*END\*)")
 _INT = r"(\d+|\*+)"
 _NUM = r"([-+]?(?:\d+\.?\d*|\.\d+)(?:[EeDd]?[-+]?\d+)?|NaN|[-+]?Infinity|\*+)"
@@ -397,12 +399,12 @@ def read_sta(path: str | Path, *, step_numbers: Sequence[int] | None = None) -> 
     Acceptance, :attr:`StaRow.accepted`:
 
     * a row followed by another row of its step: rejected if that row repeats the increment number (a
-      cut-back keeps the number, ``src/main.f90:574-579``), else accepted, whatever the rejection text
-      (under NOCUTBACK a non-converged attempt is accepted, ``src/main.f90:950-970``);
+      cut-back keeps the number, ``src/main.f90:702-707``), else accepted, whatever the rejection text
+      (under NOCUTBACK a non-converged attempt is accepted, ``src/main.f90:1197-1224``);
     * the last row of a step: accepted without rejection text, or with ``rejected (niter > maxiter)``
       when the step ended with ``Step sucessfully terminated`` (the text is also printed for attempts
       that converged in the last iteration); else ``None``. Not visible in the ``.sta``: a step that ran
-      out of increments ends after a rejected attempt number ``maxinc + 1`` (``src/main.f90:555``),
+      out of increments ends after a rejected attempt number ``maxinc + 1`` (``src/main.f90:683``),
       and is still reported as terminated; such a last row is then wrongly taken as accepted.
       :func:`pynumgeo.run` knows ``maxinc`` from the deck and decides this case correctly;
     * strength reduction rows: ``None``; the factor-of-safety logic decides

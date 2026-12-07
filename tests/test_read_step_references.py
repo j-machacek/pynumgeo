@@ -14,8 +14,10 @@
 #
 # History
 # 20.11.2026, J. Machacek - Initial version
+# 07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f (*Dynamic, initial; history= and remeshing units of
+#                           *PFEM write) (with help of Claude Opus 5.5)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-"""References to ``src/input/read_step_.f90``: one line numbering, that of numgeo-src 1f48283.
+"""References to ``src/input/read_step_.f90``: one line numbering, that of numgeo-src 415c09f.
 
 * the messages of the file have distinct ids, are listed in the order of their lines and lead to the rules that mirror
   their routine, not to rules on other routines;
@@ -61,7 +63,7 @@ def _references() -> list[dict]:
 
 def test_message_ids_are_distinct_and_ordered():
     messages = _messages()
-    assert len(messages) == 189
+    assert len(messages) == 194
     lines = [m["line"] for m in messages]
     assert lines == sorted(set(lines))
     assert all(m["id"] == f"{FILE}:{m['line']}" for m in messages)
@@ -81,9 +83,9 @@ def test_messages_lead_to_the_rules_of_their_routine():
 @pytest.mark.skipif(not os.environ.get("NUMGEO_SRC"), reason="set NUMGEO_SRC")
 @pytest.mark.source
 def test_references_match_the_source():
-    """All entries of read_step_.f90 cite lines of numgeo-src 1f48283: their anchors must match it."""
+    """All entries of read_step_.f90 cite lines of numgeo-src 415c09f: their anchors must match it."""
     source = (Path(os.environ["NUMGEO_SRC"]) / FILE).read_text(encoding="latin-1").splitlines()
     references, messages = _references(), _messages()
-    assert len(references) == 304
+    assert len(references) == 305
     for e in references + messages:
         assert hashlib.sha256(source[e["line"] - 1].strip().encode()).hexdigest()[:16] == e["anchor"], e

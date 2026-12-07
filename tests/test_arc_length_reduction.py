@@ -90,7 +90,7 @@ def test_catalogue_reduction_options():
     ]  # fmt: skip
     for o in opts.values():
         assert o.source is not None and o.source["routine"] == "read_reduction_options"
-        assert "numgeo-src e15b379" in o.notes
+        assert "Line numbers: numgeo-src 415c09f" in o.notes
     assert "finite and > 0" in opts["MAX-DISPLACEMENT"].notes and "dFoS_min <= dFoS_0 <= dFoS_max" in spec.notes
     assert "arc-length" in cat.describe("*Reduction", with_docs=False)
     page = cat.load().doc_page(spec.doc)
@@ -189,7 +189,7 @@ def test_options_without_arc_length_are_ignored():
     found = _found(_reduction_deck("plateau-increments=1"), *ARC_RULES)
     assert [(i.id, i.severity) for i in found] == [("NG-KW-011", "warning")]
     assert found[0].message == (
-        "step Load: option 'plateau-increments=1' of *Reduction is ignored by numgeo (src/input/read_step_.f90:363-365)"
+        "step Load: option 'plateau-increments=1' of *Reduction is ignored by numgeo (src/input/read_step_.f90:369-371)"
     )
     found = _found(_reduction_deck("arc-length=yes", "arc-increments=0"), *ARC_RULES)
     assert [i.id for i in found] == ["NG-KW-011", "NG-KW-011"]

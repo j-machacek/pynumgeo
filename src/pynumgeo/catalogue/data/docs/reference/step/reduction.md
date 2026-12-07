@@ -74,6 +74,12 @@ With `arc-length`, the four data values must be finite and positive, with $\Delt
 
 On restarting into a reduction step, displacement is measured from the restored step-entry state. New ordinary FEM checkpoints also store the reference internal force for the energy column. A legacy checkpoint without that reference produces a warning and `NaN` in the energy column. The displacement and FoS calculations use the restored equilibrium state.
 
+### Staged construction with IPS contact
+
+Define the contact pairs with finite sliding during construction. In the reduction step, add `*Model change, contact pair, sliding=small` and list the slave and master surfaces in their original order. Each pair takes the deformed geometry at the start of reduction as its reference. The existing gaps and frictional state carry over. The segmental wall example uses this switch when reducing the fill alone and when reducing both the fill and interface strengths. [Contact-pair syntax](../model-change/contact-pair.md) · [Segmental wall tutorial](../../tutorial/geosynthetics/segmental-wall-safety-factor.md)
+
+### Solver settings
+
 **Restrictions.** The arc-length control needs the direct solver PARDISO or MUMPS without reuse of the factorization (not `iterative`), and it cannot be combined with `*Accelerator, type=anderson` or with `NOCUTBACK` in the `*Step` line; these combinations end with an error message. Embedded interfaces with [`*Embedded region, interaction, ..., reduction`](../embedded-regions/interaction.md#strength-reduction-of-the-interface) enter the pseudo-load with the derivative of their capacity. Contact interactions with [`*Contact options, reduction`](../contacts/contact-options.md) are reduced, but they contribute nothing to the pseudo-load (a note is written to the `.sta` file): the equilibrium states are not affected, but if the reduced friction of a contact governs the mechanism, the arc-length increments are rejected; use prescribed increments or model the interface with elements (e.g. a thin layer).
 
 ```numgeo

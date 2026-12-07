@@ -21,6 +21,8 @@
 
 </div>
 
+The balance equations and their discretisation are given in the [Theory Manual](../../theory/elements/up-saturated.md).
+
 These elements are implemented for simulating the response of a two-phase solid-fluid fully coupled material, based on Biot's theory of porous medium:
 
 * The porous medium is composed of one solid phase (e.g. soil skeleton) and one pore-fluid (e.g. water) and is assumed to be always saturated. 
@@ -93,13 +95,13 @@ In coupled poromechanics problems, finite elements sometimes exhibit pressure os
 ``u3p3-sat-mini-ax``     | axisym.       | triangle       | 3              | linear                    | 3             | (1), (5)          
 ``u4p4-sat-mini-ax``     | axisym.       | rectangle      | 4              | linear                    | 4             | (1), (5)          
 ``u3p3-sat-stab-ax``     | axisym.       | triangle       | 3              | linear                    | 1             | (1), (7)          
-``u4p4-sat-stab-ax-red`` | axisym.       | rectangle      | 4              | linear                    | 1             | (3), (7), (8)
+``u4p4-sat-stab-ax-red`` | axisym.       | rectangle      | 4              | linear                    | 1             | (3), (7), (8), (9)
 
 ### 3D Elements 
 
 **Element label**   | **Dim.** | **Shape** | **Nodes** | **Order** | **nIP\*** | **Remarks**  
 ---|---|---|---|---|---|---
-``u8p8-sat-3d-stab-red``  | 3D            | brick      | 8              | linear                    | 1             | (3), (7), (8)
+``u8p8-sat-3d-stab-red``  | 3D            | brick      | 8              | linear                    | 1             | (3), (7), (8), (9)
 
 ## Remarks
   
@@ -113,6 +115,7 @@ In coupled poromechanics problems, finite elements sometimes exhibit pressure os
 (6) | Unstabilised equal order interpolated elements which do not satisfy the LBB-condition. Significant pore water pressure oscillations near the undrained limit are to be expected.
 (7) | FPL-Stabilized equal order interpolated elements, stabilisation based on the Fluid Pressure Laplacian (FPL) approach
 (8) | This element uses a selective augmented (or standard) integration rule for quadratic terms of the FPL stabilisation equation
+(9) | This element uses 1-point reduced integration for the balance of linear momentum of the mixture and the calculation of stress; the strain is the mean strain of the element (uniform strain formulation, see [*Hourglass](../material/hourglass.md#elements-with-one-integration-point)). The balance of mass of the pore water (storage, permeability, coupling to the volumetric strain and FPL stabilisation) is integrated with the full rule (4 or 8 points). With one integration point an alternating pattern of the nodal pore water pressures would cause no flow and no change of storage.
 
 Notice that these elements require the definition of a two-phase material (``*Material,..., Phases=2``), as described in [*Material](../material/index.md).
 

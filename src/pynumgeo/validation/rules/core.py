@@ -77,7 +77,7 @@ def element_labels(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-003",
     "error",
     "connectivity must refer to defined nodes",
-    source="src/database/database.f90:1762-1779",
+    source="src/database/database.f90:1812-1829",
 )
 def connectivity(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -94,7 +94,7 @@ def connectivity(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-004",
     "error",
     "every node must be used by an element",
-    source="src/database/database.f90:1791-1801",
+    source="src/database/database.f90:1841-1851",
 )
 def unused_nodes(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -153,7 +153,7 @@ def set_members(ctx: Context) -> Iterator[Finding]:
                 yield f"element set {e.name} is empty (numgeo stops)"
 
 
-@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:512-520")
+@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:522-530")
 def elements_without_material(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
     if not m.blocks:
@@ -232,7 +232,7 @@ def unsafe_instance_prefix(ctx: Context) -> Iterator[Finding]:
     "NG-NAME-003",
     "error",
     "names of one kind must be unique (case-insensitive)",
-    source="src/input/read_input.f90:519-532",
+    source="src/input/read_input.f90:537-550",
 )
 def duplicate_names(ctx: Context) -> Iterator[Finding]:
     per_kind: dict[str, Counter[str]] = {}
@@ -261,7 +261,7 @@ def duplicate_steps(ctx: Context) -> Iterator[Finding]:
     "error",
     "material assignments must refer to existing element sets and materials",
     source="src/input/read_solid_section_.f90:133-137,182-185,229-232 (numgeo-src 7052b69); "
-    "src/input/read_input.f90:539-546",
+    "src/input/read_input.f90:573-587",
 )
 def section_refs(ctx: Context) -> Iterator[Finding]:
     d = ctx.deck
@@ -312,7 +312,7 @@ def step_refs(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-001",
     "error",
     "*Mechanical needs a known model with exactly the library's number of parameters",
-    source="src/input/read_material_.f90:258-266,512-517",
+    source="src/input/read_material_.f90:275-283,529-534",
 )
 def mechanical(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -424,7 +424,7 @@ _PROCEDURE_DATA = {
     "NG-STEP-010",
     "error",
     "the procedure line needs its time data",
-    source="src/input/read_step_.f90:370-649",
+    source="src/input/read_step_.f90:376-661",
 )
 def procedure_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -452,7 +452,7 @@ def procedure_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-011",
     "error",
     "field output must name its format (vtk or gid)",
-    source="src/input/read_step_.f90:1798-1802",
+    source="src/input/read_step_.f90:1810-1814",
 )
 def field_output_format(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -485,7 +485,7 @@ def increments(ctx: Context) -> Iterator[Finding]:
                 )
 
 
-@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:279-286")
+@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:285-292")
 def step_names(ctx: Context) -> Iterator[Finding]:
     for i, st in enumerate(ctx.deck.steps):
         if not st.name:

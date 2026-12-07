@@ -34,7 +34,9 @@ amplitudes.
             problems with consistent initial data.
             The [HHT parameter study](../../tutorial/dynamics/bouncing-ball.md#8-vary-the-hht-alpha-parameter)
             compares $\alpha=0$, $-0.05$ and $-0.1$ with backward Euler,
-            including the initialization of the force history and the effect of halving the time increment.
+            including the effect of halving the time increment. The force history
+            of the first increment with an initial acceleration is described in
+            [consistent initial acceleration](../initial-conditions/velocity-acceleration.md#consistent-initial-acceleration).
 
         -   All three parameters are given in the following order: $\alpha, \beta, \gamma$.
             Note that depending on the user's entries for $\beta$ and
@@ -60,6 +62,6 @@ BALL, U2, -0.5
 BALL, U2, -9.81
 ```
 
-The fields are applied once at the first regular implicit dynamic step. Subsequent steps and restarts continue the computed state. An initial acceleration does not apply a load: define gravity or other forces in the step as well. The initial acceleration must be consistent with the initial forces; numgeo does not solve for it automatically.
+The fields are applied once at the first regular implicit dynamic step. Subsequent steps and restarts continue the computed state. An initial acceleration does not apply a load: define gravity or other forces in the step as well. The initial acceleration must be consistent with the initial forces; numgeo does not solve for it automatically. The option `*Dynamic, INITIAL` is not available and stops the analysis with an error message.
 
 See [Initial velocity and acceleration](../initial-conditions/velocity-acceleration.md) for supported procedures, input checks and the HHT initial-force limitation, and [Bouncing ball: initial velocity](../../tutorial/dynamics/bouncing-ball.md) for a complete example with gravity, contact and rebound.

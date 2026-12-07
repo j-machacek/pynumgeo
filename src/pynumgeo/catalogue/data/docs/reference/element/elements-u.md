@@ -15,6 +15,8 @@ The single phase solid elements (denoted by the extension ``solid``) are general
 
     It is obvious that although $\rho^s$ remains constant during the simulation, $\rho$ changes according to volume changes.
 
+The balance equations and their discretisation are given in the Theory Manual for the [solid elements](../../theory/elements/solid.md) and the [porous elements](../../theory/elements/porous-single-phase.md).
+
 
 ## 2D Elements
 
@@ -50,7 +52,7 @@ The single phase solid elements (denoted by the extension ``solid``) are general
 \*   |  **nIP** = number of integration points
 ---|---
 (1)   |   Due to the full integration, the element will behave badly for isochoric material behaviour. This shortcoming is more pronounced for linear interpolated elements and less pronounced for quadratic interpolated ones.
-(2)   |   Reduced integration: This element does not suffer from the same locking issues as fully integrated elements. However, due to the rank deficiency of the element stiffness matrix, hourglass stiffness has to be applied to prevent spurious zero-energy modes. For more information, see [*Material](../material/index.md) and the Theory Manual.
+(2)   |   Reduced integration: This element does not suffer from the same locking issues as fully integrated elements. However, due to the rank deficiency of the element stiffness matrix, hourglass stiffness has to be applied to prevent spurious zero-energy modes. For more information, see [*Material](../material/index.md), [*Hourglass](../material/hourglass.md) and the Theory Manual. The strain is the mean strain of the element (uniform strain formulation, see [*Hourglass](../material/hourglass.md#elements-with-one-integration-point)).
 (3)   |   3D-serendipity elements such as the element are not suitable for contact analyses. The option ``bi-quadratic`` can be used to automatically transform ``u20`` into ``u27`` elements
 
 ---

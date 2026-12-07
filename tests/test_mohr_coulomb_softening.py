@@ -18,7 +18,7 @@
 """Softening of the Mohr-Coulomb friction (uncommitted numgeo-src of 06.11.2026): data line
 ``[eps_T,] tan(delta), tan(theta), c [, tan(delta_r), u_r]`` of ``*Friction`` and ``*Model change, friction``
 (src/input/read_interaction_.f90:404-467, read_model_change_.f90:204-224), merged IPS contact pairs
-(src/contacts/contact_.f90:1400-1412,1479-1494), catalogue, messages and the bundled reference pages."""
+(src/contacts/contact_.f90:1927-1941,2007-2022), catalogue, messages and the bundled reference pages."""
 
 from __future__ import annotations
 

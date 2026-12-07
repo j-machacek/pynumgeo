@@ -22,7 +22,7 @@ Every numgeo element type (catalogue ``element_types``) has a *shape* (``beam``,
 which is the same for all formulations. The layout is read from numgeo's shape functions
 (``src/fem/fem_shape_functions.f90``, routine ``shape_function``, lines 52-384): node *i* sits where
 ``N(i) = 1`` and all other ``N(j) = 0``. Shell elements use the same numbering
-(``src/elements/element_shell_.f90:534-588``, ``shell_shape_functions``).
+(``src/elements/element_shell_.f90:542-596``, ``shell_shape_functions``).
 
 =========  ===========  =====  ==================================================================
 topology   shape        nodes  numgeo node order (reference coordinates, see :attr:`Topology.reference`)
@@ -547,7 +547,7 @@ def element_faces(element_type: str) -> FaceTable:
     """The face table numgeo uses for element-based surfaces of an element type.
 
     This is the catalogue's ``surface_face_topology`` of the element type (the selection of
-    ``src/contacts/contact_.f90:553-610``: 2D models by interpolation, 3D models by shape; triangles and
+    ``src/contacts/contact_.f90:565-622``: 2D models by interpolation, 3D models by shape; triangles and
     quadrilaterals in 3D models are shells with the faces ``F1`` (side of the normal) and ``F2``).
     """
     e = _cat.element_type(element_type)
@@ -561,7 +561,7 @@ _FACE_RE = re.compile(r"^\s*[FS]?(\d+)\s*$", re.IGNORECASE)
 
 def face_number(face: str | int) -> int:
     """Face number of ``"F3"``, ``"s3"`` or ``3`` (numgeo accepts ``F1``-``F6`` and ``S1``-``S6``,
-    ``src/contacts/contact_.f90:638``).
+    ``src/contacts/contact_.f90:650``).
 
     >>> face_number("S3"), face_number("f2"), face_number(1)
     (3, 2, 1)

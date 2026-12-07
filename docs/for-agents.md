@@ -20,6 +20,7 @@ History
 15.11.2026, J. Machacek - Pressure HPi/HP and water-filled gap
 19.11.2026, J. Machacek - Small sliding of IPS contact pairs
 20.11.2026, J. Machacek - Arc-length control of numgeo of 18.11.2026: factor of safety undetermined, data line
+07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f (with help of Claude Opus 5.5)
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -68,7 +69,7 @@ print(issues[0].as_dict())
 ```
 
 ```text
-{'id': 'NG-MESH-008', 'severity': 'error', 'message': '1 element(s) have no material (*Solid section), e.g. [1]', 'location': None, 'keyword': None, 'source': 'src/database/database.f90:512-520'}
+{'id': 'NG-MESH-008', 'severity': 'error', 'message': '1 element(s) have no material (*Solid section), e.g. [1]', 'location': None, 'keyword': None, 'source': 'src/database/database.f90:522-530'}
 ```
 
 `source` names the numgeo source lines the check mirrors.
