@@ -141,7 +141,7 @@ For example, a film coefficient of 15 W/(m² K) and an ambient temperature of 29
 exposed_elements, FILM2, 15, 293.15
 ```
 
-The options `instant`, `ramp` and `amplitude=<amplitude name>` scale $h$; the ambient temperature remains constant. The scaled coefficient must remain nonnegative. The options `user` and `side` are not available. The film contribution and its temperature derivative are included in the coupled equations. Requirements for a temperature reference in steady conduction are described under [`*Static`](../step/static.md).
+The options `instant`, `ramp` and `amplitude=<amplitude name>` scale $h$; the ambient temperature remains constant. The scaled coefficient must remain nonnegative; numgeo stops with an error otherwise. The options `user` and `side` are not available. The film contribution and its temperature derivative are included in the coupled equations. Requirements for a temperature reference in steady conduction are described under [`*Static`](../step/static.md).
 
 The heat-load labels `HV`, `HFi` and `FILMi` belong to `*Dload`; they are not labels of [`*Dsload`](dsload.md). The benchmark [Heat sources, flux and film exchange](../../benchmark/thermal/thermal-loads.md) gives examples and heat-balance checks.
 

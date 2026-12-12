@@ -86,7 +86,7 @@ hot_nodes, tt, 303.15
 
 The default boundary type prescribes the total temperature. The options `type=velocity`, `type=acceleration`, `type=increment`, `type=hydrostatic` and `type=moving-hydrostatic` are not available for `tt`. Temperature constraints through `*UBoundary`, `*Boundary-Flexible` or `*Equation` are not supported.
 
-An assigned [amplitude](../amplitude.md) multiplies the **absolute** reference temperature. For example, a prescribed change from 300 K to 310 K can be defined with a reference value of 310 K and a tabular amplitude increasing from $300/310$ to 1. A zero amplitude would prescribe zero kelvin and is invalid. The temperature before the first increment is defined separately with [`*Initial conditions, Type=temperature`](../initial-conditions/temperature.md).
+An assigned [amplitude](../amplitude.md) multiplies the **absolute** reference temperature. For example, a prescribed change from 300 K to 310 K can be defined with a reference value of 310 K and a tabular amplitude increasing from $300/310$ to 1. A zero amplitude would prescribe zero kelvin and is invalid: numgeo stops with an error as soon as a prescribed temperature (value times amplitude) is not positive. The temperature before the first increment is defined separately with [`*Initial conditions, Type=temperature`](../initial-conditions/temperature.md).
 
 For prescribed heat input, use [`*Cload`](cload.md) or [`*Dload`](dload.md#heat-flux).
 

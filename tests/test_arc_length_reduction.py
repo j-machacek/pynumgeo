@@ -18,6 +18,7 @@
 # 20.11.2026, J. Machacek - numgeo-src e15b379 (18.11.2026): finite positive option values, data line and
 #                           iteration limits of the step, summary without a plateau; line numbers of
 #                           read_step_.f90 of numgeo-src 1f48283
+# 12.12.2026, J. Machacek - Check source locations against numgeo-src db7d9c7
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Strength reduction with arc-length control (``*Reduction, arc-length``) and strength reduction of embedded
 interfaces (``*Embedded region, interaction, ..., reduction``), uncommitted numgeo-src of 13.11.2026: catalogue,
@@ -78,6 +79,15 @@ def _found(deck: ng.Deck, *rules: str) -> list[ng.Issue]:
 
 
 # --------------------------------------------------------------------------------------------------------- catalogue
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Check reduction options at their current source locations
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_catalogue_reduction_options():
     spec = cat.keyword("*Reduction")
     opts = {o.name: o for o in spec.options}
@@ -90,7 +100,7 @@ def test_catalogue_reduction_options():
     ]  # fmt: skip
     for o in opts.values():
         assert o.source is not None and o.source["routine"] == "read_reduction_options"
-        assert "Line numbers: numgeo-src 415c09f" in o.notes
+        assert "Line numbers: numgeo-src db7d9c7" in o.notes
     assert "finite and > 0" in opts["MAX-DISPLACEMENT"].notes and "dFoS_min <= dFoS_0 <= dFoS_max" in spec.notes
     assert "arc-length" in cat.describe("*Reduction", with_docs=False)
     page = cat.load().doc_page(spec.doc)
@@ -184,12 +194,21 @@ def test_arc_length_option_errors(option, text):
     assert found[0].message.startswith("step Load: *Reduction, arc-length: ") and text in found[0].message
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Check the current source of the arc-length option warning
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_options_without_arc_length_are_ignored():
     # numgeo evaluates the options only together with the exact token arc-length (read_reduction_options)
     found = _found(_reduction_deck("plateau-increments=1"), *ARC_RULES)
     assert [(i.id, i.severity) for i in found] == [("NG-KW-011", "warning")]
     assert found[0].message == (
-        "step Load: option 'plateau-increments=1' of *Reduction is ignored by numgeo (src/input/read_step_.f90:369-371)"
+        "step Load: option 'plateau-increments=1' of *Reduction is ignored by numgeo (src/input/read_step_.f90:372-374)"
     )
     found = _found(_reduction_deck("arc-length=yes", "arc-increments=0"), *ARC_RULES)
     assert [i.id for i in found] == ["NG-KW-011", "NG-KW-011"]

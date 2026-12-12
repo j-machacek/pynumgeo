@@ -28,10 +28,27 @@ The solver is the first argument of the command. An unknown solver name is repor
 
 ## Direct solvers
 
+<!-- 11.12.2026, J. Machacek - Exact zero removal for PARDISO and MUMPS and solver wall times -->
+<!-- 12.12.2026, J. Machacek - Correct the author of the direct solver documentation -->
+
+### Compact matrix for PARDISO and MUMPS
+
+```numgeo
+*Solver, Pardiso, compact
+```
+
+By default, the direct solver uses the full sparsity pattern reserved for assembly. The optional `compact` flag can save factorization time and memory when many entries remain zero, especially for [IPS contact with `allocation=all`](contacts/contact-pair.md#allocation-of-the-system-matrix). Use `*Solver, MUMPS, compact` for MUMPS. The option applies to one step and requires direct solution. It cannot be combined with `iterative` or used with cuDSS.
+
+numgeo keeps the full assembly matrix. Before every numerical factorization it checks all entries and passes the solver the diagonal and every position that has held a nonzero value in this step. There is no drop tolerance. A newly active coupling triggers a new symbolic analysis before the solve. If a coupling becomes zero, its value is updated and its position is retained. The solver still factorizes the current matrix with the usual pivoting, scaling and refinement settings. A different ordering can change roundoff and the course of nonlinear iterations.
+
+The option leaves contact search and allocation unchanged. It cannot recover couplings missing from the assembly pattern. Scanning the matrix and storing a separate copy cost time and memory. If most entries are used, or if new couplings appear frequently, the default can be faster.
+
+Compare `solving process` and `Total runtime` for the same increments and thread count. The `.sta` file reports the compact and assembly entry counts at the end of each compact step. The final time statistics in `.sta` and `.msg` give the elapsed seconds and call counts for matrix preparation, analysis, numerical factorization and solution across the run. Additional right-hand sides use the existing factors. Rows marked `>` are subphases. Contact rows marked `thread-seconds` sum the intervals of individual workers and can exceed the elapsed time of the parallel phase.
+
 ### PARDISO
 
 ```numgeo
-*Solver, Pardiso [, iterative] [, tol=<tolerance>] [, max_iter=<iterations>]
+*Solver, Pardiso [, compact | iterative] [, tol=<tolerance>] [, max_iter=<iterations>]
 ```
 
 PARDISO is a thread-safe and memory efficient software for solving large sparse symmetric and unsymmetric linear systems of equations on shared-memory and distributed-memory multiprocessors [@Coninck2016,Kourounis2018]. We interface the oneMKL PARDISO implementation. PARDISO is the default solver (no need to enable it using `*Solver, Pardiso`)
@@ -41,7 +58,7 @@ The options `iterative`, `tol` and `max_iter` are described in [Reuse of the fac
 ### MUMPS
 
 ```numgeo
-*Solver, MUMPS [, device=cpu | gpu] [, iterative] [, tol=<tolerance>] [, max_iter=<iterations>]
+*Solver, MUMPS [, device=cpu | gpu] [, compact | iterative] [, tol=<tolerance>] [, max_iter=<iterations>]
 ```
 
 MUMPS - the MUltifrontal Massively Parallel sparse direct Solver (Amestoy et al. 2001[@amestoy2001] and Amestoy et al. 2006[@amestoy2006]). numgeo ships with a shared-memory (OpenMP enabled, MPI disabled) version. For an MPI-parallelised version see the [External solver](#external-solver) feature. To enable MUMPS in a step, use `*Solver, Mumps`.
@@ -62,7 +79,7 @@ The options `iterative`, `tol` and `max_iter` are described in [Reuse of the fac
 
 They can be combined with `device=gpu`, for example `*Solver, MUMPS, device=gpu, iterative`. Reusing a factorization reduces the number of factorizations available for GPU offloading; measure this strategy separately from the default direct solution.
 
-The analysis of the matrix (ordering and symbolic factorization) is performed once per step. Equations without stiffness and without load (e.g. degrees of freedom to which no active element contributes) do not terminate the analysis; the corresponding unknown is zero, as with PARDISO.
+By default, MUMPS orders the matrix and performs symbolic factorization once per step. With [`compact`](#compact-matrix-for-pardiso-and-mumps), it repeats this analysis when the pattern grows. Equations without stiffness and without load (e.g. degrees of freedom to which no active element contributes) do not terminate the analysis; the corresponding unknown is zero, as with PARDISO.
 
 #### MUMPS on the GPU
 

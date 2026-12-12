@@ -113,24 +113,31 @@ Node output variables associated with contact definitions between two (or more) 
 
 - `Contact`:
 
-    Mechanical contact variables.
+    Mechanical contact variables (vtk: `contact-<name>`):
 
-    - Scalar Normal/Tangential stress $t_N$, $t_T$ \[Pressure\]
+    - `Status`: contact status of the node, 1 closed, 0 open \[-\]
 
-    - Scalar Normal/Tangential distance $g_N$, $g_T$ \[Length\]
+    - `Normal stress`: normal contact stress $t_N$, positive for compression \[Pressure\]
 
-    - Nodal contact force $F_x$, $F_y$, $F_z$ \[Force\]: the contribution of the contact to the nodal forces (vtk output in ASCII and binary format, print output)
+    - `Shear stress x`, `Shear stress y` (3D: and `Shear stress z`): tangential contact stress in global components \[Pressure\]
+
+    - `Normal distance`, `Shear distance 1` (3D: and `Shear distance 2`): normal and tangential distance $g_N$, $g_T$ \[Length\]
+
+    - `Contact force x`, `Contact force y` (3D: and `Contact force z`): nodal contact force $F_x$, $F_y$, $F_z$ \[Force\], the contribution of the contact to the nodal forces (vtk output in ASCII and binary format, print output)
+
+    With `discretisation=IPS` the values are those of the integration points, extrapolated to the nodes of the slave surface ([*Contact pair](../contacts/contact-pair.md#integration-point-to-surface-ips)). A node is closed if an integration point nearest to it on one of its faces is closed. The shear distance is the tangential component of the current distance vector between the integration point and its projection: with finite sliding it is about zero where the projection lies inside a face, and it is not the slip. With [`sliding=small`](../contacts/contact-pair.md#sliding) it is the tangential relative displacement since the reference configuration. An integration point without a projection on the master surface has the normal distance $10^{12}$, and so has a node without an integration point with projection on its faces.
 
 -   `Contact_sdv` (only vtk):
 
     Contact state variables. Output depends on the chosen constitutive
     contact model. It is currently only available if the hypoplastic
-    contact model is used.
+    contact model is used. Not available for contact pairs with
+    `discretisation=IPS`.
 
 -   `Contact_diagnostic` (only vtk):
 
-    Contact diagnostic variables. The following variables are written to
-    the output file:
+    Contact diagnostic variables. Not available for contact pairs with `discretisation=IPS`. The following variables are
+    written to the output file:
 
     -   `Contact projection failed` (0/1): 0 if the evaluation
         of the convective coordinate was successful, 1 if the projection

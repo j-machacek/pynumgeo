@@ -19,6 +19,8 @@
 #                           Claude Opus 5.5)
 # 15.11.2026, J. Machacek - Severity of the reader quirks (lines that are too long stop numgeo)
 # 20.11.2026, J. Machacek - Line numbers of read_step_.f90 of numgeo-src 1f48283
+# 10.12.2026, J. Machacek - *Contact integration removed from numgeo: reported with numgeo's message
+# 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Read a numgeo input file into a :class:`~pynumgeo.deck.Deck`.
 
@@ -272,7 +274,9 @@ class _Reader:
         else:
             if self.scope is not None:
                 self.issue("NG-READ-PART-004", "error", f"{k} is not allowed inside *Part/*Instance", b)
-            if not self.cat.keyword_entries(k):
+            if k in _REMOVED_KEYWORDS:
+                self.issue("NG-READ-INPUT-001", "error", f"{k} is not read any more: {_REMOVED_KEYWORDS[k]}", b)
+            elif not self.cat.keyword_entries(k):
                 self.issue(
                     "NG-READ-INPUT-001",
                     "error",
@@ -785,6 +789,15 @@ class _Reader:
             )
         )
 
+    # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+    #
+    # author: Jan Machacek, jan-machacek@outlook.com
+    # date: 12.12.2026
+    #
+    # History
+    # 12.12.2026, J. Machacek - Cite the current step name check when reading a step
+    #
+    # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
     def step(self, b: KeywordBlock) -> None:
         opts = b.options
         if not opts or "NAME" not in opts[0].key:
@@ -793,7 +806,7 @@ class _Reader:
                 "error",
                 "name= must be the first option of *Step",
                 b,
-                source="src/input/read_step_.f90:285-292",
+                source="src/input/read_step_.f90:288-295",
             )
         name = (opts[0].value_cased or "") if opts else ""
         st: dict[str, object] = {}
@@ -863,6 +876,10 @@ class _Reader:
             items.append(_generic(c))
         self.deck.steps.append(Step(name=name, procedure=proc, items=items, extra_options=extra, source=_loc(b), **st))
 
+
+#: model keywords that numgeo only recognises to stop with its message
+#: (numgeo-src d4f4389: src/input/read_input.f90:401-404)
+_REMOVED_KEYWORDS = {"*CONTACTINTEGRATION": "numgeo chooses the integration of the contact faces itself."}
 
 #: step keywords numgeo reads that the catalogue lists under another spelling
 _STEP_ALIASES = ("*HHT", "*BWE", "*UBOUNDARY", "*DSLOAD", "*RIGIDBODY", "*LINESEARCH")

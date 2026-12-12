@@ -18,6 +18,7 @@
 # 13.11.2026, J. Machacek - .sta of a strength reduction with arc-length control: column Ctrl, summary of the step
 # 14.11.2026, J. Machacek - Line numbers of arc_length_.f90 (uncommitted numgeo-src of 14.11.2026)
 # 20.11.2026, J. Machacek - Line numbers of arc_length_.f90 (numgeo-src e15b379)
+# 12.12.2026, J. Machacek - Read the total wall time of current numgeo runs and retain older log formats
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Parsers for numgeo's report files (``.log``, ``.sta``, ``.msg``) and console output.
 
@@ -40,10 +41,10 @@ Only what decides the outcome of a run is parsed; the formats are those of the s
     per step ``-> Step = <NAME>`` (report_statistics.f90:76), ``Type = ...`` (:78-120), the increment
     table with one line per attempt (format2 ``(2x,I8,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,2x,A)``, :248;
     transient critical adds two columns, :251; explicit dynamic ``(1x,I8,4x,g11.4,2x,g11.4,2x,g11.4,
-    3x,g11.4)`` only every 60 s CPU, :249, :349; increment numbers with eight digits since 29.11.2026,
+    3x,g11.4)`` every 60 s of wall time, :307, :351-354; increment numbers with eight digits since 29.11.2026,
     before ``4x,I6`` and ``1x,I7,5x``), ``rejected (<reason>)`` on rejected attempts (:256-274),
     ``Step sucessfully terminated, Date: ...`` (sic, :144) and ``Total number of iterations  = <n>``
-    (:147); line numbers of numgeo-src 415c09f. A strength reduction step with arc-length control
+    (:147); line numbers of numgeo-src db7d9c7. A strength reduction step with arc-length control
     (``*Reduction, arc-length``, numgeo-src of 13.11.2026) adds the column ``Ctrl`` (``F`` or ``A``) before
     the rejection text (format6, :252, :337) and writes a summary after the last increment that starts with
     ``Strength reduction with arc-length control`` (src/fem/arc_length_.f90:1158-1225).
@@ -98,17 +99,17 @@ _NATIVE_CHECK = re.compile(r"Input check completed")  # check-input flag propose
 _COUNTS = re.compile(
     r"^\s{3}(?P<n>\d+) (?P<what>parts|nodes|elements|node sets|surfaces|steps|sections|material definitions|"
     r"soil-water-retention curve definitions) have been identified\s*$"
-)  # src/input/read_input.f90:180-195
+)  # src/input/read_input.f90:181-196
 _TOTAL_TIME = re.compile(
-    r"^\s*Total (?:CPU|wall-clock) time =\s*(?P<s>\S+)\s*seconds\s*$"
-)  # src/report/report_start_end.f90:152
+    r"^\s*Total (?:CPU|wall(?:-clock)?) time =\s*(?P<s>\S+)\s*seconds\s*$"
+)  # src/report/report_start_end.f90:158
 
 _STEP_START = re.compile(r"^-> Step = (?P<name>.*?)\s*$")  # src/report/report_statistics.f90:76
 _STEP_TYPE = re.compile(r"^\s{3}Type = (?P<type>[A-Z ]+?)\s*$")  # src/report/report_statistics.f90:78-120
 _STEP_SOLVER = re.compile(r"^\s{3}Solver = (?P<solver>.*?)\s*$")  # src/report/report_statistics.f90:134
 _STEP_END = re.compile(r"^\s*Step suc+es+ful+y terminated")  # src/report/report_statistics.f90:144 ('sucessfully')
 _STEP_ITERS = re.compile(r"^\s*Total number of iterations\s*=\s*(?P<n>\d+)")  # src/report/report_statistics.f90:147
-_TIME_STATS = re.compile(r"^-> Time Statistics\s*$")  # src/report/report_start_end.f90:159
+_TIME_STATS = re.compile(r"^-> Time Statistics\s*$")  # src/report/report_start_end.f90:205
 _STA_DISABLED = re.compile(
     r"Convergence report in the statistic \(sta\) file was deactivated"
 )  # src/report/report_start_end.f90:91

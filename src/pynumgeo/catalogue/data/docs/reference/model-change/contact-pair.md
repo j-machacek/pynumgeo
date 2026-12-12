@@ -30,7 +30,7 @@ The following selections stop the analysis with an error message:
 | surfaces that are not paired by a `*Contact pair` | `no *Contact pair has the slave surface ... and the master surface ...` |
 | the surfaces of a pair in the wrong order | `... the pair is defined with ... as slave and ... as master surface` |
 | a surface pair that is defined in more than one `*Contact pair` | `... the selection is ambiguous` |
-| a pair with another discretisation than `IPS`, or with `doublepass` | `... does not use discretisation=IPS` / `... uses the option doublepass` |
+| a pair with another discretisation than `IPS` | `... does not use discretisation=IPS` |
 | the same pair twice in one step | `... is selected more than once` |
 | a face of the slave surface also belongs to the slave surface of a pair that keeps finite sliding (contact pairs [merged](../contacts/contact-pair.md#several-contact-pairs-on-one-slave-surface) because their slave surfaces share faces) | `... belongs to the slave surface of the surface pair ... with small sliding and to that of the surface pair ... with finite sliding ... the selection is ambiguous` |
 

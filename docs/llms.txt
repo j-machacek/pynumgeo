@@ -1,6 +1,6 @@
 # pynumgeo
 
-> Python API for the finite element code numgeo (pynumgeo 2026.2.0.dev10, numgeo build numgeo2026-v2, source 834564ed). Read, build, validate and write numgeo input decks, run the solver and read its results; headless, Windows and Linux.
+> Python API for the finite element code numgeo (pynumgeo 2026.2.0.dev11, numgeo build numgeo2026-v2, source db7d9c77). Read, build, validate and write numgeo input decks, run the solver and read its results; headless, Windows and Linux.
 
 Rules for agents: take every numgeo keyword, option, parameter order and default from the catalogue (`pynumgeo.catalogue.describe(name)`, `keyword()`, `material_model()`, `element_type()`), never from memory. Validate before running (`validate`), fix every error. numgeo's exit status is 0 also after errors: use `RunResult.status`. Node labels must be 1..N in the order of definition. Do not use option words (find, generate, internal, instance, ...) inside names. Write input files in normal case, never all capitals. Units must be consistent; examples use m, kN, kPa, t, s.
 
@@ -20,6 +20,12 @@ Rules for agents: take every numgeo keyword, option, parameter order and default
 - `ng.run(deck_or_path: 'Deck | str | os.PathLike[str]', workdir: 'str | os.PathLike[str]', job: 'str' = 'job', executable: 'str | os.PathLike[str] | None' = None, ncpus: 'int' = 1, timeout: 'float | None' = None, check_only: 'bool' = False, flags: 'Iterable[str]' = (), env: 'Mapping[str, str | None] | None' = None, on_line: 'Callable[[str], None] | None' = None, *, native_check: 'bool' = False, files: 'Iterable[str | os.PathLike[str]]' = (), on_sta: 'Callable[[str], None] | None' = None) -> 'RunResult'`: Run numgeo and judge the outcome.
 - `ng.open_results(workdir: 'str | Path', job: 'str' = 'job') -> 'Results'`: Open the results of job ``job`` in ``workdir``.
 
+Use `step.add("*Solver", options=["Pardiso", "compact"])` for compact direct storage.
+MUMPS also supports `compact`. With displacement control active in an implicit step other than reduction,
+`step.add("*Controls", options=["u", "local"], data=[[0.01]])` adds the nodal force criterion.
+`ng.open_results(workdir, job).time_statistics()` reports wall time, direct solver phase counts,
+IPS timings, compact matrix sizes and discarded intervals.
+
 ## Classes
 
 - `ng.Deck`: A numgeo input deck (see module docstring). Methods: `assign`, `defined_names`, `material`, `rename`, `safe_names`, `step`, `summary`.
@@ -35,7 +41,7 @@ Rules for agents: take every numgeo keyword, option, parameter order and default
 
 ## Catalogue (`ng.catalogue`)
 
-128 keywords, 204 element types, 49 constitutive models, 2163 solver message sites, generated from the numgeo source.
+128 keywords, 204 element types, 50 constitutive models, 2271 solver message sites, generated from the numgeo source.
 
 - `catalogue.describe(name: 'str', *, with_docs: 'bool' = True) -> 'str'`: Shortcut for ``load().describe(...)``.
 - `catalogue.keyword(name: 'str', context: 'str | None' = None) -> 'KeywordSpec'`: Shortcut for ``load().keyword(...)``.
@@ -47,7 +53,7 @@ Rules for agents: take every numgeo keyword, option, parameter order and default
 
 ## Validator
 
-200 rules with stable ids `NG-<AREA>-<nnn>` (areas: AMPL, BC, CONT, IC, KW, LOAD, MAT, MESH, NAME, OUT, REF, STEP); reader issues are `NG-READ-*`. Each issue has `id`, `severity` (error/warning/info), `message`, `location`, `keyword` and `source` (numgeo source lines the rule mirrors); `Issue.as_dict()` gives JSON. `pynumgeo.validation.rules()` lists all rules with their titles.
+205 rules with stable ids `NG-<AREA>-<nnn>` (areas: AMPL, BC, CONT, IC, KW, LOAD, MAT, MESH, NAME, OUT, REF, STEP); reader issues are `NG-READ-*`. Each issue has `id`, `severity` (error/warning/info), `message`, `location`, `keyword` and `source` (numgeo source lines the rule mirrors); `Issue.as_dict()` gives JSON. `pynumgeo.validation.rules()` lists all rules with their titles.
 
 ## Command line (`--json` on every command; exit 0 fine, 1 errors/failed run, 2 usage error)
 
@@ -63,3 +69,8 @@ Rules for agents: take every numgeo keyword, option, parameter order and default
 - [Concepts](concepts.md): reader emulation, normal-case writer, validation, run judgement, catalogue
 - [For agents](for-agents.md): machine-readable output and a working loop
 - [API reference](api/pynumgeo.md)
+
+<!-- Author: Jan Machacek, jan-machacek@outlook.com
+History
+12.12.2026, J. Machacek - Update catalogue counts, direct solver options and timing reports
+-->

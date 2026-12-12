@@ -33,7 +33,7 @@ Example (needs numgeo; ``NUMGEO_EXE`` or ``numgeo`` on ``PATH``)::
     for s in res.steps:
         print(s.name, s.t_reached, "/", s.t_end, s.increments, "increments", s.cutbacks, "cutbacks")
     for m in res.errors:
-        print(m.text, m.message_id)    # e.g. src/input/read_input.f90:584
+        print(m.text, m.message_id)    # e.g. src/input/read_input.f90:585
 
     res = run(deck, "runs/check", check_only=True)   # INPUT_ACCEPTED or FAILED with the input errors
 

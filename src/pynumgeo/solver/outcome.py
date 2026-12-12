@@ -18,6 +18,7 @@
 # 14.11.2026, J. Machacek - Line numbers of arc_length_.f90 (uncommitted numgeo-src of 14.11.2026)
 # 20.11.2026, J. Machacek - Note of an arc-length step without plateau: factor of safety undetermined
 #                           (numgeo-src e15b379); line numbers of read_step_.f90 of numgeo-src 1f48283
+# 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Judge the outcome of a numgeo run from its files.
 
@@ -25,11 +26,11 @@ The exit status alone says nothing: ``report%error`` ends with a plain ``stop``
 (src/report/report_error_.f90:62), so numgeo exits with 0 after an error unless the executable is built to
 exit with status 1; ``-> NUMGEO *END*`` is also written right before the dt < dtmin error
 (fem_global_estimate_current_dt_.f90:121-124); a step whose ``inc=`` is exhausted ends silently and
-the next step starts (src/main.f90:683). The decision, in this order:
+the next step starts (src/main.f90:701). The decision, in this order:
 
 1. ``TIMEOUT`` if the runner killed the process at the time limit.
 2. With ``check_only``: ``INPUT_ACCEPTED`` if the ``.log`` reached ``-> PREPROCESSING *END*``
-   (database.f90:1124) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
+   (database.f90:1125) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
 3. ``FAILED`` if numgeo reported an error: an error block or ``ERROR:`` line in the ``.log``, the
    ``Calculation stopped`` line in ``.log``/``.sta``/``.msg``/console, an error on the console, an
    unknown command-line argument or a new ``ERROR_Element_elem_<n>.sta`` (element routine failure,
@@ -72,7 +73,7 @@ from pynumgeo.solver.result import MessageSeverity, Phase, RunResult, RunStatus,
 
 __all__ = ["DeckStep", "RunFacts", "assess", "deck_steps", "judge", "restart_step_of"]
 
-#: Default of ``*Step, inc=`` (src/input/read_step_.f90:344).
+#: Default of ``*Step, inc=`` (src/input/read_step_.f90:347).
 DEFAULT_MAXINC = 1_000_000
 _ELEMENT_DUMP = "ERROR_Element_elem_"
 _MATERIAL_DUMP = "ERROR_Material_elem_"
@@ -106,8 +107,17 @@ def _num(v: object) -> float | None:
     return None
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Update the sources of step limits and procedure defaults
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def deck_steps(deck: Deck) -> list[DeckStep]:
-    """End time and increment limit of every step (src/input/read_step_.f90:367-661).
+    """End time and increment limit of every step (src/input/read_step_.f90:370-661).
 
     ``t_end`` is the second value of the procedure's data line (``*Static``, ``*Transient``,
     ``*Transient-critical``, ``*Dynamic``, ``*Explicit dynamic``), 1.0 for ``*Geostatic`` (:369-372) and
@@ -284,6 +294,15 @@ def judge(workdir: Path, job: str, deck: Deck | None, facts: RunFacts) -> RunRes
     )
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Cite the current database completion marker in outcome reports
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def _decide(
     facts: RunFacts,
     log: logs.LogInfo,
@@ -315,7 +334,7 @@ def _decide(
             )
             why = (
                 "numgeo read the input and built the model database (-> PREPROCESSING *END*, "
-                f"src/database/database.f90:1124); {how}"
+                f"src/database/database.f90:1125); {how}"
             )
             late = [m for m in errors if m.phase == "analysis"]
             if late:
@@ -515,9 +534,18 @@ def _not_run(index: int, ds: DeckStep | None, note: str | None, skipped: bool | 
     )
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Update the source of the requested restart step
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def restart_step_of(deck: Deck) -> int | None:
     """``N`` of ``*Restart read, step=N`` / ``*Pfem read, step=N``: steps 1..N are not run
-    (src/input/scanning_for_numbers_.f90:300-312, src/main.f90:343); 0 if the keyword has no number."""
+    (src/input/scanning_for_numbers_.f90:300-312, src/main.f90:348); 0 if the keyword has no number."""
     for kw in deck.keywords:
         if kw.keyword in ("*RESTARTREAD", "*PFEMREAD"):
             v = kw.option("STEP")
@@ -540,6 +568,15 @@ def _align(dsteps: list[DeckStep], blocks: list[logs.StaStep], restart: bool, re
     return None
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Cite the current explicit increment and end-of-step checks
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def _step_report(index: int, b: logs.StaStep, ds: DeckStep | None, no_sta: bool) -> StepReport:
     proc = b.type or (ds.procedure if ds else None)
     maxinc = ds.maxinc if ds else DEFAULT_MAXINC
@@ -563,7 +600,7 @@ def _step_report(index: int, b: logs.StaStep, ds: DeckStep | None, no_sta: bool)
         completed = b.terminated
         note = (
             "explicit dynamic: the .sta reports an increment only every 60 s CPU time "
-            "(report_statistics.f90:349); t_reached is a lower bound, the end time was not verified"
+            "(report_statistics.f90:351); t_reached is a lower bound, the end time was not verified"
         )
     elif reduction:
         fos = accepted[-1].total_time if accepted else None
@@ -588,7 +625,7 @@ def _step_report(index: int, b: logs.StaStep, ds: DeckStep | None, no_sta: bool)
             if ds is not None and increments is not None and increments >= ds.maxinc:
                 note += (
                     f": the maximum number of increments (inc={ds.maxinc}) was exhausted; numgeo continues "
-                    "without a message (src/main.f90:683)"
+                    "without a message (src/main.f90:701)"
                 )
     return StepReport(
         index=index,

@@ -18,6 +18,7 @@
 # 14.11.2026, J. Machacek - Summary of numgeo-src of 14.11.2026: FoS of the plateau at the end, first plateau
 # 20.11.2026, J. Machacek - Summary of numgeo-src e15b379 (18.11.2026): factor of safety undetermined without a
 #                           plateau, FoS correction, note on contact friction
+# 12.12.2026, J. Machacek - Read wall time, phase counts, discarded intervals and compact matrix sizes
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for the status file ``<job>.sta`` and the step headers of ``<job>.msg``.
 
@@ -36,13 +37,13 @@ REDUCTION              inc, iterations, FoS, dFoS, max. displacement, rejection 
 REDUCTION with         inc, iterations, FoS, dFoS, max. displacement, control ``F`` or   :252, :337
 arc-length control     ``A`` (column ``Ctrl``), rejection text
                        ``(2x,I8,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,4x,A1,2x,A)``
-EXPLICIT DYNAMIC       inc, CPU time, total time, step time, dt (first increment, then   :249, :352
-                       after each minute of CPU time) ``(1x,I8,4x,g11.4,...)``
+EXPLICIT DYNAMIC       inc, wall time, total time, step time, dt (first increment, then   :307, :354
+                       after each minute of wall time) ``(1x,I8,4x,g11.4,...)``
 TRANSIENT CRITICAL     inc, iterations, total time, step time, dt, critical dt,          :251, :361
                        critical element, rejection text
 =====================  ===============================================================  ============
 
-Line numbers of numgeo-src 415c09f. Increment numbers have eight digits since 29.11.2026 (numgeo-src 50f2a4c;
+Line numbers of numgeo-src db7d9c7. Increment numbers have eight digits since 29.11.2026 (numgeo-src 50f2a4c;
 before ``4x,I6`` and ``1x,I7,5x``); both layouts are read. Times have 4 significant digits (``g11.4``).
 Overflowing integer fields (``***``) are read as ``None``. The rejection texts are set in :256-274; numgeo before
 18.11.2026 also printed ``rejected (niter > maxiter)`` for attempts that converged in the last allowed iteration
@@ -99,14 +100,26 @@ Examples:
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Literal
 
 from pynumgeo.results._fortran import parse_result_real
 
-__all__ = ["ArcLengthSummary", "FosBasis", "StaRow", "read_arc_length_summaries", "read_msg_steps", "read_sta"]
+__all__ = [
+    "ArcLengthSummary",
+    "CompactMatrix",
+    "FosBasis",
+    "StaRow",
+    "TimeStatistics",
+    "Timing",
+    "parse_time_statistics",
+    "read_arc_length_summaries",
+    "read_msg_steps",
+    "read_sta",
+    "read_time_statistics",
+]
 
 _STEP_RE = re.compile(r"^-> Step = (?P<name>.*?)\s*$")
 _TYPE_RE = re.compile(r"^\s+Type = (?P<type>[A-Z ]+?)\s*$")
@@ -198,7 +211,8 @@ class StaRow:
             does not tell (strength reduction rows without arc-length control; a labelled last attempt of an
             unfinished step).
         fos, dfos, max_disp: factor of safety, its increment and max. ``|u - u_0|`` (REDUCTION only).
-        cpu_time: CPU time of the step (EXPLICIT DYNAMIC only).
+        cpu_time: CPU time of an older EXPLICIT DYNAMIC step with a CPU time column.
+        wall_time: Elapsed wall time of the EXPLICIT DYNAMIC step in seconds.
         dt_crit, critical_element: critical time increment and element (TRANSIENT CRITICAL only).
         control: control of the increment in a strength reduction step with arc-length control (column
             ``Ctrl``): ``"F"`` factor of safety prescribed, ``"A"`` arc-length control; ``None`` in all other
@@ -222,6 +236,7 @@ class StaRow:
     dt_crit: float | None = None
     critical_element: int | None = None
     control: str | None = None
+    wall_time: float | None = None
 
 
 #: What the factor of safety of a strength reduction step with arc-length control is (:attr:`ArcLengthSummary.fos`).
@@ -335,6 +350,113 @@ def _real(token: str) -> float | None:
     return None if token.startswith("*") else parse_result_real(token)
 
 
+@dataclass(frozen=True)
+class Timing:
+    """One reported phase. Parent phases include their children. Thread times can overlap."""
+
+    label: str
+    seconds: float | None
+    calls: int | None = None
+    thread_seconds: bool = False
+    evaluations: int | None = None
+    seconds_per_evaluation: float | None = None
+
+
+@dataclass(frozen=True)
+class CompactMatrix:
+    """Number of stored entries at the end of one compact direct solver step."""
+
+    step: str
+    entries: int
+    assembly_entries: int
+
+
+@dataclass(frozen=True)
+class TimeStatistics:
+    """Reported wall time, phase measurements and compact matrix sizes, in file order."""
+
+    total_seconds: float | None
+    phases: tuple[Timing, ...]
+    compact_matrices: tuple[CompactMatrix, ...]
+    invalid_intervals: int
+
+
+_MATRIX = re.compile(r"^\s*Compact solver matrix at end of step: entries=(\d+) assembly entries=(\d+)\s*$")
+_PHASE = re.compile(rf"^\s*(?:\|\s*)?!\s*[+>\-]+\s*{_NUM}\s+(.+?)(?: \(calls=(\d+)\))?\s*$")
+_IPS_PHASE = re.compile(rf"contact: IPS \((\d+) evaluations of integration points,\s*{_NUM} s each\)")
+_TOTAL = re.compile(rf"^\s*{_NUM}\s+Total runtime\s*$")
+_DISCARDED = re.compile(r"discarded invalid intervals:\s*(\d+)")
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Read elapsed times, solver phases and matrix sizes from a result file
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def read_time_statistics(path: str | Path) -> TimeStatistics:
+    """Read the timing report in a status or message file, including direct solver call counts.
+
+    A running job can already contain matrix sizes in its status file. Until the final report is
+    written, total_seconds is None and phases is empty. A Fortran overflow field also gives None.
+    """
+    with Path(path).open(encoding="latin-1") as stream:
+        return parse_time_statistics(stream)
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Parse solver calls, IPS evaluations, worker times and discarded intervals
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def parse_time_statistics(lines: Iterable[str]) -> TimeStatistics:
+    """Parse status or message lines, including a final report read from the end of a large file."""
+    step = ""
+    matrices: list[CompactMatrix] = []
+    phases: list[Timing] = []
+    total = None
+    invalid = 0
+    reporting = False
+    for line in lines:
+        if match := _STEP_RE.match(line):
+            step = match[1]
+        elif match := _MATRIX.match(line):
+            matrices.append(CompactMatrix(step, int(match[1]), int(match[2])))
+        elif line.strip() == "-> Time Statistics":
+            reporting = True
+        elif reporting:
+            if line.startswith("-> NUMGEO *END*"):
+                break
+            if match := _TOTAL.match(line):
+                total = _real(match[1])
+            elif match := _DISCARDED.search(line):
+                invalid = int(match[1])
+            elif match := _PHASE.match(line):
+                label = match[2].strip()
+                calls = int(match[3]) if match[3] else None
+                worker = label.endswith(" (thread-seconds)")
+                ips = _IPS_PHASE.fullmatch(label)
+                if ips:
+                    phases.append(
+                        Timing(
+                            "contact: IPS",
+                            _real(match[1]),
+                            evaluations=int(ips[1]),
+                            seconds_per_evaluation=_real(ips[2]),
+                        )
+                    )
+                else:
+                    phases.append(Timing(label.removesuffix(" (thread-seconds)"), _real(match[1]), calls, worker))
+    return TimeStatistics(total, tuple(phases), tuple(matrices), invalid)
+
+
 @dataclass
 class _Block:
     """What the ``.sta`` says about one step block."""
@@ -343,11 +465,21 @@ class _Block:
     step_type: str = ""
     number: int | None = None
     ended: bool = False
+    wall_clock: bool = False
     arc: dict[str, object] | None = None  # fields of ArcLengthSummary, None without arc-length control
     notes: list[str] = field(default_factory=list)
     in_summary: bool = False
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Identify the clock separately for each explicit dynamic step
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def _scan(path: str | Path, step_numbers: Sequence[int] | None) -> tuple[list[StaRow], list[int], list[_Block]]:
     p = Path(path)
     rows: list[StaRow] = []
@@ -371,13 +503,16 @@ def _scan(path: str | Path, step_numbers: Sequence[int] | None) -> tuple[list[St
         if mt and not cur.step_type:
             cur.step_type = mt.group("type")
             continue
+        if cur.step_type == "EXPLICIT DYNAMIC" and line.lstrip().startswith("Inc"):
+            cur.wall_clock = "Wall time" in line
+            continue
         if _END_RE.match(line):
             cur.ended = True
             continue
         if cur.step_type == "REDUCTION" and _arc_line(cur, line):
             continue
         try:
-            row = _parse_row(line, cur.step, cur.step_type, cur.number)
+            row = _parse_row(line, cur.step, cur.step_type, cur.number, cur.wall_clock)
         except ValueError as exc:
             raise ValueError(f"{p}:{k}: {exc}") from None
         if row is not None:
@@ -534,15 +669,25 @@ def _arc_line(b: _Block, line: str) -> bool:
     return True
 
 
-def _parse_row(line: str, step: str, step_type: str, number: int | None) -> StaRow | None:
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Keep elapsed time and legacy CPU time in separate fields
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _parse_row(line: str, step: str, step_type: str, number: int | None, wall_clock: bool = False) -> StaRow | None:
     if step_type == "EXPLICIT DYNAMIC":
         m = _EXPLICIT.match(line)
         if not m:
             return None
-        inc, cpu, tt, st, dt = m.groups()
+        inc, elapsed, tt, st, dt = m.groups()
         return StaRow(
             step, step_type, number, _int(inc), None, _real(tt), _real(st), _real(dt), "", None,
-            cpu_time=_real(cpu),
+            cpu_time=None if wall_clock else _real(elapsed),
+            wall_time=_real(elapsed) if wall_clock else None,
         )  # fmt: skip
     if step_type == "TRANSIENT CRITICAL":
         m = _CRITICAL.match(line)

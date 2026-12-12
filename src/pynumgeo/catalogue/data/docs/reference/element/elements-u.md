@@ -53,6 +53,6 @@ The balance equations and their discretisation are given in the Theory Manual fo
 ---|---
 (1)   |   Due to the full integration, the element will behave badly for isochoric material behaviour. This shortcoming is more pronounced for linear interpolated elements and less pronounced for quadratic interpolated ones.
 (2)   |   Reduced integration: This element does not suffer from the same locking issues as fully integrated elements. However, due to the rank deficiency of the element stiffness matrix, hourglass stiffness has to be applied to prevent spurious zero-energy modes. For more information, see [*Material](../material/index.md), [*Hourglass](../material/hourglass.md) and the Theory Manual. The strain is the mean strain of the element (uniform strain formulation, see [*Hourglass](../material/hourglass.md#elements-with-one-integration-point)).
-(3)   |   3D-serendipity elements such as the element are not suitable for contact analyses. The option ``bi-quadratic`` can be used to automatically transform ``u20`` into ``u27`` elements
+(3)   |   With ``discretisation=IPS``, 20-node elements are suitable for contact analyses (3 x 3 Gauss points on their faces). For the other discretisations, the option ``bi-quadratic`` can be used to automatically transform ``u20`` into ``u27`` elements
 
 ---

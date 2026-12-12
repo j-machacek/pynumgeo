@@ -16,6 +16,7 @@
 # 26.10.2026, J. Machacek - Initial version
 # 03.11.2026, J. Machacek - NG-REF-001 for *Assign material, from-file (with help of Claude Opus 5.5)
 # 20.11.2026, J. Machacek - Line numbers of read_step_.f90 of numgeo-src 1f48283
+# 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Core rules: mesh, names, references, materials, steps.
 
@@ -46,11 +47,20 @@ def _key(s: str) -> str:
 
 
 # ----------------------------------------------------------------------------- mesh
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MESH-001 to db7d9c7
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-MESH-001",
     "error",
     "node labels must be 1..n in the order of definition",
-    source="src/soe/soe_apply_boundary_conditions_.f90:119-120 (labels used as positions)",
+    source="src/input/read_input.f90:556-562 (labels used as positions)",
 )
 def node_labels(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -73,11 +83,20 @@ def element_labels(ctx: Context) -> Iterator[Finding]:
         yield "element labels must be positive"
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MESH-003 to db7d9c7
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-MESH-003",
     "error",
     "connectivity must refer to defined nodes",
-    source="src/database/database.f90:1812-1829",
+    source="src/database/database.f90:1833-1850",
 )
 def connectivity(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -90,11 +109,20 @@ def connectivity(ctx: Context) -> Iterator[Finding]:
             yield f"*Element, type={b.type.lower()}: undefined node labels, e.g. {sorted(missing)[:5]}"
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MESH-004 to db7d9c7
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-MESH-004",
     "error",
     "every node must be used by an element",
-    source="src/database/database.f90:1841-1851",
+    source="src/database/database.f90:1862-1872",
 )
 def unused_nodes(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -153,7 +181,16 @@ def set_members(ctx: Context) -> Iterator[Finding]:
                 yield f"element set {e.name} is empty (numgeo stops)"
 
 
-@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:522-530")
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MESH-008 to db7d9c7
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:523-531")
 def elements_without_material(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
     if not m.blocks:
@@ -232,7 +269,7 @@ def unsafe_instance_prefix(ctx: Context) -> Iterator[Finding]:
     "NG-NAME-003",
     "error",
     "names of one kind must be unique (case-insensitive)",
-    source="src/input/read_input.f90:537-550",
+    source="src/input/read_input.f90:538-551",
 )
 def duplicate_names(ctx: Context) -> Iterator[Finding]:
     per_kind: dict[str, Counter[str]] = {}
@@ -261,7 +298,7 @@ def duplicate_steps(ctx: Context) -> Iterator[Finding]:
     "error",
     "material assignments must refer to existing element sets and materials",
     source="src/input/read_solid_section_.f90:133-137,182-185,229-232 (numgeo-src 7052b69); "
-    "src/input/read_input.f90:573-587",
+    "src/input/read_input.f90:574-588",
 )
 def section_refs(ctx: Context) -> Iterator[Finding]:
     d = ctx.deck
@@ -308,11 +345,20 @@ def step_refs(ctx: Context) -> Iterator[Finding]:
 
 
 # ----------------------------------------------------------------------------- materials
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MAT-001 to db7d9c7
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-MAT-001",
     "error",
     "*Mechanical needs a known model with exactly the library's number of parameters",
-    source="src/input/read_material_.f90:275-283,529-534",
+    source="src/input/read_material_.f90:292-300,546-551",
 )
 def mechanical(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -420,11 +466,20 @@ _PROCEDURE_DATA = {
 }
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-010 to db7d9c7
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-STEP-010",
     "error",
     "the procedure line needs its time data",
-    source="src/input/read_step_.f90:376-661",
+    source="src/input/read_step_.f90:379-661",
 )
 def procedure_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -485,7 +540,16 @@ def increments(ctx: Context) -> Iterator[Finding]:
                 )
 
 
-@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:285-292")
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-013 to db7d9c7
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:288-295")
 def step_names(ctx: Context) -> Iterator[Finding]:
     for i, st in enumerate(ctx.deck.steps):
         if not st.name:

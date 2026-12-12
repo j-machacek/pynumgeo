@@ -16,8 +16,9 @@
 # 20.11.2026, J. Machacek - Initial version
 # 07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f (*Dynamic, initial; history= and remeshing units of
 #                           *PFEM write) (with help of Claude Opus 5.5)
+# 12.12.2026, J. Machacek - Check source locations against numgeo-src db7d9c7
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-"""References to ``src/input/read_step_.f90``: one line numbering, that of numgeo-src 415c09f.
+"""References to ``src/input/read_step_.f90``: one line numbering, that of numgeo-src db7d9c7.
 
 * the messages of the file have distinct ids, are listed in the order of their lines and lead to the rules that mirror
   their routine, not to rules on other routines;
@@ -61,14 +62,32 @@ def _references() -> list[dict]:
     return found
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Check the complete updated inventory of step reader messages
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_message_ids_are_distinct_and_ordered():
     messages = _messages()
-    assert len(messages) == 194
+    assert len(messages) == 201
     lines = [m["line"] for m in messages]
     assert lines == sorted(set(lines))
     assert all(m["id"] == f"{FILE}:{m['line']}" for m in messages)
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Include the error for compact storage with iterative reuse
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_messages_lead_to_the_rules_of_their_routine():
     """Each rule cites the lines of the routine it mirrors: a message of another routine must not lie in them."""
     rules: dict[str, set[tuple[str, ...]]] = {}
@@ -76,16 +95,27 @@ def test_messages_lead_to_the_rules_of_their_routine():
         rules.setdefault(m["routine"], set()).add(rules_for_source(m["file"], m["line"]))
     assert rules["read_pfem_remeshing_options"] == rules["check_pfem_remeshing_definition"] == {("NG-STEP-134",)}
     assert rules["read_reduction_options"] == {("NG-STEP-132",)}
-    assert rules["read_nonlocal_options"] == rules["read_direct_solver_options"] == {()}
+    assert rules["read_nonlocal_options"] == {()}
+    assert rules["read_direct_solver_options"] == {(), ("NG-STEP-140",)}
+    assert rules_for_source(FILE, 4247) == ("NG-STEP-140",)
     assert rules["read_submodel_options"] == {(), ("NG-STEP-115",)}
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Check the updated number and hashes of step reader references
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.skipif(not os.environ.get("NUMGEO_SRC"), reason="set NUMGEO_SRC")
 @pytest.mark.source
 def test_references_match_the_source():
-    """All entries of read_step_.f90 cite lines of numgeo-src 415c09f: their anchors must match it."""
+    """All entries of read_step_.f90 cite lines of numgeo-src db7d9c7: their anchors must match it."""
     source = (Path(os.environ["NUMGEO_SRC"]) / FILE).read_text(encoding="latin-1").splitlines()
     references, messages = _references(), _messages()
-    assert len(references) == 305
+    assert len(references) == 310
     for e in references + messages:
         assert hashlib.sha256(source[e["line"] - 1].strip().encode()).hexdigest()[:16] == e["anchor"], e

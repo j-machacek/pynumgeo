@@ -18,7 +18,7 @@ This option is used to write variables to the print output files. It must be use
 <variable 1>, ..., <variable n>
 ```
 
-The following nodal variables are available (definitions as for [*Output, field](./field.md#node-output)): `U`, `UR`, `V`, `A`, `Pw`, `Pa`, `TEMP`, `DTEMP`, `TEMP_RATE`, `RFL`, `RF`, `RM`, `RPW`, `RPA`, `Contact`, `Contact_sdv` and `Con_f`, with the addition of
+The following nodal variables are available (definitions as for [*Output, field](./field.md#node-output)): `U`, `UR`, `V`, `A`, `Pw`, `Pa`, `TEMP`, `DTEMP`, `TEMP_RATE`, `RFL`, `RF`, `RM`, `RPW`, `RPA`, `Contact`, `Contact_sdv` (not available for contact pairs with `discretisation=IPS`) and `Con_f`, with the addition of
 
 -   `COORDS`:
 

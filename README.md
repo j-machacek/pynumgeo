@@ -38,6 +38,12 @@ History
                           of *PPP-stabilisation, *Relative permeability=tabular, SANISAND-MS, U10PP4 and
                           U20PP8, history= of *PFEM write, initial velocity and acceleration of *Dynamic;
                           reference pages of the numgeo documentation 59daf8e1 (with help of Claude Opus 5.5)
+10.12.2026, J. Machacek - numgeo of 10.12.2026: numgeo chooses the integration of the IPS contact faces;
+                          *Contact integration and integration= of *Contact pair removed, nigp in 2D and 3D
+                          with the numbers allowed for the face types of both surfaces;
+                          allocation= of *Contact pair instead of nlgeom and sliding distance (numgeo-src d4f4389)
+12.12.2026, J. Machacek - Version 2026.2.0.dev11 for numgeo-src db7d9c7. Compact matrix storage,
+                          nodal force control, u-T material checks and solver timings.
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -81,9 +87,36 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev10` is a pre-release (hence `pip install --pre`) built against the numgeo developer
-source `834564ed` (`numgeo2026-v2`), with `*Model change, friction` of `60fca8b5`, the Concrete model (`*Mechanical = Concrete`) of the numgeo developer source of 31.10.2026, `*Assign material, from-file` of `60135dc`, the VTK output `binary-zlib`, `SF` and `IP` of `7052b69` and the field output `*Integration point` of the numgeo developer source of 02.11.2026 and the softening of the Mohr-Coulomb friction (`*Friction, model=Mohr-Coulomb` and `*Model change, friction` with tan(δ_r), u_r) of the numgeo developer source of 06.11.2026, the arc-length control of the strength reduction (`*Reduction, arc-length`, its `.sta` output) and the strength reduction of embedded interfaces (`*Embedded region, interaction, ..., reduction`) of the numgeo developer source of 13.11.2026, and the pressure that varies linearly along a coordinate (`*Dload` `HPi`, `*Dsload` `HP`), the option `water-filled gap` of `*Normal` with the discretisation `IPS`, the optional parameters `TANGENT` and `E_MAX` and the automatic `Ei` of Hardening-Soil-MN(-Bricks), `*PFEM remeshing`, the 3D u-J elements and the rules for include lines and for lines that are too long of the numgeo developer source of 15.11.2026, and the small sliding of contact pairs with the discretisation `IPS` (`sliding=small` of `*Contact pair` and `*Model change, contact pair, sliding=small`) of the numgeo developer source of 19.11.2026 (`1f48283`), which also has the arc-length control as revised on 18.11.2026 (finite positive values of the options and of the data line of `*Reduction, arc-length`, the factor of safety of a step without a plateau is undetermined), and the integration of contact pairs with the discretisation `IPS` (`*Contact integration`, the options `integration` and `sliding distance` of `*Contact pair`), the option `stiffness` of `*PPP-stabilisation`, the options `formulation` of `*FPL-stabilisation` and `stiffness` of `*Damping`, the option `type` of `*Dsload`, `*Relative permeability = Tabular`, the model SANISAND-MS, the elements U10PP4 and U20PP8, the option `history` of `*PFEM write` and the initial velocity and acceleration of the first `*Dynamic` step (the option `initial` of `*Dynamic` is no longer accepted) of the numgeo developer source of 07.12.2026 (`415c09f`), with the reference pages of the numgeo documentation `59daf8e1`; every reference to the step reader (`src/input/read_step_.f90`) in the rules, the messages and the catalogue cites the lines of one numgeo developer source (`1f48283` in `2026.2.0.dev9`, `415c09f` since `2026.2.0.dev10`); `2026.2.0` will be released together with numgeo2026-v2. Every input file it writes starts with a header that names the
-pynumgeo version, its author and the numgeo build it was written for.
+pynumgeo `2026.2.0.dev11` is a pre-release for `numgeo2026-v2` (numgeo-src `db7d9c7`).
+The bundled reference pages follow the numgeo documentation at `a689073e` with the solver and
+controls updates of 12.12.2026. The input file header records the pynumgeo version, author and
+target numgeo build.
+
+### Compact direct solves and nodal force control
+
+For an implicit step with displacements, the following example enables compact matrix storage
+and checks force equilibrium at each node in addition to the global criterion.
+
+```python
+step.add("*Solver", options=["Pardiso", "compact"])
+step.add("*Controls", options=["u", "local"], data=[[0.01]])
+```
+
+Compact storage is optional for direct Pardiso and MUMPS. It cannot be combined with `iterative`.
+For IPS contact the `allocation` option takes `nearest`, `all` or a non-negative radius.
+Use `nigp` to set the number of integration points per face. The old `*Contact integration`,
+`integration=` and `sliding distance` options have been removed.
+
+Use `["u", "local", "replace"]` to replace the global force check. The correction or energy
+criterion still applies. The tolerance must be strictly between zero and one. Local control
+is unavailable for reduction or explicit dynamic steps. For initial velocities or accelerations
+use initial conditions and a regular `*Dynamic` step.
+
+`ng.open_results(directory, job).time_statistics()` reads the total seconds, phase timings,
+solver call counts, compact matrix sizes and number of discarded intervals. Parent timings
+include their subphases. Worker sums (`thread_seconds=True`) can exceed elapsed time.
+Explicit dynamic increments expose `wall_time` for the current format and `cpu_time` for
+older files with a CPU time column.
 
 Author: Jan Machacek. Licence: BSD-3-Clause (`LICENSE`). The numgeo reference texts bundled with the
 package are covered by the numgeo copyright notice in `NOTICE`.

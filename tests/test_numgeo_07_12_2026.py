@@ -14,6 +14,10 @@
 #
 # History
 # 07.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.5)
+# 10.12.2026, J. Machacek - *Contact integration and integration= removed from numgeo (tests in
+#                           test_numgeo_10_12_2026.py); nigp of *Contact pair with the numbers allowed for the faces;
+#                           allocation= instead of sliding distance and message lines of numgeo-src d4f4389
+# 12.12.2026, J. Machacek - Check source locations against numgeo-src db7d9c7
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src 415c09f (07.12.2026): the features since numgeo-src 1f48283.
 
@@ -69,12 +73,8 @@ def _triangle(etype: str) -> ng.Deck:
 
 
 # ------------------------------------------------------------------------------------------------------- catalogue
-def test_catalogue_contact_integration_and_pair_options():
-    spec = cat.keyword("*Contact integration")
-    assert [o.name for o in spec.options] == ["NAME"] and spec.options[0].required
-    assert spec.options[0].source["routine"] == "read_contact_integration"
-    pair = cat.keyword("*Contact pair")
-    assert pair.option("INTEGRATION") is not None and pair.option("SLIDINGDISTANCE") is not None
+def test_catalogue_pair_options():
+    assert cat.keyword("*Contact pair").option("ALLOCATION") is not None  # replaced sliding distance (d4f4389)
 
 
 def test_catalogue_options_of_numgeo_07_12_2026():
@@ -99,22 +99,29 @@ def test_catalogue_sanisand_ms_and_element_types():
             cat.load().element_type(name)
 
 
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 12.12.2026
+#
+# History
+# 12.12.2026, J. Machacek - Check current message locations against the associated validation rules
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_new_messages_lead_to_their_rules():
     cases = {
-        ("src/input/read_contact_pairing_.f90", 608): "NG-CONT-135",
-        ("src/input/read_contact_pairing_.f90", 287): "NG-CONT-136",
-        ("src/input/read_contact_pairing_.f90", 214): "NG-CONT-137",
-        ("src/contacts/contact_.f90", 3570): "NG-CONT-138",
-        ("src/input/read_input.f90", 733): "NG-OUT-105",
-        ("src/input/read_material_.f90", 1841): "NG-MAT-116",
-        ("src/input/read_material_.f90", 1885): "NG-MAT-133",
-        ("src/input/read_material_.f90", 849): "NG-MAT-134",
+        ("src/input/read_contact_pairing_.f90", 221): "NG-CONT-137",
+        ("src/contacts/contact_.f90", 3714): "NG-CONT-138",
+        ("src/input/read_input.f90", 734): "NG-OUT-105",
+        ("src/input/read_material_.f90", 1858): "NG-MAT-116",
+        ("src/input/read_material_.f90", 1902): "NG-MAT-133",
+        ("src/input/read_material_.f90", 866): "NG-MAT-134",
         ("src/input/read_dload_.f90", 1070): "NG-LOAD-116",
         ("src/input/read_step_.f90", 605): "NG-STEP-138",
-        ("src/input/read_step_.f90", 3112): "NG-STEP-136",
-        ("src/input/read_step_.f90", 3161): "NG-STEP-137",
-        ("src/main.f90", 1301): "NG-IC-112",
-        ("src/main.f90", 1330): "NG-IC-113",
+        ("src/input/read_step_.f90", 3160): "NG-STEP-136",
+        ("src/input/read_step_.f90", 3209): "NG-STEP-137",
+        ("src/main.f90", 1331): "NG-IC-112",
+        ("src/main.f90", 1360): "NG-IC-113",
     }
     lines = {(m["file"], m["line"]) for m in cat.load().messages()}
     for (file, line), rule in cases.items():
@@ -233,101 +240,42 @@ def test_compliant_base_not_on_3d_u_p_p_elements():
     ]
 
 
-# --------------------------------------------------------------------------------------- *Contact integration
-def _contact(pair_options, integrations=(), before: bool = True) -> ng.Deck:
+# --------------------------------------------------------------------------------------------- *Contact pair
+def _contact(pair_options) -> ng.Deck:
     d = small_deck()
     d.mesh.add_surface("Slave", [("Soil", "S1")])
     d.mesh.add_surface("Master", [("Soil", "S3")])
     d.keywords.append(
         Keyword.make("*Interaction", options=[("name", "Int")], children=[Keyword.make("*Normal", data=[[1e6]])])
     )
-    defs = [Keyword.make("*Contact integration", options=o, data=rows) for o, rows in integrations]
-    pair = Keyword.make("*Contact pair", options=["interaction=Int", *pair_options], data=[["Slave", "Master"]])
-    d.keywords.extend([*defs, pair] if before else [pair, *defs])
+    d.keywords.append(
+        Keyword.make("*Contact pair", options=["interaction=Int", *pair_options], data=[["Slave", "Master"]])
+    )
     return d
 
 
 CI = ("NG-CONT-135", "NG-CONT-136", "NG-CONT-137")
-EDGES = (["name=Edges"], [["quad-lin", "gauss", 3], ["tri-quad", "newton-cotes", 3]])
 
 
-def test_contact_integration_accepted():
-    d = _contact(["discretisation=IPS", "integration=Edges", "sliding distance=0.1"], [EDGES])
-    assert _ids(d, *CI) == []
-    assert _ids(_contact(["discretisation=IPS", "sliding distance", "nigp=20"]), *CI) == []
-
-
-@pytest.mark.parametrize(
-    ("options", "rows", "text"),
-    [
-        (["name=E", "x"], [["quad-lin", "gauss", 2]], "unknown option 'x' of *Contact integration"),
-        ([], [["quad-lin", "gauss", 2]], "needs the name of the definition"),
-        (["name=E"], [], "needs at least one data line"),
-        (["name=E"], [["quad-lin", "gauss"]], "needs the element type, the integration rule and the number"),
-        (
-            ["name=E"],
-            [["wedge-lin", "gauss", 2]],
-            "unknown element type wedge-lin (available in this analysis: tri-lin",
-        ),
-        (["name=E"], [["hex-lin", "gauss", 4]], "the element type hex-lin does not exist in a 2D analysis"),
-        (["name=E"], [["quad-lin", "gauss", 2], ["quad-lin", "gauss", 3]], "quad-lin is given more than once"),
-        (["name=E"], [["quad-lin", "gauss", "two"]], "the number of integration points two of quad-lin is not a"),
-        (["name=E"], [["quad-lin", "gauss", 13]], "gauss with 13 integration points is not available for the faces"),
-    ],
-)
-def test_contact_integration_rejected(options, rows, text):
-    d = _contact(["discretisation=IPS"], [(options, rows)])
-    assert any(text in m for m in _messages(d, "NG-CONT-135")), _messages(d, "NG-CONT-135")
-
-
-def test_contact_integration_rules_of_the_faces_in_the_message():
-    d = _contact(["discretisation=IPS"], [(["name=E"], [["quad-lin", "lumped", 2]])])
-    assert _messages(d, "NG-CONT-135")[0].endswith(
-        "available rules (numbers of points): gauss (1-12, 20), newton-cotes (3)"
-    )
-
-
-def test_contact_pair_integration_option_rejected():
-    found = _messages(_contact(["discretisation=NTS", "integration=Edges", "nigp=3"], [EDGES]), "NG-CONT-136")
-    assert found == [
-        "*Contact pair, integration=edges is only available for discretisation=IPS",
-        "*Contact pair, integration=edges: the options nigp and integration= cannot be combined (the number of "
-        "integration points is given in the *Contact integration)",
-    ]
-    late = _messages(_contact(["discretisation=IPS", "integration=Edges"], [EDGES], before=False), "NG-CONT-136")
-    assert late == [
-        "*Contact pair, integration=edges: the integration is not defined or defined after the contact pair "
-        "(*Contact integration, name=edges)"
-    ]
+def test_contact_pair_options_accepted():
+    assert _ids(_contact(["discretisation=IPS", "allocation=0.1"]), *CI) == []
+    assert _ids(_contact(["discretisation=IPS", "allocation=nearest", "nigp=7"]), *CI) == []
 
 
 def test_contact_pair_nigp():
     assert _messages(_contact(["discretisation=IPS", "nigp=13"]), "NG-CONT-136") == [
-        "*Contact pair: nigp=13 is not available for discretisation=IPS; in 2D only 1-12, 20 integration points are "
-        "available"
+        "nigp=13 of the contact pair Slave, Master is not allowed for the faces of linear 2D elements; allowed: 2, 3, "
+        "4, 5, 6, 7"
     ]
     assert _ids(_contact(["discretisation=NTS", "nigp=13"]), "NG-CONT-136") == []
 
 
-def test_contact_pair_sliding_distance():
-    assert _messages(_contact(["discretisation=NTS", "sliding distance"]), "NG-CONT-137") == [
-        "*Contact pair: the option sliding distance is only available for discretisation=IPS"
+def test_contact_pair_allocation():
+    assert _messages(_contact(["discretisation=NTS", "allocation=all"]), "NG-CONT-137") == [
+        "*Contact pair: the option allocation is only available for discretisation=IPS"
     ]
-    assert _messages(_contact(["discretisation=IPS", "sliding distance=-1"]), "NG-CONT-137") == [
-        "*Contact pair: the value -1 of the option sliding distance must not be negative"
-    ]
-
-
-def test_merged_pairs_need_the_same_integration():
-    d = _contact(["discretisation=IPS", "integration=Edges"], [EDGES])
-    d.mesh.add_surface("Slave-b", [("Soil", "S2")])
-    d.mesh.add_surface("Master-b", [("Soil", "S4")])
-    d.keywords.append(
-        Keyword.make("*Contact pair", options=["interaction=Int", "discretisation=IPS"], data=[["Slave-b", "Master-b"]])
-    )
-    assert _messages(d, "NG-CONT-138") == [
-        "IPS contact pair Slave-b, Master-b shares slave nodes with the pair Slave, Master and is merged into it, but "
-        "refers to another *Contact integration (none instead of edges); give both pairs the same option integration="
+    assert _messages(_contact(["discretisation=IPS", "allocation=-1"]), "NG-CONT-137") == [
+        "*Contact pair: the radius -1 of the option allocation must not be negative"
     ]
 
 

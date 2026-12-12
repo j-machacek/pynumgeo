@@ -65,9 +65,7 @@ The restart analysis has to be specified in the command line using `oldjob=<old 
 
 !!! note "Temperature and material history"
 
-    A u-T restart requires `_thermal_state_step_<n>.dat` in format `NUMGEO-THERMAL-03`. Keep the node and element layout, geometry, mechanical model, property/state layout and thermal transport data unchanged; the time increment may change. Earlier thermal restart formats must be regenerated.
-
-    The reader checks the saved state before import and rejects missing or truncated records, non-finite values, nonpositive temperatures and inconsistent material/integration-point temperatures.
+    The temperature `TT` of [u-T solid elements](element/elements-ut.md) is part of the node records of the restart files, and the material temperature is part of the state variables of the integration points. No separate thermal restart file is written. Keep the mesh, the element types and the material models unchanged; the time increment may change.
 
 !!! note "Dynamic steps"
 
@@ -81,7 +79,9 @@ The restart analysis has to be specified in the command line using `oldjob=<old 
     - a surface pair used small sliding before the restarted step, but the file holds no reference for its integration points (files written before 19.11.2026, or a restarted input whose `sliding=small` and [`*Model change, contact pair`](model-change/contact-pair.md#restart) definitions differ from the original ones);
     - the step with which the analysis continues removes or activates elements ([`*Model change, remove/add`](model-change/elements.md#restart)): the contact topology is rebuilt at the beginning of such a step, which the restart does not reproduce. Write the restart files in a step that is not followed by such a step.
 
-    The node and element records of the restart files hold 8 significant digits, and the first increment after the restart starts from an extrapolated solution, whereas an uninterrupted analysis starts a step without extrapolation. A restarted analysis therefore agrees with the uninterrupted one within these round-off and convergence differences, not bitwise.
+!!! note "Continued step"
+
+    The node and element records of the restart files hold the values in double precision (17 significant digits). The step that follows the restart starts with the initial time increment of its own step definition, like the same step of an uninterrupted analysis; the last time increment before the restart is not used. Except in dynamic steps, its first increment starts from the restored state without extrapolation, as in the uninterrupted analysis. Only a step continued after a PFEM remeshing starts differently.
 
 !!! note "Embedded regions"
 

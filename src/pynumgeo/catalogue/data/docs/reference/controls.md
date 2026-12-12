@@ -38,7 +38,9 @@ The mixed-element fields `J` and `pmean` are activated automatically when requir
 Set `mode` to one of the following values:
 
 * `modify`: replace the default tolerances for the selected field. A subsequent parameter line is required;
-* `deactivate`: suppress the convergence evaluation for the selected field. No subsequent parameter line is read. Temperature convergence (`tt`) cannot be deactivated.
+* `deactivate`: suppress the convergence evaluation for the selected field. No subsequent parameter line is read.
+
+For the solid displacement, the force equilibrium of the single nodes can be checked with `*Controls, u, local`, see [Nodal force control](#nodal-force-control).
 
 A field can participate in convergence evaluation only if its degree of freedom exists in the model. A field whose equations are all constrained is automatically excluded from the equilibrium check and is reported with status `2` in `<jobname>.conv.fields`.
 
@@ -57,7 +59,7 @@ The negligible-response threshold $\epsilon^{\Delta d}$ does not accept a field 
 
 Residual equilibrium remains mandatory for all normal acceptance routes. Correction and energy criteria cannot establish convergence together when the residual criterion is not fulfilled.
 
-For `tt`, the correction and increment are temperature changes and the residual is a heat rate. The quantity called "unbalanced energy" is a residual-times-temperature-correction diagnostic; it is not thermodynamic energy. Dependent temperature values of mixed elements satisfy separate interpolation constraints, checked with an absolute tolerance of $10^{-8}$ in temperature units. See [Temperature field](../theory/solution-method/convergence-criteria.md#temperature-field).
+For `tt`, the correction and increment are temperature changes and the residual is a heat rate. The quantity called "unbalanced energy" is a residual-times-temperature-correction diagnostic; it is not thermodynamic energy. The `tt` field also contains the interpolation constraints of the dependent temperatures of the mixed elements. See [Temperature field](../theory/solution-method/convergence-criteria.md#temperature-field).
 
 ### Relaxation
 
@@ -138,6 +140,76 @@ are obsolete and must not be used. They are still read, but have no effect.
 | `pw` | $1\cdot10^{-2}$ | $1\cdot10^{-2}$ | $1\cdot10^{-2}$ | $1\cdot10^{-3}$ | $1\cdot10^{-10}$ | 2 |
 | `pa` | $1\cdot10^{-2}$ | $1\cdot10^{-2}$ | $1\cdot10^{-2}$ | $1\cdot10^{-3}$ | $1\cdot10^{-10}$ | 2 |
 | `tt` | $1\cdot10^{-2}$ | $1\cdot10^{-2}$ | $1\cdot10^{-2}$ | $1\cdot10^{-3}$ | $1\cdot10^{-10}$ | 2 |
+
+## Nodal force control
+
+```numgeo
+*Controls, u, local [, replace]
+epsilon^{loc}
+```
+
+This optional keyword adds a check of the force equilibrium of every single node to the convergence evaluation of the solid displacement. Without it, the nodal check is not evaluated.
+
+The [relative residual criterion](../theory/solution-method/convergence-criteria.md#relative-residual-criterion) compares the residual norm of the whole model with the norm of the applied loads. If a zone with small forces lies in a model with large forces (soil at low confining stress near a free surface or next to a penetrating tool, a thin layer placed on a heavy subsoil), an out-of-balance force of the order of the forces acting in this zone is small in this norm and can be accepted. The nodal force control measures the residual of each node against the forces acting at this node:
+
+$$
+\max_j\frac{r_j}{\widetilde{S}_j}\leq\epsilon^{loc},
+$$
+
+where $r_j$ is the out-of-balance force of node $j$ and $\widetilde{S}_j$ its nodal force scale, the sum of the magnitudes of all forces acting on the node (element forces, body forces, dynamic forces, external loads, contact and constraint forces), but at least a tenth of the mean force scale of the nodes of the adjacent elements. The ratio lies between 0 (equilibrium) and 1 (none of the forces at the node is balanced). See [Nodal force criterion](../theory/solution-method/convergence-criteria.md#nodal-force-criterion) for the definition.
+
+### Parameter
+
+* $\epsilon^{loc}$: tolerance for the ratio of the out-of-balance force of a node to its nodal force scale, $0<\epsilon^{loc}<1$. The value is required; there is no default.
+
+### Modes
+
+* `*Controls, u, local`: the nodal criterion is required **in addition** to the residual equilibrium of the displacement field;
+* `*Controls, u, local, replace`: the nodal criterion **replaces** the residual equilibrium of the displacement field (relative residual criterion, absolute residual safeguard and stagnation test). The relative residual is still reported, with the result `INFO` and the role `diagnostic`.
+
+In both modes the secondary criterion of the displacement field (correction or energy) and the criteria of all other fields are unchanged. The tolerances of `*Controls, u, modify` can be given in the same step.
+
+### Notes
+
+* The keyword applies to the step in which it is given and can be given once per step.
+* It is not available in `*Reduction` and `*Explicit dynamic` steps and requires the convergence evaluation of the displacement field (not together with `*Controls, u, deactivate`).
+* Only the displacement equations are checked. The moment equilibrium of beam and shell nodes is not part of the nodal check.
+* From the relaxation iteration $n_{rel}$ onwards $\epsilon^{loc}$ is multiplied by $r^{\epsilon}$ of the displacement field, and by 5 if the displacement field has numerically stagnated (see [Relaxation](#relaxation)). An accepted increment can therefore show a nodal ratio of up to $r^{\epsilon}\epsilon^{loc}$.
+* The nodal ratio does not depend on the size of the load increment. If the criterion is not reached within the maximum number of iterations, a smaller time increment does not necessarily help; the maximum number of iterations (`maxiter` of [`*Step`](step/index.md)) or $\epsilon^{loc}$ has to be increased.
+* One additional vector of the size of the system of equations is stored; it is allocated only if a step of the analysis uses the keyword.
+
+### Output
+
+The `.msg` file lists the nodal criterion as an additional row of the solid displacement, with the out-of-balance force and the force scale of the node with the largest ratio, followed by this node and the number of nodes exceeding the limit:
+
+```text
+   Solid displacement
+      Relative criterion                Measure      Reference    Ratio        Limit (<=)    Result  Role
+      Force residual (L2)                1.3767E-01   1.5653E+02   8.7953E-04   1.0000E-03     PASS  required
+      Nodal force residual               1.9353E-02   7.4063E-02   2.6130E-01   1.0000E-02     FAIL  required
+      Solution correction                1.3497E-06   6.9274E-03   1.9484E-04   1.0000E-03     PASS  secondary
+      Unbalance energy                   2.2649E-07   3.9379E-02   5.7515E-06   1.0000E-03     PASS  secondary
+      Field status: NOT CONVERGED - correction passed but force equilibrium failed
+      Nodal force residual: largest ratio at node 1759, 20 of 1707 nodes exceed the limit
+```
+
+The files `<jobname>.conv` and `<jobname>.conv.fields` do not contain the nodal measure. The `status` of the field `U` in `<jobname>.conv.fields` includes the decision of the nodal criterion.
+
+### Example
+
+Nodal force control in addition to the default criteria:
+
+```numgeo
+*Controls, u, local
+0.05
+```
+
+Nodal force control instead of the relative residual criterion of the displacement field:
+
+```numgeo
+*Controls, u, local, replace
+0.05
+```
 
 ## Failure handling and diagnostics
 

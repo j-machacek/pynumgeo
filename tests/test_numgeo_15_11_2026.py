@@ -16,6 +16,8 @@
 # 15.11.2026, J. Machacek - Initial version
 # 19.11.2026, J. Machacek - Message of the water-filled gap told from the one of sliding=small with doublepass
 # 20.11.2026, J. Machacek - Note on the entries of read_step_.f90 (checked in test_read_step_references.py)
+# 10.12.2026, J. Machacek - The messages of read_contact_pairing_.f90 cite numgeo-src d4f4389 (checked in
+#                           test_numgeo_19_11_2026.py)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src working tree of 15.11.2026 and features of earlier commits which the catalogue did not have yet:
 
@@ -341,7 +343,8 @@ def test_lines_that_are_too_long_stop_numgeo():
 def test_catalogue_anchors_match_the_source():
     """The entries of this update cite lines of the numgeo-src working tree of 15.11.2026: their anchors must match
     it. (Entries of other files taken over from the catalogue commit keep the lines of that commit and are not checked
-    here; all entries of read_step_.f90 are checked in test_read_step_references.py.)"""
+    here; all entries of read_step_.f90 are checked in test_read_step_references.py, those of
+    read_contact_pairing_.f90 in test_numgeo_19_11_2026.py.)"""
     root = Path(os.environ["NUMGEO_SRC"])
     c = cat.load()
     spec = cat.keyword("*PFEM remeshing", "step")
@@ -351,7 +354,6 @@ def test_catalogue_anchors_match_the_source():
         entries += [o["default_source"] for o in cat.material_model(model).optional_parameters]
     new = {
         "src/input/read_dload_.f90": ("the pressure",),
-        "src/input/read_contact_pairing_.f90": ("IPS, element mortar and NTN only", "with the option doublepass of"),
         "src/input/read_step_.f90": ("PFEM REMESHING",),
         "src/input/read_material_.f90": ("optimisation process: Eiref",),
         "src/input/input_create_internal_input_.f90": ("An input line has",),
@@ -359,7 +361,7 @@ def test_catalogue_anchors_match_the_source():
         "src/fem/fem_global_model_change_elements_.f90": ("the element force of element", "order of the element forces"),
     }
     messages = [m for m in c.messages() if m["template"] and any(t in m["template"] for t in new.get(m["file"], ()))]
-    assert len(messages) == 38
+    assert len(messages) == 36
     entries += messages
     for e in entries:
         line = (root / e["file"]).read_text(encoding="latin-1").splitlines()[e["line"] - 1]

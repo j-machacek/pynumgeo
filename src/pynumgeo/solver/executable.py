@@ -60,7 +60,7 @@ ENV_VARIABLE = "NUMGEO_EXE"
 #: ``check-memory`` is accepted by numgeo but has no effect.
 KNOWN_FLAGS: dict[str, str] = {
     "check-sets": "check members of node and element sets (read_set_.f90:446)",
-    "check-material": "error for the first element without a material (read_input.f90:608-642)",
+    "check-material": "error for the first element without a material (read_input.f90:609-643)",
     "check-memory": "accepted, no effect",
     "no-msg": "no convergence report in the .msg, no .conv records (main.f90:541,1029,1039)",
     "no-sta": "no increment lines in the .sta (main.f90:1117); step end times cannot be verified",

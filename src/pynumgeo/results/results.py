@@ -16,6 +16,7 @@
 # 26.10.2026, J. Machacek - Initial version
 # 02.11.2026, J. Machacek - Frame.integration_points (dataset Integration points) (with help of Claude Opus 5.5)
 # 13.11.2026, J. Machacek - Results.arc_length_summaries (strength reduction with arc-length control)
+# 12.12.2026, J. Machacek - Read the time statistics of a job
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """The results of one numgeo run: :func:`open_results`, :class:`Results`, :class:`Frame`.
 
@@ -55,7 +56,15 @@ from pynumgeo.results.printfiles import (
     list_print_files,
     read_print_file,
 )
-from pynumgeo.results.sta import ArcLengthSummary, StaRow, read_arc_length_summaries, read_msg_steps, read_sta
+from pynumgeo.results.sta import (
+    ArcLengthSummary,
+    StaRow,
+    TimeStatistics,
+    read_arc_length_summaries,
+    read_msg_steps,
+    read_sta,
+    read_time_statistics,
+)
 from pynumgeo.results.vtk import VtuData, cell_blocks, read_pvd, read_vtm, read_vtu
 
 __all__ = ["IP_DATASET", "MODEL_BLOCK", "Frame", "Results", "open_results"]
@@ -280,6 +289,19 @@ class Results:
         if self.msg_path.is_file():
             numbers = [n for n, _ in read_msg_steps(self.msg_path)]
         return read_sta(self.sta_path, step_numbers=numbers)
+
+    # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+    #
+    # author: Jan Machacek, jan-machacek@outlook.com
+    # date: 12.12.2026
+    #
+    # History
+    # 12.12.2026, J. Machacek - Expose the timing report of a job through Results
+    #
+    # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+    def time_statistics(self) -> TimeStatistics:
+        """Read timing statistics from the status file, or from the message file if status output was disabled."""
+        return read_time_statistics(self.sta_path if self.sta_path.is_file() else self.msg_path)
 
     def arc_length_summaries(self) -> list[ArcLengthSummary]:
         """Strength reduction steps with arc-length control in ``<job>.sta`` (factor of safety, end of the step;

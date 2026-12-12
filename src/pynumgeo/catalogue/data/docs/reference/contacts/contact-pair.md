@@ -2,7 +2,7 @@
 # Contact pair
 
 ```numgeo
-*Contact pair, Interaction=<interaction name>, Discretisation=... [,Adjust] [,Perturbation] [,General], [Sliding=...], [Gap=...], [nigp=<n>], [doublepass]
+*Contact pair, Interaction=<interaction name>, Discretisation=... [,Adjust] [,Perturbation] [,General], [Sliding=...], [Gap=...], [nigp=<n>], [allocation=...]
 <Slave Surface>, <Master Surface>
 ```
 
@@ -14,7 +14,7 @@ This option defines a contact pair. The sub-keywords `Interaction` and `Discreti
 * `Sliding=finite|small`: contact kinematics in the current configuration (default) or in a reference configuration ([see below](#sliding))
 * `Gap=...` (see below)
 * `nigp=<n>`: only for `discretisation=IPS` (see below)
-* `nlgeom`: only for `discretisation=IPS` (see below)
+* `allocation=nearest|<radius>|all`: only for `discretisation=IPS` (see below)
 
 ---
 
@@ -40,14 +40,14 @@ In case `General` is used, all surfaces defined in the model are merged and pair
 
 Contact pairs whose slave surfaces share nodes are merged into the first of them: the slave surface of the merged pair is the union of the slave surfaces, its master surface the union of the master surfaces (a face that belongs to the surfaces of both pairs is taken once). Contact pairs that share master nodes but no slave nodes are an error; reverse the order of the surfaces in one of them. With `discretisation=IPS` an integration point of the merged slave surface starts from the closest face of the merged master surface (reference configuration), also next to a thin wall between two master surfaces ([theory](../../theory/contacts/contact-discretisation.md#merged-contact-pairs)).
 
-With `discretisation=IPS` the interactions of the merged pairs are kept: an integration point of the slave surface uses the interaction of the master face it is projected onto, i.e. the interaction of the contact pair in which that master face was defined (a master face of several merged pairs keeps the interaction of the first of them, with a warning). One slave surface can thus slide with a friction coefficient of zero on one body and with friction on another, and the friction of each interaction can be changed with [*Model change, friction](../model-change/friction.md). The friction parameters (including the tangential penalty), the adhesion, the clearance, `no separation`, the penetration tolerance and the viscosity are taken from the interaction of the face and can differ. The normal penalty (penalty factor or stiffness factor), the friction model (for Mohr-Coulomb friction also with or without [softening](./interaction.md#softening-of-friction-and-dilatancy)) and the search options `check_disp` and `check_dist` of [*Contact options](./contact-options.md) are those of the first pair and must be the same in the interactions of merged pairs; an interaction without friction is given as Coulomb friction with tan(δ) = 0. Otherwise all faces of the merged pair use the interaction of the first pair, and a warning is written to the log file.
+With `discretisation=IPS` the interactions of the merged pairs are kept: an integration point of the slave surface uses the interaction of the master face it is projected onto, i.e. the interaction of the contact pair in which that master face was defined (a master face of several merged pairs keeps the interaction of the first of them, with a warning). One slave surface can thus slide with a friction coefficient of zero on one body and with friction on another, and the friction of each interaction can be changed with [*Model change, friction](../model-change/friction.md). The friction parameters (including the tangential penalty), the adhesion, the clearance, `no separation`, the penetration tolerance and the viscosity are taken from the interaction of the face and can differ. The normal penalty (penalty factor or stiffness factor), the friction model (for Mohr-Coulomb friction also with or without [softening](./interaction.md#softening-of-friction-and-dilatancy)) and the search options `check_disp` and `check_dist` of [*Contact options](./contact-options.md) are those of the first pair and must be the same in the interactions of merged pairs; an interaction without friction is given as Coulomb friction with tan(δ) = 0. Otherwise all faces of the merged pair use the interaction of the first pair, and a warning is written to the log file. The integration points of the merged slave surface are those of the first pair; in 3D analyses, merged pairs with different options `nigp` give an error. The merged pair allocates the entries of the system matrix with the widest option [`allocation`](#allocation-of-the-system-matrix) of the merged pairs (`all` before the largest radius before `nearest`); if the options differ, a warning is written.
 
 Example (grout column in contact with a steel casing and, after the casing has been withdrawn, with the soil; frictionless on the casing, friction of the soil after the hardening):
 
 ```
-*Contact pair, interaction=grout-steel, discretisation=IPS, nigp=3
+*Contact pair, interaction=grout-steel, discretisation=IPS
 grout-face, casing-inner-face
-*Contact pair, interaction=grout-soil, discretisation=IPS, nigp=3
+*Contact pair, interaction=grout-soil, discretisation=IPS
 grout-face, soil-face
 ```
 
@@ -58,41 +58,66 @@ Note that contact in 3D models is currently limited to the
 ## Integration-point-to-surface (IPS)
 
 ```numgeo
-*Contact pair, Interaction=<interaction name>, Discretisation=IPS [,nigp=<n>] [,doublepass] [,nlgeom] [,Adjust] [,Gap=...] [,Sliding=...]
+*Contact pair, Interaction=<interaction name>, Discretisation=IPS [,nigp=<n>] [,allocation=nearest|<radius>|all] [,Adjust] [,Gap=...] [,Sliding=...]
 <Slave Surface>, <Master Surface>
 ```
 
 With `discretisation=IPS`, the integration points of the element faces (element edges in 2D) of the slave surface are projected onto the master surface. The gap is measured at the foot point of each integration point, the contact traction is evaluated by the interaction and integrated over the current (deformed) area of the slave face (with [`sliding=small`](#small-sliding-with-ips): projection, normals and area of a reference configuration). The complete contact state (gap, contact stress, state variables of the friction model, contact status) is stored at the integration points. The method is available for 2D, axisymmetric and 3D analyses; see the [Theory Manual](../../theory/contacts/contact-ips.md) for the formulation.
 
-* `nigp=<n>`: number of integration points per element face of the surfaces. If omitted, the number follows from the element type:
+With finite sliding, the contact tractions are integrated over the current area of the slave face in every analysis, with and without `nlgeom` of [*Step](../step/index.md), and the contact tangent contains the geometric part (variation of the normal, of the tangent, of the projection point and of the area with the nodal displacements).
 
-    |Element face                      |Integration points |Rule
-    |----------------------------------|-------------------|--------------------
-    |2-node edge (`tri3`, `quad4`)     | 2                 | Gauss
-    |3-node edge (`tri6`, `quad8`)     | 3                 | Gauss
-    |3-node triangle (`tet4`)          | 3                 | Gauss
-    |4-node quadrilateral (`hex8`)     | 4                 | Gauss
-    |6-node triangle (`tet10`)         | 6                 | Gauss-Lobatto
-    |8-node quadrilateral (`hex20`)    | 8                 | Irons
-    |9-node quadrilateral (`hex27`)    | 9                 | Gauss
+* `nigp=<n>`: number of integration points of the element faces (element edges in 2D) of both surfaces of the contact pair. numgeo chooses the integration rule of the faces itself; `nigp` only selects one of the numbers of points allowed for the type of the faces. Without `nigp`, the faces are integrated with the default number of points:
 
-    In 2D, `nigp` can take any value between 1 and 20 (Gauss rule); 2 points for linear and 3 points for quadratic edges are recommended, more points resolve a partially closed face (e.g. below the edge of a footing or the tip of a pile) more smoothly at little additional cost. In 3D, `nigp` must be a number for which a face rule exists: 1, 3, 6, 7 or 13 on triangular and 1, 4, 8, 9 or 16 on quadrilateral faces. The value applies to all faces of both surfaces of the contact pair.
+    |Element face            |Elements                                       |Allowed `nigp` |Default
+    |------------------------|-----------------------------------------------|---------------|--------
+    |2-node edge             |linear 2D and axisymmetric elements            | 2 to 7        | 2
+    |3-node edge             |quadratic 2D and axisymmetric elements         | 3 to 7        | 3
+    |3-node triangle         |4-node tetrahedra                              | 3, 6, 7       | 3
+    |6-node triangle         |10-node tetrahedra                             | 6, 7          | 7
+    |4-node quadrilateral    |8-node hexahedra                               | 4, 9          | 4
+    |8-node quadrilateral    |20-node hexahedra                              | 9             | 9
+    |9-node quadrilateral    |27-node hexahedra                              | 9             | 9
 
-* `nlgeom`: active by default; the keyword is accepted and changes nothing. With finite sliding, in every analysis, with and without `nlgeom` of [*Step](../step/index.md), the contact tractions are integrated over the current area of the slave face, and the geometric part of the contact tangent (variation of the normal, of the tangent, of the projection point and of the area with the nodal displacements) is included. In a geometrically linear analysis the contact force therefore differs from traction times reference area by the strain of the slave face along the contact; the forces on the two surfaces are equal and opposite in any case.
+    The edges and the quadrilateral faces are integrated with Gauss rules (2 × 2 and 3 × 3 points on quadrilaterals), the triangular faces with Gauss rules of 3 and 6 points and a 7-point rule of degree 5. All of these rules have their points inside the face and positive weights; with each of them a uniform contact pressure between matching meshes is transmitted exactly. More points resolve a partially closed face (e.g. below the edge of a footing or the tip of a pile) more smoothly at little additional cost.
+
+    The number has to be allowed for the faces of both surfaces of the pair. Any other number stops the analysis with an error message that lists the allowed numbers, e.g. `NIGP=8 of the contact pair A, B is not allowed for the faces of 20-node hexahedra; allowed: 9.` If the surfaces of a pair have faces of different types (e.g. faces of tetrahedra and of hexahedra, which have no number in common), leave `nigp` out: each face is then integrated with its default.
+
+* `allocation=nearest|<radius>|all`: entries of the system matrix allocated for the contact pair (default `nearest`), see [Allocation of the system matrix](#allocation-of-the-system-matrix).
 
 
-The IPS discretisation can be combined with the normal contact `Penalty` (with `no separation`, `stiffness_factor`, `non constant` and adhesion) and with the friction models `Coulomb` and `Mohr-Coulomb` of [*Interaction](./interaction.md). The option [`water-filled gap`](./interaction.md#normal-contact-settings) of `*Normal` is available with `IPS`, but not together with `doublepass`. Fluid contact ([*Fluid interaction](./fluid_interaction.md)) and multi-phase contact are not available with `IPS`.
+The IPS discretisation can be combined with the normal contact `Penalty` (with `no separation`, `stiffness_factor`, `non constant` and adhesion) and with the friction models `Coulomb` and `Mohr-Coulomb` of [*Interaction](./interaction.md). The option [`water-filled gap`](./interaction.md#normal-contact-settings) of `*Normal` is available with `IPS`. Fluid contact ([*Fluid interaction](./fluid_interaction.md)) and multi-phase contact are not available with `IPS`.
 
 !!! note "Output"
 
-    The contact stresses are stored at the integration points and extrapolated to the nodes of the faces for the field output (`CONTACT` in [*Output](../output/field.md)). Nodal contact stresses are available for the slave surface only; the nodes of the master surface show zero contact stress.
+    The contact stresses are stored at the integration points and extrapolated to the nodes of the faces for the field output (`CONTACT` in [*Output](../output/field.md)). Nodal contact stresses are available for the slave surface only; the nodes of the master surface show zero contact stress. The output variables `CONTACT_SDV` and `CONTACT_DIAGNOSTIC` are not available with `IPS`. The state variables of the friction models at the integration points can therefore not be written.
+
+### Allocation of the system matrix
+
+The contact of an integration point couples the nodes of its slave face with the nodes of the master face it is projected onto. Which of these couplings receive an entry in the system matrix is decided at the beginning of every step, from the projection points of the last converged state (with `sliding=small`: of the reference):
+
+* `allocation=nearest` (**default**): for every integration point the 10 master faces nearest to its projection point, including the face it is projected onto;
+* `allocation=<radius>`: the master faces closer than the radius to the projection point of an integration point of the slave face, searched from the faces the points are projected onto over faces with common nodes; `allocation=0` keeps only the faces the points are projected onto;
+* `allocation=all`: all node pairs of the two surfaces.
+
+The distance of a face is measured to the axis-aligned box around its nodes; faces that are not connected to the faces of the projection points by common nodes (e.g. a separate body in the master surface) are not reached.
+
+`nearest` covers a sliding of about one face length per step in 3D and of several edge lengths in 2D. For a larger relative sliding within one step, give the largest sliding of a contact point within a step as radius, use `allocation=all` or split the step. If a point slides beyond the allocated faces, entries of the tangent are missing: the residual stays exact and the converged solution is the same, but the convergence deteriorates. A warning is written once per step and contact pair, and the number of contact evaluations with unallocated entries at the end of the step. The option changes neither the contact search nor the contact forces.
+
+Example (pile jacked by 2 m within one step):
+
+```numgeo
+*Contact pair, interaction=pile-soil, discretisation=IPS, allocation=2.1
+soil-face, pile-face
+```
+
+For the other discretisations the entries of the system matrix depend on `nlgeom` of [*Step](../step/index.md).
 
 ---
 
 ## Sliding
 
 !!! info ""
-    For `discretisation=IPS` (2D, axisymmetric and 3D, not with `doublepass` or `General`) and for `discretisation=element mortar` (3D, without `perturbation`).
+    For `discretisation=IPS` (2D, axisymmetric and 3D, not with `General`) and for `discretisation=element mortar` (3D, without `perturbation`).
 
 Control the kinematics of the contact pair:
 
@@ -131,7 +156,7 @@ An integration point without admissible projection in its reference configuratio
 
 **Several contact pairs.** The sliding formulation belongs to the surface pair (data line), not to the interaction: pairs with small and with finite sliding can use the same interaction. If contact pairs are [merged](#several-contact-pairs-on-one-slave-surface), the integration points of the faces of a slave surface with small sliding are paired with the merged master surface, as in finite sliding. A face that belongs to the slave surfaces of several pairs must have the same sliding formulation in all of them (error otherwise).
 
-Not available: `doublepass`, `General`, a change back to finite sliding, steps with `*PFEM remeshing` (the reference belongs to the mesh).
+Not available: `General`, a change back to finite sliding, steps with `*PFEM remeshing` (the reference belongs to the mesh).
 
 Example (base of a footing, paired points fixed on the mesh):
 
