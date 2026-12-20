@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek
+# author: J. Machacek
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -14,6 +14,7 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
+# 20.12.2026, J. Machacek - Include the local Soft Soil model alongside the published catalogue
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """What numgeo accepts: keywords, options, element types, constitutive models, messages.
 
@@ -441,7 +442,36 @@ def load() -> Catalogue:
     override = os.environ.get("PYNUMGEO_CATALOGUE")
     if override:
         return Catalogue(json.loads(Path(override).read_text(encoding="utf-8")))
-    return Catalogue(_load_json("catalogue.json"))
+    data = _load_json("catalogue.json")
+    # Keep the generated snapshot intact. Explicit external catalogues describe their own solver.
+    models = data["sections"]["materials"]["mechanical_models"]
+    if not any(model["name"] == "SOFT-SOIL" for model in models):
+        models.append(
+            {
+                "name": "SOFT-SOIL",
+                "doc": "docs/reference/material/mechanical/soft-soil.md",
+                "nprops": {"exact": 8},
+                "nstatev": 8,
+                "parameters": [
+                    {"index": i, "name": name, "unit": unit}
+                    for i, (name, unit) in enumerate(
+                        (
+                            ("lambda*", "-"),
+                            ("kappa*", "-"),
+                            ("nu_ur", "-"),
+                            ("c", "F/A"),
+                            ("phi", "deg"),
+                            ("psi", "deg"),
+                            ("K0nc", "-"),
+                            ("p_min", "F/A"),
+                        ),
+                        1,
+                    )
+                ],
+                "notes": "K0nc = 0 selects Jaky. Specify the cap through STRESS-PRECON.",
+            }
+        )
+    return Catalogue(data)
 
 
 def keyword(name: str, context: str | None = None) -> KeywordSpec:

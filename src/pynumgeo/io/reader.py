@@ -942,7 +942,8 @@ def _transform(coords: np.ndarray, rows: list[list[float]], issues: list[Issue],
         rotated = x * math.cos(theta) + np.cross(x, b_) * math.sin(theta) + np.outer(x @ b_, b_) * (1 - math.cos(theta))
         out = rotated[:, :d]
         issues.append(Issue("NG-READ-PART-009", "info", f"instance {name}: rotation applied by pynumgeo"))
-    return out + trans
+    transformed: np.ndarray = out + trans
+    return transformed
 
 
 def parse(path: str | os.PathLike[str], workdir: str | os.PathLike[str] | None = None) -> ReadResult:

@@ -111,17 +111,17 @@ def test_catalogue_sanisand_ms_and_element_types():
 def test_new_messages_lead_to_their_rules():
     cases = {
         ("src/input/read_contact_pairing_.f90", 221): "NG-CONT-137",
-        ("src/contacts/contact_.f90", 3714): "NG-CONT-138",
+        ("src/contacts/contact_.f90", 4127): "NG-CONT-138",
         ("src/input/read_input.f90", 734): "NG-OUT-105",
-        ("src/input/read_material_.f90", 1858): "NG-MAT-116",
-        ("src/input/read_material_.f90", 1902): "NG-MAT-133",
-        ("src/input/read_material_.f90", 866): "NG-MAT-134",
-        ("src/input/read_dload_.f90", 1070): "NG-LOAD-116",
-        ("src/input/read_step_.f90", 605): "NG-STEP-138",
-        ("src/input/read_step_.f90", 3160): "NG-STEP-136",
-        ("src/input/read_step_.f90", 3209): "NG-STEP-137",
-        ("src/main.f90", 1331): "NG-IC-112",
-        ("src/main.f90", 1360): "NG-IC-113",
+        ("src/input/read_material_.f90", 1876): "NG-MAT-116",
+        ("src/input/read_material_.f90", 1920): "NG-MAT-133",
+        ("src/input/read_material_.f90", 875): "NG-MAT-134",
+        ("src/input/read_dload_.f90", 1100): "NG-LOAD-116",
+        ("src/input/read_step_.f90", 610): "NG-STEP-138",
+        ("src/input/read_step_.f90", 3181): "NG-STEP-136",
+        ("src/input/read_step_.f90", 3230): "NG-STEP-137",
+        ("src/main.f90", 1418): "NG-IC-112",
+        ("src/main.f90", 1447): "NG-IC-113",
     }
     lines = {(m["file"], m["line"]) for m in cat.load().messages()}
     for (file, line), rule in cases.items():

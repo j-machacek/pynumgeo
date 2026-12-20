@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek
+# Author: J. Machacek
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -19,6 +19,7 @@
 # 20.11.2026, J. Machacek - Note of an arc-length step without plateau: factor of safety undetermined
 #                           (numgeo-src e15b379); line numbers of read_step_.f90 of numgeo-src 1f48283
 # 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
+# 20.12.2026, J. Machacek - Check pressure-controlled completion against the deck and the accepted step time
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Judge the outcome of a numgeo run from its files.
 
@@ -26,7 +27,7 @@ The exit status alone says nothing: ``report%error`` ends with a plain ``stop``
 (src/report/report_error_.f90:62), so numgeo exits with 0 after an error unless the executable is built to
 exit with status 1; ``-> NUMGEO *END*`` is also written right before the dt < dtmin error
 (fem_global_estimate_current_dt_.f90:121-124); a step whose ``inc=`` is exhausted ends silently and
-the next step starts (src/main.f90:701). The decision, in this order:
+the next step starts (src/main.f90:712). The decision, in this order:
 
 1. ``TIMEOUT`` if the runner killed the process at the time limit.
 2. With ``check_only``: ``INPUT_ACCEPTED`` if the ``.log`` reached ``-> PREPROCESSING *END*``
@@ -40,7 +41,7 @@ the next step starts (src/main.f90:701). The decision, in this order:
 5. ``FAILED`` if the exit status is not 0, or the end marker ``-> NUMGEO *END*`` is missing.
 6. ``INCOMPLETE`` if a step did not run, did not terminate, or its last accepted step time is not its
    ``t_end`` (from the deck; the ``.sta`` prints 4 significant digits, so the tolerance is relative
-   ``1e-3``).
+   ``1e-3``). A verified PEX stop can end a transient step earlier.
 7. ``SUCCESS`` otherwise. New ``ERROR_Material_elem_<n>.sta`` files are warnings only (most material
    routines continue with a cutback).
 
@@ -59,6 +60,7 @@ Example (judging a finished job folder):
 
 from __future__ import annotations
 
+import math
 import os
 import signal
 from collections.abc import Iterable, Sequence
@@ -73,7 +75,7 @@ from pynumgeo.solver.result import MessageSeverity, Phase, RunResult, RunStatus,
 
 __all__ = ["DeckStep", "RunFacts", "assess", "deck_steps", "judge", "restart_step_of"]
 
-#: Default of ``*Step, inc=`` (src/input/read_step_.f90:347).
+#: Default of ``*Step, inc=`` (src/input/read_step_.f90:352).
 DEFAULT_MAXINC = 1_000_000
 _ELEMENT_DUMP = "ERROR_Element_elem_"
 _MATERIAL_DUMP = "ERROR_Material_elem_"
@@ -117,7 +119,7 @@ def _num(v: object) -> float | None:
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def deck_steps(deck: Deck) -> list[DeckStep]:
-    """End time and increment limit of every step (src/input/read_step_.f90:370-661).
+    """End time and increment limit of every step (src/input/read_step_.f90:375-666).
 
     ``t_end`` is the second value of the procedure's data line (``*Static``, ``*Transient``,
     ``*Transient-critical``, ``*Dynamic``, ``*Explicit dynamic``), 1.0 for ``*Geostatic`` (:369-372) and
@@ -136,7 +138,7 @@ def deck_steps(deck: Deck) -> list[DeckStep]:
             t_end = _num(row[1]) if len(row) >= 2 else None
         maxinc = int(s.inc) if s.inc is not None else DEFAULT_MAXINC
         if proc.startswith("EXPLICITDYNAMIC"):
-            maxinc = max(maxinc, DEFAULT_MAXINC)  # read_step_.f90:533-536
+            maxinc = max(maxinc, DEFAULT_MAXINC)  # read_step_.f90:538-541
         out.append(DeckStep(s.name, proc, t_end, maxinc, bool(s.nocutback)))
     return out
 
@@ -513,7 +515,43 @@ def _steps(
             reports.append(_not_run(k + 1, ds, "not started", False))
     for b in blocks[len(dsteps) - offset :]:
         notes.append(f"the .sta has a step {b.name!r} that is not in the deck")
+    if log.pex_stops and deck is not None and not no_sta:
+        _check_pressure_stops(deck, reports, log.pex_stops)
     return reports, notes
+
+
+def _check_pressure_stops(deck: Deck, reports: list[StepReport], stops: list[tuple[str, float, float, float]]) -> None:
+    """Credit a PEX event only when its set, threshold and accepted time identify one terminated step."""
+    # The log has no step number. Never reuse one record to clear two short steps.
+    for group, peak, limit, time in stops:
+        matches = []
+        for i, (step, report) in enumerate(zip(deck.steps, reports, strict=True)):
+            if (
+                not report.terminated
+                or report.t_reached is None
+                or report.t_end is None
+                or time > report.t_end
+                or not logs.isclose_time(time, report.t_reached)
+                or report.name is None
+                or _name_key(step.name) != _name_key(report.name)
+                or _procedure_key(step.procedure) not in {"TRANSIENT", "TRANSIENTCRITICAL"}
+            ):
+                continue
+            if any(
+                len(row) >= 3
+                and str(row[1]).upper().strip() == "PEX"
+                and _name_key(str(row[0])) == _name_key(group)
+                and (target := logs.fortran_float(str(row[2]))) is not None
+                and math.isclose(target, limit, rel_tol=5e-9)
+                for item in step.items
+                if isinstance(item, Keyword) and item.keyword == "*TERMINATION"
+                for row in item.data
+            ):
+                matches.append(i)
+        if len(matches) == 1 and not reports[matches[0]].completed:
+            i = matches[0]
+            note = f"PEX {group}: max absolute excess pressure {peak:g} <= {limit:g} at step time {time:g}"
+            reports[i] = replace(reports[i], completed=True, note=note)
 
 
 def _not_run(index: int, ds: DeckStep | None, note: str | None, skipped: bool | None) -> StepReport:
@@ -545,7 +583,7 @@ def _not_run(index: int, ds: DeckStep | None, note: str | None, skipped: bool | 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def restart_step_of(deck: Deck) -> int | None:
     """``N`` of ``*Restart read, step=N`` / ``*Pfem read, step=N``: steps 1..N are not run
-    (src/input/scanning_for_numbers_.f90:300-312, src/main.f90:348); 0 if the keyword has no number."""
+    (src/input/scanning_for_numbers_.f90:300-312, src/main.f90:352); 0 if the keyword has no number."""
     for kw in deck.keywords:
         if kw.keyword in ("*RESTARTREAD", "*PFEMREAD"):
             v = kw.option("STEP")
@@ -625,7 +663,7 @@ def _step_report(index: int, b: logs.StaStep, ds: DeckStep | None, no_sta: bool)
             if ds is not None and increments is not None and increments >= ds.maxinc:
                 note += (
                     f": the maximum number of increments (inc={ds.maxinc}) was exhausted; numgeo continues "
-                    "without a message (src/main.f90:701)"
+                    "without a message (src/main.f90:712)"
                 )
     return StepReport(
         index=index,

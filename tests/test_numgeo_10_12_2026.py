@@ -371,13 +371,13 @@ def test_nlgeom_of_the_step_is_untouched():
     [
         (
             "NIGP=8 of the contact pair A, B is not allowed for the faces of 20-node hexahedra; allowed: 9.",
-            "src/contacts/contact_ips_library_.f90:620",
+            "src/contacts/contact_ips_library_.f90:658",
             "NG-CONT-136",
         ),
         (
             "NIGP=3 of the contact pair A, B: the pair has faces of tetrahedra and of hexahedra, for which no number "
             "of integration points is allowed in common; leave NIGP out.",
-            "src/contacts/contact_ips_library_.f90:604",
+            "src/contacts/contact_ips_library_.f90:642",
             "NG-CONT-136",
         ),
         (
@@ -425,13 +425,13 @@ def _split(message_id: str) -> tuple[str, int]:
 @pytest.mark.skipif(not os.environ.get("NUMGEO_SRC"), reason="set NUMGEO_SRC")
 @pytest.mark.source
 def test_entries_of_this_update_match_the_source():
-    """The new messages and the option entries of *Contact pair cite lines of numgeo-src d4f4389."""
+    """The new messages and the option entries of *Contact pair cite lines of numgeo-src 783321b."""
     root = Path(os.environ["NUMGEO_SRC"])
     ids = {
         "src/input/read_contact_pairing_.f90": (108, 192, 197, 203, 221, 264, 268),
         "src/input/read_input.f90": (403,),
-        "src/contacts/contact_.f90": (286, 293, 341, 2157, 3714),
-        "src/contacts/contact_ips_library_.f90": (604, 620),
+        "src/contacts/contact_.f90": (293, 300, 348, 2521, 4127),
+        "src/contacts/contact_ips_library_.f90": (642, 658),
     }
     entries = [m for m in cat.load().messages() if m["line"] in ids.get(m["file"], ())]
     assert len(entries) == 15

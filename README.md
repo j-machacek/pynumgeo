@@ -44,6 +44,8 @@ History
                           allocation= of *Contact pair instead of nlgeom and sliding distance (numgeo-src d4f4389)
 12.12.2026, J. Machacek - Version 2026.2.0.dev11 for numgeo-src db7d9c7. Compact matrix storage,
                           nodal force control, u-T material checks and solver timings.
+20.12.2026, J. Machacek - Version 2026.2.0.dev12 for numgeo-src 783321b. Soil models, initial
+                          state profiles, Coulomb adhesion and pressure-controlled termination.
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -87,10 +89,15 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev11` is a pre-release for `numgeo2026-v2` (numgeo-src `db7d9c7`).
-The bundled reference pages follow the numgeo documentation at `a689073e` with the solver and
-controls updates of 12.12.2026. The input file header records the pynumgeo version, author and
-target numgeo build.
+pynumgeo `2026.2.0.dev12` is a pre-release for `numgeo2026-v2` (numgeo-src `783321b`).
+The bundled reference pages extend the numgeo documentation at `a689073e` with updates for
+materials, contact, solvers and controls. The input file header records the pynumgeo version,
+author and target numgeo build.
+
+The catalogue includes `Soft-Soil`, `Hardening-Soil-MC` and `Hardening-Soil-MC-Bricks`.
+Validation covers spatial initial state profiles, directional conductivity tables and
+pressure-dependent Coulomb adhesion. For transient steps with a `PEX` criterion, the run
+report checks the set, pressure limit and accepted time before recognising early completion.
 
 ### Compact direct solves and nodal force control
 

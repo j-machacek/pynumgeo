@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek
+# Author: J. Machacek
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -19,6 +19,7 @@
 # 14.11.2026, J. Machacek - Line numbers of arc_length_.f90 (uncommitted numgeo-src of 14.11.2026)
 # 20.11.2026, J. Machacek - Line numbers of arc_length_.f90 (numgeo-src e15b379)
 # 12.12.2026, J. Machacek - Read the total wall time of current numgeo runs and retain older log formats
+# 20.12.2026, J. Machacek - Read the pressure, set, limit and time of a PEX stop
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Parsers for numgeo's report files (``.log``, ``.sta``, ``.msg``) and console output.
 
@@ -44,7 +45,7 @@ Only what decides the outcome of a run is parsed; the formats are those of the s
     3x,g11.4)`` every 60 s of wall time, :307, :351-354; increment numbers with eight digits since 29.11.2026,
     before ``4x,I6`` and ``1x,I7,5x``), ``rejected (<reason>)`` on rejected attempts (:256-274),
     ``Step sucessfully terminated, Date: ...`` (sic, :144) and ``Total number of iterations  = <n>``
-    (:147); line numbers of numgeo-src db7d9c7. A strength reduction step with arc-length control
+    (:147); line numbers of numgeo-src 783321b. A strength reduction step with arc-length control
     (``*Reduction, arc-length``, numgeo-src of 13.11.2026) adds the column ``Ctrl`` (``F`` or ``A``) before
     the rejection text (format6, :252, :337) and writes a summary after the last increment that starts with
     ``Strength reduction with arc-length control`` (src/fem/arc_length_.f90:1158-1225).
@@ -84,6 +85,9 @@ __all__ = [
 ]
 
 # ----------------------------------------------------------------------------- markers (source lines)
+_PEX = re.compile(
+    r"^\s*Termination PEX:\s+(.+?)\s+max abs excess PW\s*=\s*(\S+)\s+limit\s*=\s*(\S+)\s+step time\s*=\s*(\S+)\s*$"
+)
 _START = re.compile(r"^-> NUMGEO \*START\*\s*$")  # src/report/report_start_end.f90:56
 _END = re.compile(r"^-> NUMGEO \*END\*\s*$")  # src/report/report_start_end.f90:149, :223
 _PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1124
@@ -195,6 +199,7 @@ class LogInfo:
     counts: dict[str, int] = field(default_factory=dict)
     total_time: float | None = None
     messages: list[RawMessage] = field(default_factory=list)
+    pex_stops: list[tuple[str, float, float, float]] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
@@ -229,14 +234,14 @@ class StaStep:
         """The accepted attempts.
 
         An attempt is rejected when the next line repeats its increment number (iinc is only advanced
-        without a cutback, src/main.f90:702-707). For the last line: accepted if it carries no
+        without a cutback, src/main.f90:713-718). For the last line: accepted if it carries no
         ``rejected`` label; a ``rejected (niter > maxiter)`` label is also printed for increments
         accepted at the last iteration by numgeo before 18.11.2026 (since then ``rejected (iteration limit)`` only
         on a cutback, report_statistics.f90:270-271) - such a last line counts as
         accepted when the step terminated and either NOCUTBACK is set or its increment number does not
         exceed ``maxinc`` (a rejected attempt ends the increment loop only once ``iinc > maxinc``,
-        main.f90:683). In a strength reduction step the FoS logic sets the counter to ``maxinc + 1``
-        to end the step (src/database/step_ty_.f90:345), so there only the label decides (also with
+        main.f90:694). In a strength reduction step the FoS logic sets the counter to ``maxinc + 1``
+        to end the step (src/database/step_ty_.f90:347), so there only the label decides (also with
         arc-length control, column ``Ctrl``).
         """
         if self.type == "REDUCTION":
@@ -358,6 +363,16 @@ def parse_log(lines: Iterable[str], name: str = "job.log") -> LogInfo:
             info.abnormal_end = True
         elif _NATIVE_CHECK.search(ln):
             info.native_check = True
+        elif phase == "analysis" and not info.end_marker and (m := _PEX.match(ln)) is not None:
+            peak, limit, time = (fortran_float(token) for token in m.groups()[1:])
+            if (
+                peak is not None
+                and limit is not None
+                and time is not None
+                and 0 <= peak <= limit < math.inf
+                and 0 < time < math.inf
+            ):
+                info.pex_stops.append((m[1], peak, limit, time))
         elif (m := _COUNTS.match(ln)) is not None:
             info.counts[m.group("what")] = int(m.group("n"))
         elif (m := _TOTAL_TIME.match(ln)) is not None:

@@ -358,7 +358,7 @@ def step_refs(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-001",
     "error",
     "*Mechanical needs a known model with exactly the library's number of parameters",
-    source="src/input/read_material_.f90:292-300,546-551",
+    source="src/input/read_material_.f90:302-310,556-561",
 )
 def mechanical(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -479,7 +479,7 @@ _PROCEDURE_DATA = {
     "NG-STEP-010",
     "error",
     "the procedure line needs its time data",
-    source="src/input/read_step_.f90:379-661",
+    source="src/input/read_step_.f90:384-666",
 )
 def procedure_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -507,7 +507,7 @@ def procedure_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-011",
     "error",
     "field output must name its format (vtk or gid)",
-    source="src/input/read_step_.f90:1810-1814",
+    source="src/input/read_step_.f90:1822-1826",
 )
 def field_output_format(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -549,7 +549,7 @@ def increments(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-013 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:288-295")
+@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:293-300")
 def step_names(ctx: Context) -> Iterator[Finding]:
     for i, st in enumerate(ctx.deck.steps):
         if not st.name:

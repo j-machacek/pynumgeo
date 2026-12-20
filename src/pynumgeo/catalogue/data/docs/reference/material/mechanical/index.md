@@ -26,6 +26,9 @@ Set this parameter equal to the mechanical model to be used for the calculation 
 [BC-HYPO-IGS-SF](./bc-hypo-igs-sf.md) | Bio-Cemented Hypoplasticity + Intergranular Strain + Semi-Fluidized State and Fabric Change Effects
 [Hardening soil (MN)](./hardening_soil_MN.md) | Hardening soil model with Matsuoka–Nakai (MN) failure surface
 [Hardening soil (MN) Bricks](./hardening_soil_MN_bricks.md) | Hardening soil model with Matsuoka–Nakai (MN) failure surface and small strain (Bricks) extension
+[Soft Soil](./soft-soil.md) | Primary compression, unloading and shear failure of compressible soil
+[Hardening soil (MC)](./hardening_soil_MC.md) | Hardening soil with a Mohr–Coulomb deviatoric section
+[Hardening soil (MC) Bricks](./hardening_soil_MC_bricks.md) | Hardening soil with a Mohr–Coulomb section and BRICK small-strain stiffness
 [Hypo-Clay](./hypo-clay.md) | Hypoplastic constitutive model for clays proposed by Masin (2005)[@masin2005]
 [Hypoplasticity + Generalized Intergranular Strain](./hypoplasticity_gis.md) | Hypoplastic model for sand according to von Wollfersdorff (1996)[@wolffersdorff1996] with generalized intergranular strain anisotropy extension (Mugele et al. (2024)[@mugele2024])
 [Hypoplasticity + Intergranular Strain](./hypoplasticity_igs.md) | Hypoplastic model for sand according to von Wollfersdorff (1996)[@wolffersdorff1996] with intergranular strain extension (Niemunis and Herle, 1997)[@niemunis1997]

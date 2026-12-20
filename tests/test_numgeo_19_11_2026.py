@@ -593,7 +593,7 @@ def test_replaced_messages():
 @pytest.mark.source
 def test_catalogue_anchors_match_the_source():
     """The entries of the two readers and the messages of contact_.f90 and of the small sliding cite lines of
-    numgeo-src d4f4389: their anchors must match it."""
+    numgeo-src 783321b: their anchors must match it."""
     root = Path(os.environ["NUMGEO_SRC"])
     readers = ("src/input/read_contact_pairing_.f90", "src/input/read_model_change_.f90")
     entries: list[dict] = []
@@ -613,10 +613,11 @@ def test_catalogue_anchors_match_the_source():
     collect(cat.load().section("interactions", "contact_discretisations"))
     assert len(entries) == 47
     messages = [m for m in cat.load().messages() if m["file"] in (*readers, "src/contacts/contact_.f90")]
-    assert len(messages) == 27 + 35 + 29
+    # Ten beam and shell diagnostics replace the blanket refusal of shell surfaces.
+    assert len(messages) == 27 + 35 + 38
     feature = ("capture_small_sliding_reference", "small_sliding_master_face", "slave_area_ratio")
     messages += [m for m in cat.load().messages() if m["routine"] in feature]
-    assert len(messages) == 27 + 35 + 29 + 4
+    assert len(messages) == 27 + 35 + 38 + 4
     for e in entries + messages:
         line = (root / e["file"]).read_text(encoding="latin-1").splitlines()[e["line"] - 1]
         assert hashlib.sha256(line.strip().encode()).hexdigest()[:16] == e["anchor"], e

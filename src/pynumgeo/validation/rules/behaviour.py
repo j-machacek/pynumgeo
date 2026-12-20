@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek
+# author: J. Machacek
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -16,8 +16,7 @@
 # 26.10.2026, J. Machacek - Initial version
 # 27.10.2026, J. Machacek - Fluctuation blocks of *Initial conditions checked per element set
 # 30.10.2026, J. Machacek - *Model change, friction (NG-CONT-125, numgeo-src 60fca8b5)
-# 03.11.2026, J. Machacek - Point files of *Assign material, from-file (NG-MAT-130 to NG-MAT-132) (with help of
-#                           Claude Opus 5.5)
+# 03.11.2026, J. Machacek - Point files of *Assign material, from-file (NG-MAT-130 to NG-MAT-132)
 # 07.11.2026, J. Machacek - Mohr-Coulomb friction with softening: NG-CONT-110, NG-CONT-125, NG-CONT-126 and
 #                           NG-CONT-127 (uncommitted numgeo-src of 06.11.2026)
 # 13.11.2026, J. Machacek - *Reduction, arc-length (NG-STEP-132, NG-STEP-133); embedded reduction (NG-CONT-117 to 120)
@@ -36,7 +35,7 @@
 #                           (NG-LOAD-118), *Contact integration and integration=, nigp, sliding distance of
 #                           *Contact pair (NG-CONT-135 to NG-CONT-138), IPS contact output (NG-OUT-105), *PFEM
 #                           write (NG-STEP-136, NG-STEP-137), *Dynamic, initial (NG-STEP-138), initial velocity
-#                           and acceleration (NG-IC-111 to NG-IC-113) (with help of Claude Opus 5.5)
+#                           and acceleration (NG-IC-111 to NG-IC-113)
 # 10.12.2026, J. Machacek - numgeo chooses the integration of the IPS contact faces: *Contact integration and
 #                           integration= removed (NG-CONT-135, NG-CONT-136), nigp in 2D and 3D with the numbers
 #                           allowed for the face types (NG-CONT-136), merged pairs with the same nigp (NG-CONT-138),
@@ -44,6 +43,8 @@
 #                           (NG-CONT-137, merged pairs NG-CONT-139) instead of sliding distance, line numbers of
 #                           read_contact_pairing_.f90 and contact_.f90
 # 12.12.2026, J. Machacek - Validate compact direct solves, nodal force control and thermal inputs
+# 19.12.2026, J. Machacek - Check interpolation and the axes of spatial initial state variables
+# 20.12.2026, J. Machacek - Check directional conductivity tables and excess pressure termination
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -264,7 +265,7 @@ def _has_word(kw: Keyword, word: str) -> bool:
 # ============================================================================= model, mesh, amplitudes
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -397,7 +398,7 @@ def surface_beams(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-105",
     "error",
     "node-based surfaces are not possible with u3p2-sat elements",
-    source="src/input/read_surface_.f90:261-262; src/fem/fem_element_faces.f90:84-89",
+    source="src/input/read_surface_.f90:261-262; src/fem/fem_element_faces.f90:86-91",
 )
 def surface_u3p2(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -550,7 +551,7 @@ def _user_props(m: Material) -> tuple[Keyword | None, Keyword | None]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -561,7 +562,7 @@ def _user_props(m: Material) -> tuple[Keyword | None, Keyword | None]:
     "NG-MAT-101",
     "error",
     "user materials need exactly props= parameters",
-    source="src/input/read_material_.f90:543 (read_material)",
+    source="src/input/read_material_.f90:553 (read_material)",
 )
 def user_props_count(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -580,7 +581,7 @@ def user_props_count(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -591,7 +592,7 @@ def user_props_count(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-102",
     "error",
     "user materials need statev >= 1 and props >= 1",
-    source="src/input/read_material_.f90:376-392,483 (read_material)",
+    source="src/input/read_material_.f90:386-402,493 (read_material)",
 )
 def user_statev(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -606,7 +607,7 @@ def user_statev(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -617,7 +618,7 @@ def user_statev(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-103",
     "error",
     "*User properties takes exactly props= and statev=",
-    source="src/input/read_material_.f90:359-410 (read_material)",
+    source="src/input/read_material_.f90:369-420 (read_material)",
 )
 def user_props_options(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -635,7 +636,7 @@ def user_props_options(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -646,7 +647,7 @@ def user_props_options(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-104",
     "error",
     "user materials take no *Optional mechanical parameter",
-    source="src/input/read_material_.f90:626 (read_material)",
+    source="src/input/read_material_.f90:635 (read_material)",
 )
 def user_optional(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -661,7 +662,7 @@ def user_optional(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -672,7 +673,7 @@ def user_optional(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-105",
     "error",
     "*Damping needs two values, *Viscous damping one",
-    source="src/input/read_material_.f90:1679-1685,1705-1711",
+    source="src/input/read_material_.f90:1697-1703,1723-1729",
 )
 def damping_count(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -690,7 +691,7 @@ def damping_count(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -701,7 +702,7 @@ def damping_count(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-106",
     "error",
     "*HCA recording time needs start/end pairs on one data line",
-    source="src/input/read_material_.f90:1621-1636 (read_material)",
+    source="src/input/read_material_.f90:1639-1654 (read_material)",
 )
 def hca_recording(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -724,7 +725,7 @@ def hca_recording(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -735,7 +736,7 @@ def hca_recording(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-107",
     "error",
     "*Density must not come before *Truss properties",
-    source="src/input/read_material_.f90:1966 (read_material)",
+    source="src/input/read_material_.f90:1984 (read_material)",
 )
 def truss_density_order(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -754,7 +755,7 @@ _REPEATABLE = frozenset({"*JACOBIAN", "*MECHANICAL"})  # *Mechanical: NG-MAT-001
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -765,7 +766,7 @@ _REPEATABLE = frozenset({"*JACOBIAN", "*MECHANICAL"})  # *Mechanical: NG-MAT-001
     "NG-MAT-108",
     "error",
     "a material sub-keyword may appear only once",
-    source="src/input/read_material_.f90:206-210,230-234,270-274,1220,1278,1363 (read_material)",
+    source="src/input/read_material_.f90:216-220,240-244,280-284,1238,1296,1381 (read_material)",
 )
 def repeated_property(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -788,16 +789,16 @@ def repeated_property(ctx: Context) -> Iterator[Finding]:
 
 
 _SUBMODELS = {
-    "*BISHOPEFFECTIVESTRESS": ("bishop_models", "src/input/read_material_.f90:1043"),
-    "*MECHANICALVISCOSITY": ("mechanical_viscosity_models", "src/input/read_material_.f90:1330"),
-    "*HYDRAULIC": ("hydraulic_models", "src/input/read_material_.f90:743"),
-    "*RELATIVEPERMEABILITY": ("relative_permeability_models", "src/input/read_material_.f90:916"),
+    "*BISHOPEFFECTIVESTRESS": ("bishop_models", "src/input/read_material_.f90:1052"),
+    "*MECHANICALVISCOSITY": ("mechanical_viscosity_models", "src/input/read_material_.f90:1348"),
+    "*HYDRAULIC": ("hydraulic_models", "src/input/read_material_.f90:752"),
+    "*RELATIVEPERMEABILITY": ("relative_permeability_models", "src/input/read_material_.f90:925"),
 }
 
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -808,7 +809,7 @@ _SUBMODELS = {
     "NG-MAT-109",
     "error",
     "sub-models need their full parameter list",
-    source="src/input/read_material_.f90:546,743,916,1043,1330 (read_material)",
+    source="src/input/read_material_.f90:556,752,925,1052,1348 (read_material)",
 )
 def submodel_params(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -831,7 +832,7 @@ def submodel_params(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -859,7 +860,7 @@ _PERMEABILITY = {"ISOTROPIC", "ANISOTROPIC", "KOZENY-CARMAN", "CARRIER", "SOMOGY
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -870,7 +871,7 @@ _PERMEABILITY = {"ISOTROPIC", "ANISOTROPIC", "KOZENY-CARMAN", "CARRIER", "SOMOGY
     "NG-MAT-111",
     "error",
     "*Permeability accepts only the six documented models",
-    source="src/input/read_material_.f90:1075-1204 (read_material)",
+    source="src/input/read_material_.f90:1084-1222 (read_material)",
 )
 def permeability_model(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -888,7 +889,7 @@ _PERM_COUNT = {"ISOTROPIC": 1, "ANISOTROPIC": 3, "KOZENY-CARMAN": 2, "CARRIER": 
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -899,7 +900,7 @@ _PERM_COUNT = {"ISOTROPIC": 1, "ANISOTROPIC": 3, "KOZENY-CARMAN": 2, "CARRIER": 
     "NG-MAT-112",
     "error",
     "*Permeability data must match the model",
-    source="src/input/read_material_.f90:1075-1204 (read_material)",
+    source="src/input/read_material_.f90:1084-1222 (read_material)",
 )
 def permeability_data(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -908,9 +909,10 @@ def permeability_data(ctx: Context) -> Iterator[Finding]:
                 continue
             model = _key(p.value) or "ANISOTROPIC"
             if model == "TABULAR":
-                if len(p.data) < 2 or any(len(r) != 2 for r in p.data):
+                if len(p.data) < 2 or {len(r) for r in p.data} not in ({2}, {4}):
                     yield (
-                        f"material {m.name}: *Permeability=tabular needs at least two lines 'e, k'",
+                        f"material {m.name}: *Permeability=tabular needs at least two lines 'e, k' "
+                        "or 'e, kx, ky, kz' of consistent width",
                         _loc(p, _mloc(m)),
                     )
                 continue
@@ -932,7 +934,7 @@ def permeability_data(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -943,7 +945,7 @@ def permeability_data(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-134",
     "error",
     "*Relative permeability=tabular: lines 'Se, k^w, k^a', Se from 0 to 1, 0 < k <= 1, k^w rising, k^a falling",
-    source="src/input/read_material_.f90:822-884 (read_material, numgeo-src bf1f20c)",
+    source="src/input/read_material_.f90:831-893 (read_material, numgeo-src bf1f20c)",
 )
 def relative_permeability_table(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1007,7 +1009,7 @@ _SANISAND_MS: tuple[tuple[int, Callable[[list[float]], bool], str], ...] = (
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1019,7 +1021,7 @@ _SANISAND_MS: tuple[tuple[int, Callable[[list[float]], bool], str], ...] = (
     "warning",
     "SANISAND-MS parameters outside their admissible ranges",
     source="src/materials/models/material_sanisand_ms_.f90:1835-1853 (check_sanisand_ms_props, not called by "
-    "numgeo-src db7d9c7)",
+    "numgeo-src 783321b)",
 )
 def sanisand_ms_parameters(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1040,7 +1042,7 @@ def sanisand_ms_parameters(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1051,7 +1053,7 @@ def sanisand_ms_parameters(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-113",
     "error",
     "Kozeny-Carman needs c > 0 and d > 0",
-    source="src/input/read_material_.f90:1084-1103; src/materials/permeability_.f90:80-92",
+    source="src/input/read_material_.f90:1093-1112; src/materials/permeability_.f90:82-94",
 )
 def kozeny_carman(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1078,7 +1080,7 @@ def _opt_names(ctx: Context, model: str) -> list[str] | None:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1089,7 +1091,7 @@ def _opt_names(ctx: Context, model: str) -> list[str] | None:
     "NG-MAT-114",
     "error",
     "*Adaptive strain ampl only after an HCA sand model",
-    source="src/input/read_material_.f90:1720-1721 (read_material)",
+    source="src/input/read_material_.f90:1738-1739 (read_material)",
 )
 def adaptive_strain(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1109,7 +1111,7 @@ def adaptive_strain(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1120,7 +1122,7 @@ def adaptive_strain(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-115",
     "error",
     "optional parameters must exist for the model",
-    source="src/input/read_material_.f90:2143-2160 (read_optional_parameter)",
+    source="src/input/read_material_.f90:2208-2225 (read_optional_parameter)",
 )
 def optional_parameters(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1157,7 +1159,7 @@ def _formulation(ctx: Context, name: str) -> str:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1169,7 +1171,7 @@ def _formulation(ctx: Context, name: str) -> str:
     "error",
     "*PPP-stabilisation: option stiffness, data line c [, f_max], variable/mixed only for u-J elements",
     source=(
-        "src/input/read_material_.f90:1835-1899; src/elements/element_Us_pmean_stab_.f90:281-285; "
+        "src/input/read_material_.f90:1853-1917; src/elements/element_Us_pmean_stab_.f90:281-285; "
         "src/elements/element_Us_pmean_hyper_stab_.f90:250-254"
     ),
 )
@@ -1244,7 +1246,7 @@ def ppp_stabilisation(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1255,7 +1257,7 @@ def ppp_stabilisation(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-133",
     "warning",
     "*PPP-stabilisation: coefficient c larger than 5",
-    source="src/input/read_material_.f90:1901-1905",
+    source="src/input/read_material_.f90:1919-1923",
 )
 def ppp_large_coefficient(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1275,7 +1277,7 @@ def ppp_large_coefficient(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-117",
     "error",
     "neo_hooke_up only with u3pmean3-hyper-solid elements and vice versa",
-    source="src/materials/material_library.f90:2190-2193; src/elements/element_Us_pmean_hyper_stab_.f90:431",
+    source="src/materials/material_library.f90:2230-2233; src/elements/element_Us_pmean_hyper_stab_.f90:431",
 )
 def neo_hooke_up(ctx: Context) -> Iterator[Finding]:
     types = _material_types(ctx)
@@ -1300,13 +1302,18 @@ def neo_hooke_up(ctx: Context) -> Iterator[Finding]:
 @rule(
     "NG-MAT-118",
     "error",
-    "min_pressure has no effect for hardening-soil-mn",
-    source="src/materials/material_library.f90:376,390,1788,1811",
+    "min_pressure has no effect for the Hardening Soil models",
+    source="src/materials/material_library.f90:381,395,1818,1852",
 )
 def hs_min_pressure(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
         p = m.property("*Optional mechanical parameter")
-        if p is None or _mech(m) not in ("HARDENING-SOIL-MN", "HARDENING-SOIL-MN-BRICKS"):
+        if p is None or _mech(m) not in (
+            "HARDENING-SOIL-MN",
+            "HARDENING-SOIL-MN-BRICKS",
+            "HARDENING-SOIL-MC",
+            "HARDENING-SOIL-MC-BRICKS",
+        ):
             continue
         if any(r and _key(str(r[0])) == "MIN_PRESSURE" for r in p.data):
             yield (
@@ -1341,7 +1348,7 @@ def projection_dev(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1352,7 +1359,7 @@ def projection_dev(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-120",
     "error",
     "a non-public constitutive model is not offered",
-    source="src/input/read_material_.f90:292-300 (model looked up by name; non-public model recognised by hash)",
+    source="src/input/read_material_.f90:302-310 (model looked up by name; non-public model recognised by hash)",
 )
 def withheld_model(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1388,7 +1395,7 @@ def barodesy_clay(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1416,7 +1423,7 @@ _THERMAL = "solid with temperature"
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1442,7 +1449,7 @@ def thermal_tref(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1453,7 +1460,7 @@ def thermal_tref(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-136",
     "error",
     "u-T solid elements require valid thermal properties and density",
-    source="src/database/database.f90:1229-1260; src/input/read_material_.f90:204-247,268-287",
+    source="src/database/database.f90:1229-1260; src/input/read_material_.f90:214-257,278-297",
 )
 def thermal_properties(ctx: Context) -> Iterator[Finding]:
     """Check heat capacity and conductivity for the actual element types assigned to each material."""
@@ -1489,7 +1496,7 @@ def thermal_properties(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1543,7 +1550,7 @@ def _min_pressure(m: Material) -> tuple[Keyword, float] | None:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1568,7 +1575,7 @@ def min_pressure_sign(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1598,8 +1605,8 @@ _FIXED_KS = frozenset({"element_UP_saturated", "element_UP_sat_stab", "element_U
     "NG-MAT-127",
     "warning",
     "saturated u-p elements ignore *Solid bulk modulus",
-    source="src/elements/element_UP_saturated_.f90:312; src/elements/element_UP_sat_stab_.f90:230; "
-    "src/elements/element_UPC_sat_stab_.f90:279",
+    source="src/elements/element_UP_saturated_.f90:314; src/elements/element_UP_sat_stab_.f90:232; "
+    "src/elements/element_UPC_sat_stab_.f90:281",
 )
 def solid_bulk_ignored(ctx: Context) -> Iterator[Finding]:
     types = _material_types(ctx)
@@ -1622,7 +1629,7 @@ def solid_bulk_ignored(ctx: Context) -> Iterator[Finding]:
 # ============================================================================= steps
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1633,7 +1640,7 @@ def solid_bulk_ignored(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-101",
     "error",
     "*Step options must be known",
-    source="src/input/read_step_.f90:308-367 (read_step)",
+    source="src/input/read_step_.f90:313-372 (read_step)",
 )
 def step_options(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -1663,7 +1670,7 @@ def _values_numeric(kw: Keyword) -> bool:
     "NG-STEP-102",
     "error",
     "*Hilber-Hughes-Taylor needs alpha (or alpha, beta, gamma)",
-    source="src/input/read_step_.f90:628-638; src/tools/strings_.f90:435",
+    source="src/input/read_step_.f90:633-643; src/tools/strings_.f90:435",
 )
 def hht_values(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -1682,7 +1689,7 @@ def hht_values(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-138",
     "error",
     "*Dynamic, initial is not supported",
-    source="src/input/read_step_.f90:602-611 (read_step, numgeo-src bf1f20c)",
+    source="src/input/read_step_.f90:607-616 (read_step, numgeo-src bf1f20c)",
 )
 def dynamic_initial(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -1700,7 +1707,7 @@ def dynamic_initial(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-103",
     "error",
     "*Mass scaling needs one factor",
-    source="src/input/read_step_.f90:580-593 (read_step)",
+    source="src/input/read_step_.f90:585-598 (read_step)",
 )
 def mass_scaling(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -1717,7 +1724,7 @@ def mass_scaling(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-104",
     "error",
     "*Termination takes no options",
-    source="src/input/read_step_.f90:2445 (read_step)",
+    source="src/input/read_step_.f90:2457 (read_step)",
 )
 def termination_options(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -1733,7 +1740,7 @@ def termination_options(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-105",
     "warning",
     "*Extrapolation, coupled runs quadratic extrapolation",
-    source="src/input/read_step_.f90:693-698; src/soe/soe_extrapolate_solution_.f90:276",
+    source="src/input/read_step_.f90:698-703; src/soe/soe_extrapolate_solution_.f90:276",
 )
 def extrapolation_coupled(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -1748,7 +1755,7 @@ def extrapolation_coupled(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1759,7 +1766,7 @@ def extrapolation_coupled(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-106",
     "info",
     "*Controls, global has no effect",
-    source="src/input/read_step_.f90:2512-2550; src/database/controls_ty_.f90:66-72",
+    source="src/input/read_step_.f90:2533-2571; src/database/controls_ty_.f90:66-72",
 )
 def controls_global(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -1772,7 +1779,7 @@ _CONTROL_FIELDS = ("GLOBAL", "U", "PW", "TT", "PA", "MAX-DPW", "W", "R")
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1791,7 +1798,7 @@ def _control_mode(kw: Keyword) -> str | None:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1802,7 +1809,7 @@ def _control_mode(kw: Keyword) -> str | None:
     "NG-STEP-107",
     "error",
     "*Controls needs a known field and mode",
-    source="src/input/read_step_.f90:2490-2931 (read_step)",
+    source="src/input/read_step_.f90:2511-2952 (read_step)",
 )
 def controls_mode(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -1837,7 +1844,7 @@ def controls_mode(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1848,7 +1855,7 @@ def controls_mode(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-139",
     "error",
     "nodal force control requires active displacement control and a tolerance strictly between zero and one",
-    source="src/input/read_step_.f90:2502-2508,2556-2594; src/main.f90:553-558",
+    source="src/input/read_step_.f90:2523-2529,2577-2615; src/main.f90:562-567",
 )
 def nodal_force_control(ctx: Context) -> Iterator[Finding]:
     """Check the optional nodal criterion independently of the global displacement tolerances."""
@@ -1878,7 +1885,7 @@ def nodal_force_control(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1889,7 +1896,7 @@ def nodal_force_control(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-108",
     "error",
     "*Controls, max-dpw, deactivate activates the control",
-    source="src/input/read_step_.f90:2804 (read_step)",
+    source="src/input/read_step_.f90:2825 (read_step)",
 )
 def controls_maxdpw(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -1911,7 +1918,7 @@ _CONTROL_DATA = {"MODIFY": (5, 6), "GLOBAL-MODIFY": (3,), "MAX-DPW-ACTIVATE": (2
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1922,7 +1929,7 @@ _CONTROL_DATA = {"MODIFY": (5, 6), "GLOBAL-MODIFY": (3,), "MAX-DPW-ACTIVATE": (2
     "NG-STEP-131",
     "error",
     "*Controls data line must match field and mode",
-    source="src/input/read_step_.f90:2512-2931 (read_step)",
+    source="src/input/read_step_.f90:2533-2952 (read_step)",
 )
 def controls_data(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -1958,7 +1965,7 @@ def controls_data(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -1969,7 +1976,7 @@ def controls_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-109",
     "error",
     "*Pfem write: at most one per job and not with a complete *Restart write",
-    source="src/input/read_step_.f90:3108,3124-3138; src/output/restart_.f90:209",
+    source="src/input/read_step_.f90:3129,3145-3159; src/output/restart_.f90:209",
 )
 def pfem_write(ctx: Context) -> Iterator[Finding]:
     pfem = [(st, kw) for _, st, _, kw in _step_items(ctx.deck) if kw.keyword == "*PFEMWRITE"]
@@ -1992,7 +1999,7 @@ def pfem_write(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2000,7 +2007,7 @@ def pfem_write(ctx: Context) -> Iterator[Finding]:
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def _pfem_history(kw: Keyword) -> str | None:
-    """Value of history= of a *Pfem write (upper case, no blanks), ``None`` without it (read_step_.f90:3144-3146)."""
+    """Value of history= of a *Pfem write (upper case, no blanks), ``None`` without it (read_step_.f90:3165-3167)."""
     text = _opt_text(kw)
     i = text.find("HISTORY=")
     return None if i < 0 else text[i + len("HISTORY=") :].split(",")[0]
@@ -2008,7 +2015,7 @@ def _pfem_history(kw: Keyword) -> str | None:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2019,7 +2026,7 @@ def _pfem_history(kw: Keyword) -> str | None:
     "NG-STEP-136",
     "error",
     "*Pfem write: the same history= in all, remeshing units 'elset' (material= is ignored)",
-    source="src/input/read_step_.f90:3158-3163,3173-3175,3214-3226 (read_step)",
+    source="src/input/read_step_.f90:3179-3184,3194-3196,3235-3247 (read_step)",
 )
 def pfem_write_units(ctx: Context) -> Iterator[Finding]:
     first: tuple[str, str] | None = None
@@ -2055,7 +2062,7 @@ def pfem_write_units(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2066,7 +2073,7 @@ def pfem_write_units(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-137",
     "warning",
     "*Pfem write: material= of a remeshing unit is ignored",
-    source="src/input/read_step_.f90:3204-3213 (read_step)",
+    source="src/input/read_step_.f90:3225-3234 (read_step)",
 )
 def pfem_write_material(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2086,7 +2093,7 @@ _EXPLICIT = ("*EXPLICITDYNAMIC", "*EXPLICITDYNAMICS")
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2097,7 +2104,7 @@ _EXPLICIT = ("*EXPLICITDYNAMIC", "*EXPLICITDYNAMICS")
     "NG-STEP-110",
     "error",
     "*Time integration only in explicit steps and with instance=",
-    source="src/input/read_step_.f90:3249-3289 (read_step)",
+    source="src/input/read_step_.f90:3270-3310 (read_step)",
 )
 def time_integration(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2117,7 +2124,7 @@ def time_integration(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2128,7 +2135,7 @@ def time_integration(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-111",
     "warning",
     "*Read stress without *Read state",
-    source="src/database/step_ty_.f90:155; src/input/read_step_.f90:3296",
+    source="src/database/step_ty_.f90:156; src/input/read_step_.f90:3317",
 )
 def read_stress_alone(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -2207,7 +2214,7 @@ def restart_line(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2218,7 +2225,7 @@ def restart_line(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-115",
     "error",
     "*Submodel needs a variable option (statev, stress or disp)",
-    source="src/input/read_step_.f90:3907-3912 (read_submodel_options)",
+    source="src/input/read_step_.f90:4005-4010 (read_submodel_options)",
 )
 def submodel_variables(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2228,7 +2235,7 @@ def submodel_variables(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2239,7 +2246,7 @@ def submodel_variables(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-116",
     "error",
     "*Submodel takes no numgeo= or inp=",
-    source="src/input/read_step_.f90:3827-3859 (read_submodel_options)",
+    source="src/input/read_step_.f90:3925-3957 (read_submodel_options)",
 )
 def submodel_names(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2255,7 +2262,7 @@ _NONLOCAL_WORDS = ("STATEV", "FREQUENCY", "LOCAL-LEN", "TIME", "ELSET")
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2266,7 +2273,7 @@ _NONLOCAL_WORDS = ("STATEV", "FREQUENCY", "LOCAL-LEN", "TIME", "ELSET")
     "NG-STEP-117",
     "error",
     "*Non-local element set names must not contain option words",
-    source="src/input/read_step_.f90:3947-3953 (read_nonlocal_options)",
+    source="src/input/read_step_.f90:4045-4051 (read_nonlocal_options)",
 )
 def nonlocal_names(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -2284,7 +2291,7 @@ def nonlocal_names(ctx: Context) -> Iterator[Finding]:
 
 
 def _solver_key(kw: Keyword) -> str:
-    """numgeo's solver key: first option up to '=' (src/input/read_step_.f90:716-720)."""
+    """numgeo's solver key: first option up to '=' (src/input/read_step_.f90:721-725)."""
     return _key(kw.options[0][0]) if kw.options else ""
 
 
@@ -2296,7 +2303,7 @@ def _external(kw: Keyword) -> bool:
     "NG-STEP-118",
     "error",
     "external solver exe= and arg= must not contain 'external'",
-    source="src/input/read_step_.f90:801 (read_step)",
+    source="src/input/read_step_.f90:806 (read_step)",
 )
 def external_word(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -2318,7 +2325,7 @@ _EXTERNAL_OPTIONS = ("EXE", "ARG", "MPI", "OMP", "ONEAPI")
     "NG-STEP-119",
     "warning",
     "unknown external-solver options are ignored",
-    source="src/input/read_step_.f90:811-863 (read_step)",
+    source="src/input/read_step_.f90:816-868 (read_step)",
 )
 def external_options(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2337,7 +2344,7 @@ def external_options(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-120",
     "error",
     "external solver mpi= must be at least 2",
-    source="src/input/read_step_.f90:833-843 (read_step)",
+    source="src/input/read_step_.f90:838-848 (read_step)",
 )
 def external_mpi(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2360,7 +2367,7 @@ def _has_upper(text: str) -> bool:
     "NG-STEP-121",
     "error",
     "solver options and commands passed to the shell must be lower case",
-    source="src/input/read_step_.f90:822,831,885; src/tools/execute_command_.f90:46-58",
+    source="src/input/read_step_.f90:827,836,890; src/tools/execute_command_.f90:46-58",
 )
 def lower_case_commands(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2385,7 +2392,7 @@ def lower_case_commands(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2396,7 +2403,7 @@ def lower_case_commands(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-140",
     "error",
     "compact storage requires direct Pardiso or MUMPS",
-    source="src/input/read_step_.f90:4192-4194,4246-4249 (read_direct_solver_options)",
+    source="src/input/read_step_.f90:4290-4292,4344-4347 (read_direct_solver_options)",
 )
 def compact_solver(ctx: Context) -> Iterator[Finding]:
     """Check the compact flag against the selected backend and the final factorization strategy."""
@@ -2435,7 +2442,7 @@ _SOLVERS = (
     "NG-STEP-122",
     "error",
     "solver names must be exact",
-    source="src/input/read_step_.f90:716-1343 (read_step)",
+    source="src/input/read_step_.f90:721-1348 (read_step)",
 )
 def solver_names(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2463,7 +2470,7 @@ _DIRECT = {
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2506,7 +2513,7 @@ _ACCEL = {"BACK-LOOKING": 2, "LINEAR": 2, "RELAXATION": 1, "ANDERSON": 2}
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2517,7 +2524,7 @@ _ACCEL = {"BACK-LOOKING": 2, "LINEAR": 2, "RELAXATION": 1, "ANDERSON": 2}
     "NG-STEP-124",
     "error",
     "*Accelerator needs one of the four methods and its data line",
-    source="src/input/read_step_.f90:2935-3051 (read_step)",
+    source="src/input/read_step_.f90:2956-3072 (read_step)",
 )
 def accelerator(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2548,21 +2555,35 @@ def accelerator(ctx: Context) -> Iterator[Finding]:
             )
 
 
-_TERMINATION_QUANTITIES = ("E11", "E22", "E33", "E12", "E13", "E23", "S11", "S22", "S33", "S12", "S13", "S23")
+_TERMINATION_QUANTITIES = ("E11", "E22", "E33", "E12", "E13", "E23", "S11", "S22", "S33", "S12", "S13", "S23", "PEX")
 
 
 @rule(
     "NG-STEP-125",
     "error",
-    "*Termination quantity must be one of e11..e23, s11..s23",
-    source="src/input/read_step_.f90:2472; src/fem/fem_global_early_termination_.f90:303-367",
+    "*Termination requires e11..e23, s11..s23 or a nonnegative PEX limit in a transient step",
+    source="src/input/read_step_.f90:2475-2498; src/fem/fem_global_early_termination_.f90:315-379",
 )
 def termination_quantity(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
         if kw.keyword != "*TERMINATION":
             continue
         for r in kw.data:
-            if len(r) >= 2 and _key(str(r[1])) not in _TERMINATION_QUANTITIES:
+            if len(r) >= 2 and _key(str(r[1])) == "PEX":
+                try:
+                    limit = float(str(r[2]).upper().replace("D", "E"))
+                except (IndexError, ValueError):
+                    limit = math.nan
+                if (
+                    st.procedure.keyword not in ("*TRANSIENT", "*TRANSIENT-CRITICAL")
+                    or not math.isfinite(limit)
+                    or limit < 0
+                ):
+                    yield (
+                        f"step {st.name}: *Termination PEX requires a transient step and a nonnegative pressure limit",
+                        _sloc(st, kw),
+                    )
+            elif len(r) >= 2 and _key(str(r[1])) not in _TERMINATION_QUANTITIES:
                 yield (
                     f"step {st.name}: *Termination quantity {r[1]!r} is not one of "
                     f"{', '.join(q.lower() for q in _TERMINATION_QUANTITIES)}",
@@ -2572,7 +2593,7 @@ def termination_quantity(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2583,7 +2604,7 @@ def termination_quantity(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-126",
     "error",
     "reduction steps need inc=",
-    source="src/input/read_step_.f90:448-451 (read_step)",
+    source="src/input/read_step_.f90:453-456 (read_step)",
 )
 def reduction_inc(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -2617,7 +2638,7 @@ def _finite_positive(value: Token) -> bool:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2629,8 +2650,8 @@ def _finite_positive(value: Token) -> bool:
     "error",
     "*Reduction, arc-length takes max-displacement=, plateau-tolerance=, plateau-increments=, arc-increments= and "
     "perturbation= with valid values",
-    source="src/input/read_step_.f90:4033-4127 (read_reduction_options, numgeo-src e15b379; lines of numgeo-src "
-    "db7d9c7)",
+    source="src/input/read_step_.f90:4131-4225 (read_reduction_options, numgeo-src e15b379; lines of numgeo-src "
+    "783321b)",
 )
 def reduction_arc_length_options(ctx: Context) -> Iterator[Finding]:
     # without the option arc-length numgeo does not read the options of *Reduction (NG-KW-011)
@@ -2668,7 +2689,7 @@ def reduction_arc_length_options(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2679,7 +2700,7 @@ def reduction_arc_length_options(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-135",
     "error",
     "*Reduction needs four numbers; with arc-length finite positive values with dFoS_min <= dFoS_0 <= dFoS_max",
-    source="src/input/read_step_.f90:428-441 (read_step, numgeo-src e15b379; lines of numgeo-src db7d9c7)",
+    source="src/input/read_step_.f90:433-446 (read_step, numgeo-src e15b379; lines of numgeo-src 783321b)",
 )
 def reduction_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -2712,7 +2733,7 @@ def reduction_data(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2722,8 +2743,8 @@ def reduction_data(ctx: Context) -> Iterator[Finding]:
 def _arc_length_solver(kw: Keyword | None, nelems: int) -> tuple[str, bool]:
     """Solver name and iterative strategy (reuse of the factorization) of a step as numgeo sets them: Pardiso without
     *Solver, matching by substring in numgeo's order, an unknown name keeps Pardiso, SIMPLE becomes Pardiso for more
-    than 10 elements (src/input/read_step_.f90:716-1344, read_direct_solver_options :4184-4190; numgeo-src
-    e15b379, lines of numgeo-src db7d9c7)."""
+    than 10 elements (src/input/read_step_.f90:721-1349, read_direct_solver_options :4184-4190; numgeo-src
+    e15b379, lines of numgeo-src 783321b)."""
     if kw is None:
         return "PARDISO", False
     key = _solver_key(kw)
@@ -2753,7 +2774,7 @@ def _arc_length_solver(kw: Keyword | None, nelems: int) -> tuple[str, bool]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2800,7 +2821,7 @@ def reduction_arc_length_setup(ctx: Context) -> Iterator[Finding]:
                 "at the start of the step",
                 _sloc(st),
             )
-        # a reduction step without maxiter= iterates up to 100 times (src/input/read_step_.f90:478), miniter is 1
+        # a reduction step without maxiter= iterates up to 100 times (src/input/read_step_.f90:483), miniter is 1
         maxiter = 100 if st.maxiter is None else st.maxiter
         miniter = 1 if st.miniter is None else st.miniter
         if maxiter < max(1, miniter):
@@ -2821,7 +2842,7 @@ def _pfem_int(v: str | None) -> int | None:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2833,8 +2854,8 @@ def _pfem_int(v: str | None) -> int | None:
     "error",
     "*PFEM remeshing needs a criterion, valid values, *PFEM write and a static, dynamic or transient step after the "
     "first",
-    source="src/input/read_step_.f90:3546-3667,3705-3791 (read_pfem_remeshing_options, "
-    "check_pfem_remeshing_definition; numgeo-src ab1f76b, lines of numgeo-src db7d9c7)",
+    source="src/input/read_step_.f90:3644-3765,3803-3889 (read_pfem_remeshing_options, "
+    "check_pfem_remeshing_definition; numgeo-src ab1f76b, lines of numgeo-src 783321b)",
 )
 def pfem_remeshing(ctx: Context) -> Iterator[Finding]:
     for i, st in enumerate(ctx.deck.steps):
@@ -2915,7 +2936,7 @@ def pfem_remeshing(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2926,7 +2947,7 @@ def pfem_remeshing(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-127",
     "error",
     "one *Solver, one *Extrapolation and one *Controls block per field in a step",
-    source="src/input/read_step_.f90:683,711,2490 (read_step)",
+    source="src/input/read_step_.f90:688,716,2511 (read_step)",
 )
 def repeated_step_keywords(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -2951,7 +2972,7 @@ def repeated_step_keywords(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2962,7 +2983,7 @@ def repeated_step_keywords(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-128",
     "warning",
     "a step should have a *Boundary",
-    source="src/input/read_step_.f90:3392,3402; src/soe/soe_apply_boundary_conditions_.f90:92",
+    source="src/input/read_step_.f90:3413,3423; src/soe/soe_apply_boundary_conditions_.f90:92",
 )
 def step_without_bc(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -2990,7 +3011,7 @@ _BC_NAMES = {v: k.lower() for k, v in _BC_TYPES.items()} | {0: "none (total valu
 
 
 def bc_type(text: str) -> int:
-    """Boundary-condition type numgeo reads from the option text (src/input/read_step_.f90:1422-1435).
+    """Boundary-condition type numgeo reads from the option text (src/input/read_step_.f90:1427-1440).
 
     >>> bc_type("TYPE=HYDROSTATIC,AMPLITUDE=A"), bc_type("AMPLITUDE=A,TYPE=HYDROSTATIC")
     (3, 0)
@@ -3081,7 +3102,7 @@ def hydrostatic_zero(ctx: Context) -> Iterator[Finding]:
     "NG-BC-103",
     "error",
     "the boundary-condition type numgeo reads must be the one written",
-    source="src/input/read_step_.f90:1422-1450 (read_step)",
+    source="src/input/read_step_.f90:1427-1455 (read_step)",
 )
 def bc_type_read(ctx: Context) -> Iterator[Finding]:
     for st, kw in _bcs(ctx.deck):
@@ -3110,7 +3131,7 @@ _BC_WORDS = ("VELOCITY", "ACCELERATION", "HYDROSTATIC", "CONTACTPRESSURE", "INCR
     "NG-BC-104",
     "error",
     "amplitude names on *Boundary must not contain type words",
-    source="src/input/read_step_.f90:1423-1435,1457-1502 (read_step)",
+    source="src/input/read_step_.f90:1428-1440,1462-1507 (read_step)",
 )
 def bc_amplitude_names(ctx: Context) -> Iterator[Finding]:
     for st, kw in _bcs(ctx.deck):
@@ -3143,7 +3164,7 @@ def _bc_rows(deck: Deck) -> Iterator[tuple[Step | None, Keyword, list[Token]]]:
     "NG-BC-105",
     "error",
     "boundary-condition dofs must be numgeo dof names",
-    source="src/input/read_boundary_condition_.f90:118; src/input/read_step_.f90:1586; src/input/read_robin_.f90:98",
+    source="src/input/read_boundary_condition_.f90:118; src/input/read_step_.f90:1591; src/input/read_robin_.f90:98",
 )
 def bc_dof_names(ctx: Context) -> Iterator[Finding]:
     known = _dof_names(ctx)
@@ -3258,7 +3279,7 @@ def robin_fields(ctx: Context) -> Iterator[Finding]:
     "NG-BC-110",
     "error",
     "*Boundary data lines must match the type numgeo reads",
-    source="src/input/read_step_.f90:1518-1541 (read_step); src/input/read_boundary_condition_.f90:92",
+    source="src/input/read_step_.f90:1523-1546 (read_step); src/input/read_boundary_condition_.f90:92",
 )
 def bc_fields(ctx: Context) -> Iterator[Finding]:
     for st, kw in _bcs(ctx.deck):
@@ -3301,7 +3322,7 @@ def penalty_amplitude(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -3312,7 +3333,7 @@ def penalty_amplitude(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-102",
     "error",
     "*Contact penalty, stiffness needs instant or ramp",
-    source="src/input/read_penalty_factor_.f90:86,114-116; src/load/load_library.f90:459-486",
+    source="src/input/read_penalty_factor_.f90:86,114-116; src/load/load_library.f90:466-493",
 )
 def penalty_stiffness(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -3326,7 +3347,7 @@ def penalty_stiffness(ctx: Context) -> Iterator[Finding]:
 
 def _rigid_sets(kw: Keyword) -> tuple[str | None, str | None]:
     nset = ref = None
-    for k, v in kw.options:  # numgeo: substring NSET first, then REFNODE (read_equation_.f90:291-309)
+    for k, v in kw.options:  # numgeo: substring NSET first, then REFNODE (read_equation_.f90:352-370)
         if "NSET" in k and nset is None:
             nset = v
         elif "REFNODE" in k:
@@ -3338,7 +3359,7 @@ def _rigid_sets(kw: Keyword) -> tuple[str | None, str | None]:
     "NG-LOAD-103",
     "error",
     "*Rigid body needs existing nset= and refnode= sets",
-    source="src/input/read_equation_.f90:296-299,305-308 (parse_rigid_body_keywords)",
+    source="src/input/read_equation_.f90:357-360,366-369 (parse_rigid_body_keywords)",
 )
 def rigid_body_sets(ctx: Context) -> Iterator[Finding]:
     nsets = {s.key for s in ctx.deck.mesh.nsets}
@@ -3356,7 +3377,7 @@ def rigid_body_sets(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-104",
     "error",
     "*Penalty after *Rigid body swallows the next line",
-    source="src/input/read_equation_.f90:77-92 (read_equation)",
+    source="src/input/read_equation_.f90:82-97 (read_equation)",
 )
 def rigid_body_penalty(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -3372,7 +3393,7 @@ def rigid_body_penalty(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-105",
     "error",
     "*Rigid body refnode names must not contain 'nset'",
-    source="src/input/read_equation_.f90:291-309 (parse_rigid_body_keywords)",
+    source="src/input/read_equation_.f90:352-370 (parse_rigid_body_keywords)",
 )
 def rigid_body_refnode_name(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -3391,7 +3412,7 @@ def rigid_body_refnode_name(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-106",
     "error",
     "with *Rigid body only r3 on reference sets is converted",
-    source="src/input/read_equation_.f90:414-462 (add_boundary_conditions_rigid_body)",
+    source="src/input/read_equation_.f90:475-523 (add_boundary_conditions_rigid_body)",
 )
 def rigid_body_rotations(ctx: Context) -> Iterator[Finding]:
     refs = _refnode_sets(ctx.deck)
@@ -3419,7 +3440,7 @@ def rigid_body_rotations(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-107",
     "error",
     "*Save reaction force and *Reaction force must not be interleaved in a step",
-    source="src/input/read_step_.f90:1645-1669; src/input/read_save_reaction_force_.f90:60-74",
+    source="src/input/read_step_.f90:1654-1678; src/input/read_save_reaction_force_.f90:60-74",
 )
 def reaction_interleaved(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -3480,7 +3501,7 @@ def _dload_rows(deck: Deck) -> Iterator[tuple[Step, Keyword, list[Token]]]:
     "NG-LOAD-109",
     "error",
     "*Dload Di directions are x, y, z or 1, 2, 3",
-    source="src/input/read_dload_.f90:505-514 (read_dload)",
+    source="src/input/read_dload_.f90:535-544 (read_dload)",
 )
 def dload_direction(ctx: Context) -> Iterator[Finding]:
     for st, kw, r in _dload_rows(ctx.deck):
@@ -3503,7 +3524,7 @@ def _compliant(kw: Keyword, label: str) -> bool:
     "NG-LOAD-110",
     "error",
     "compliant-base directions are integers 1..ndim",
-    source="src/input/read_dload_.f90:534,554,966,985 (read_dload)",
+    source="src/input/read_dload_.f90:564,584,996,1015 (read_dload)",
 )
 def compliant_direction(ctx: Context) -> Iterator[Finding]:
     nd = _ndim(ctx)
@@ -3520,7 +3541,7 @@ def compliant_direction(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -3531,7 +3552,7 @@ def compliant_direction(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-111",
     "error",
     "compliant-base loads need amplitude=",
-    source="src/load/load_library.f90:379-386; src/load/load.f90:419-489",
+    source="src/load/load_library.f90:383-390; src/load/load.f90:475-545",
 )
 def compliant_amplitude(ctx: Context) -> Iterator[Finding]:
     for st, kw, r in _dload_rows(ctx.deck):
@@ -3547,7 +3568,7 @@ def compliant_amplitude(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-112",
     "error",
     "body forces with different directions must not overlap",
-    source="src/fem/fem_global_assemble_elements_.f90:401-410,810-820",
+    source="src/fem/fem_global_assemble_elements_.f90:402-411,812-822",
 )
 def body_force_overlap(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -3579,7 +3600,7 @@ def body_force_overlap(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-113",
     "error",
     "swp loads exist only in 2D",
-    source="src/load/load.f90:379-415 (get_distributed_load)",
+    source="src/load/load.f90:435-471 (get_distributed_load)",
 )
 def swp_3d(ctx: Context) -> Iterator[Finding]:
     if _ndim(ctx) != 3:
@@ -3597,7 +3618,7 @@ def swp_3d(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-114",
     "error",
     "*Penalty= takes exactly one value",
-    source="src/input/read_equation_.f90:77-85 (read_equation)",
+    source="src/input/read_equation_.f90:82-90 (read_equation)",
 )
 def penalty_value(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -3610,7 +3631,7 @@ def penalty_value(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -3621,7 +3642,7 @@ def penalty_value(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-119",
     "error",
     "a film condition needs a non-negative coefficient and a positive absolute ambient temperature",
-    source="src/input/read_dload_.f90:337-353; src/load/load_library.f90:392-398",
+    source="src/input/read_dload_.f90:367-383; src/load/load_library.f90:399-405",
 )
 def film_condition(ctx: Context) -> Iterator[Finding]:
     """Check the two film data values before numgeo scales the coefficient by its amplitude."""
@@ -3640,7 +3661,7 @@ def film_condition(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-115",
     "error",
     "the pressures HPi and HP take coordinate, p1, c1, p2, c2",
-    source="src/input/read_dload_.f90:1157-1223 (read_hydrostatic_pressure)",
+    source="src/input/read_dload_.f90:1328-1394 (read_hydrostatic_pressure)",
 )
 def linear_pressure(ctx: Context) -> Iterator[Finding]:
     nd = _ndim(ctx)
@@ -3686,8 +3707,8 @@ def _load_type(kw: Keyword) -> str | None:
     "error",
     "*Dsload, type=: only *Dsload, only the labels P, T, X, Y, Z, no shell faces",
     source=(
-        "src/input/read_dload_.f90:141-189,1068-1074 (read_dload); "
-        "src/fem/fem_global_assemble_loads_.f90:139-146 (fem_global_assemble_loads)"
+        "src/input/read_dload_.f90:171-219,1098-1104 (read_dload); "
+        "src/fem/fem_global_assemble_loads_.f90:141-148 (fem_global_assemble_loads)"
     ),
 )
 def dsload_type(ctx: Context) -> Iterator[Finding]:
@@ -3723,7 +3744,7 @@ def dsload_type(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-117",
     "warning",
     "tabular ground springs: numgeo opens the file in lower case",
-    source="src/input/read_dload_.f90:934 (read_dload, numgeo-src 114fc63)",
+    source="src/input/read_dload_.f90:964 (read_dload, numgeo-src 114fc63)",
 )
 def spring_table_file(ctx: Context) -> Iterator[Finding]:
     for st, kw, r in _dload_rows(ctx.deck):
@@ -3745,7 +3766,7 @@ _UPP_3D = frozenset({"U10PP4", "U20PP8"})
     "NG-LOAD-118",
     "error",
     "compliant base boundaries and ground springs are not available for u10pp4 and u20pp8",
-    source="src/load/load_spring_.f90:749-761; src/load/load_compliant_base_boundary_.f90:324-330 (no rule for the "
+    source="src/load/load_spring_.f90:751-763; src/load/load_compliant_base_boundary_.f90:324-330 (no rule for the "
     "element type); docs/reference/element/elements-upp.md (3)",
 )
 def upp_3d_springs(ctx: Context) -> Iterator[Finding]:
@@ -3785,17 +3806,14 @@ _IC_TYPES = (
     "ACCELERATION",
 )
 # Sub-options per type (catalogue initial_condition_types); '' = omitted.
+_IC_AXES = ("X-DATA", "Y-DATA", "Z-DATA", "XY-DATA", "XZ-DATA", "YZ-DATA", "XYZ-DATA")
 _IC_SUB = {
     "VOIDRATIO": ("", "DEFAULT", "USER", "CONSTITUTIVEMODEL"),
     "STRESS": ("", "DEFAULT", "NONE", "HOMOGENEOUS", "FULL", "GEOSTATIC", "USER", "FILE"),
     "STATEVARIABLES": (
         "",
         "DEFAULT",
-        "X-DATA",
-        "Y-DATA",
-        "Z-DATA",
-        "XY-DATA",
-        "XYZ-DATA",
+        *_IC_AXES,
         "FLUCTUATION",
         "USER",
     ),
@@ -3816,6 +3834,15 @@ def _ic(kw: Keyword) -> tuple[str, str, str]:
         return "", "", ""
     k, v = kw.options[0]
     sub = ",".join(_key(o) if w is None else f"{_key(o)}={_key(w)}" for o, w in kw.options[1:])
+    if _key(v) == "STATEVARIABLES" and sub.count(",") == 1:
+        axes, method = sub.split(",")
+        if axes.startswith("INTERPOLATION="):
+            axes, method = method, axes
+        if axes in _IC_AXES and (
+            method == "INTERPOLATION=NEAREST" or (method == "INTERPOLATION=LINEAR" and axes.index("-") == 1)
+        ):
+            # Normalise only a valid pair so that set, ordering and data-line checks still run.
+            sub = axes
     return _key(k), _key(v), sub
 
 
@@ -3836,7 +3863,7 @@ def _sub_kind(t: str, sub: str) -> str:
     "NG-IC-101",
     "error",
     "*Initial conditions needs type= as its first option",
-    source="src/input/read_input.f90:450; src/input/read_initial_condition_.f90:86-87,456",
+    source="src/input/read_input.f90:450; src/input/read_initial_condition_.f90:89-90,459",
 )
 def ic_type_key(ctx: Context) -> Iterator[Finding]:
     for i, kw in enumerate(ctx.deck.keywords):
@@ -3855,8 +3882,8 @@ def ic_type_key(ctx: Context) -> Iterator[Finding]:
 @rule(
     "NG-IC-102",
     "error",
-    "*Initial conditions needs a known type and exactly one valid sub-option",
-    source="src/input/read_initial_condition_.f90:118-1271 (read_initial_condition)",
+    "*Initial conditions needs a known type and compatible sub-options",
+    source="src/input/read_initial_condition_.f90:121-1297 (read_initial_condition)",
 )
 def ic_suboption(ctx: Context) -> Iterator[Finding]:
     for i, kw, t, sub in _ics(ctx.deck):
@@ -3876,6 +3903,14 @@ def ic_suboption(ctx: Context) -> Iterator[Finding]:
                     f"*Initial conditions, type=stress, file=...: unknown option(s) {', '.join(extra).lower()}",
                     loc,
                 )
+        elif t == "STATEVARIABLES" and "INTERPOLATION=" in sub:
+            yield (
+                "State variables require one spatial data option. Use interpolation=nearest for any axes "
+                "or interpolation=linear for x-data, y-data or z-data.",
+                loc,
+            )
+        elif t == "STATEVARIABLES" and kind in _IC_AXES and "Z" in kind and _ndim(ctx) < 3:
+            yield f"Initial state variables with {kind.lower()} require a 3D model", loc
         elif kind not in _IC_SUB[t]:
             allowed = ", ".join(x.lower() for x in _IC_SUB[t] if x) or "none"
             yield (
@@ -3889,7 +3924,7 @@ def ic_suboption(ctx: Context) -> Iterator[Finding]:
     "NG-IC-103",
     "error",
     "the user option has no effect for these initial conditions",
-    source="src/initial/initial_pore_air_pressure_.f90:40,59; src/input/read_initial_condition_.f90:962,1023",
+    source="src/initial/initial_pore_air_pressure_.f90:40,59; src/input/read_initial_condition_.f90:988,1049",
 )
 def ic_user(ctx: Context) -> Iterator[Finding]:
     for i, kw, t, sub in _ics(ctx.deck):
@@ -4003,7 +4038,7 @@ def ic_mean_pressure(ctx: Context) -> Iterator[Finding]:
     "NG-IC-107",
     "warning",
     "only one initial contact state line is used",
-    source="src/input/read_initial_condition_.f90:1062-1101; src/initial/initial_state_contact_.f90:61-75",
+    source="src/input/read_initial_condition_.f90:1088-1127; src/initial/initial_state_contact_.f90:61-75",
 )
 def ic_contact_lines(ctx: Context) -> Iterator[Finding]:
     for i, kw, t, _ in _ics(ctx.deck):
@@ -4023,8 +4058,8 @@ def _ic_sets(kw: Keyword) -> list[str]:
     "NG-IC-108",
     "error",
     "default and user state-variable blocks must come before a fluctuation block on the same elements",
-    source="src/initial/initial_state_variables_.f90:90-102,176-178 (get_initial_state_variables); "
-    "src/fem/fem_global_assemble_elements_.f90:271-306",
+    source="src/initial/initial_state_variables_.f90:92-104,178-180 (get_initial_state_variables); "
+    "src/fem/fem_global_assemble_elements_.f90:272-307",
 )
 def ic_fluctuation_last(ctx: Context) -> Iterator[Finding]:
     # numgeo sets default and user state variables per integration point, going through the blocks in input
@@ -4059,7 +4094,7 @@ def ic_fluctuation_last(ctx: Context) -> Iterator[Finding]:
     "NG-IC-109",
     "error",
     "spatial-data state variables: one data line per block",
-    source="src/initial/initial_state_variables_.f90:238-239 (get_initial_matvar_from_file)",
+    source="src/initial/initial_state_variables_.f90:242-243 (get_initial_matvar_from_file)",
 )
 def ic_data_one_line(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -4112,7 +4147,7 @@ _IC_TABLE: dict[str, list[tuple[tuple[str, ...], tuple[str, int | None, int | No
         (("FULL", "GEOSTATIC"), ("7", 7, 7, True)),
     ],
     "STATEVARIABLES": [
-        (("", "DEFAULT", "X-DATA", "Y-DATA", "Z-DATA", "XY-DATA", "XYZ-DATA"), ("3", 3, 3, True)),
+        (("", "DEFAULT", *_IC_AXES), ("3", 3, 3, True)),
         (("FLUCTUATION",), ("5 to 7", 5, 7, True)),
         (("USER",), ("1", 1, 1, True)),
     ],
@@ -4125,17 +4160,17 @@ _IC_TABLE: dict[str, list[tuple[tuple[str, ...], tuple[str, int | None, int | No
     "VELOCITY": [(("", "DEFAULT"), ("3", 3, 3, True))],
     "ACCELERATION": [(("", "DEFAULT"), ("3", 3, 3, True))],
 }
-_IC_AT_LEAST_ONE = {
-    ("STATEVARIABLES", k)
-    for k in ("", "DEFAULT", "X-DATA", "Y-DATA", "Z-DATA", "XY-DATA", "XYZ-DATA", "FLUCTUATION", "USER")
-} | {("VELOCITY", ""), ("ACCELERATION", "")}
+_IC_AT_LEAST_ONE = {("STATEVARIABLES", k) for k in ("", "DEFAULT", *_IC_AXES, "FLUCTUATION", "USER")} | {
+    ("VELOCITY", ""),
+    ("ACCELERATION", ""),
+}
 
 
 @rule(
     "NG-IC-120",
     "error",
     "initial-condition data lines must match type and sub-option",
-    source="src/input/read_initial_condition_.f90:118-1706 (catalogue initial_condition_types)",
+    source="src/input/read_initial_condition_.f90:121-1732 (catalogue initial_condition_types)",
 )
 def ic_data(ctx: Context) -> Iterator[Finding]:
     for i, kw, t, sub in _ics(ctx.deck):
@@ -4165,7 +4200,7 @@ def _hht_alpha(st: Step) -> float | None:
     for c in st.procedure.children:
         if c.keyword in ("*HILBER-HUGHES-TAYLOR", "*HHT"):
             if _value_count(c) == 0:
-                return -0.05  # numgeo's default (src/input/read_step_.f90:630-634)
+                return -0.05  # numgeo's default (src/input/read_step_.f90:635-639)
             return _num(c.value)
         if c.keyword in ("*BACKWARDEULER", "*BWE"):
             return 0.0
@@ -4184,7 +4219,7 @@ def _first_dynamic(deck: Deck) -> tuple[int, Step] | None:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -4195,7 +4230,7 @@ def _first_dynamic(deck: Deck) -> tuple[int, Step] | None:
     "NG-IC-111",
     "error",
     "initial velocity and acceleration need an implicit *Dynamic step, no explicit step before it",
-    source="src/main.f90:634-643 (initial kinematics); src/initial/initial_state.f90:116",
+    source="src/main.f90:643-652 (initial kinematics); src/initial/initial_state.f90:116",
 )
 def ic_kinematics_explicit(ctx: Context) -> Iterator[Finding]:
     kinds = _initial_kinematics(ctx.deck)
@@ -4214,7 +4249,7 @@ def ic_kinematics_explicit(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -4225,7 +4260,7 @@ def ic_kinematics_explicit(ctx: Context) -> Iterator[Finding]:
     "NG-IC-112",
     "error",
     "initial acceleration with HHT alpha /= 0: no *Modify, no J elements in step 1, no lab amplitudes",
-    source="src/main.f90:645-650,1318-1352 (initial_hht_history)",
+    source="src/main.f90:654-659,1405-1439 (initial_hht_history)",
 )
 def ic_acceleration_hht(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -4257,7 +4292,7 @@ def ic_acceleration_hht(ctx: Context) -> Iterator[Finding]:
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# author: Jan Machacek, jan-machacek@outlook.com
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -4268,7 +4303,7 @@ def ic_acceleration_hht(ctx: Context) -> Iterator[Finding]:
     "NG-IC-113",
     "warning",
     "initial acceleration with HHT alpha /= 0: no forces of contact, embedded regions and Robin conditions at t = 0",
-    source="src/main.f90:1354-1364 (initial_hht_history)",
+    source="src/main.f90:1441-1451 (initial_hht_history)",
 )
 def ic_acceleration_interactions(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -4362,7 +4397,7 @@ def sanisand_friction_ic(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-103",
     "error",
     "this hypoplastic friction model cannot run",
-    source="src/contacts/contact_.f90:2552-2556; src/contacts/contact_models.f90:786-801",
+    source="src/contacts/contact_.f90:2963-2967; src/contacts/contact_models.f90:792-807",
 )
 def hypo_friction_plain(ctx: Context) -> Iterator[Finding]:
     for kw in _interactions(ctx.deck):
@@ -4386,7 +4421,7 @@ def _normal_models(kw: Keyword) -> Iterator[tuple[Keyword, str]]:
     "NG-CONT-104",
     "error",
     "normal model kragelsky is not implemented",
-    source="src/contacts/contact_.f90:2522-2525; src/contacts/contact_models.f90:841-875",
+    source="src/contacts/contact_.f90:2933-2936; src/contacts/contact_models.f90:847-881",
 )
 def kragelsky(ctx: Context) -> Iterator[Finding]:
     for kw in _interactions(ctx.deck):
@@ -4406,7 +4441,7 @@ _NORMAL_VALUE_OPTIONS = ("STIFFNESS_FACTOR", "VISCOUS")
     "NG-CONT-105",
     "warning",
     "normal options belong on *Normal only",
-    source="src/input/read_interaction_.f90:193,229,623-637",
+    source="src/input/read_interaction_.f90:201,245,700-714",
 )
 def normal_options_twice(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -4425,7 +4460,7 @@ def normal_options_twice(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-106",
     "warning",
     "*Normal without mechanical= resets the normal model to penalty",
-    source="src/input/read_interaction_.f90:603-608 (read_normal_contact_setting)",
+    source="src/input/read_interaction_.f90:680-685 (read_normal_contact_setting)",
 )
 def normal_reset(ctx: Context) -> Iterator[Finding]:
     for kw in _interactions(ctx.deck):
@@ -4480,7 +4515,7 @@ _OPTIONS_WORDS = ("CLEARANCE", "CHECKDISP", "CHECKDIST", "REDUCTION")
     "NG-CONT-107",
     "error",
     "interaction names must not contain *Interaction option words",
-    source="src/input/read_interaction_.f90:494-581 (read_normal_contact_setting)",
+    source="src/input/read_interaction_.f90:571-658 (read_normal_contact_setting)",
 )
 def interaction_names(ctx: Context) -> Iterator[Finding]:
     for kw, v, hit in _names_with(_interactions(ctx.deck), "NAME", _INTERACTION_WORDS):
@@ -4528,8 +4563,8 @@ _MOHR_COULOMB = ("MC", "MOHR-COULOMB")
     "NG-CONT-110",
     "error",
     "friction models need their number of properties",
-    source="src/contacts/contact_models.f90:342-355 (contact_selection); src/input/read_interaction_.f90:404-425 "
-    "(read_interaction, Mohr-Coulomb, uncommitted numgeo-src of 06.11.2026)",
+    source="src/contacts/contact_models.f90:348-361 (contact_selection); "
+    "src/input/read_interaction_.f90:221,363-371,435-459 (read_interaction)",
 )
 def friction_count(ctx: Context) -> Iterator[Finding]:
     models = {_key(str(m["name"])): m for m in ctx.catalogue.section("interactions", "contact_models")}
@@ -4538,6 +4573,15 @@ def friction_count(ctx: Context) -> Iterator[Finding]:
         if fr is None or _has_word(kw, "USER"):
             continue
         model, n = _friction_model(fr), len(_flat(fr.data))
+        pressure = fr.option("ADHESION_PRESSURE")
+        if pressure is not None:
+            value = _num(pressure)
+            if model != "COULOMB" or value is None or not math.isfinite(value) or value <= 0:
+                yield (
+                    f"interaction {kw.option('NAME')}: adhesion_pressure needs built-in Coulomb friction "
+                    "and a positive finite stress",
+                    _loc(fr, "model *Friction"),
+                )
         allowed: tuple[int, ...] | None = _COULOMB.get(model)
         if allowed is None and model in models and isinstance(models[model].get("nprops"), int):
             allowed = (int(models[model]["nprops"]),)
@@ -4555,13 +4599,13 @@ def friction_count(ctx: Context) -> Iterator[Finding]:
 
 
 def _mc_softening(fr: Keyword) -> bool:
-    """Mohr-Coulomb friction with softening: 5 or 6 values in the data line (read_interaction_.f90:408-416)."""
+    """Mohr-Coulomb friction with softening: 5 or 6 values in the data line (read_interaction_.f90:439-447)."""
     return _friction_model(fr) in _MOHR_COULOMB and len(_flat(fr.data)) in (5, 6)
 
 
 def _mc_softening_findings(values: list[Token], where: str) -> Iterator[str]:
     """Parameters of Mohr-Coulomb friction with softening ``[eps_T,] tan(delta), tan(theta), c, tan(delta_r), u_r``
-    as numgeo checks them (check_mc_softening_parameters, read_interaction_.f90:441-467)."""
+    as numgeo checks them (check_mc_softening_parameters, read_interaction_.f90:518-544)."""
     off = len(values) - 5
     mu, psi, mu_r, u_r = (_num(values[off + i]) for i in (0, 1, 3, 4))
     if u_r is not None and u_r <= 0.0:
@@ -4582,8 +4626,8 @@ def _mc_softening_findings(values: list[Token], where: str) -> Iterator[str]:
     "NG-CONT-126",
     "error",
     "Mohr-Coulomb friction with softening needs 0 <= tan(delta_r) <= tan(delta), tan(theta) >= 0 and u_r > 0",
-    source="src/input/read_interaction_.f90:413-416,441-467 (read_interaction, check_mc_softening_parameters); "
-    "src/input/read_model_change_.f90:351-358 (read_model_change); uncommitted numgeo-src of 06.11.2026, lines of "
+    source="src/input/read_interaction_.f90:444-447,518-544 (read_interaction, check_mc_softening_parameters); "
+    "src/input/read_model_change_.f90:353-360 (read_model_change); uncommitted numgeo-src of 06.11.2026, lines of "
     "read_model_change_.f90 of numgeo-src 1f48283",
 )
 def mc_softening_parameters(ctx: Context) -> Iterator[Finding]:
@@ -4640,7 +4684,7 @@ def _surface_types(ctx: Context, surface: str) -> set[str]:
     "NG-CONT-111",
     "error",
     "one *Fluid interaction per *Interaction, same order and names",
-    source="src/contacts/contact_models.f90:376-378; src/input/read_input.f90:172",
+    source="src/contacts/contact_models.f90:382-384; src/input/read_input.f90:172",
 )
 def fluid_interactions(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -4728,7 +4772,7 @@ def contact_option_values(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-115",
     "error",
     "hypoplastic friction needs 17 values",
-    source="src/contacts/contact_models.f90:2196-2199,2261,2290,2355-2357 (HypoFric_NUMGEO)",
+    source="src/contacts/contact_models.f90:2214-2217,2279,2308,2373-2375 (HypoFric_NUMGEO)",
 )
 def hypo_friction_count(ctx: Context) -> Iterator[Finding]:
     for kw in _interactions(ctx.deck):
@@ -4748,7 +4792,7 @@ def hypo_friction_count(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-116",
     "error",
     "HCA hypoplastic friction needs 37 values and an hca_hypoplasticity material",
-    source="src/contacts/contact_.f90:2582-2592; src/contacts/contact_models.f90:2234-2235,2261",
+    source="src/contacts/contact_.f90:2993-3003; src/contacts/contact_models.f90:2252-2253,2279",
 )
 def hca_friction(ctx: Context) -> Iterator[Finding]:
     has_hca = any(_mech(m) == "HCA_HYPOPLASTICITY" for m in ctx.deck.materials)
@@ -4882,7 +4926,7 @@ def _friction_publicity(ctx: Context) -> Iterator[tuple[Keyword, str, bool | Non
     "NG-CONT-121",
     "warning",
     "non-public friction models run only in non-public builds",
-    source="src/tools/global_settings_.f90:27; src/input/read_interaction_.f90:355-359",
+    source="src/tools/global_settings_.f90:27; src/input/read_interaction_.f90:386-390",
 )
 def friction_nonpublic(ctx: Context) -> Iterator[Finding]:
     if ctx.profile.public:
@@ -4900,7 +4944,7 @@ def friction_nonpublic(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-122",
     "error",
     "non-public friction models are rejected by public builds",
-    source="src/input/read_interaction_.f90:355-359 (read_interaction)",
+    source="src/input/read_interaction_.f90:386-390 (read_interaction)",
 )
 def friction_public_build(ctx: Context) -> Iterator[Finding]:
     if not ctx.profile.public:
@@ -4935,7 +4979,7 @@ def segment_mortar_3d(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-124",
     "error",
     "friction models must exist in numgeo's contact library",
-    source="src/input/read_interaction_.f90:347-353 (read_interaction)",
+    source="src/input/read_interaction_.f90:378-384 (read_interaction)",
 )
 def friction_unknown(ctx: Context) -> Iterator[Finding]:
     models = {_key(str(m["name"])) for m in ctx.catalogue.section("interactions", "contact_models")}
@@ -4966,7 +5010,7 @@ def _friction_changes(deck: Deck) -> Iterator[tuple[Step, Keyword]]:
     "NG-CONT-125",
     "error",
     "*Model change, friction needs an interaction with Coulomb or Mohr-Coulomb friction and its parameters",
-    source="src/input/read_model_change_.f90:286-375 (read_model_change, numgeo-src 60fca8b5; lines of numgeo-src "
+    source="src/input/read_model_change_.f90:288-378 (read_model_change, numgeo-src 60fca8b5; lines of numgeo-src "
     "1f48283)",
 )
 def friction_change(ctx: Context) -> Iterator[Finding]:
@@ -5025,7 +5069,7 @@ def friction_change(ctx: Context) -> Iterator[Finding]:
                 )
                 continue
             entry = library.get(model)
-            # with softening, tan(delta_r) and u_r follow the parameters of the library (read_model_change_.f90:351-362)
+            # with softening, tan(delta_r) and u_r follow the parameters of the library (read_model_change_.f90:353-364)
             full = int(entry["nprops"]) + (2 if _mc_softening(fr) else 0) if entry is not None else 0
             if entry is not None and len(values) == full:
                 a, b = _num(new[0]), _num(values[0])
@@ -5072,7 +5116,7 @@ _IpsPair = tuple[Keyword, str, str, str, set[int]]
 def _merged_ips_pairs(deck: Deck) -> list[tuple[_IpsPair, _IpsPair]] | None:
     """IPS surface pairs merged into an earlier one, as (first pair, merged pair); ``None`` if a slave surface cannot
     be resolved. A pair is (keyword, slave, master, interaction, slave nodes); contact pairs whose slave surfaces share
-    nodes are merged into the first of them, also via a third pair (src/contacts/contact_.f90:3703, check_overlapping_
+    nodes are merged into the first of them, also via a third pair (src/contacts/contact_.f90:4116, check_overlapping_
     nodes)."""
     pairs: list[_IpsPair] = []
     for kw in _model_kws(deck, "*CONTACTPAIR"):
@@ -5105,7 +5149,7 @@ def _merged_ips_pairs(deck: Deck) -> list[tuple[_IpsPair, _IpsPair]] | None:
     "NG-CONT-127",
     "warning",
     "merged IPS contact pairs need Mohr-Coulomb friction all with or all without softening",
-    source="src/contacts/contact_.f90:1983-1997,2063-2078 (merged_master_faces, compatible_interactions, "
+    source="src/contacts/contact_.f90:2347-2361,2427-2442 (merged_master_faces, compatible_interactions, "
     "uncommitted numgeo-src of 06.11.2026; lines of numgeo-src d4f4389)",
 )
 def merged_pairs_softening(ctx: Context) -> Iterator[Finding]:
@@ -5142,7 +5186,7 @@ def _pair_ngp_value(kw: Keyword) -> str:
     "NG-CONT-138",
     "error",
     "merged IPS contact pairs need the same nigp (3D)",
-    source="src/contacts/contact_.f90:3709-3717 (initialize_contact_pair; lines of numgeo-src d4f4389, NIGP instead "
+    source="src/contacts/contact_.f90:4122-4130 (initialize_contact_pair; lines of numgeo-src d4f4389, NIGP instead "
     "of *Contact integration since d4f4389)",
 )
 def merged_pairs_integration(ctx: Context) -> Iterator[Finding]:
@@ -5173,7 +5217,7 @@ def _water_gap(kw: Keyword) -> Keyword | None:
     "NG-CONT-128",
     "error",
     "the option water-filled gap needs mechanical=penalty",
-    source="src/input/read_interaction_.f90:615-620 (read_normal_contact_setting)",
+    source="src/input/read_interaction_.f90:692-697 (read_normal_contact_setting)",
 )
 def water_gap_penalty(ctx: Context) -> Iterator[Finding]:
     for kw in _interactions(ctx.deck):
@@ -5330,7 +5374,7 @@ def _sliding_changes(deck: Deck) -> Iterator[tuple[int, Step, Keyword]]:
 
 def _selected_pair(pairs: list[_SurfacePair], row: list[Token]) -> _SurfacePair | None:
     """The surface pair a data line ``slave surface, master surface`` selects, if it is the only one and can be changed
-    (src/input/read_model_change_.f90:166-213)."""
+    (src/input/read_model_change_.f90:168-215)."""
     if len(row) != 2:
         return None
     slave, master = _key(str(row[0])), _key(str(row[1]))
@@ -5362,7 +5406,7 @@ def _small_sliding(deck: Deck) -> tuple[list[_SurfacePair], list[tuple[int, Step
     "error",
     "*Model change, contact pair needs sliding=small and surface pairs of IPS contact pairs in the order of *Contact "
     "pair",
-    source="src/input/read_model_change_.f90:98-227 (read_model_change, numgeo-src 1f48283)",
+    source="src/input/read_model_change_.f90:100-229 (read_model_change, numgeo-src 1f48283)",
 )
 def sliding_change(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -5454,7 +5498,7 @@ def sliding_change(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-132",
     "error",
     "small sliding of IPS contact pairs cannot be combined with *PFEM remeshing",
-    source="src/contacts/contact_.f90:1622-1628 (apply_contact_pair_sliding, numgeo-src 1f48283; lines of d4f4389)",
+    source="src/contacts/contact_.f90:1975-1981 (apply_contact_pair_sliding, numgeo-src 1f48283; lines of d4f4389)",
 )
 def small_sliding_pfem(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -5503,7 +5547,7 @@ def _surface_faces(deck: Deck, name: str) -> set[tuple[int, str]] | None:
     "NG-CONT-133",
     "error",
     "a face in the slave surfaces of several IPS surface pairs needs the same sliding formulation in all of them",
-    source="src/contacts/contact_.f90:1631-1659,1828-1860 (apply_contact_pair_sliding, ambiguous_face, numgeo-src "
+    source="src/contacts/contact_.f90:1984-2012,2192-2224 (apply_contact_pair_sliding, ambiguous_face, numgeo-src "
     "1f48283; lines of d4f4389)",
 )
 def small_sliding_shared_faces(ctx: Context) -> Iterator[Finding]:
@@ -5547,7 +5591,7 @@ def small_sliding_shared_faces(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-134",
     "warning",
     "*Model change, contact pair of a surface pair that already uses small sliding keeps its reference",
-    source="src/contacts/contact_.f90:1590-1603 (apply_contact_pair_sliding, numgeo-src 1f48283; lines of d4f4389)",
+    source="src/contacts/contact_.f90:1943-1956 (apply_contact_pair_sliding, numgeo-src 1f48283; lines of d4f4389)",
 )
 def sliding_change_repeated(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -5700,7 +5744,7 @@ _NGP_OF_DIMENSION = {
     "error",
     "*Contact pair: integration= removed; nigp: IPS, a number allowed for the faces of both surfaces (2D and 3D)",
     source="src/input/read_contact_pairing_.f90:105-110,149-157,262-271 (read_contact_pairing: INTEGRATION=, NIGP); "
-    "src/contacts/contact_.f90:3806-3826 (initialize_contact_pair); src/contacts/contact_ips_library_.f90:473-629 "
+    "src/contacts/contact_.f90:4221-4241 (initialize_contact_pair); src/contacts/contact_ips_library_.f90:509-667 "
     "(contact_face_type, contact_face_allowed_ngp, contact_face_ngp_message); numgeo-src d4f4389",
 )
 def pair_integration(ctx: Context) -> Iterator[Finding]:
@@ -5802,7 +5846,7 @@ def _allocation_rank(kw: Keyword) -> tuple[int, float]:
     "NG-CONT-139",
     "warning",
     "merged IPS contact pairs with different options allocation use the widest",
-    source="src/contacts/contact_.f90:2095-2162 (merge_allocation, numgeo-src 03d9a10; lines of numgeo-src d4f4389)",
+    source="src/contacts/contact_.f90:2459-2526 (merge_allocation, numgeo-src 03d9a10; lines of numgeo-src d4f4389)",
 )
 def merged_pairs_allocation(ctx: Context) -> Iterator[Finding]:
     if not any(_pair_allocation(kw) for kw in _model_kws(ctx.deck, "*CONTACTPAIR")):
@@ -5856,7 +5900,7 @@ def print_pa(ctx: Context) -> Iterator[Finding]:
     "NG-OUT-102",
     "error",
     "*Frequency needs a positive integer",
-    source="src/input/read_step_.f90:1874-1885,2030-2039,2295-2304 (read_step)",
+    source="src/input/read_step_.f90:1886-1897,2042-2051,2307-2316 (read_step)",
 )
 def output_frequency(ctx: Context) -> Iterator[Finding]:
     for st, kw in _outputs(ctx.deck):
@@ -5874,7 +5918,7 @@ def output_frequency(ctx: Context) -> Iterator[Finding]:
     "NG-OUT-103",
     "error",
     "*Output, field, vtk, hdf5 is not supported",
-    source="src/input/read_step_.f90:1834-1838 (read_step)",
+    source="src/input/read_step_.f90:1846-1850 (read_step)",
 )
 def vtk_hdf5(ctx: Context) -> Iterator[Finding]:
     for st, kw in _outputs(ctx.deck):
@@ -5977,7 +6021,7 @@ def _statev_rows(deck: Deck) -> Iterator[tuple[Keyword, list[Token], str]]:
     "NG-MAT-129",
     "error",
     "state-variable names without a state-variable index cannot be used",
-    source="src/materials/material_library.f90:171,316-320,921-924,943-946; src/output/output_variables_.f90:66-69",
+    source="src/materials/material_library.f90:176,321-325,926-929,948-951; src/output/output_variables_.f90:66-69",
 )
 def statev_without_index(ctx: Context) -> Iterator[Finding]:
     # TODO: also bathytropic-elasticity E0 and neo_hooke STRESS_INITIAL*.

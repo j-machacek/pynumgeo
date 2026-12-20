@@ -122,7 +122,7 @@ The parameters of the Coulomb and Mohr-Coulomb friction can be changed at the be
 The keyword for frictional contact following the Coulomb's friction model takes the following form:
 
 ```numgeo
-*Friction, model=Coulomb, [stiffness_factor=<>]
+*Friction, model=Coulomb, [stiffness_factor=<>], [adhesion_pressure=<>]
 [ε_T,] tan(δ), c
 ```
 
@@ -133,6 +133,23 @@ with the parameters:
 |$\varepsilon_T$     |Penalty factor tangential  |F/L³  |no
 |$\tan(\delta)$      |Wall friction angle   |-           |yes
 |$c$                 |Adhesion              |F/A         |yes
+
+### Mobilisation of shear adhesion near opening
+
+The built-in Coulomb law accepts `adhesion_pressure` in stress units. Omit it for constant adhesion $c$ while the interface is closed. A positive, finite value $p_a$ gives the limiting shear traction at effective compressive pressure $p$ as
+
+$$
+\tau_{max}=\tan(\delta)\,p + c\min(1,p/p_a),\qquad p\ge 0.
+$$
+
+Open contact carries no shear. Below $p_a$ the sliding tangent includes the slope $c/p_a$. This reduces the jump in shear resistance when a lightly compressed interface opens during excavation. The option changes the strength at low compression and leaves the normal contact law unchanged. Choose it from interface behaviour and check sensitivity. It is independent of normal adhesion.
+
+```numgeo
+*Friction, model=Coulomb, adhesion_pressure=2
+50000, 0.375, 0.65
+```
+
+With stresses in kPa, the adhesive contribution is 0.325 kPa at 1 kPa compression and 0.65 kPa from 2 kPa compression onwards.
 
 !!! note "Tangential penalty factor"
 

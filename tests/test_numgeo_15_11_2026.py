@@ -173,6 +173,51 @@ def test_water_filled_gap_messages():
     assert m is not None
 
 
+def test_soft_soil_catalogue_and_validation():
+    spec = cat.material_model("Soft-Soil")
+    assert spec.nprops == 8
+    assert [p.name for p in spec.parameters] == ["lambda*", "kappa*", "nu_ur", "c", "phi", "psi", "K0nc", "p_min"]
+    assert "STRESS-PRECON" in cat.load().doc_page(spec.doc)
+    deck = small_deck()
+    deck.materials[0].set_mechanical("Soft-Soil", [0.05, 0.01, 0.15, 1, 25, 0, 0, 1])
+    assert _found(deck, "NG-MAT-115", "NG-MAT-118") == []
+
+
+@pytest.mark.parametrize(
+    "message, rule",
+    [
+        ("*Termination PEX requires a transient step and a nonnegative pressure limit.", "NG-STEP-125"),
+        ("ADHESION_PRESSURE on *Friction must be a positive finite stress.", "NG-CONT-110"),
+    ],
+)
+def test_pressure_diagnostic_rules(message, rule):
+    match = classify(message, "error")
+    assert match is not None
+    assert rule in rules_for_source(match.file, match.line)
+
+
+@pytest.mark.parametrize("model, nprops", [("Hardening-Soil-MC", 14), ("Hardening-Soil-MC-Bricks", 16)])
+def test_mc_material_catalogue_and_validation(model, nprops):
+    spec = cat.material_model(model)
+    assert len(spec.parameters) == nprops
+    deck = small_deck()
+    deck.materials[0].set_mechanical(model, [4.0e4] * nprops)
+    deck.materials[0].add("*Optional mechanical parameter", data=[["TANGENT", 2]])
+    assert _found(deck, "NG-MAT-115", "NG-MAT-118") == []
+    deck.materials[0].property("*Optional mechanical parameter").data.append(["MIN_PRESSURE", 1])
+    assert len(_found(deck, "NG-MAT-118")) == 1
+
+
+@pytest.mark.parametrize("value, valid", [("2d-2", True), ("-1", False), ("0", False), ("inf", False)])
+def test_coulomb_adhesion_pressure(value, valid):
+    assert cat.keyword("*Friction").option("ADHESION_PRESSURE")
+    deck = _gap_deck(["discretisation=ips"])
+    deck.keywords[-2].children[-1] = Keyword.make(
+        "*Friction", options=[("model", "Coulomb"), ("adhesion_pressure", value)], data=[[50000, 0.3, 0.65]]
+    )
+    assert bool(_found(deck, "NG-CONT-110")) is not valid
+
+
 # ------------------------------------------------------------------------------------------- Hardening-Soil-MN
 @pytest.mark.parametrize("model, nprops", [("hardening-soil-mn", 14), ("hardening-soil-mn-bricks", 16)])
 def test_hardening_soil_optional_parameters(model, nprops):
@@ -361,7 +406,8 @@ def test_catalogue_anchors_match_the_source():
         "src/fem/fem_global_model_change_elements_.f90": ("the element force of element", "order of the element forces"),
     }
     messages = [m for m in c.messages() if m["template"] and any(t in m["template"] for t in new.get(m["file"], ()))]
-    assert len(messages) == 36
+    # The MN, MC and Bricks models now share the calibration message and three parameter checks.
+    assert len(messages) == 32
     entries += messages
     for e in entries:
         line = (root / e["file"]).read_text(encoding="latin-1").splitlines()[e["line"] - 1]
