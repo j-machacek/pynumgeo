@@ -1,8 +1,14 @@
 # Single phase elements
 
-<p align="center">
-  <img src="./assets/elements-u-solid.jpg" width=80%/><br>
-</p>
+The solid displacement `u` is independent at every node. The same numbering applies to the porous variants. In 3D the small face drawings give the nodes of each face in local order.
+
+=== "2D and axisymmetric"
+
+    <a href="./assets/numbering/solid-2d.svg"><img src="./assets/numbering/solid-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Linear and quadratic triangles and quadrilaterals"/></a>
+
+=== "3D"
+
+    <a href="./assets/numbering/solid-3d.svg"><img src="./assets/numbering/solid-3d.svg" width="95%" style="display: block; margin: auto; max-width: 40em" alt="Tetrahedra and hexahedra with all faces and their node numbers"/></a>
 
 The single phase solid elements (denoted by the extension ``solid``) are general purpose elements implemented for simulating the response of a solid material. In addition, a set of porous elements (without ``solid``) exists. These elements account for the porosity of a material on the element level, i.e. the density of the material is a function of void ratio and may change during the simulation due to compaction or expansion. The displacements of the solid are discretised at each node. For the practical application this means that:
 
@@ -40,12 +46,12 @@ The balance equations and their discretisation are given in the Theory Manual fo
 |**Element label** | **Dim.** | **Shape** | **Nodes** | **Order** |**nIP\*** | **Remarks**|
 |---|---|---|---|---|---|---|
 |``u4-solid-3D``                 | 3D            | tetrahedron    | 4              | linear         | 4             | (1) |    
-|``u8-3D`` / ``u8-solid-3D``     | 3D            | brick          | 8              | linear         | 8             | (1) |              
+|``u8-solid-3D``     | 3D            | brick          | 8              | linear         | 8             | (1) |
 |``u8-solid-3D-red``             | 3D            | brick          | 8              | linear         | 1             | (2) |    
 |``u10-solid-3D``                | 3D            | tetrahedron    | 10             | quadratic         | 4             | (1) |        
-|``u20`` / ``u20-solid``         | 3D            | brick          | 20             | quadratic      | 27            | (1), (3)     |     
-|``u20-red`` / ``u20-solid-red`` | 3D            | brick          | 20             | quadratic      | 8             | (3)  |             
-|``u27`` / ``u27-solid``         | 3D            | brick          | 27             | quadratic      | 27            | (1)    |           
+|``u20-solid``         | 3D            | brick          | 20             | quadratic      | 27            | (1), (3)     |
+|``u20-solid-red`` | 3D            | brick          | 20             | quadratic      | 8             | (3)  |
+|``u27-solid``         | 3D            | brick          | 27             | quadratic      | 27            | (1)    |
 
 ## Remarks
   

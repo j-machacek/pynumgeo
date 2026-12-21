@@ -1,12 +1,16 @@
 # Three-phase porous solid elements (u-p-p elements) 
 
-<p align="center">
-  <img src="./assets/elements-upp.jpg" width=45%/><br>
-</p>
+=== "2D and axisymmetric"
+
+    <a href="./assets/numbering/air-mixed-2d.svg"><img src="./assets/numbering/air-mixed-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Displacement, water pressure and air pressure on triangles and quadrilaterals"/></a>
+
+=== "3D"
+
+    <a href="./assets/numbering/air-mixed-3d.svg"><img src="./assets/numbering/air-mixed-3d.svg" width="95%" style="display: block; margin: auto; max-width: 40em" alt="Three-phase tetrahedral and hexahedral face numbering"/></a>
 
 These elements are implemented for simulating the response of a three-phase solid-fluid fully coupled material, based on Theory of Porous Media. The porous medium is assumed to be composed of one solid phase (e.g. the grain skeleton) and two pore-fluids (e.g. water and air). The following elements correspond to the **"full" formulation**, where both pore-fluids can be controlled
 
-In the "full" formulation of the three-phase elements both pore-fluids are discretized at the nodes of the element. Thus, each node has 4 degrees of freedom in 2D, the solid displacements $u_1$ and $u_2$ as well as the pore-fluid pressures $p^w$ and $p^a$, and 5 degrees of freedom in 3D ($u_1$, $u_2$, $u_3$, $p^w$, $p^a$). The capillary pressure is calculated using $p^c=p^a-p^w$. The balance equations and their discretisation are given in the [Theory Manual](../../theory/elements/upp.md). The following elements are available:
+Solid displacement `u` is independent at every node. Only the corner nodes carry independent water pressure `PW` and air pressure `PA`. Both pressures are interpolated at the edge midpoints. The capillary pressure is $p^c=p^a-p^w$. See the [Theory Manual](../../theory/elements/upp.md).
 
 ## 2D Elements
 

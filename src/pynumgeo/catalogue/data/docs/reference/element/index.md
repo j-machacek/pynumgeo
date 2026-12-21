@@ -6,34 +6,39 @@
 ...
 ``` 
 
-With this option elements are defined. All sub-keywords except of ``bi-quadratic`` are mandatory. A brief compilation of available element types is also given, for more detailed information the reader is referred to the Theory manual. The sub-keywords are:
+The [element catalogue](catalogue.md) lists the available names and links each one to a drawing of its nodes and faces. Select a figure to enlarge it.
 
+The numbers inside the circles are local node positions. Each colour represents one set of independent degrees of freedom. For example, a Taylor–Hood element carries displacement and pressure at the corners, while only displacement is independent at the edge midpoints. A dashed circle marked `b` is an internal bubble. Omit it from the input connectivity.
 
-* ``Type``: Defines the kind of element which is being defined. The different element types available in numgeo are given in:
-     * [Truss elements](./elements-u-truss.md)
-     * [Beam elements](./elements-beam.md)
-     * [Shell elements](./elements-shell.md)
-     * [Solid and porous elements](./elements-u.md) for single-phase solid and porous elements
-     * [Solid elements with temperature dof](./elements-ut.md) for coupled displacement-temperature analyses
-     * [Two-phase porous solid elements with pore water pressure dof](./elements-up-sat.md) for two-phase porous elements following the u-p approach
-     * [Two-phase porous solid elements with water displacement and pore water
-      pressure dof](./elements-uU-sat.md) for two-phase porous elements following the u-U approach
-     * [Two-phase porous solid elements with water displacement dof](./elements-upU-sat.md) for two-phase porous elements following the u-p-U approach
-     * [Three-phase porous solid elements](./elements-up.md) for three-phase porous elements, "reduced formulation" following the u-p approach
-     * [Three-phase porous solid elements](./elements-upp.md) for three-phase porous elements following the u-p-p approach
+## Element families
+
+Use ``Type`` to select the element formulation.
+
+* [Truss elements](./elements-u-truss.md)
+* [Beam elements](./elements-beam.md)
+* [Shell elements](./elements-shell.md)
+* [Single-phase solids and porous media](elements-u.md)
+* [Mixed solids with volume ratio or mean pressure](elements-mixed.md)
+* [Solid displacement and temperature](elements-ut.md)
+* [Saturated soil with water pressure](elements-up-sat.md)
+* [Saturated soil with water pressure and transport](elements-transport.md)
+* [Solid and water displacements](elements-uU-sat.md)
+* [Solid and water displacements with water pressure](elements-upU-sat.md)
+* [Three phases with water pressure](elements-up.md)
+* [Three phases with water and air pressures](elements-upp.md)
+* [Water flow](elements-p.md)
+
+## Connectivity
 
 * ``bi-quadratic``: Transforms serendipity elements to full bi-quadratic elements. This keyword is optional.
 * ``element label``: Element number
 * ``<node 1>, ..., <node n>``: Node numbers forming the element.
 
 
-Consider the following example of a linear quadrilateral element $e_1$ with four nodes $n_i$ in a two dimensional domain:
+For element 1 the local positions 1, 2, 3 and 4 correspond to mesh labels 3, 4, 2 and 1. The highlighted edge `F1` therefore joins mesh nodes 3 and 4. Use the local face label in a [surface](../surface.md) definition.
 
-<p align="center">
-  <img src="./assets/elements.png" width=30%/><br>
-</p>
+<a href="./assets/numbering/connectivity.svg"><img src="./assets/numbering/connectivity.svg" width="85%" style="display: block; margin: auto; max-width: 40em" alt="Local positions and mesh labels on the same quadrilateral"/></a>
 
-with the corresponding definition:
 ```numgeo
 *Element, Type=u4-solid 
 1, 3, 4, 2, 1

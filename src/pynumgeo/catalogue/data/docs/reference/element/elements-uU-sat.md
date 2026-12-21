@@ -1,8 +1,14 @@
 # Two-phase saturated porous elements with water displacement dof (u-U elements) 
 
-<p align="center">
-  <img src="./assets/elements-uU-sat.jpg" width=55%/><br>
-</p>
+All nodes carry the displacement of the solid `u` and of the water `w`.
+
+=== "2D and axisymmetric"
+
+    <a href="./assets/numbering/water-2d.svg"><img src="./assets/numbering/water-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Four- and eight-node u–U quadrilaterals"/></a>
+
+=== "3D"
+
+    <a href="./assets/numbering/water-3d.svg"><img src="./assets/numbering/water-3d.svg" width="95%" style="display: block; margin: auto; max-width: 40em" alt="Eight- and twenty-node u–U hexahedra and their six faces"/></a>
 
 Similar to the u-p elements, these elements are implemented for simulating the response of a two-phase solid-fluid fully coupled material, based on Biot's theory of porous medium:
 

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title description">
+<title id="title">Saturated soil, u–p · MINI · 3D</title>
+<desc id="description">U4P4-SAT-3D-MINI. u + PW at nodes 1, 2, 3, 4. F1 (1, 2, 3). F2 (1, 2, 4). F3 (2, 3, 4). F4 (3, 1, 4).</desc>
+<rect width="840" height="480" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="240" cy="29" r="11" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="261" y="36" font-size="19" fill="#193b58" font-weight="600" text-anchor="start">u + PW</text>
+<circle cx="383" cy="29" r="14" fill="white" stroke="#60788c" stroke-dasharray="4 3" stroke-width="1.6"/>
+<text x="383" y="34" font-size="17" fill="#41586b" font-weight="700" text-anchor="middle">b</text>
+<text x="404" y="36" font-size="19" fill="#193b58" font-weight="600" text-anchor="start">Condensed bubble</text>
+<polyline points="20,58 820,58" stroke="#d5dfe6" stroke-width="1.3" fill="none"/>
+<g data-element="U4P4-SAT-3D-MINI">
+<text x="195" y="90" font-size="20" fill="#193b58" font-weight="600" text-anchor="middle">U4P4-SAT-3D-MINI</text>
+<text x="610" y="90" font-size="18" fill="#455f73" font-weight="600" text-anchor="middle">Face nodes</text>
+<polygon points="34,339 124,423 145,141" stroke="none" stroke-width="2.2" fill="#f2f6f9"/>
+<polygon points="124,423 360,339 145,141" stroke="none" stroke-width="2.2" fill="#dae6ec"/>
+<polyline points="34,339 124,423" stroke="#34536b" stroke-width="2.2" fill="none"/>
+<polyline points="124,423 360,339" stroke="#34536b" stroke-width="2.2" fill="none"/>
+<polyline points="360,339 34,339" stroke="#7890a0" stroke-width="2.2" fill="none" stroke-dasharray="6 5"/>
+<polyline points="34,339 145,141" stroke="#34536b" stroke-width="2.2" fill="none"/>
+<polyline points="124,423 145,141" stroke="#34536b" stroke-width="2.2" fill="none"/>
+<polyline points="360,339 145,141" stroke="#34536b" stroke-width="2.2" fill="none"/>
+<g data-node="1" data-fields="u + PW">
+<circle cx="34" cy="339" r="16" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="34" y="345" font-size="17" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="2" data-fields="u + PW">
+<circle cx="124" cy="423" r="16" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="124" y="429" font-size="17" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="3" data-fields="u + PW">
+<circle cx="360" cy="339" r="16" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="360" y="345" font-size="17" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="4" data-fields="u + PW">
+<circle cx="145" cy="141" r="16" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="145" y="147" font-size="17" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<circle cx="165.75" cy="310.5" r="14" fill="white" stroke="#60788c" stroke-dasharray="4 3" stroke-width="1.6"/>
+<text x="165.75" y="315.5" font-size="17" fill="#41586b" font-weight="700" text-anchor="middle">b</text>
+<g data-face="F1" data-order="1, 2, 3">
+<polygon points="434,219 564,219 499,120" stroke="#425e73" stroke-width="2.2" fill="#eff4f7"/>
+<g data-node="1" data-fields="u + PW">
+<circle cx="434" cy="219" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="434" y="224" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="2" data-fields="u + PW">
+<circle cx="564" cy="219" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="564" y="224" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="3" data-fields="u + PW">
+<circle cx="499" cy="120" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="499" y="125" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<text x="499" y="260" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F1</text>
+</g>
+<g data-face="F2" data-order="1, 2, 4">
+<polygon points="656,219 786,219 721,120" stroke="#425e73" stroke-width="2.2" fill="#eff4f7"/>
+<g data-node="1" data-fields="u + PW">
+<circle cx="656" cy="219" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="656" y="224" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="2" data-fields="u + PW">
+<circle cx="786" cy="219" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="786" y="224" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="4" data-fields="u + PW">
+<circle cx="721" cy="120" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="721" y="125" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<text x="721" y="260" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F2</text>
+</g>
+<g data-face="F3" data-order="2, 3, 4">
+<polygon points="434,400 564,400 499,301" stroke="#425e73" stroke-width="2.2" fill="#eff4f7"/>
+<g data-node="2" data-fields="u + PW">
+<circle cx="434" cy="400" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="434" y="405" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="3" data-fields="u + PW">
+<circle cx="564" cy="400" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="564" y="405" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="4" data-fields="u + PW">
+<circle cx="499" cy="301" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="499" y="306" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<text x="499" y="441" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F3</text>
+</g>
+<g data-face="F4" data-order="3, 1, 4">
+<polygon points="656,400 786,400 721,301" stroke="#425e73" stroke-width="2.2" fill="#eff4f7"/>
+<g data-node="3" data-fields="u + PW">
+<circle cx="656" cy="400" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="656" y="405" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="1" data-fields="u + PW">
+<circle cx="786" cy="400" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="786" y="405" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="4" data-fields="u + PW">
+<circle cx="721" cy="301" r="13" fill="#a05a2c" stroke="white" stroke-width="1.6"/>
+<text x="721" y="306" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<text x="721" y="441" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F4</text>
+</g>
+</g>
+</g>
+</svg>

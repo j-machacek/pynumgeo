@@ -40530,8 +40530,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U_truss(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 161,
-      "case_line": 159,
+      "call_line": 163,
+      "case_line": 161,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -40598,8 +40598,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U_truss(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 161,
-      "case_line": 159,
+      "call_line": 163,
+      "case_line": 161,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -40614,7 +40614,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 38,
+       "line": 42,
        "page": "docs/reference/element/elements-u-truss.md",
        "row": [
         "3D",
@@ -40667,8 +40667,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_U_truss(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 161,
-      "case_line": 159,
+      "call_line": 163,
+      "case_line": 161,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -40683,7 +40683,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 39,
+       "line": 43,
        "page": "docs/reference/element/elements-u-truss.md",
        "row": [
         "3D",
@@ -40736,8 +40736,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_U_truss(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 161,
-      "case_line": 159,
+      "call_line": 163,
+      "case_line": 161,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -40804,8 +40804,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_beam(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 169,
-      "case_line": 167,
+      "call_line": 171,
+      "case_line": 169,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -40872,8 +40872,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_beam(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 169,
-      "case_line": 167,
+      "call_line": 171,
+      "case_line": 169,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -40888,7 +40888,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 32,
+       "line": 36,
        "page": "docs/reference/element/elements-beam.md",
        "row": [
         "3D",
@@ -40945,8 +40945,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_beam(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 169,
-      "case_line": 167,
+      "call_line": 171,
+      "case_line": 169,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -40961,7 +40961,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 33,
+       "line": 37,
        "page": "docs/reference/element/elements-beam.md",
        "row": [
         "3D",
@@ -41018,8 +41018,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_beam(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 169,
-      "case_line": 167,
+      "call_line": 171,
+      "case_line": 169,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41034,7 +41034,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 21,
+       "line": 20,
        "page": "docs/reference/element/elements-shell.md",
        "row": [
         "3D",
@@ -41093,8 +41093,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_shell(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 177,
-      "case_line": 175,
+      "call_line": 179,
+      "case_line": 177,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41109,7 +41109,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 22,
+       "line": 21,
        "page": "docs/reference/element/elements-shell.md",
        "row": [
         "3D",
@@ -41168,8 +41168,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_shell(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 177,
-      "case_line": 175,
+      "call_line": 179,
+      "case_line": 177,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41184,7 +41184,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 23,
+       "line": 22,
        "page": "docs/reference/element/elements-shell.md",
        "row": [
         "3D",
@@ -41243,8 +41243,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_shell(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 177,
-      "case_line": 175,
+      "call_line": 179,
+      "case_line": 177,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41259,7 +41259,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 24,
+       "line": 23,
        "page": "docs/reference/element/elements-shell.md",
        "row": [
         "3D",
@@ -41318,8 +41318,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_shell(e,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,eltype%ntens)",
-      "call_line": 177,
-      "case_line": 175,
+      "call_line": 179,
+      "case_line": 177,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41334,7 +41334,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 26,
+       "line": 32,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "2D",
@@ -41380,8 +41380,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 184,
-      "case_line": 183,
+      "call_line": 186,
+      "case_line": 185,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41396,7 +41396,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 34,
+       "line": 40,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "axisym.",
@@ -41442,8 +41442,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 184,
-      "case_line": 183,
+      "call_line": 186,
+      "case_line": 185,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41491,8 +41491,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 184,
-      "case_line": 183,
+      "call_line": 186,
+      "case_line": 185,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41507,7 +41507,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 28,
+       "line": 34,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "2D",
@@ -41553,8 +41553,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 184,
-      "case_line": 183,
+      "call_line": 186,
+      "case_line": 185,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41569,7 +41569,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 36,
+       "line": 42,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "axisym.",
@@ -41615,8 +41615,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 184,
-      "case_line": 183,
+      "call_line": 186,
+      "case_line": 185,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41664,8 +41664,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 184,
-      "case_line": 183,
+      "call_line": 186,
+      "case_line": 185,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41680,7 +41680,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 25,
+       "line": 31,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "2D",
@@ -41726,8 +41726,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 184,
-      "case_line": 183,
+      "call_line": 186,
+      "case_line": 185,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41742,7 +41742,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 35,
+       "line": 41,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "axisym.",
@@ -41788,8 +41788,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 184,
-      "case_line": 183,
+      "call_line": 186,
+      "case_line": 185,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41837,8 +41837,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41853,7 +41853,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 26,
+       "line": 32,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "2D",
@@ -41899,8 +41899,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -41915,7 +41915,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 27,
+       "line": 33,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "2D",
@@ -41961,8 +41961,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42010,8 +42010,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42026,7 +42026,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 34,
+       "line": 40,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "axisym.",
@@ -42072,8 +42072,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42121,8 +42121,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42137,7 +42137,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 28,
+       "line": 34,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "2D",
@@ -42183,8 +42183,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42232,8 +42232,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42248,7 +42248,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 36,
+       "line": 42,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "axisym.",
@@ -42294,8 +42294,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42343,8 +42343,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42359,7 +42359,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 25,
+       "line": 31,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "2D",
@@ -42405,8 +42405,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42421,7 +42421,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 35,
+       "line": 41,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "axisym.",
@@ -42467,8 +42467,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42483,7 +42483,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 43,
+       "line": 49,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "3D",
@@ -42530,8 +42530,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42546,7 +42546,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 42,
+       "line": 48,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "3D",
@@ -42593,8 +42593,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42609,7 +42609,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 44,
+       "line": 50,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "3D",
@@ -42656,8 +42656,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42672,7 +42672,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 45,
+       "line": 51,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "3D",
@@ -42719,8 +42719,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42735,7 +42735,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 46,
+       "line": 52,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "3D",
@@ -42782,8 +42782,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42798,7 +42798,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 47,
+       "line": 53,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "3D",
@@ -42845,8 +42845,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42861,7 +42861,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 48,
+       "line": 54,
        "page": "docs/reference/element/elements-u.md",
        "row": [
         "3D",
@@ -42908,8 +42908,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -42958,8 +42958,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_Us(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 195,
-      "case_line": 191,
+      "call_line": 197,
+      "case_line": 193,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43013,8 +43013,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,6,3,0,e%nnode,3,3,0,cutback_local)",
-      "call_line": 208,
-      "case_line": 206,
+      "call_line": 210,
+      "case_line": 208,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43063,8 +43063,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,3,2,e%nnode,3,3,1,cutback_local)",
-      "call_line": 212,
-      "case_line": 210,
+      "call_line": 214,
+      "case_line": 212,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43118,8 +43118,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,4,0,e%nnode,4,4,0,cutback_local)",
-      "call_line": 232,
-      "case_line": 230,
+      "call_line": 234,
+      "case_line": 232,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43173,8 +43173,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,6,3,0,e%nnode,3,3,0,cutback_local)",
-      "call_line": 208,
-      "case_line": 206,
+      "call_line": 210,
+      "case_line": 208,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43223,8 +43223,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,3,2,e%nnode,3,3,1,cutback_local)",
-      "call_line": 212,
-      "case_line": 210,
+      "call_line": 214,
+      "case_line": 212,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43278,8 +43278,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,4,0,e%nnode,4,4,0,cutback_local)",
-      "call_line": 232,
-      "case_line": 230,
+      "call_line": 234,
+      "case_line": 232,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43328,8 +43328,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,0,e%nnode,8,4,0,cutback_local)",
-      "call_line": 236,
-      "case_line": 234,
+      "call_line": 238,
+      "case_line": 236,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43378,8 +43378,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,0,e%nnode,8,4,0,cutback_local)",
-      "call_line": 236,
-      "case_line": 234,
+      "call_line": 238,
+      "case_line": 236,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43428,8 +43428,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,0,e%nnode,6,3,0,cutback_local)",
-      "call_line": 216,
-      "case_line": 214,
+      "call_line": 218,
+      "case_line": 216,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43478,8 +43478,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,0,e%nnode,6,3,0,cutback_local)",
-      "call_line": 216,
-      "case_line": 214,
+      "call_line": 218,
+      "case_line": 216,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43534,8 +43534,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,4,0,e%nnode,4,4,0,cutback_local)",
-      "call_line": 220,
-      "case_line": 218,
+      "call_line": 222,
+      "case_line": 220,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43585,8 +43585,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,15,4,3,e%nnode,4,4,1,cutback_local)",
-      "call_line": 224,
-      "case_line": 222,
+      "call_line": 226,
+      "case_line": 224,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43636,8 +43636,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,30,4,0,e%nnode,10,4,0,cutback_local)",
-      "call_line": 228,
-      "case_line": 226,
+      "call_line": 230,
+      "case_line": 228,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43692,8 +43692,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,24,8,0,e%nnode,8,8,0,cutback_local)",
-      "call_line": 240,
-      "case_line": 238,
+      "call_line": 242,
+      "case_line": 240,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43743,8 +43743,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,60,8,0,e%nnode,20,8,0,cutback_local)",
-      "call_line": 244,
-      "case_line": 242,
+      "call_line": 246,
+      "case_line": 244,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43794,8 +43794,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UJ_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,81,8,0,e%nnode,27,8,0,cutback_local)",
-      "call_line": 248,
-      "case_line": 246,
+      "call_line": 250,
+      "case_line": 248,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43844,8 +43844,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U_pmean_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,6,3,0,e%nnode,3,3,0,cutback_local)",
-      "call_line": 256,
-      "case_line": 254,
+      "call_line": 258,
+      "case_line": 256,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43894,8 +43894,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U_pmean_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,3,2,e%nnode,3,3,1,cutback_local)",
-      "call_line": 260,
-      "case_line": 258,
+      "call_line": 262,
+      "case_line": 260,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -43944,8 +43944,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U_pmean_hyper_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,6,3,e%nnode,3,3,cutback_local)",
-      "call_line": 252,
-      "case_line": 250,
+      "call_line": 254,
+      "case_line": 252,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44038,8 +44038,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U_pmean_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,6,3,0,e%nnode,3,3,0,cutback_local)",
-      "call_line": 256,
-      "case_line": 254,
+      "call_line": 258,
+      "case_line": 256,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44088,8 +44088,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U_pmean_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,3,2,e%nnode,3,3,1,cutback_local)",
-      "call_line": 260,
-      "case_line": 258,
+      "call_line": 262,
+      "case_line": 260,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44138,8 +44138,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_U_pmean_hyper_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,6,3,e%nnode,3,3,cutback_local)",
-      "call_line": 252,
-      "case_line": 250,
+      "call_line": 254,
+      "case_line": 252,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44196,7 +44196,20 @@
     {
      "accepted_as": "TYPE=U3P2-SAT (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 53,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "2D",
+        "line",
+        "3",
+        "quadratic",
+        "3",
+        "(2)"
+       ]
+      }
+     ],
      "dof_note": "Taylor-Hood: pressure dof(s) exist at all 3 nodes, independent only at the first 2 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:981-1029)",
      "dofs_per_node": [
       "U1",
@@ -44234,8 +44247,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof, 6,2,0,e%nnode,2,0,cutback_local)",
-      "call_line": 286,
-      "case_line": 284,
+      "call_line": 289,
+      "case_line": 287,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44250,7 +44263,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 86,
+       "line": 113,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "2D",
@@ -44299,8 +44312,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,3,2,e%nnode,3,1,cutback_local)",
-      "call_line": 303,
-      "case_line": 301,
+      "call_line": 306,
+      "case_line": 304,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44315,7 +44328,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 95,
+       "line": 125,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "axisym.",
@@ -44364,8 +44377,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,3,2,e%nnode,3,1,cutback_local)",
-      "call_line": 303,
-      "case_line": 301,
+      "call_line": 306,
+      "case_line": 304,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44380,7 +44393,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 52,
+       "line": 54,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "2D",
@@ -44429,8 +44442,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,0,e%nnode,3,0,cutback_local)",
-      "call_line": 291,
-      "case_line": 289,
+      "call_line": 294,
+      "case_line": 292,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44445,7 +44458,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 61,
+       "line": 62,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "axisym.",
@@ -44494,8 +44507,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,0,e%nnode,3,0,cutback_local)",
-      "call_line": 291,
-      "case_line": 289,
+      "call_line": 294,
+      "case_line": 292,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44510,7 +44523,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 26,
+       "line": 36,
        "page": "docs/reference/element/elements-upU-sat.md",
        "row": [
         "2D",
@@ -44561,8 +44574,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,e%nnode,3,cutback_local)",
-      "call_line": 316,
-      "case_line": 314,
+      "call_line": 319,
+      "case_line": 317,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44577,7 +44590,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 34,
+       "line": 44,
        "page": "docs/reference/element/elements-upU-sat.md",
        "row": [
         "axisym.",
@@ -44628,8 +44641,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,e%nnode,3,cutback_local)",
-      "call_line": 316,
-      "case_line": 314,
+      "call_line": 319,
+      "case_line": 317,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44644,7 +44657,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 53,
+       "line": 55,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "2D",
@@ -44693,8 +44706,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,0,e%nnode,4,0,cutback_local)",
-      "call_line": 295,
-      "case_line": 293,
+      "call_line": 298,
+      "case_line": 296,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44709,7 +44722,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 54,
+       "line": 56,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "2D",
@@ -44758,8 +44771,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,0,e%nnode,4,0,cutback_local)",
-      "call_line": 295,
-      "case_line": 293,
+      "call_line": 298,
+      "case_line": 296,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44774,7 +44787,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 60,
+       "line": 83,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "axisym.",
@@ -44823,8 +44836,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,4,0,e%nnode,4,0,cutback_local)",
-      "call_line": 299,
-      "case_line": 297,
+      "call_line": 302,
+      "case_line": 300,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44839,7 +44852,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 51,
+       "line": 81,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "2D",
@@ -44888,8 +44901,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,4,0,e%nnode,4,0,cutback_local)",
-      "call_line": 299,
-      "case_line": 297,
+      "call_line": 302,
+      "case_line": 300,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44902,7 +44915,20 @@
     {
      "accepted_as": "TYPE=U4P4-SAT-AX-RED (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 84,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "axisym.",
+        "rectangle",
+        "4",
+        "linear",
+        "1",
+        "(6)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -44940,8 +44966,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,4,0,e%nnode,4,0,cutback_local)",
-      "call_line": 299,
-      "case_line": 297,
+      "call_line": 302,
+      "case_line": 300,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -44954,7 +44980,20 @@
     {
      "accepted_as": "TYPE=U4P4-SAT-RED (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 82,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "2D",
+        "rectangle",
+        "4",
+        "linear",
+        "1",
+        "(6)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -44992,8 +45031,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,4,0,e%nnode,4,0,cutback_local)",
-      "call_line": 299,
-      "case_line": 297,
+      "call_line": 302,
+      "case_line": 300,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45008,7 +45047,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 87,
+       "line": 114,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "2D",
@@ -45057,8 +45096,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,10,4,2,e%nnode,4,1,cutback_local)",
-      "call_line": 307,
-      "case_line": 305,
+      "call_line": 310,
+      "case_line": 308,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45073,7 +45112,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 96,
+       "line": 126,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "axisym.",
@@ -45122,8 +45161,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,10,4,2,e%nnode,4,1,cutback_local)",
-      "call_line": 307,
-      "case_line": 305,
+      "call_line": 310,
+      "case_line": 308,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45138,7 +45177,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 62,
+       "line": 63,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "axisym.",
@@ -45187,8 +45226,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,0,e%nnode,4,0,cutback_local)",
-      "call_line": 295,
-      "case_line": 293,
+      "call_line": 298,
+      "case_line": 296,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45203,7 +45242,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 63,
+       "line": 64,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "axisym.",
@@ -45252,8 +45291,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,0,e%nnode,4,0,cutback_local)",
-      "call_line": 295,
-      "case_line": 293,
+      "call_line": 298,
+      "case_line": 296,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45266,7 +45305,20 @@
     {
      "accepted_as": "TYPE=U4P4-SAT-3D-MINI (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 136,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "3D",
+        "tetrahedron",
+        "4",
+        "linear",
+        "4",
+        "(1), (5)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -45306,8 +45358,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,15,4,3,e%nnode,4,1,cutback_local)",
-      "call_line": 338,
-      "case_line": 336,
+      "call_line": 341,
+      "case_line": 339,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45322,7 +45374,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 69,
+       "line": 70,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "3D",
@@ -45373,8 +45425,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,30,4,0,e%nnode,4,0,cutback_local)",
-      "call_line": 342,
-      "case_line": 340,
+      "call_line": 345,
+      "case_line": 343,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45387,7 +45439,20 @@
     {
      "accepted_as": "TYPE=U8P8-SAT-3D (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 85,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "3D",
+        "hexahedron",
+        "8",
+        "linear",
+        "8",
+        "(6)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -45427,8 +45492,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,24,e%nnode,0,e%nnode,e%nnode,0,   cutback_local)",
-      "call_line": 311,
-      "case_line": 309,
+      "call_line": 314,
+      "case_line": 312,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45443,7 +45508,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 70,
+       "line": 71,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "3D",
@@ -45494,8 +45559,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,60,8,0,e%nnode,8,0,cutback_local)",
-      "call_line": 346,
-      "case_line": 344,
+      "call_line": 349,
+      "case_line": 347,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45510,7 +45575,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 71,
+       "line": 72,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "3D",
@@ -45561,8 +45626,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,60,8,0,e%nnode,8,0,cutback_local)",
-      "call_line": 346,
-      "case_line": 344,
+      "call_line": 349,
+      "case_line": 347,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45577,7 +45642,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 72,
+       "line": 73,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "3D",
@@ -45628,8 +45693,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,81,8,0,e%nnode,8,0,cutback_local)",
-      "call_line": 350,
-      "case_line": 348,
+      "call_line": 353,
+      "case_line": 351,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45682,8 +45747,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,81,8,0,e%nnode,8,0,cutback_local)",
-      "call_line": 350,
-      "case_line": 348,
+      "call_line": 353,
+      "case_line": 351,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45698,7 +45763,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 88,
+       "line": 115,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "2D",
@@ -45728,7 +45793,7 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 89,
-     "library_line": 51,
+     "library_line": 52,
      "name": "U3P3-SAT-STAB",
      "ndim": 2,
      "ndof_element": 9,
@@ -45748,8 +45813,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45764,7 +45829,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 97,
+       "line": 127,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "axisym.",
@@ -45794,7 +45859,7 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 90,
-     "library_line": 75,
+     "library_line": 76,
      "name": "U3P3-SAT-STAB-AX",
      "ndim": 2,
      "ndof_element": 9,
@@ -45814,8 +45879,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45830,7 +45895,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 89,
+       "line": 119,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "2D",
@@ -45860,7 +45925,7 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 91,
-     "library_line": 99,
+     "library_line": 100,
      "name": "U4P4-SAT-STAB",
      "ndim": 2,
      "ndof_element": 12,
@@ -45880,8 +45945,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45894,7 +45959,20 @@
     {
      "accepted_as": "TYPE=U4P4-SAT-STAB-RED (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 118,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "2D",
+        "rectangle",
+        "4",
+        "linear",
+        "1",
+        "(3), (7), (8), (9)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -45913,7 +45991,7 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 92,
-     "library_line": 123,
+     "library_line": 124,
      "name": "U4P4-SAT-STAB-RED",
      "ndim": 2,
      "ndof_element": 12,
@@ -45933,8 +46011,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -45949,7 +46027,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 98,
+       "line": 130,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "axisym.",
@@ -45979,7 +46057,7 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 93,
-     "library_line": 147,
+     "library_line": 148,
      "name": "U4P4-SAT-STAB-AX-RED",
      "ndim": 2,
      "ndof_element": 12,
@@ -45999,8 +46077,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46013,7 +46091,20 @@
     {
      "accepted_as": "TYPE=U6P6-SAT-STAB (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 116,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "2D",
+        "triangle",
+        "6",
+        "quadratic",
+        "3",
+        "(1), (7)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46032,7 +46123,7 @@
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 94,
-     "library_line": 171,
+     "library_line": 172,
      "name": "U6P6-SAT-STAB",
      "ndim": 2,
      "ndof_element": 18,
@@ -46052,8 +46143,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46066,7 +46157,20 @@
     {
      "accepted_as": "TYPE=U6P6-SAT-STAB-AX (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 128,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "axisym.",
+        "triangle",
+        "6",
+        "quadratic",
+        "3",
+        "(1), (7)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46085,7 +46189,7 @@
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 95,
-     "library_line": 196,
+     "library_line": 197,
      "name": "U6P6-SAT-STAB-AX",
      "ndim": 2,
      "ndof_element": 18,
@@ -46105,8 +46209,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46119,7 +46223,20 @@
     {
      "accepted_as": "TYPE=U8P8-SAT-STAB (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 117,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "2D",
+        "rectangle",
+        "8",
+        "quadratic",
+        "9",
+        "(1), (7)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46138,7 +46255,7 @@
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 96,
-     "library_line": 221,
+     "library_line": 222,
      "name": "U8P8-SAT-STAB",
      "ndim": 2,
      "ndof_element": 24,
@@ -46158,8 +46275,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46172,7 +46289,20 @@
     {
      "accepted_as": "TYPE=U8P8-SAT-STAB-AX (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 129,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "axisym.",
+        "rectangle",
+        "8",
+        "quadratic",
+        "9",
+        "(1), (7)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46191,7 +46321,7 @@
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 97,
-     "library_line": 246,
+     "library_line": 247,
      "name": "U8P8-SAT-STAB-AX",
      "ndim": 2,
      "ndof_element": 24,
@@ -46211,8 +46341,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46227,7 +46357,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 104,
+       "line": 137,
        "page": "docs/reference/element/elements-up-sat.md",
        "row": [
         "3D",
@@ -46259,7 +46389,7 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_sat_stab_.txt",
      "library_label": 98,
-     "library_line": 271,
+     "library_line": 272,
      "name": "U8P8-SAT-3D-STAB-RED",
      "ndim": 3,
      "ndof_element": 32,
@@ -46279,8 +46409,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 274,
-      "case_line": 271,
+      "call_line": 277,
+      "case_line": 273,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46291,9 +46421,87 @@
      "vtk_type": 12
     },
     {
+     "accepted_as": "TYPE=U10P10-SAT-STAB (case-insensitive input)",
+     "axisymmetric": false,
+     "doc": [
+      {
+       "line": 138,
+       "page": "docs/reference/element/elements-up-sat.md",
+       "row": [
+        "3D",
+        "tetrahedron",
+        "10",
+        "quadratic",
+        "4",
+        "(1), (7)"
+       ]
+      }
+     ],
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "U3",
+      "PW"
+     ],
+     "elvar_names": [
+      "DARCY_W1",
+      "DARCY_W2",
+      "DARCY_W3",
+      "SAT_EFF",
+      "FPL-STORAGE"
+     ],
+     "family": "two-phase saturated u-p, FPL-stabilised",
+     "formulation_routine": "element_UP_sat_stab",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "quadratic",
+     "library_file": "src/database/library_elements_up_sat_stab_.txt",
+     "library_label": 99,
+     "library_line": 297,
+     "name": "U10P10-SAT-STAB",
+     "ndim": 3,
+     "ndof_element": 40,
+     "ndof_per_node": 4,
+     "nelvar": 5,
+     "nface_nodes": 6,
+     "nfaces": 4,
+     "ngp": 4,
+     "ngp_add": 0,
+     "nnode_temperature": 0,
+     "nnodes": 10,
+     "nnorm": 3,
+     "node_ordering": "corners 1-4, mid-edge 5(1-2), 6(2-3), 7(3-1), 8(1-4), 9(2-4), 10(3-4) (fem_element_faces.f90:189-192, 539-548)",
+     "notes": "",
+     "nshear": 3,
+     "nstrain": 6,
+     "ntens": 6,
+     "selection": {
+      "call": "call element_UP_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,cutback_local)",
+      "call_line": 277,
+      "case_line": 273,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "tetrahedral",
+     "status": "ok",
+     "surface_face_topology": "tetrahedral-quadratic",
+     "thermal_stabilisation": false,
+     "vtk_type": 24
+    },
+    {
      "accepted_as": "TYPE=U3P3C3-SAT-STAB (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 17,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "2D",
+        "3",
+        "1"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46312,7 +46520,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 99,
+     "library_label": 100,
      "library_line": 52,
      "name": "U3P3C3-SAT-STAB",
      "ndim": 2,
@@ -46333,8 +46541,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46347,7 +46555,17 @@
     {
      "accepted_as": "TYPE=U3P3C3-SAT-STAB-AX (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 18,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "Axisymmetric",
+        "3",
+        "1"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46366,7 +46584,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 100,
+     "library_label": 101,
      "library_line": 76,
      "name": "U3P3C3-SAT-STAB-AX",
      "ndim": 2,
@@ -46387,8 +46605,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46401,7 +46619,17 @@
     {
      "accepted_as": "TYPE=U4P4C4-SAT-STAB (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 19,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "2D",
+        "4",
+        "4"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46420,7 +46648,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 101,
+     "library_label": 102,
      "library_line": 100,
      "name": "U4P4C4-SAT-STAB",
      "ndim": 2,
@@ -46441,8 +46669,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46455,7 +46683,17 @@
     {
      "accepted_as": "TYPE=U4P4C4-SAT-STAB-RED (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 20,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "2D",
+        "4",
+        "1"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46474,7 +46712,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 102,
+     "library_label": 103,
      "library_line": 124,
      "name": "U4P4C4-SAT-STAB-RED",
      "ndim": 2,
@@ -46495,8 +46733,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46509,7 +46747,17 @@
     {
      "accepted_as": "TYPE=U4P4C4-SAT-STAB-AX-RED (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 21,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "Axisymmetric",
+        "4",
+        "1"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46528,7 +46776,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 103,
+     "library_label": 104,
      "library_line": 148,
      "name": "U4P4C4-SAT-STAB-AX-RED",
      "ndim": 2,
@@ -46549,8 +46797,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46563,7 +46811,17 @@
     {
      "accepted_as": "TYPE=U6P6C6-SAT-STAB (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 22,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "2D",
+        "6",
+        "3"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46582,7 +46840,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 104,
+     "library_label": 105,
      "library_line": 172,
      "name": "U6P6C6-SAT-STAB",
      "ndim": 2,
@@ -46603,8 +46861,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46617,7 +46875,17 @@
     {
      "accepted_as": "TYPE=U6P6C6-SAT-STAB-AX (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 23,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "Axisymmetric",
+        "6",
+        "3"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46636,7 +46904,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 105,
+     "library_label": 106,
      "library_line": 197,
      "name": "U6P6C6-SAT-STAB-AX",
      "ndim": 2,
@@ -46657,8 +46925,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46671,7 +46939,17 @@
     {
      "accepted_as": "TYPE=U8P8C8-SAT-STAB (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 24,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "2D",
+        "8",
+        "9"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46690,7 +46968,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 106,
+     "library_label": 107,
      "library_line": 222,
      "name": "U8P8C8-SAT-STAB",
      "ndim": 2,
@@ -46711,8 +46989,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46725,7 +47003,17 @@
     {
      "accepted_as": "TYPE=U8P8C8-SAT-STAB-AX (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 25,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "Axisymmetric",
+        "8",
+        "9"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46744,7 +47032,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 107,
+     "library_label": 108,
      "library_line": 247,
      "name": "U8P8C8-SAT-STAB-AX",
      "ndim": 2,
@@ -46765,8 +47053,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46779,7 +47067,17 @@
     {
      "accepted_as": "TYPE=U8P8C8-SAT-3D-STAB-RED (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 26,
+       "page": "docs/reference/element/elements-transport.md",
+       "row": [
+        "3D",
+        "8",
+        "1"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -46800,7 +47098,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_upc_sat_stab_.txt",
-     "library_label": 108,
+     "library_label": 109,
      "library_line": 272,
      "name": "U8P8C8-SAT-3D-STAB-RED",
      "ndim": 3,
@@ -46821,8 +47119,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UPC_sat_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 281,
-      "case_line": 278,
+      "call_line": 284,
+      "case_line": 281,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46837,7 +47135,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 26,
+       "line": 32,
        "page": "docs/reference/element/elements-uU-sat.md",
        "row": [
         "2D",
@@ -46866,7 +47164,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_uU_sat_.txt",
-     "library_label": 109,
+     "library_label": 110,
      "library_line": 50,
      "name": "U4U4",
      "ndim": 2,
@@ -46887,8 +47185,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
+      "call_line": 336,
+      "case_line": 333,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -46903,7 +47201,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 27,
+       "line": 33,
        "page": "docs/reference/element/elements-uU-sat.md",
        "row": [
         "2D",
@@ -46912,73 +47210,6 @@
         "linear",
         "1",
         "(2)"
-       ]
-      }
-     ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
-     "dofs_per_node": [
-      "U1",
-      "U2",
-      "W1",
-      "W2"
-     ],
-     "elvar_names": [
-      "DARCY_W1",
-      "DARCY_W2",
-      "PORE_PRESSURE",
-      "WAVE_VEL"
-     ],
-     "family": "two-phase saturated u-U",
-     "formulation_routine": "element_UU_saturated",
-     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
-     "interpolation": "linear",
-     "library_file": "src/database/library_elements_uU_sat_.txt",
-     "library_label": 110,
-     "library_line": 75,
-     "name": "U4U4-RED",
-     "ndim": 2,
-     "ndof_element": 16,
-     "ndof_per_node": 4,
-     "nelvar": 4,
-     "nface_nodes": 2,
-     "nfaces": 4,
-     "ngp": 1,
-     "ngp_add": 0,
-     "nnode_temperature": 0,
-     "nnodes": 4,
-     "nnorm": 3,
-     "node_ordering": "corners 1-4 counter-clockwise (fem_element_faces.f90:395-400)",
-     "notes": "",
-     "nshear": 1,
-     "nstrain": 4,
-     "ntens": 4,
-     "selection": {
-      "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
-      "file": "src/elements/element_selection.f90",
-      "routine": "element_master"
-     },
-     "shape": "rectangular",
-     "status": "ok",
-     "surface_face_topology": "rectangular-linear",
-     "thermal_stabilisation": false,
-     "vtk_type": 7
-    },
-    {
-     "accepted_as": "TYPE=U4U4-AX (case-insensitive input)",
-     "axisymmetric": true,
-     "doc": [
-      {
-       "line": 35,
-       "page": "docs/reference/element/elements-uU-sat.md",
-       "row": [
-        "axisym",
-        "rectangle",
-        "4",
-        "linear",
-        "4",
-        "(1)"
        ]
       }
      ],
@@ -47001,15 +47232,15 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_uU_sat_.txt",
      "library_label": 111,
-     "library_line": 100,
-     "name": "U4U4-AX",
+     "library_line": 75,
+     "name": "U4U4-RED",
      "ndim": 2,
      "ndof_element": 16,
      "ndof_per_node": 4,
      "nelvar": 4,
      "nface_nodes": 2,
      "nfaces": 4,
-     "ngp": 4,
+     "ngp": 1,
      "ngp_add": 0,
      "nnode_temperature": 0,
      "nnodes": 4,
@@ -47021,8 +47252,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
+      "call_line": 336,
+      "case_line": 333,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47033,19 +47264,19 @@
      "vtk_type": 7
     },
     {
-     "accepted_as": "TYPE=U4U4-AX-RED (case-insensitive input)",
+     "accepted_as": "TYPE=U4U4-AX (case-insensitive input)",
      "axisymmetric": true,
      "doc": [
       {
-       "line": 36,
+       "line": 41,
        "page": "docs/reference/element/elements-uU-sat.md",
        "row": [
         "axisym",
         "rectangle",
         "4",
         "linear",
-        "1",
-        "(2)"
+        "4",
+        "(1)"
        ]
       }
      ],
@@ -47068,6 +47299,73 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_uU_sat_.txt",
      "library_label": 112,
+     "library_line": 100,
+     "name": "U4U4-AX",
+     "ndim": 2,
+     "ndof_element": 16,
+     "ndof_per_node": 4,
+     "nelvar": 4,
+     "nface_nodes": 2,
+     "nfaces": 4,
+     "ngp": 4,
+     "ngp_add": 0,
+     "nnode_temperature": 0,
+     "nnodes": 4,
+     "nnorm": 3,
+     "node_ordering": "corners 1-4 counter-clockwise (fem_element_faces.f90:395-400)",
+     "notes": "",
+     "nshear": 1,
+     "nstrain": 4,
+     "ntens": 4,
+     "selection": {
+      "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
+      "call_line": 336,
+      "case_line": 333,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "rectangular",
+     "status": "ok",
+     "surface_face_topology": "rectangular-linear",
+     "thermal_stabilisation": false,
+     "vtk_type": 7
+    },
+    {
+     "accepted_as": "TYPE=U4U4-AX-RED (case-insensitive input)",
+     "axisymmetric": true,
+     "doc": [
+      {
+       "line": 42,
+       "page": "docs/reference/element/elements-uU-sat.md",
+       "row": [
+        "axisym",
+        "rectangle",
+        "4",
+        "linear",
+        "1",
+        "(2)"
+       ]
+      }
+     ],
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "W1",
+      "W2"
+     ],
+     "elvar_names": [
+      "DARCY_W1",
+      "DARCY_W2",
+      "PORE_PRESSURE",
+      "WAVE_VEL"
+     ],
+     "family": "two-phase saturated u-U",
+     "formulation_routine": "element_UU_saturated",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "linear",
+     "library_file": "src/database/library_elements_uU_sat_.txt",
+     "library_label": 113,
      "library_line": 125,
      "name": "U4U4-AX-RED",
      "ndim": 2,
@@ -47088,8 +47386,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
+      "call_line": 336,
+      "case_line": 333,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47104,7 +47402,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 28,
+       "line": 34,
        "page": "docs/reference/element/elements-uU-sat.md",
        "row": [
         "2D",
@@ -47113,73 +47411,6 @@
         "quadratic",
         "9",
         "(1)"
-       ]
-      }
-     ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
-     "dofs_per_node": [
-      "U1",
-      "U2",
-      "W1",
-      "W2"
-     ],
-     "elvar_names": [
-      "DARCY_W1",
-      "DARCY_W2",
-      "PORE_PRESSURE",
-      "WAVE_VEL"
-     ],
-     "family": "two-phase saturated u-U",
-     "formulation_routine": "element_UU_saturated",
-     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
-     "interpolation": "quadratic",
-     "library_file": "src/database/library_elements_uU_sat_.txt",
-     "library_label": 113,
-     "library_line": 150,
-     "name": "U8U8",
-     "ndim": 2,
-     "ndof_element": 32,
-     "ndof_per_node": 4,
-     "nelvar": 4,
-     "nface_nodes": 3,
-     "nfaces": 4,
-     "ngp": 9,
-     "ngp_add": 0,
-     "nnode_temperature": 0,
-     "nnodes": 8,
-     "nnorm": 3,
-     "node_ordering": "corners 1-4, mid-side 5(1-2), 6(2-3), 7(3-4), 8(4-1) (fem_element_faces.f90:163-166, 423-429)",
-     "notes": "",
-     "nshear": 1,
-     "nstrain": 4,
-     "ntens": 4,
-     "selection": {
-      "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
-      "file": "src/elements/element_selection.f90",
-      "routine": "element_master"
-     },
-     "shape": "rectangular",
-     "status": "ok",
-     "surface_face_topology": "rectangular-quadratic",
-     "thermal_stabilisation": false,
-     "vtk_type": 23
-    },
-    {
-     "accepted_as": "TYPE=U8U8-RED (case-insensitive input)",
-     "axisymmetric": false,
-     "doc": [
-      {
-       "line": 29,
-       "page": "docs/reference/element/elements-uU-sat.md",
-       "row": [
-        "2D",
-        "rectangle",
-        "8",
-        "quadratic",
-        "4",
-        "(2)"
        ]
       }
      ],
@@ -47202,6 +47433,73 @@
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_uU_sat_.txt",
      "library_label": 114,
+     "library_line": 150,
+     "name": "U8U8",
+     "ndim": 2,
+     "ndof_element": 32,
+     "ndof_per_node": 4,
+     "nelvar": 4,
+     "nface_nodes": 3,
+     "nfaces": 4,
+     "ngp": 9,
+     "ngp_add": 0,
+     "nnode_temperature": 0,
+     "nnodes": 8,
+     "nnorm": 3,
+     "node_ordering": "corners 1-4, mid-side 5(1-2), 6(2-3), 7(3-4), 8(4-1) (fem_element_faces.f90:163-166, 423-429)",
+     "notes": "",
+     "nshear": 1,
+     "nstrain": 4,
+     "ntens": 4,
+     "selection": {
+      "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
+      "call_line": 336,
+      "case_line": 333,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "rectangular",
+     "status": "ok",
+     "surface_face_topology": "rectangular-quadratic",
+     "thermal_stabilisation": false,
+     "vtk_type": 23
+    },
+    {
+     "accepted_as": "TYPE=U8U8-RED (case-insensitive input)",
+     "axisymmetric": false,
+     "doc": [
+      {
+       "line": 35,
+       "page": "docs/reference/element/elements-uU-sat.md",
+       "row": [
+        "2D",
+        "rectangle",
+        "8",
+        "quadratic",
+        "4",
+        "(2)"
+       ]
+      }
+     ],
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "W1",
+      "W2"
+     ],
+     "elvar_names": [
+      "DARCY_W1",
+      "DARCY_W2",
+      "PORE_PRESSURE",
+      "WAVE_VEL"
+     ],
+     "family": "two-phase saturated u-U",
+     "formulation_routine": "element_UU_saturated",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "quadratic",
+     "library_file": "src/database/library_elements_uU_sat_.txt",
+     "library_label": 115,
      "library_line": 175,
      "name": "U8U8-RED",
      "ndim": 2,
@@ -47222,8 +47520,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
+      "call_line": 336,
+      "case_line": 333,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47238,7 +47536,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 37,
+       "line": 43,
        "page": "docs/reference/element/elements-uU-sat.md",
        "row": [
         "axisym",
@@ -47268,7 +47566,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_uU_sat_.txt",
-     "library_label": 115,
+     "library_label": 116,
      "library_line": 200,
      "name": "U8U8-AX",
      "ndim": 2,
@@ -47289,8 +47587,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
+      "call_line": 336,
+      "case_line": 333,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47305,7 +47603,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 38,
+       "line": 44,
        "page": "docs/reference/element/elements-uU-sat.md",
        "row": [
         "axisym",
@@ -47335,7 +47633,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_uU_sat_.txt",
-     "library_label": 116,
+     "library_label": 117,
      "library_line": 225,
      "name": "U8U8-AX-RED",
      "ndim": 2,
@@ -47356,8 +47654,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
+      "call_line": 336,
+      "case_line": 333,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47372,7 +47670,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 44,
+       "line": 50,
        "page": "docs/reference/element/elements-uU-sat.md",
        "row": [
         "3D",
@@ -47381,76 +47679,6 @@
         "linear",
         "8",
         "(1)"
-       ]
-      }
-     ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
-     "dofs_per_node": [
-      "U1",
-      "U2",
-      "U3",
-      "W1",
-      "W2",
-      "W3"
-     ],
-     "elvar_names": [
-      "DARCY_W1",
-      "DARCY_W2",
-      "DARCY_W3",
-      "PORE_PRESSURE",
-      "WAVE_VEL"
-     ],
-     "family": "two-phase saturated u-U",
-     "formulation_routine": "element_UU_saturated",
-     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
-     "interpolation": "linear",
-     "library_file": "src/database/library_elements_uU_sat_.txt",
-     "library_label": 117,
-     "library_line": 250,
-     "name": "U8U8-3D",
-     "ndim": 3,
-     "ndof_element": 48,
-     "ndof_per_node": 6,
-     "nelvar": 5,
-     "nface_nodes": 4,
-     "nfaces": 6,
-     "ngp": 8,
-     "ngp_add": 0,
-     "nnode_temperature": 0,
-     "nnodes": 8,
-     "nnorm": 3,
-     "node_ordering": "1-4 bottom face, 5-8 top face (fem_element_faces.f90:603-618)",
-     "notes": "",
-     "nshear": 3,
-     "nstrain": 6,
-     "ntens": 6,
-     "selection": {
-      "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
-      "file": "src/elements/element_selection.f90",
-      "routine": "element_master"
-     },
-     "shape": "hexahedral",
-     "status": "ok",
-     "surface_face_topology": "hexahedral-linear",
-     "thermal_stabilisation": false,
-     "vtk_type": 12
-    },
-    {
-     "accepted_as": "TYPE=U8U8-3D-RED (case-insensitive input)",
-     "axisymmetric": false,
-     "doc": [
-      {
-       "line": 45,
-       "page": "docs/reference/element/elements-uU-sat.md",
-       "row": [
-        "3D",
-        "brick",
-        "8",
-        "linear",
-        "1",
-        "(2)"
        ]
       }
      ],
@@ -47476,6 +47704,76 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_uU_sat_.txt",
      "library_label": 118,
+     "library_line": 250,
+     "name": "U8U8-3D",
+     "ndim": 3,
+     "ndof_element": 48,
+     "ndof_per_node": 6,
+     "nelvar": 5,
+     "nface_nodes": 4,
+     "nfaces": 6,
+     "ngp": 8,
+     "ngp_add": 0,
+     "nnode_temperature": 0,
+     "nnodes": 8,
+     "nnorm": 3,
+     "node_ordering": "1-4 bottom face, 5-8 top face (fem_element_faces.f90:603-618)",
+     "notes": "",
+     "nshear": 3,
+     "nstrain": 6,
+     "ntens": 6,
+     "selection": {
+      "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
+      "call_line": 336,
+      "case_line": 333,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "hexahedral",
+     "status": "ok",
+     "surface_face_topology": "hexahedral-linear",
+     "thermal_stabilisation": false,
+     "vtk_type": 12
+    },
+    {
+     "accepted_as": "TYPE=U8U8-3D-RED (case-insensitive input)",
+     "axisymmetric": false,
+     "doc": [
+      {
+       "line": 51,
+       "page": "docs/reference/element/elements-uU-sat.md",
+       "row": [
+        "3D",
+        "brick",
+        "8",
+        "linear",
+        "1",
+        "(2)"
+       ]
+      }
+     ],
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "U3",
+      "W1",
+      "W2",
+      "W3"
+     ],
+     "elvar_names": [
+      "DARCY_W1",
+      "DARCY_W2",
+      "DARCY_W3",
+      "PORE_PRESSURE",
+      "WAVE_VEL"
+     ],
+     "family": "two-phase saturated u-U",
+     "formulation_routine": "element_UU_saturated",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "linear",
+     "library_file": "src/database/library_elements_uU_sat_.txt",
+     "library_label": 119,
      "library_line": 275,
      "name": "U8U8-3D-RED",
      "ndim": 3,
@@ -47496,8 +47794,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
+      "call_line": 336,
+      "case_line": 333,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47512,7 +47810,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 46,
+       "line": 52,
        "page": "docs/reference/element/elements-uU-sat.md",
        "row": [
         "3D",
@@ -47545,7 +47843,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_uU_sat_.txt",
-     "library_label": 119,
+     "library_label": 120,
      "library_line": 300,
      "name": "U20U20",
      "ndim": 3,
@@ -47566,8 +47864,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndof/2,e%ndof/2, e%nnode,e%nnode,cutback_local)",
-      "call_line": 333,
-      "case_line": 330,
+      "call_line": 336,
+      "case_line": 333,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47582,7 +47880,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 27,
+       "line": 37,
        "page": "docs/reference/element/elements-upU-sat.md",
        "row": [
         "2D",
@@ -47591,73 +47889,6 @@
         "quadratic",
         "9",
         "(1), (2)"
-       ]
-      }
-     ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:981-1029)",
-     "dofs_per_node": [
-      "U1",
-      "U2",
-      "PW",
-      "W1",
-      "W2"
-     ],
-     "elvar_names": [
-      "DARCY_W1",
-      "DARCY_W2",
-      "SAT_EFF"
-     ],
-     "family": "two-phase saturated u-p-U",
-     "formulation_routine": "element_UPU_saturated",
-     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
-     "interpolation": "quadratic",
-     "library_file": "src/database/library_elements_upU_sat_.txt",
-     "library_label": 120,
-     "library_line": 49,
-     "name": "U8P4U8-SAT",
-     "ndim": 2,
-     "ndof_element": 40,
-     "ndof_per_node": 5,
-     "nelvar": 3,
-     "nface_nodes": 3,
-     "nfaces": 4,
-     "ngp": 9,
-     "ngp_add": 0,
-     "nnode_temperature": 0,
-     "nnodes": 8,
-     "nnorm": 3,
-     "node_ordering": "corners 1-4, mid-side 5(1-2), 6(2-3), 7(3-4), 8(4-1) (fem_element_faces.f90:163-166, 423-429)",
-     "notes": "",
-     "nshear": 1,
-     "nstrain": 4,
-     "ntens": 4,
-     "selection": {
-      "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 320,
-      "case_line": 318,
-      "file": "src/elements/element_selection.f90",
-      "routine": "element_master"
-     },
-     "shape": "rectangular",
-     "status": "ok",
-     "surface_face_topology": "rectangular-quadratic",
-     "thermal_stabilisation": false,
-     "vtk_type": 23
-    },
-    {
-     "accepted_as": "TYPE=U8P4U8-SAT-RED (case-insensitive input)",
-     "axisymmetric": false,
-     "doc": [
-      {
-       "line": 28,
-       "page": "docs/reference/element/elements-upU-sat.md",
-       "row": [
-        "2D",
-        "rectangle",
-        "8",
-        "quadratic",
-        "4",
-        "(2), (3)"
        ]
       }
      ],
@@ -47680,6 +47911,73 @@
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upU_sat_.txt",
      "library_label": 121,
+     "library_line": 49,
+     "name": "U8P4U8-SAT",
+     "ndim": 2,
+     "ndof_element": 40,
+     "ndof_per_node": 5,
+     "nelvar": 3,
+     "nface_nodes": 3,
+     "nfaces": 4,
+     "ngp": 9,
+     "ngp_add": 0,
+     "nnode_temperature": 0,
+     "nnodes": 8,
+     "nnorm": 3,
+     "node_ordering": "corners 1-4, mid-side 5(1-2), 6(2-3), 7(3-4), 8(4-1) (fem_element_faces.f90:163-166, 423-429)",
+     "notes": "",
+     "nshear": 1,
+     "nstrain": 4,
+     "ntens": 4,
+     "selection": {
+      "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
+      "call_line": 323,
+      "case_line": 321,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "rectangular",
+     "status": "ok",
+     "surface_face_topology": "rectangular-quadratic",
+     "thermal_stabilisation": false,
+     "vtk_type": 23
+    },
+    {
+     "accepted_as": "TYPE=U8P4U8-SAT-RED (case-insensitive input)",
+     "axisymmetric": false,
+     "doc": [
+      {
+       "line": 38,
+       "page": "docs/reference/element/elements-upU-sat.md",
+       "row": [
+        "2D",
+        "rectangle",
+        "8",
+        "quadratic",
+        "4",
+        "(2), (3)"
+       ]
+      }
+     ],
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:981-1029)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "PW",
+      "W1",
+      "W2"
+     ],
+     "elvar_names": [
+      "DARCY_W1",
+      "DARCY_W2",
+      "SAT_EFF"
+     ],
+     "family": "two-phase saturated u-p-U",
+     "formulation_routine": "element_UPU_saturated",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "quadratic",
+     "library_file": "src/database/library_elements_upU_sat_.txt",
+     "library_label": 122,
      "library_line": 74,
      "name": "U8P4U8-SAT-RED",
      "ndim": 2,
@@ -47700,8 +47998,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 320,
-      "case_line": 318,
+      "call_line": 323,
+      "case_line": 321,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47716,7 +48014,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 35,
+       "line": 45,
        "page": "docs/reference/element/elements-upU-sat.md",
        "row": [
         "axisym.",
@@ -47746,7 +48044,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upU_sat_.txt",
-     "library_label": 122,
+     "library_label": 123,
      "library_line": 99,
      "name": "U8P4U8-SAT-AX",
      "ndim": 2,
@@ -47767,8 +48065,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 320,
-      "case_line": 318,
+      "call_line": 323,
+      "case_line": 321,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47783,7 +48081,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 36,
+       "line": 46,
        "page": "docs/reference/element/elements-upU-sat.md",
        "row": [
         "axisym.",
@@ -47813,7 +48111,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upU_sat_.txt",
-     "library_label": 123,
+     "library_label": 124,
      "library_line": 123,
      "name": "U8P4U8-SAT-AX-RED",
      "ndim": 2,
@@ -47834,8 +48132,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 320,
-      "case_line": 318,
+      "call_line": 323,
+      "case_line": 321,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47848,7 +48146,17 @@
     {
      "accepted_as": "TYPE=U8P8U8-SAT (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 60,
+       "page": "docs/reference/element/elements-upU-sat.md",
+       "row": [
+        "2D",
+        "8",
+        "9"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -47867,7 +48175,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upU_sat_.txt",
-     "library_label": 124,
+     "library_label": 125,
      "library_line": 148,
      "name": "U8P8U8-SAT",
      "ndim": 2,
@@ -47888,8 +48196,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,8,e%nnode,8,cutback_local)",
-      "call_line": 324,
-      "case_line": 322,
+      "call_line": 327,
+      "case_line": 325,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47902,7 +48210,17 @@
     {
      "accepted_as": "TYPE=U8P8U8-SAT-AX (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 62,
+       "page": "docs/reference/element/elements-upU-sat.md",
+       "row": [
+        "Axisymmetric",
+        "8",
+        "9"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -47921,7 +48239,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upU_sat_.txt",
-     "library_label": 125,
+     "library_label": 126,
      "library_line": 173,
      "name": "U8P8U8-SAT-AX",
      "ndim": 2,
@@ -47942,8 +48260,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,8,e%nnode,8,cutback_local)",
-      "call_line": 324,
-      "case_line": 322,
+      "call_line": 327,
+      "case_line": 325,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -47956,7 +48274,17 @@
     {
      "accepted_as": "TYPE=U4P4U4-SAT (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 59,
+       "page": "docs/reference/element/elements-upU-sat.md",
+       "row": [
+        "2D",
+        "4",
+        "4"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -47975,7 +48303,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_upU_sat_.txt",
-     "library_label": 126,
+     "library_label": 127,
      "library_line": 198,
      "name": "U4P4U4-SAT",
      "ndim": 2,
@@ -47996,8 +48324,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,4,e%nnode,4,cutback_local)",
-      "call_line": 328,
-      "case_line": 326,
+      "call_line": 331,
+      "case_line": 329,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48010,7 +48338,17 @@
     {
      "accepted_as": "TYPE=U4P4U4-SAT-AX (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 61,
+       "page": "docs/reference/element/elements-upU-sat.md",
+       "row": [
+        "Axisymmetric",
+        "4",
+        "4"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -48029,7 +48367,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_upU_sat_.txt",
-     "library_label": 127,
+     "library_label": 128,
      "library_line": 223,
      "name": "U4P4U4-SAT-AX",
      "ndim": 2,
@@ -48050,8 +48388,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,8,4,e%nnode,4,cutback_local)",
-      "call_line": 328,
-      "case_line": 326,
+      "call_line": 331,
+      "case_line": 329,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48066,7 +48404,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 42,
+       "line": 52,
        "page": "docs/reference/element/elements-upU-sat.md",
        "row": [
         "3D",
@@ -48099,7 +48437,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upU_sat_.txt",
-     "library_label": 128,
+     "library_label": 129,
      "library_line": 248,
      "name": "U20P8U20-SAT",
      "ndim": 3,
@@ -48120,8 +48458,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,60,8,e%nnode,8,cutback_local)",
-      "call_line": 354,
-      "case_line": 352,
+      "call_line": 357,
+      "case_line": 355,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48136,7 +48474,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 44,
+       "line": 53,
        "page": "docs/reference/element/elements-upU-sat.md",
        "row": [
         "3D",
@@ -48169,7 +48507,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "bi-quadratic",
      "library_file": "src/database/library_elements_upU_sat_.txt",
-     "library_label": 129,
+     "library_label": 130,
      "library_line": 273,
      "name": "U27P8U27-SAT",
      "ndim": 3,
@@ -48190,8 +48528,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UPU_saturated(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,81,8,e%nnode,8,cutback_local)",
-      "call_line": 358,
-      "case_line": 356,
+      "call_line": 361,
+      "case_line": 359,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48204,7 +48542,20 @@
     {
      "accepted_as": "TYPE=U3P3 (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 100,
+       "page": "docs/reference/element/elements-up.md",
+       "row": [
+        "2D",
+        "triangle",
+        "3",
+        "linear",
+        "1",
+        "(3)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -48228,7 +48579,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 130,
+     "library_label": 131,
      "library_line": 60,
      "name": "U3P3",
      "ndim": 2,
@@ -48249,8 +48600,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48265,7 +48616,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 78,
+       "line": 82,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "2D",
@@ -48300,7 +48651,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 131,
+     "library_label": 132,
      "library_line": 84,
      "name": "U6P3",
      "ndim": 2,
@@ -48321,8 +48672,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,e%nnode,3,cutback_local)",
-      "call_line": 367,
-      "case_line": 365,
+      "call_line": 370,
+      "case_line": 368,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48337,7 +48688,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 79,
+       "line": 103,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "2D",
@@ -48372,7 +48723,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 132,
+     "library_label": 133,
      "library_line": 108,
      "name": "U6P6",
      "ndim": 2,
@@ -48393,8 +48744,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48409,7 +48760,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 80,
+       "line": 83,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "2D",
@@ -48444,7 +48795,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 133,
+     "library_label": 134,
      "library_line": 133,
      "name": "U8P4",
      "ndim": 2,
@@ -48465,8 +48816,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 371,
-      "case_line": 369,
+      "call_line": 374,
+      "case_line": 372,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48481,7 +48832,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 81,
+       "line": 104,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "2D",
@@ -48516,7 +48867,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 134,
+     "library_label": 135,
      "library_line": 158,
      "name": "U8P8",
      "ndim": 2,
@@ -48537,8 +48888,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48575,7 +48926,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 135,
+     "library_label": 136,
      "library_line": 183,
      "name": "U8P4-RED",
      "ndim": 2,
@@ -48596,8 +48947,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 371,
-      "case_line": 369,
+      "call_line": 374,
+      "case_line": 372,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48610,66 +48961,20 @@
     {
      "accepted_as": "TYPE=U4P4 (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
-     "dofs_per_node": [
-      "U1",
-      "U2",
-      "PW"
+     "doc": [
+      {
+       "line": 101,
+       "page": "docs/reference/element/elements-up.md",
+       "row": [
+        "2D",
+        "rectangle",
+        "4",
+        "linear",
+        "4",
+        "(3)"
+       ]
+      }
      ],
-     "elvar_names": [
-      "DARCY_W1",
-      "DARCY_W2",
-      "SAT_EFF",
-      "SAT",
-      "CHI-BISHOP",
-      "PERM-REL",
-      "CONDUCTIVITY",
-      "DSWDPC",
-      "DT-UNSAT",
-      "DT-SAT"
-     ],
-     "family": "three-phase reduced u-p",
-     "formulation_routine": "element_UP_stab",
-     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
-     "interpolation": "linear",
-     "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 136,
-     "library_line": 207,
-     "name": "U4P4",
-     "ndim": 2,
-     "ndof_element": 12,
-     "ndof_per_node": 3,
-     "nelvar": 10,
-     "nface_nodes": 2,
-     "nfaces": 4,
-     "ngp": 4,
-     "ngp_add": 0,
-     "nnode_temperature": 0,
-     "nnodes": 4,
-     "nnorm": 3,
-     "node_ordering": "corners 1-4 counter-clockwise (fem_element_faces.f90:395-400)",
-     "notes": "",
-     "nshear": 1,
-     "nstrain": 4,
-     "ntens": 4,
-     "selection": {
-      "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
-      "file": "src/elements/element_selection.f90",
-      "routine": "element_master"
-     },
-     "shape": "rectangular",
-     "status": "ok",
-     "surface_face_topology": "rectangular-linear",
-     "thermal_stabilisation": false,
-     "vtk_type": 9
-    },
-    {
-     "accepted_as": "TYPE=U4P4-RED (case-insensitive input)",
-     "axisymmetric": false,
-     "doc": [],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -48694,6 +48999,78 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_.txt",
      "library_label": 137,
+     "library_line": 207,
+     "name": "U4P4",
+     "ndim": 2,
+     "ndof_element": 12,
+     "ndof_per_node": 3,
+     "nelvar": 10,
+     "nface_nodes": 2,
+     "nfaces": 4,
+     "ngp": 4,
+     "ngp_add": 0,
+     "nnode_temperature": 0,
+     "nnodes": 4,
+     "nnorm": 3,
+     "node_ordering": "corners 1-4 counter-clockwise (fem_element_faces.f90:395-400)",
+     "notes": "",
+     "nshear": 1,
+     "nstrain": 4,
+     "ntens": 4,
+     "selection": {
+      "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
+      "call_line": 382,
+      "case_line": 376,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "rectangular",
+     "status": "ok",
+     "surface_face_topology": "rectangular-linear",
+     "thermal_stabilisation": false,
+     "vtk_type": 9
+    },
+    {
+     "accepted_as": "TYPE=U4P4-RED (case-insensitive input)",
+     "axisymmetric": false,
+     "doc": [
+      {
+       "line": 102,
+       "page": "docs/reference/element/elements-up.md",
+       "row": [
+        "2D",
+        "rectangle",
+        "4",
+        "linear",
+        "1",
+        "(3)"
+       ]
+      }
+     ],
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "PW"
+     ],
+     "elvar_names": [
+      "DARCY_W1",
+      "DARCY_W2",
+      "SAT_EFF",
+      "SAT",
+      "CHI-BISHOP",
+      "PERM-REL",
+      "CONDUCTIVITY",
+      "DSWDPC",
+      "DT-UNSAT",
+      "DT-SAT"
+     ],
+     "family": "three-phase reduced u-p",
+     "formulation_routine": "element_UP_stab",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "linear",
+     "library_file": "src/database/library_elements_up_.txt",
+     "library_label": 138,
      "library_line": 231,
      "name": "U4P4-RED",
      "ndim": 2,
@@ -48714,8 +49091,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48730,7 +49107,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 87,
+       "line": 89,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "axisym.",
@@ -48765,7 +49142,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 138,
+     "library_label": 139,
      "library_line": 262,
      "name": "U6P3-AX",
      "ndim": 2,
@@ -48786,8 +49163,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,e%nnode,3,cutback_local)",
-      "call_line": 367,
-      "case_line": 365,
+      "call_line": 370,
+      "case_line": 368,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48802,7 +49179,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 88,
+       "line": 90,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "axisym.",
@@ -48837,7 +49214,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 139,
+     "library_label": 140,
      "library_line": 286,
      "name": "U8P4-AX",
      "ndim": 2,
@@ -48858,8 +49235,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 371,
-      "case_line": 369,
+      "call_line": 374,
+      "case_line": 372,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48874,7 +49251,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 89,
+       "line": 107,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "axisym.",
@@ -48909,7 +49286,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 140,
+     "library_label": 141,
      "library_line": 310,
      "name": "U8P8-AX",
      "ndim": 2,
@@ -48930,8 +49307,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -48968,7 +49345,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 141,
+     "library_label": 142,
      "library_line": 334,
      "name": "U8P4-AX-RED",
      "ndim": 2,
@@ -48989,8 +49366,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 371,
-      "case_line": 369,
+      "call_line": 374,
+      "case_line": 372,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49003,66 +49380,20 @@
     {
      "accepted_as": "TYPE=U4P4-AX-RED (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
-     "dofs_per_node": [
-      "U1",
-      "U2",
-      "PW"
+     "doc": [
+      {
+       "line": 106,
+       "page": "docs/reference/element/elements-up.md",
+       "row": [
+        "axisym.",
+        "rectangle",
+        "4",
+        "linear",
+        "1",
+        "(3)"
+       ]
+      }
      ],
-     "elvar_names": [
-      "DARCY_W1",
-      "DARCY_W2",
-      "SAT_EFF",
-      "SAT",
-      "CHI-BISHOP",
-      "PERM-REL",
-      "CONDUCTIVITY",
-      "DSWDPC",
-      "DT-UNSAT",
-      "DT-SAT"
-     ],
-     "family": "three-phase reduced u-p",
-     "formulation_routine": "element_UP_stab",
-     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
-     "interpolation": "linear",
-     "library_file": "src/database/library_elements_up_.txt",
-     "library_label": 142,
-     "library_line": 358,
-     "name": "U4P4-AX-RED",
-     "ndim": 2,
-     "ndof_element": 12,
-     "ndof_per_node": 3,
-     "nelvar": 10,
-     "nface_nodes": 2,
-     "nfaces": 4,
-     "ngp": 1,
-     "ngp_add": 4,
-     "nnode_temperature": 0,
-     "nnodes": 4,
-     "nnorm": 3,
-     "node_ordering": "corners 1-4 counter-clockwise (fem_element_faces.f90:395-400)",
-     "notes": "ngp_add: the pore water terms are integrated with a full additional rule, the storage of the reduced rule has zero modes (numgeo-src 828c8fe, 06.12.2026).",
-     "nshear": 1,
-     "nstrain": 4,
-     "ntens": 4,
-     "selection": {
-      "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
-      "file": "src/elements/element_selection.f90",
-      "routine": "element_master"
-     },
-     "shape": "rectangular",
-     "status": "ok",
-     "surface_face_topology": "rectangular-linear",
-     "thermal_stabilisation": false,
-     "vtk_type": 9
-    },
-    {
-     "accepted_as": "TYPE=U4P4-AX (case-insensitive input)",
-     "axisymmetric": true,
-     "doc": [],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -49087,6 +49418,78 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_.txt",
      "library_label": 143,
+     "library_line": 358,
+     "name": "U4P4-AX-RED",
+     "ndim": 2,
+     "ndof_element": 12,
+     "ndof_per_node": 3,
+     "nelvar": 10,
+     "nface_nodes": 2,
+     "nfaces": 4,
+     "ngp": 1,
+     "ngp_add": 4,
+     "nnode_temperature": 0,
+     "nnodes": 4,
+     "nnorm": 3,
+     "node_ordering": "corners 1-4 counter-clockwise (fem_element_faces.f90:395-400)",
+     "notes": "ngp_add: the pore water terms are integrated with a full additional rule, the storage of the reduced rule has zero modes (numgeo-src 828c8fe, 06.12.2026).",
+     "nshear": 1,
+     "nstrain": 4,
+     "ntens": 4,
+     "selection": {
+      "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
+      "call_line": 382,
+      "case_line": 376,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "rectangular",
+     "status": "ok",
+     "surface_face_topology": "rectangular-linear",
+     "thermal_stabilisation": false,
+     "vtk_type": 9
+    },
+    {
+     "accepted_as": "TYPE=U4P4-AX (case-insensitive input)",
+     "axisymmetric": true,
+     "doc": [
+      {
+       "line": 105,
+       "page": "docs/reference/element/elements-up.md",
+       "row": [
+        "axisym.",
+        "rectangle",
+        "4",
+        "linear",
+        "4",
+        "(3)"
+       ]
+      }
+     ],
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "PW"
+     ],
+     "elvar_names": [
+      "DARCY_W1",
+      "DARCY_W2",
+      "SAT_EFF",
+      "SAT",
+      "CHI-BISHOP",
+      "PERM-REL",
+      "CONDUCTIVITY",
+      "DSWDPC",
+      "DT-UNSAT",
+      "DT-SAT"
+     ],
+     "family": "three-phase reduced u-p",
+     "formulation_routine": "element_UP_stab",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "linear",
+     "library_file": "src/database/library_elements_up_.txt",
+     "library_label": 144,
      "library_line": 382,
      "name": "U4P4-AX",
      "ndim": 2,
@@ -49107,8 +49510,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49121,7 +49524,20 @@
     {
      "accepted_as": "TYPE=U4P4-STAB (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 45,
+       "page": "docs/reference/element/elements-up.md",
+       "row": [
+        "2D",
+        "rectangle",
+        "4",
+        "linear",
+        "4",
+        "(1), (5)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -49146,7 +49562,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 144,
+     "library_label": 145,
      "library_line": 65,
      "name": "U4P4-STAB",
      "ndim": 2,
@@ -49167,8 +49583,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49183,7 +49599,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 43,
+       "line": 46,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "2D",
@@ -49219,7 +49635,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 145,
+     "library_label": 146,
      "library_line": 89,
      "name": "U4P4-STAB-RED",
      "ndim": 2,
@@ -49240,8 +49656,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49256,7 +49672,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 52,
+       "line": 56,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "axisym.",
@@ -49292,7 +49708,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 146,
+     "library_label": 147,
      "library_line": 113,
      "name": "U4P4-STAB-AX-RED",
      "ndim": 2,
@@ -49313,8 +49729,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49327,7 +49743,20 @@
     {
      "accepted_as": "TYPE=U4P4-STAB-AX (case-insensitive input)",
      "axisymmetric": true,
-     "doc": [],
+     "doc": [
+      {
+       "line": 55,
+       "page": "docs/reference/element/elements-up.md",
+       "row": [
+        "axisym.",
+        "rectangle",
+        "4",
+        "linear",
+        "4",
+        "(1), (5)"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "U1",
@@ -49352,7 +49781,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 147,
+     "library_label": 148,
      "library_line": 137,
      "name": "U4P4-STAB-AX",
      "ndim": 2,
@@ -49373,8 +49802,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49389,7 +49818,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 42,
+       "line": 44,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "2D",
@@ -49425,7 +49854,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 148,
+     "library_label": 149,
      "library_line": 161,
      "name": "U3P3-STAB",
      "ndim": 2,
@@ -49446,8 +49875,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49462,7 +49891,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 51,
+       "line": 54,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "axisym.",
@@ -49498,7 +49927,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 149,
+     "library_label": 150,
      "library_line": 185,
      "name": "U3P3-STAB-AX",
      "ndim": 2,
@@ -49519,8 +49948,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49535,7 +49964,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 44,
+       "line": 47,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "2D",
@@ -49571,7 +50000,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 150,
+     "library_label": 151,
      "library_line": 209,
      "name": "U6P6-STAB",
      "ndim": 2,
@@ -49592,8 +50021,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49608,7 +50037,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 45,
+       "line": 48,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "2D",
@@ -49644,7 +50073,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 151,
+     "library_label": 152,
      "library_line": 233,
      "name": "U8P8-STAB",
      "ndim": 2,
@@ -49665,8 +50094,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49681,7 +50110,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 53,
+       "line": 57,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "axisym.",
@@ -49717,7 +50146,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 152,
+     "library_label": 153,
      "library_line": 257,
      "name": "U8P8-STAB-AX",
      "ndim": 2,
@@ -49738,8 +50167,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49754,7 +50183,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 54,
+       "line": 58,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "axisym.",
@@ -49790,7 +50219,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 153,
+     "library_label": 154,
      "library_line": 281,
      "name": "U8P8-STAB-AX-RED",
      "ndim": 2,
@@ -49811,8 +50240,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49827,7 +50256,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 60,
+       "line": 64,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "3D",
@@ -49865,7 +50294,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 154,
+     "library_label": 155,
      "library_line": 309,
      "name": "U8P8-3D-STAB",
      "ndim": 3,
@@ -49886,8 +50315,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49902,7 +50331,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 61,
+       "line": 65,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "3D",
@@ -49940,7 +50369,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 155,
+     "library_label": 156,
      "library_line": 333,
      "name": "U8P8-3D-STAB-RED",
      "ndim": 3,
@@ -49961,8 +50390,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -49977,7 +50406,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 64,
+       "line": 68,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "3D",
@@ -50015,7 +50444,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 156,
+     "library_label": 157,
      "library_line": 357,
      "name": "U10P10-STAB",
      "ndim": 3,
@@ -50036,8 +50465,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50052,7 +50481,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 62,
+       "line": 66,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "3D",
@@ -50090,7 +50519,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 157,
+     "library_label": 158,
      "library_line": 381,
      "name": "U20P20-STAB",
      "ndim": 3,
@@ -50111,8 +50540,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50127,7 +50556,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 63,
+       "line": 67,
        "page": "docs/reference/element/elements-up.md",
        "row": [
         "3D",
@@ -50165,7 +50594,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_.txt",
-     "library_label": 158,
+     "library_label": 159,
      "library_line": 405,
      "name": "U20P20-STAB-RED",
      "ndim": 3,
@@ -50186,8 +50615,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UP_stab(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%ndim*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 379,
-      "case_line": 373,
+      "call_line": 382,
+      "case_line": 376,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50202,80 +50631,10 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 15,
+       "line": 19,
        "page": "docs/reference/element/elements-upp.md",
        "row": [
         "2D",
-        "triangle",
-        "6",
-        "quadratic",
-        "3",
-        "(1), (2)"
-       ]
-      }
-     ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:981-1029)",
-     "dofs_per_node": [
-      "U1",
-      "U2",
-      "PW",
-      "PA"
-     ],
-     "elvar_names": [
-      "DARCY_W1",
-      "DARCY_W2",
-      "DARCY_A1",
-      "DARCY_A2",
-      "SAT_EFF",
-      "SAT",
-      "CHI-BISHOP"
-     ],
-     "family": "three-phase u-p-p (pw, pa)",
-     "formulation_routine": "element_UPP",
-     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
-     "interpolation": "quadratic",
-     "library_file": "src/database/library_elements_upp_.txt",
-     "library_label": 159,
-     "library_line": 50,
-     "name": "U6PP3",
-     "ndim": 2,
-     "ndof_element": 24,
-     "ndof_per_node": 4,
-     "nelvar": 7,
-     "nface_nodes": 3,
-     "nfaces": 3,
-     "ngp": 3,
-     "ngp_add": null,
-     "nnode_temperature": 0,
-     "nnodes": 6,
-     "nnorm": 3,
-     "node_ordering": "corners 1-3, mid-side 4(1-2), 5(2-3), 6(3-1) (fem_element_faces.f90:107-109, 353-358)",
-     "notes": "ngp_add not set in the library (uninitialised component, element_type_ty_ has no default)",
-     "nshear": 1,
-     "nstrain": 4,
-     "ntens": 4,
-     "selection": {
-      "call": "call element_UPP(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,e%nnode,3,cutback_local)",
-      "call_line": 392,
-      "case_line": 390,
-      "file": "src/elements/element_selection.f90",
-      "routine": "element_master"
-     },
-     "shape": "triangular",
-     "status": "ok",
-     "surface_face_topology": "triangular-quadratic",
-     "thermal_stabilisation": false,
-     "vtk_type": 22
-    },
-    {
-     "accepted_as": "TYPE=U6PP3-AX (case-insensitive input)",
-     "axisymmetric": true,
-     "doc": [
-      {
-       "line": 22,
-       "page": "docs/reference/element/elements-upp.md",
-       "row": [
-        "axisym.",
         "triangle",
         "6",
         "quadratic",
@@ -50306,6 +50665,76 @@
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upp_.txt",
      "library_label": 160,
+     "library_line": 50,
+     "name": "U6PP3",
+     "ndim": 2,
+     "ndof_element": 24,
+     "ndof_per_node": 4,
+     "nelvar": 7,
+     "nface_nodes": 3,
+     "nfaces": 3,
+     "ngp": 3,
+     "ngp_add": null,
+     "nnode_temperature": 0,
+     "nnodes": 6,
+     "nnorm": 3,
+     "node_ordering": "corners 1-3, mid-side 4(1-2), 5(2-3), 6(3-1) (fem_element_faces.f90:107-109, 353-358)",
+     "notes": "ngp_add not set in the library (uninitialised component, element_type_ty_ has no default)",
+     "nshear": 1,
+     "nstrain": 4,
+     "ntens": 4,
+     "selection": {
+      "call": "call element_UPP(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,e%nnode,3,cutback_local)",
+      "call_line": 395,
+      "case_line": 393,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "triangular",
+     "status": "ok",
+     "surface_face_topology": "triangular-quadratic",
+     "thermal_stabilisation": false,
+     "vtk_type": 22
+    },
+    {
+     "accepted_as": "TYPE=U6PP3-AX (case-insensitive input)",
+     "axisymmetric": true,
+     "doc": [
+      {
+       "line": 26,
+       "page": "docs/reference/element/elements-upp.md",
+       "row": [
+        "axisym.",
+        "triangle",
+        "6",
+        "quadratic",
+        "3",
+        "(1), (2)"
+       ]
+      }
+     ],
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:981-1029)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "PW",
+      "PA"
+     ],
+     "elvar_names": [
+      "DARCY_W1",
+      "DARCY_W2",
+      "DARCY_A1",
+      "DARCY_A2",
+      "SAT_EFF",
+      "SAT",
+      "CHI-BISHOP"
+     ],
+     "family": "three-phase u-p-p (pw, pa)",
+     "formulation_routine": "element_UPP",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "quadratic",
+     "library_file": "src/database/library_elements_upp_.txt",
+     "library_label": 161,
      "library_line": 74,
      "name": "U6PP3-AX",
      "ndim": 2,
@@ -50326,8 +50755,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPP(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,e%nnode,3,cutback_local)",
-      "call_line": 392,
-      "case_line": 390,
+      "call_line": 395,
+      "case_line": 393,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50342,7 +50771,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 16,
+       "line": 20,
        "page": "docs/reference/element/elements-upp.md",
        "row": [
         "2D",
@@ -50375,7 +50804,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upp_.txt",
-     "library_label": 161,
+     "library_label": 162,
      "library_line": 98,
      "name": "U8PP4",
      "ndim": 2,
@@ -50396,8 +50825,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPP(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 388,
-      "case_line": 386,
+      "call_line": 391,
+      "case_line": 389,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50412,7 +50841,7 @@
      "axisymmetric": true,
      "doc": [
       {
-       "line": 23,
+       "line": 27,
        "page": "docs/reference/element/elements-upp.md",
        "row": [
         "axisym.",
@@ -50445,7 +50874,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upp_.txt",
-     "library_label": 162,
+     "library_label": 163,
      "library_line": 122,
      "name": "U8PP4-AX",
      "ndim": 2,
@@ -50466,8 +50895,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UPP(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 388,
-      "case_line": 386,
+      "call_line": 391,
+      "case_line": 389,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50482,7 +50911,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 29,
+       "line": 33,
        "page": "docs/reference/element/elements-upp.md",
        "row": [
         "3D",
@@ -50518,7 +50947,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upp_.txt",
-     "library_label": 163,
+     "library_label": 164,
      "library_line": 147,
      "name": "U10PP4",
      "ndim": 3,
@@ -50539,8 +50968,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UPP(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,30,4,e%nnode,4,cutback_local)",
-      "call_line": 396,
-      "case_line": 394,
+      "call_line": 399,
+      "case_line": 397,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50555,7 +50984,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 30,
+       "line": 34,
        "page": "docs/reference/element/elements-upp.md",
        "row": [
         "3D",
@@ -50591,7 +51020,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_upp_.txt",
-     "library_label": 164,
+     "library_label": 165,
      "library_line": 172,
      "name": "U20PP8",
      "ndim": 3,
@@ -50612,8 +51041,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UPP(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,60,8,e%nnode,8,cutback_local)",
-      "call_line": 400,
-      "case_line": 398,
+      "call_line": 403,
+      "case_line": 401,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50653,7 +51082,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_occluded_air_.txt",
-     "library_label": 165,
+     "library_label": 166,
      "library_line": 49,
      "name": "U6P3-EXT",
      "ndim": 2,
@@ -50674,8 +51103,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_occluded_air(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,e%nnode,3,cutback_local)",
-      "call_line": 415,
-      "case_line": 413,
+      "call_line": 418,
+      "case_line": 416,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50715,7 +51144,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_occluded_air_.txt",
-     "library_label": 166,
+     "library_label": 167,
      "library_line": 75,
      "name": "U6P3-AX-EXT",
      "ndim": 2,
@@ -50736,8 +51165,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_occluded_air(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,12,3,e%nnode,3,cutback_local)",
-      "call_line": 415,
-      "case_line": 413,
+      "call_line": 418,
+      "case_line": 416,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50777,7 +51206,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_occluded_air_.txt",
-     "library_label": 167,
+     "library_label": 168,
      "library_line": 101,
      "name": "U8P4-EXT",
      "ndim": 2,
@@ -50798,8 +51227,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_occluded_air(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 419,
-      "case_line": 417,
+      "call_line": 422,
+      "case_line": 420,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50839,7 +51268,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_occluded_air_.txt",
-     "library_label": 168,
+     "library_label": 169,
      "library_line": 127,
      "name": "U8P4-RED-EXT",
      "ndim": 2,
@@ -50860,8 +51289,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_occluded_air(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 419,
-      "case_line": 417,
+      "call_line": 422,
+      "case_line": 420,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50901,7 +51330,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_occluded_air_.txt",
-     "library_label": 169,
+     "library_label": 170,
      "library_line": 153,
      "name": "U8P4-AX-EXT",
      "ndim": 2,
@@ -50922,8 +51351,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_occluded_air(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 419,
-      "case_line": 417,
+      "call_line": 422,
+      "case_line": 420,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -50971,7 +51400,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 170,
+     "library_label": 171,
      "library_line": 58,
      "name": "U4P4-SW",
      "ndim": 2,
@@ -50992,8 +51421,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51041,7 +51470,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 171,
+     "library_label": 172,
      "library_line": 85,
      "name": "U4P4-AX-SW",
      "ndim": 2,
@@ -51062,8 +51491,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51111,7 +51540,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 172,
+     "library_label": 173,
      "library_line": 112,
      "name": "U4P4-RED-SW",
      "ndim": 2,
@@ -51132,8 +51561,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51181,7 +51610,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 173,
+     "library_label": 174,
      "library_line": 139,
      "name": "U4P4-AX-RED-SW",
      "ndim": 2,
@@ -51202,8 +51631,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51251,7 +51680,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 174,
+     "library_label": 175,
      "library_line": 168,
      "name": "U4P4-STAB-SW",
      "ndim": 2,
@@ -51272,8 +51701,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51321,7 +51750,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 175,
+     "library_label": 176,
      "library_line": 195,
      "name": "U4P4-STAB-RED-SW",
      "ndim": 2,
@@ -51342,8 +51771,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51391,7 +51820,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 176,
+     "library_label": 177,
      "library_line": 222,
      "name": "U4P4-STAB-AX-RED-SW",
      "ndim": 2,
@@ -51412,8 +51841,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51461,7 +51890,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 177,
+     "library_label": 178,
      "library_line": 249,
      "name": "U4P4-STAB-AX-SW",
      "ndim": 2,
@@ -51482,8 +51911,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51531,7 +51960,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 178,
+     "library_label": 179,
      "library_line": 278,
      "name": "U8P8-STAB-SW",
      "ndim": 2,
@@ -51552,8 +51981,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51601,7 +52030,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 179,
+     "library_label": 180,
      "library_line": 307,
      "name": "U8P8-STAB-AX-SW",
      "ndim": 2,
@@ -51622,8 +52051,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51671,7 +52100,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 180,
+     "library_label": 181,
      "library_line": 334,
      "name": "U8P8-STAB-RED-SW",
      "ndim": 2,
@@ -51692,8 +52121,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51741,7 +52170,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 181,
+     "library_label": 182,
      "library_line": 361,
      "name": "U8P8-STAB-AX-RED-SW",
      "ndim": 2,
@@ -51762,8 +52191,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51811,7 +52240,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 182,
+     "library_label": 183,
      "library_line": 390,
      "name": "U3P3-STAB-SW",
      "ndim": 2,
@@ -51832,8 +52261,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,2*e%nnode,e%nnode,e%nnode,e%nnode,cutback_local)",
-      "call_line": 430,
-      "case_line": 426,
+      "call_line": 433,
+      "case_line": 429,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51881,7 +52310,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 183,
+     "library_label": 184,
      "library_line": 420,
      "name": "U8P4-SW",
      "ndim": 2,
@@ -51902,8 +52331,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 435,
-      "case_line": 433,
+      "call_line": 438,
+      "case_line": 436,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -51951,7 +52380,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 184,
+     "library_label": 185,
      "library_line": 447,
      "name": "U8P4-RED-SW",
      "ndim": 2,
@@ -51972,8 +52401,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 435,
-      "case_line": 433,
+      "call_line": 438,
+      "case_line": 436,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52021,7 +52450,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 185,
+     "library_label": 186,
      "library_line": 474,
      "name": "U8P4-AX-SW",
      "ndim": 2,
@@ -52042,8 +52471,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 435,
-      "case_line": 433,
+      "call_line": 438,
+      "case_line": 436,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52091,7 +52520,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_up_stab_swelling_.txt",
-     "library_label": 186,
+     "library_label": 187,
      "library_line": 501,
      "name": "U8P4-AX-RED-SW",
      "ndim": 2,
@@ -52112,8 +52541,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UP_stab_swelling(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,16,4,e%nnode,4,cutback_local)",
-      "call_line": 435,
-      "case_line": 433,
+      "call_line": 438,
+      "case_line": 436,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52126,7 +52555,17 @@
     {
      "accepted_as": "TYPE=P3 (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 11,
+       "page": "docs/reference/element/elements-p.md",
+       "row": [
+        "2D",
+        "3",
+        "3"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "PW"
@@ -52145,7 +52584,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_p_.txt",
-     "library_label": 187,
+     "library_label": 188,
      "library_line": 54,
      "name": "P3",
      "ndim": 2,
@@ -52166,8 +52605,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_P(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%nnode,cutback_local)",
-      "call_line": 407,
-      "case_line": 406,
+      "call_line": 410,
+      "case_line": 409,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52180,7 +52619,17 @@
     {
      "accepted_as": "TYPE=P6 (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 12,
+       "page": "docs/reference/element/elements-p.md",
+       "row": [
+        "2D",
+        "6",
+        "3"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "PW"
@@ -52199,7 +52648,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_p_.txt",
-     "library_label": 188,
+     "library_label": 189,
      "library_line": 78,
      "name": "P6",
      "ndim": 2,
@@ -52220,8 +52669,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_P(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%nnode,cutback_local)",
-      "call_line": 407,
-      "case_line": 406,
+      "call_line": 410,
+      "case_line": 409,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52234,7 +52683,17 @@
     {
      "accepted_as": "TYPE=P4 (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 13,
+       "page": "docs/reference/element/elements-p.md",
+       "row": [
+        "2D",
+        "4",
+        "4"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "PW"
@@ -52253,7 +52712,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "linear",
      "library_file": "src/database/library_elements_p_.txt",
-     "library_label": 189,
+     "library_label": 190,
      "library_line": 102,
      "name": "P4",
      "ndim": 2,
@@ -52274,8 +52733,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_P(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%nnode,cutback_local)",
-      "call_line": 407,
-      "case_line": 406,
+      "call_line": 410,
+      "case_line": 409,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52288,7 +52747,17 @@
     {
      "accepted_as": "TYPE=P8 (case-insensitive input)",
      "axisymmetric": false,
-     "doc": [],
+     "doc": [
+      {
+       "line": 14,
+       "page": "docs/reference/element/elements-p.md",
+       "row": [
+        "2D",
+        "8",
+        "9"
+       ]
+      }
+     ],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
      "dofs_per_node": [
       "PW"
@@ -52307,7 +52776,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_p_.txt",
-     "library_label": 190,
+     "library_label": 191,
      "library_line": 127,
      "name": "P8",
      "ndim": 2,
@@ -52328,8 +52797,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_P(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%nnode,cutback_local)",
-      "call_line": 407,
-      "case_line": 406,
+      "call_line": 410,
+      "case_line": 409,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52344,72 +52813,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 58,
-       "page": "docs/reference/element/elements-ut.md",
-       "row": [
-        "triangle",
-        "3",
-        "linear",
-        "3"
-       ]
-      }
-     ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
-     "dofs_per_node": [
-      "U1",
-      "U2",
-      "TT"
-     ],
-     "elvar_names": [
-      "TEMP_IP",
-      "HFL1",
-      "HFL2",
-      "HFL3",
-      "TSTAB"
-     ],
-     "family": "solid with temperature (u-T)",
-     "formulation_routine": "element_UT_solid",
-     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
-     "interpolation": "linear",
-     "library_file": "src/database/library_elements_ut_solid_.txt",
-     "library_label": 191,
-     "library_line": 32,
-     "name": "U3T3-SOLID",
-     "ndim": 2,
-     "ndof_element": 9,
-     "ndof_per_node": 3,
-     "nelvar": 5,
-     "nface_nodes": 2,
-     "nfaces": 3,
-     "ngp": 3,
-     "ngp_add": 0,
-     "nnode_temperature": 3,
-     "nnodes": 3,
-     "nnorm": 3,
-     "node_ordering": "corner nodes 1,2,3 (fem_element_faces.f90:333-337)",
-     "notes": "",
-     "nshear": 1,
-     "nstrain": 4,
-     "ntens": 4,
-     "selection": {
-      "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
-      "file": "src/elements/element_selection.f90",
-      "routine": "element_master"
-     },
-     "shape": "triangular",
-     "status": "ok",
-     "surface_face_topology": "triangular-linear",
-     "thermal_stabilisation": false,
-     "vtk_type": 5
-    },
-    {
-     "accepted_as": "TYPE=U3T3-SOLID-STAB (case-insensitive input)",
-     "axisymmetric": false,
-     "doc": [
-      {
-       "line": 58,
+       "line": 64,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "triangle",
@@ -52438,8 +52842,8 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_ut_solid_.txt",
      "library_label": 192,
-     "library_line": 58,
-     "name": "U3T3-SOLID-STAB",
+     "library_line": 32,
+     "name": "U3T3-SOLID",
      "ndim": 2,
      "ndof_element": 9,
      "ndof_per_node": 3,
@@ -52458,29 +52862,29 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
      "shape": "triangular",
      "status": "ok",
      "surface_face_topology": "triangular-linear",
-     "thermal_stabilisation": true,
+     "thermal_stabilisation": false,
      "vtk_type": 5
     },
     {
-     "accepted_as": "TYPE=U4T4-SOLID (case-insensitive input)",
+     "accepted_as": "TYPE=U3T3-SOLID-STAB (case-insensitive input)",
      "axisymmetric": false,
      "doc": [
       {
-       "line": 59,
+       "line": 64,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
-        "quadrilateral",
-        "4",
+        "triangle",
+        "3",
         "linear",
-        "4"
+        "3"
        ]
       }
      ],
@@ -52503,43 +52907,43 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_ut_solid_.txt",
      "library_label": 193,
-     "library_line": 84,
-     "name": "U4T4-SOLID",
+     "library_line": 58,
+     "name": "U3T3-SOLID-STAB",
      "ndim": 2,
-     "ndof_element": 12,
+     "ndof_element": 9,
      "ndof_per_node": 3,
      "nelvar": 5,
      "nface_nodes": 2,
-     "nfaces": 4,
-     "ngp": 4,
+     "nfaces": 3,
+     "ngp": 3,
      "ngp_add": 0,
-     "nnode_temperature": 4,
-     "nnodes": 4,
+     "nnode_temperature": 3,
+     "nnodes": 3,
      "nnorm": 3,
-     "node_ordering": "corners 1-4 counter-clockwise (fem_element_faces.f90:395-400)",
+     "node_ordering": "corner nodes 1,2,3 (fem_element_faces.f90:333-337)",
      "notes": "",
      "nshear": 1,
      "nstrain": 4,
      "ntens": 4,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
-     "shape": "rectangular",
+     "shape": "triangular",
      "status": "ok",
-     "surface_face_topology": "rectangular-linear",
-     "thermal_stabilisation": false,
-     "vtk_type": 9
+     "surface_face_topology": "triangular-linear",
+     "thermal_stabilisation": true,
+     "vtk_type": 5
     },
     {
-     "accepted_as": "TYPE=U4T4-SOLID-STAB (case-insensitive input)",
+     "accepted_as": "TYPE=U4T4-SOLID (case-insensitive input)",
      "axisymmetric": false,
      "doc": [
       {
-       "line": 59,
+       "line": 65,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "quadrilateral",
@@ -52568,6 +52972,71 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_ut_solid_.txt",
      "library_label": 194,
+     "library_line": 84,
+     "name": "U4T4-SOLID",
+     "ndim": 2,
+     "ndof_element": 12,
+     "ndof_per_node": 3,
+     "nelvar": 5,
+     "nface_nodes": 2,
+     "nfaces": 4,
+     "ngp": 4,
+     "ngp_add": 0,
+     "nnode_temperature": 4,
+     "nnodes": 4,
+     "nnorm": 3,
+     "node_ordering": "corners 1-4 counter-clockwise (fem_element_faces.f90:395-400)",
+     "notes": "",
+     "nshear": 1,
+     "nstrain": 4,
+     "ntens": 4,
+     "selection": {
+      "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
+      "call_line": 206,
+      "case_line": 203,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "rectangular",
+     "status": "ok",
+     "surface_face_topology": "rectangular-linear",
+     "thermal_stabilisation": false,
+     "vtk_type": 9
+    },
+    {
+     "accepted_as": "TYPE=U4T4-SOLID-STAB (case-insensitive input)",
+     "axisymmetric": false,
+     "doc": [
+      {
+       "line": 65,
+       "page": "docs/reference/element/elements-ut.md",
+       "row": [
+        "quadrilateral",
+        "4",
+        "linear",
+        "4"
+       ]
+      }
+     ],
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "TT"
+     ],
+     "elvar_names": [
+      "TEMP_IP",
+      "HFL1",
+      "HFL2",
+      "HFL3",
+      "TSTAB"
+     ],
+     "family": "solid with temperature (u-T)",
+     "formulation_routine": "element_UT_solid",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "linear",
+     "library_file": "src/database/library_elements_ut_solid_.txt",
+     "library_label": 195,
      "library_line": 110,
      "name": "U4T4-SOLID-STAB",
      "ndim": 2,
@@ -52588,8 +53057,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52604,7 +53073,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 38,
+       "line": 40,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "triangle",
@@ -52633,7 +53102,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_ut_solid_.txt",
-     "library_label": 195,
+     "library_label": 196,
      "library_line": 140,
      "name": "U6T3-SOLID",
      "ndim": 2,
@@ -52654,8 +53123,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52670,7 +53139,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 39,
+       "line": 41,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "quadrilateral",
@@ -52699,7 +53168,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_ut_solid_.txt",
-     "library_label": 196,
+     "library_label": 197,
      "library_line": 166,
      "name": "U8T4-SOLID",
      "ndim": 2,
@@ -52720,8 +53189,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52736,7 +53205,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 40,
+       "line": 42,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "quadrilateral",
@@ -52765,7 +53234,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_ut_solid_.txt",
-     "library_label": 197,
+     "library_label": 198,
      "library_line": 192,
      "name": "U9T4-SOLID",
      "ndim": 2,
@@ -52786,8 +53255,8 @@
      "ntens": 4,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -52802,73 +53271,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 65,
-       "page": "docs/reference/element/elements-ut.md",
-       "row": [
-        "tetrahedron",
-        "4",
-        "linear",
-        "4"
-       ]
-      }
-     ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
-     "dofs_per_node": [
-      "U1",
-      "U2",
-      "U3",
-      "TT"
-     ],
-     "elvar_names": [
-      "TEMP_IP",
-      "HFL1",
-      "HFL2",
-      "HFL3",
-      "TSTAB"
-     ],
-     "family": "solid with temperature (u-T)",
-     "formulation_routine": "element_UT_solid",
-     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
-     "interpolation": "linear",
-     "library_file": "src/database/library_elements_ut_solid_.txt",
-     "library_label": 198,
-     "library_line": 222,
-     "name": "U4T4-SOLID-3D",
-     "ndim": 3,
-     "ndof_element": 16,
-     "ndof_per_node": 4,
-     "nelvar": 5,
-     "nface_nodes": 3,
-     "nfaces": 4,
-     "ngp": 4,
-     "ngp_add": 0,
-     "nnode_temperature": 4,
-     "nnodes": 4,
-     "nnorm": 3,
-     "node_ordering": "corners 1-4 (faces fem_element_faces.f90:183-186)",
-     "notes": "",
-     "nshear": 3,
-     "nstrain": 6,
-     "ntens": 6,
-     "selection": {
-      "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
-      "file": "src/elements/element_selection.f90",
-      "routine": "element_master"
-     },
-     "shape": "tetrahedral",
-     "status": "ok",
-     "surface_face_topology": "tetrahedral-linear",
-     "thermal_stabilisation": false,
-     "vtk_type": 10
-    },
-    {
-     "accepted_as": "TYPE=U4T4-SOLID-3D-STAB (case-insensitive input)",
-     "axisymmetric": false,
-     "doc": [
-      {
-       "line": 65,
+       "line": 73,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "tetrahedron",
@@ -52898,8 +53301,8 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_ut_solid_.txt",
      "library_label": 199,
-     "library_line": 248,
-     "name": "U4T4-SOLID-3D-STAB",
+     "library_line": 222,
+     "name": "U4T4-SOLID-3D",
      "ndim": 3,
      "ndof_element": 16,
      "ndof_per_node": 4,
@@ -52918,29 +53321,29 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
      "shape": "tetrahedral",
      "status": "ok",
      "surface_face_topology": "tetrahedral-linear",
-     "thermal_stabilisation": true,
+     "thermal_stabilisation": false,
      "vtk_type": 10
     },
     {
-     "accepted_as": "TYPE=U8T8-SOLID-3D (case-insensitive input)",
+     "accepted_as": "TYPE=U4T4-SOLID-3D-STAB (case-insensitive input)",
      "axisymmetric": false,
      "doc": [
       {
-       "line": 66,
+       "line": 73,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
-        "brick",
-        "8",
+        "tetrahedron",
+        "4",
         "linear",
-        "8"
+        "4"
        ]
       }
      ],
@@ -52964,43 +53367,43 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_ut_solid_.txt",
      "library_label": 200,
-     "library_line": 274,
-     "name": "U8T8-SOLID-3D",
+     "library_line": 248,
+     "name": "U4T4-SOLID-3D-STAB",
      "ndim": 3,
-     "ndof_element": 32,
+     "ndof_element": 16,
      "ndof_per_node": 4,
      "nelvar": 5,
-     "nface_nodes": 4,
-     "nfaces": 6,
-     "ngp": 8,
+     "nface_nodes": 3,
+     "nfaces": 4,
+     "ngp": 4,
      "ngp_add": 0,
-     "nnode_temperature": 8,
-     "nnodes": 8,
+     "nnode_temperature": 4,
+     "nnodes": 4,
      "nnorm": 3,
-     "node_ordering": "1-4 bottom face, 5-8 top face (fem_element_faces.f90:603-618)",
+     "node_ordering": "corners 1-4 (faces fem_element_faces.f90:183-186)",
      "notes": "",
      "nshear": 3,
      "nstrain": 6,
      "ntens": 6,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
-     "shape": "hexahedral",
+     "shape": "tetrahedral",
      "status": "ok",
-     "surface_face_topology": "hexahedral-linear",
-     "thermal_stabilisation": false,
-     "vtk_type": 12
+     "surface_face_topology": "tetrahedral-linear",
+     "thermal_stabilisation": true,
+     "vtk_type": 10
     },
     {
-     "accepted_as": "TYPE=U8T8-SOLID-3D-STAB (case-insensitive input)",
+     "accepted_as": "TYPE=U8T8-SOLID-3D (case-insensitive input)",
      "axisymmetric": false,
      "doc": [
       {
-       "line": 66,
+       "line": 74,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "brick",
@@ -53030,6 +53433,72 @@
      "interpolation": "linear",
      "library_file": "src/database/library_elements_ut_solid_.txt",
      "library_label": 201,
+     "library_line": 274,
+     "name": "U8T8-SOLID-3D",
+     "ndim": 3,
+     "ndof_element": 32,
+     "ndof_per_node": 4,
+     "nelvar": 5,
+     "nface_nodes": 4,
+     "nfaces": 6,
+     "ngp": 8,
+     "ngp_add": 0,
+     "nnode_temperature": 8,
+     "nnodes": 8,
+     "nnorm": 3,
+     "node_ordering": "1-4 bottom face, 5-8 top face (fem_element_faces.f90:603-618)",
+     "notes": "",
+     "nshear": 3,
+     "nstrain": 6,
+     "ntens": 6,
+     "selection": {
+      "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
+      "call_line": 206,
+      "case_line": 203,
+      "file": "src/elements/element_selection.f90",
+      "routine": "element_master"
+     },
+     "shape": "hexahedral",
+     "status": "ok",
+     "surface_face_topology": "hexahedral-linear",
+     "thermal_stabilisation": false,
+     "vtk_type": 12
+    },
+    {
+     "accepted_as": "TYPE=U8T8-SOLID-3D-STAB (case-insensitive input)",
+     "axisymmetric": false,
+     "doc": [
+      {
+       "line": 74,
+       "page": "docs/reference/element/elements-ut.md",
+       "row": [
+        "brick",
+        "8",
+        "linear",
+        "8"
+       ]
+      }
+     ],
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:693-715)",
+     "dofs_per_node": [
+      "U1",
+      "U2",
+      "U3",
+      "TT"
+     ],
+     "elvar_names": [
+      "TEMP_IP",
+      "HFL1",
+      "HFL2",
+      "HFL3",
+      "TSTAB"
+     ],
+     "family": "solid with temperature (u-T)",
+     "formulation_routine": "element_UT_solid",
+     "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
+     "interpolation": "linear",
+     "library_file": "src/database/library_elements_ut_solid_.txt",
+     "library_label": 202,
      "library_line": 300,
      "name": "U8T8-SOLID-3D-STAB",
      "ndim": 3,
@@ -53050,8 +53519,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -53066,7 +53535,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 46,
+       "line": 50,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "tetrahedron",
@@ -53096,7 +53565,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_ut_solid_.txt",
-     "library_label": 202,
+     "library_label": 203,
      "library_line": 330,
      "name": "U10T4-SOLID-3D",
      "ndim": 3,
@@ -53117,8 +53586,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -53133,7 +53602,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 47,
+       "line": 51,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "brick",
@@ -53163,7 +53632,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "quadratic",
      "library_file": "src/database/library_elements_ut_solid_.txt",
-     "library_label": 203,
+     "library_label": 204,
      "library_line": 356,
      "name": "U20T8-SOLID",
      "ndim": 3,
@@ -53184,8 +53653,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -53200,7 +53669,7 @@
      "axisymmetric": false,
      "doc": [
       {
-       "line": 48,
+       "line": 52,
        "page": "docs/reference/element/elements-ut.md",
        "row": [
         "brick",
@@ -53230,7 +53699,7 @@
      "integration_rule_source": "src/fem/fem_gaussian_interpolation.f90 (rule selected by shape and ngp, lines 65-96)",
      "interpolation": "bi-quadratic",
      "library_file": "src/database/library_elements_ut_solid_.txt",
-     "library_label": 204,
+     "library_label": 205,
      "library_line": 382,
      "name": "U27T8-SOLID",
      "ndim": 3,
@@ -53251,8 +53720,8 @@
      "ntens": 6,
      "selection": {
       "call": "call element_UT_solid(e,eltype,step,material,ielem,istep,iinc,iiter,e%ndim,e%ndof,e%nnode,cutback_local)",
-      "call_line": 204,
-      "case_line": 201,
+      "call_line": 206,
+      "case_line": 203,
       "file": "src/elements/element_selection.f90",
       "routine": "element_master"
      },
@@ -53376,13 +53845,13 @@
     }
    ],
    "element_types_count": {
-    "accepted_names": 208,
+    "accepted_names": 209,
     "aliases": 4,
-    "library": 204,
+    "library": 205,
     "source": {
-     "anchor": "204d44abaad61cad",
+     "anchor": "839e04545d975d9c",
      "file": "src/database/library_.f90",
-     "line": 109,
+     "line": 111,
      "routine": "build_element_library"
     },
     "without_element_master_case": [
@@ -53574,7 +54043,7 @@
      "source": {
       "anchor": "9c7e8c8a5808f9b0",
       "file": "src/database/library_.f90",
-      "line": 69,
+      "line": 70,
       "routine": "library_obj"
      }
     },
@@ -58972,7 +59441,7 @@
    ]
   }
  },
- "source_commit": "783321bd878df81ab22578c6db086f46bf5acd94",
+ "source_commit": "73f32eb895e1461e89ed121b682881e9b7fbcb7f",
  "units": [
   {
    "affects": "*Mechanical=bathytropic-elasticity",

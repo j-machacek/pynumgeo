@@ -1,9 +1,5 @@
 # Beam elements
 
-<p align="center">
-  <img src="./assets/beams.png" width=40%/><br>
-</p>
-
 Beam elements are structural members capable of resisting axial forces, shear forces and bending moments. They model slender structural elements where one dimension is significantly larger than the other two. The currently implemented beam elements use a Timoshenko beam formulation and therefore account for both bending and shear deformation. Details on the implementation are provided in the [Theory Manual](../../theory/elements/beam.md).
 
 The properties of beam elements are assigned using the `*Material` keyword in combination with the `*Beam properties` sub-keyword. See the [Reference Manual](../material/beam-properties.md) for more information.
@@ -16,6 +12,10 @@ If a material density is specified using `*Density`, it is used for the consiste
 
 ## 2D Elements
 
+`u` denotes the solid displacement and `r` the rotation. From node 1 towards node 2, [`F1` is on the right and `F2` on the left](../surface.md#plane-beam-faces). Node 3 lies between the two end nodes. Crosses are offset from the line to show the integration points.
+
+<a href="./assets/numbering/beam-2d.svg"><img src="./assets/numbering/beam-2d.svg" width="85%" style="display: block; margin: auto; max-width: 40em" alt="Local nodes and integration points for 2-node and 3-node beam elements in 2D"/></a>
+
 |**Element label** | **Dim.** | **Shape** | **Nodes** | **Order** |**nIP\*** |
 |---|---|---|---|---|---|
 |``u2-beam``           | 2D            | beam       | 2              | linear      | 1  |
@@ -26,6 +26,10 @@ If a material density is specified using `*Density`, it is used for the consiste
 For 2D beam elements, the active nodal degrees of freedom are `u1`, `u2` and `r3`. The relevant local beam resultants are the normal force $N$, the local shear force $Q_y$ and the bending moment $M_z$.
 
 ## 3D Elements
+
+`u` denotes the solid displacement and `r` the rotation. `F1` identifies the element axis. The side selection for plane beam contact does not apply here.
+
+<a href="./assets/numbering/beam-3d.svg"><img src="./assets/numbering/beam-3d.svg" width="95%" style="display: block; margin: auto; max-width: 40em" alt="Local nodes and integration points for 2-node and 3-node beam elements in 3D"/></a>
 
 |**Element label** | **Dim.** | **Shape** | **Nodes** | **Order** |**nIP\*** |
 |---|---|---|---|---|---|

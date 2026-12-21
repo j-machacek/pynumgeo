@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="365" viewBox="0 0 890 365" role="img" aria-labelledby="title desc">
+  <title id="title">U10P10-SAT-STAB node order and a drained face</title>
+  <desc id="desc">The ten-node tetrahedron has corner nodes 1 to 4. Face F1 has corners 1, 2 and 3 and edge nodes 5, 6 and 7. Prescribe water pressure at all six nodes on this face.</desc>
+  <rect width="890" height="365" fill="white" rx="8"/>
+  <g stroke-width="2.7" stroke-linejoin="round" fill="none">
+    <path d="M32 240 146 32 408 240 120 326Z" fill="#ecf1f5" stroke="#23405b"/>
+    <path d="M32 240H408L120 326Z" fill="#e7c7ae" stroke="#a05a2c"/>
+    <path d="M32 240H408" stroke="white" stroke-width="5"/>
+    <path d="M32 240H408" stroke="#a05a2c" stroke-dasharray="7 6"/>
+    <path d="M120 326 146 32" stroke="#23405b"/>
+    <path d="M480 32V332" stroke="#d7e1e9" stroke-width="1.5"/>
+    <path d="M544 265 836 265 690 45Z" fill="#f6ede6" stroke="#a05a2c"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+    <circle cx="32" cy="240" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="32" y="246">1</text>
+    <circle cx="120" cy="326" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="120" y="332">2</text>
+    <circle cx="408" cy="240" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="408" y="246">3</text>
+    <circle cx="146" cy="32" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="146" y="38">4</text>
+    <circle cx="76" cy="283" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="76" y="289">5</text>
+    <circle cx="264" cy="283" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="264" y="289">6</text>
+    <circle cx="220" cy="240" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="220" y="246">7</text>
+    <circle cx="89" cy="136" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="89" y="142">8</text>
+    <circle cx="133" cy="179" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="133" y="185">9</text>
+    <circle cx="277" cy="136" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="277" y="142">10</text>
+    <circle cx="544" cy="265" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="544" y="271">1</text>
+    <circle cx="836" cy="265" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="836" y="271">2</text>
+    <circle cx="690" cy="45" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="690" y="51">3</text>
+    <circle cx="690" cy="265" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="690" y="271">5</text>
+    <circle cx="763" cy="155" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="763" y="161">6</text>
+    <circle cx="617" cy="155" r="16" stroke="white" stroke-width="1.8" fill="#a05a2c"/><text x="617" y="161">7</text>
+    <text x="690" y="205" font-size="20" fill="#7a401c">F1</text>
+    <text x="690" y="327" font-size="20" fill="#23405b">PW at all six face nodes</text>
+  </g>
+</svg>

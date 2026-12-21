@@ -27,6 +27,7 @@
 #                           (with help of Claude Opus 5.5)
 # 12.12.2026, J. Machacek - Version 2026.2.0.dev11 for numgeo-src db7d9c7
 # 20.12.2026, J. Machacek - Version 2026.2.0.dev12 for numgeo-src 783321b
+# 21.12.2026, J. Machacek - Catalogue with U10P10-SAT-STAB for numgeo-src 73f32eb8
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Version of pynumgeo and of the numgeo source it was derived from.
 
@@ -39,6 +40,6 @@ __version__ = "2026.2.0.dev12"
 #: numgeo version string this pynumgeo was derived from (console banner of the solver).
 NUMGEO_VERSION = "numgeo2026-v2"
 #: numgeo-src commit the catalogue was generated from.
-NUMGEO_SOURCE_COMMIT = "783321bd878df81ab22578c6db086f46bf5acd94"
-#: Base documentation commit, with additional material, contact, solver and controls pages.
+NUMGEO_SOURCE_COMMIT = "73f32eb895e1461e89ed121b682881e9b7fbcb7f"
+#: Base documentation commit, with additional material, contact, solver, controls and element pages.
 NUMGEO_DOCS_COMMIT = "a689073e407760d24be18aa3f4e2eee07c9eb6f3"

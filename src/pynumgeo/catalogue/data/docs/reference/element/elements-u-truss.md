@@ -4,10 +4,6 @@
 
     Truss elements were introduced in the [November 2025 release](../../release/release_notes_2025_11.md).
 
-<p align="center">
-  <img src="./assets/element-truss.png" width=40%/><br>
-</p>
-
 Truss (or cable) elements are structural members capable of transmitting stresses only in the direction normal to the cross section. It is assumed that this normal stress is constant over the cross-sectional area. Details on the implementation are provided in the [Theory Manual](../../theory/elements/truss.md).
 
 The properties of truss elements are assigned using the `*Material` keyword in combination with the `*Truss properties` sub-keyword. See the [Reference Manual](../material/truss-properties.md) for more information. By default the elements are linear elastic in tension and compression. With the option `tension-only` they carry no compressive force, and with a tensile strength their normal force is limited; both are meant for cables, tie rods and geosynthetics.
@@ -17,6 +13,10 @@ Truss elements can be embedded into a mesh of continuum elements with [`*Embedde
 ---
 
 ## 2D Elements
+
+`u` denotes the solid displacement. `F1` identifies the element axis. The side selection for plane beam contact does not apply here. Node 3 lies between the two end nodes. Crosses are offset from the line to show the integration points.
+
+<a href="./assets/numbering/truss-2d.svg"><img src="./assets/numbering/truss-2d.svg" width="85%" style="display: block; margin: auto; max-width: 40em" alt="Local nodes and integration points for 2-node and 3-node truss elements in 2D"/></a>
 
 |**Element label** | **Dim.** | **Shape** | **Nodes** | **Order** |**nIP\*** |
 |---|---|---|---|---|---|
@@ -32,6 +32,10 @@ Truss elements can be embedded into a mesh of continuum elements with [`*Embedde
 ---
 
 ## 3D Elements
+
+`u` denotes the solid displacement. `F1` identifies the element axis. The side selection for plane beam contact does not apply here.
+
+<a href="./assets/numbering/truss-3d.svg"><img src="./assets/numbering/truss-3d.svg" width="95%" style="display: block; margin: auto; max-width: 40em" alt="Local nodes and integration points for 2-node and 3-node truss elements in 3D"/></a>
 
 |**Element label** | **Dim.** | **Shape** | **Nodes** | **Order** |**nIP\*** |
 |---|---|---|---|---|---|

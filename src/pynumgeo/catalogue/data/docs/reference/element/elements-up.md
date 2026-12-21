@@ -23,23 +23,26 @@
 
 These elements are implemented for simulating the response of a three-phase solid-fluid fully coupled material, based on Theory of Porous Media. The porous medium is assumed to be composed of one solid phase (e.g. the grain skeleton) and two pore-fluids (e.g. water and air). The following elements only allow to **control one pore-fuild** and is referred to as the **"reduced" formulation**.
 
-In the "reduced" formulation, only one pore-fluid is discretized at the nodes of the element, the second pore-fluid is thus not controllable during the analysis. Each node has 3 degrees of freedom, the solid displacements $u_1$ and $u_2$ as well as the pore-fluid pressure $p^w$. The capillary pressure is calculated using $p^c=-p^w$ and the volume fraction (as well as the mass) of the second pore-fluid is derived from the saturation constraint (see [Theory Manual](../../theory/elements/up-unsaturated.md)). The following elements are available:
-
-----------------------------
+The reduced three-phase formulation solves for solid displacement `u` and pore water pressure `PW`. Pore air pressure is prescribed as zero, so $p^c=-p^w$. See the [Theory Manual](../../theory/elements/up-unsaturated.md).
 
 ## Stabilized equal-order elements
 
-<p align="center">
-  <img src="./assets/elements-up-stab.jpg" width=45%/><br>
-</p>
+=== "2D and axisymmetric"
 
-In coupled poromechanics problems, finite elements sometimes exhibit pressure oscillations especially near draining boundaries. These oscillations can be caused by (a) the incompressibility constraint and can be attributed to the violation of the LBB-condition or (b) by violation of the minimum time step criterion. The so far presented elements follow the Taylor-Hood formulation where the solid displacement is integrated using second order (quadratic) shape functions whereas the pore water pressure is integrated using first order (linear) shape functions. These elements satisfy the LBB-condition and are thus less prone to pressure oscillations. In many problems it is however beneficial to use equal order (linear or quadratic) shape functions for both the displacement and the (pore water) pressure. In such cases, stabilisation methods need to be applied, see [Reference Manual](../material/fpl-stabilisation.md). The following elements are implemented in numgeo:
+    <a href="./assets/numbering/reduced-2d.svg"><img src="./assets/numbering/reduced-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Equal-order triangles and quadrilaterals"/></a>
+
+=== "3D"
+
+    <a href="./assets/numbering/reduced-3d.svg"><img src="./assets/numbering/reduced-3d.svg" width="95%" style="display: block; margin: auto; max-width: 40em" alt="Equal-order tetrahedron and hexahedra with numbered faces"/></a>
+
+All nodes carry independent `u` and `PW`. See [FPL stabilisation](../material/fpl-stabilisation.md) for the stabilisation term.
 
 ### 2D Elements
 
 **Element label**   | **Dim.** | **Shape** | **Nodes** | **Order** | **nIP\*** | **Remarks**  
 ---|---|---|---|---|---|---
 ``u3p3-stab``        | 2D            | triangle       | 3              | linear                    | 1             | (1), (5), (6)          
+``u4p4-stab`` | 2D | rectangle | 4 | linear | 4 | (1), (5)
 ``u4p4-stab-red``    | 2D            | rectangle      | 4              | linear                    | 1             | (4), (5), (6) , (7) 
 ``u6p6-stab``        | 2D            | triangle       | 6              | quadratic                 | 3             | (1), (5) 
 ``u8p8-stab``        | 2D            | rectangle      | 8              | quadratic                 | 9             | (1), (5) 
@@ -49,6 +52,7 @@ In coupled poromechanics problems, finite elements sometimes exhibit pressure os
 **Element label**   | **Dim.** | **Shape** | **Nodes** | **Order** | **nIP\*** | **Remarks**  
 ---|---|---|---|---|---|---        
 ``u3p3-stab-ax``     | axisym.       | triangle       | 3              | linear                    | 1             | (1), (5), (6)          
+``u4p4-stab-ax`` | axisym. | rectangle | 4 | linear | 4 | (1), (5)
 ``u4p4-stab-ax-red`` | axisym.       | rectangle      | 4              | linear                    | 1             | (4), (5), (6), (7) 
 ``u8p8-stab-ax``     | axisym.       | rectangle      | 8              | quadratic                 | 9             | (1), (5)
 ``u8p8-stab-ax-red`` | axisym.       | rectangle      | 8              | quadratic                 | 4             | (4), (5)
@@ -67,18 +71,16 @@ In coupled poromechanics problems, finite elements sometimes exhibit pressure os
 
 ## Taylor-Hood Elements
 
-<p align="center">
-  <img src="./assets/elements-up.jpg" width=45%/><br>
-</p>
+Only the corners carry independent pressure. Displacements are also independent at the edge midpoints.
+
+<a href="./assets/numbering/reduced-mixed-2d.svg"><img src="./assets/numbering/reduced-mixed-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Mixed six-node triangle and eight-node quadrilateral"/></a>
 
 ### 2D Elements
 
 **Element label**   | **Dim.** | **Shape** | **Nodes** | **Interpolation Order** | **nIP*** | **Remarks**  
 ---|---|---|---|---|---|---                                     
 ``u6p3``        | 2D            | triangle       | 6              | quadratic                    | 3             | (1), (2)   
-``u6p6``        | 2D            | triangle       | 6              | quadratic                    | 3             | (1), (3), (8)   
 ``u8p4``        | 2D            | rectangle      | 8              | quadratic                    | 9             | (1), (2)          
-``u8p8``        | 2D            | rectangle      | 8              | quadratic                    | 9             | (1), (3)  
 
 ### Axisymmetric Elements
 
@@ -86,9 +88,39 @@ In coupled poromechanics problems, finite elements sometimes exhibit pressure os
 ---|---|---|---|---|---|---    
 ``u6p3-ax``     | axisym.       | triangle       | 6              | quadratic                    | 3             | (1), (2)          
 ``u8p4-ax``     | axisym.       | rectangle      | 8              | quadratic                    | 9             | (1), (2)          
-``u8p8-ax``     | axisym.       | rectangle      | 8              | quadratic                    | 9             | (1), (3)  
 
 ----------------------------
+
+## Unstabilised equal-order elements
+
+These use the same local numbering as the equal-order drawings above. Both fields are independent at all nodes.
+
+| Element label | Dim. | Shape | Nodes | Order | nIP | Remarks |
+|---|---|---|---:|---|---:|---|
+| `u3p3` | 2D | triangle | 3 | linear | 1 | (3) |
+| `u4p4` | 2D | rectangle | 4 | linear | 4 | (3) |
+| `u4p4-red` | 2D | rectangle | 4 | linear | 1 | (3) |
+| `u6p6` | 2D | triangle | 6 | quadratic | 3 | (1), (3), (8) |
+| `u8p8` | 2D | rectangle | 8 | quadratic | 9 | (1), (3) |
+| `u4p4-ax` | axisym. | rectangle | 4 | linear | 4 | (3) |
+| `u4p4-ax-red` | axisym. | rectangle | 4 | linear | 1 | (3) |
+| `u8p8-ax` | axisym. | rectangle | 8 | quadratic | 9 | (1), (3) |
+
+## Occluded air and swelling water
+
+The `-EXT` elements interpolate water pressure from the corner nodes. For `-SW` elements the pressure interpolation depends on the number following `P`. For example, `U8P4-SW` has four pressure nodes and `U8P8-STAB-SW` has eight.
+
+=== "Occluded air"
+
+    <a href="./assets/numbering/occluded-mixed-2d.svg"><img src="./assets/numbering/occluded-mixed-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Occluded-air Taylor–Hood triangles and quadrilaterals"/></a>
+
+=== "Swelling, mixed"
+
+    <a href="./assets/numbering/swelling-mixed-2d.svg"><img src="./assets/numbering/swelling-mixed-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Swelling quadrilateral with four independent pressures"/></a>
+
+=== "Swelling, equal order"
+
+    <a href="./assets/numbering/swelling-2d.svg"><img src="./assets/numbering/swelling-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Swelling elements with independent pressure at every node"/></a>
 
 ## Remarks
 

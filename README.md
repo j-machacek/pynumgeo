@@ -89,9 +89,10 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev12` is a pre-release for `numgeo2026-v2` (numgeo-src `783321b`).
+pynumgeo `2026.2.0.dev12` is a pre-release for `numgeo2026-v2` (numgeo-src `73f32eb8`).
 The bundled reference pages extend the numgeo documentation at `a689073e` with updates for
-materials, contact, solvers and controls. The input file header records the pynumgeo version,
+materials, contact, solvers and controls. The element catalogue and its node and face diagrams
+follow numgeo manual `dacec2af`. The input file header records the pynumgeo version,
 author and target numgeo build.
 
 The catalogue includes `Soft-Soil`, `Hardening-Soil-MC` and `Hardening-Soil-MC-Bricks`.

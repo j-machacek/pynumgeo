@@ -1,9 +1,8 @@
 # Shell elements
 
-<p align="center" markdown>
-  <img src="./assets/shells.png" width="95%"/><br>
-  <em>Node numbering (filled: corner nodes, open: mid-side nodes), integration points (crosses) and normal n of the shell elements.</em>
-</p>
+Every node has translations `u` and rotations `r`. The two views show [face `F1` along the positive normal and `F2` on the opposite side](../surface.md). The reversed winding leaves the physical node numbers unchanged. Crosses locate the in-plane integration points.
+
+<a href="./assets/numbering/shell.svg"><img src="./assets/numbering/shell.svg" width="95%" style="display: block; margin: auto; max-width: 40em" alt="Positive and negative faces of the 3-, 4-, 6- and 8-node shells"/></a>
 
 Shell elements model thin-walled structures whose thickness is small compared with their other dimensions: pile walls (monopiles, open-ended steel piles), sheet pile walls, caissons, slabs and tanks. They carry membrane forces, bending moments and transverse shear forces. The implemented elements are Reissner-Mindlin shells (shear-deformable, thick and thin shells) with mixed interpolation of the strain components (MITC), which makes them free of shear locking and, for the quadratic elements, of membrane locking. Details on the formulation are given in the [Theory Manual](../../theory/elements/shell.md), the verification in the [Benchmark Manual](../../benchmark/shell/shell-plates.md). Three tutorials show the application: a [cylindrical tank under internal pressure](../../tutorial/shells/tank-internal-pressure.md), a [raft foundation on an elastic subsoil](../../tutorial/shells/raft-foundation.md) and the [construction stages and load cases of a raft foundation](../../tutorial/shells/raft-construction-stages.md).
 

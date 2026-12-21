@@ -29,9 +29,11 @@ The thermal field requires [conductivity](../material/thermal-conductivity.md), 
 
 ## Mixed elements
 
-The independent temperatures are located at the corner nodes. Temperatures at the additional displacement nodes are interpolated from these corner values. The complete quadratic pairs are $P_2/P_1$ on simplices and $Q_2/Q_1$ on quadrilaterals and bricks; serendipity displacement elements are listed separately.
+The independent temperatures (`TT`) are located at the corner nodes. Temperatures at the additional displacement nodes are interpolated from these corner values. The complete quadratic pairs are $P_2/P_1$ on simplices and $Q_2/Q_1$ on quadrilaterals and bricks; serendipity displacement elements are listed separately.
 
 ### 2D elements
+
+<a href="./assets/numbering/thermal-mixed-2d.svg"><img src="./assets/numbering/thermal-mixed-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Quadratic displacement nodes with independent temperature at the corners"/></a>
 
 | Element label | Shape | Displacement nodes | Independent temperature nodes | nIP | Displacement interpolation |
 |---|---|---:|---:|---:|---|
@@ -40,6 +42,8 @@ The independent temperatures are located at the corner nodes. Temperatures at th
 | `u9t4-solid` | quadrilateral | 9 | 4 | 9 | complete quadratic |
 
 ### 3D elements
+
+<a href="./assets/numbering/thermal-mixed-3d.svg"><img src="./assets/numbering/thermal-mixed-3d.svg" width="95%" style="display: block; margin: auto; max-width: 40em" alt="Mixed 10-, 20- and 27-node thermal elements and their face nodes"/></a>
 
 | Element label | Shape | Displacement nodes | Independent temperature nodes | nIP | Displacement interpolation |
 |---|---|---:|---:|---:|---|
@@ -53,12 +57,16 @@ All nodes have independent displacement and temperature unknowns. The variants w
 
 ### 2D elements
 
+<a href="./assets/numbering/thermal-2d.svg"><img src="./assets/numbering/thermal-2d.svg" width="90%" style="display: block; margin: auto; max-width: 40em" alt="Equal-order displacement and temperature in triangles and quadrilaterals"/></a>
+
 | Element label | Shape | Nodes | Order | nIP |
 |---|---|---:|---|---:|
 | `u3t3-solid`, `u3t3-solid-stab` | triangle | 3 | linear | 3 |
 | `u4t4-solid`, `u4t4-solid-stab` | quadrilateral | 4 | linear | 4 |
 
 ### 3D elements
+
+<a href="./assets/numbering/thermal-3d.svg"><img src="./assets/numbering/thermal-3d.svg" width="95%" style="display: block; margin: auto; max-width: 40em" alt="Equal-order displacement and temperature in tetrahedra and hexahedra"/></a>
 
 | Element label | Shape | Nodes | Order | nIP |
 |---|---|---:|---|---:|

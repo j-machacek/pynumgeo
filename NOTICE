@@ -6,10 +6,11 @@ The pynumgeo source code is written by Jan Machacek. In addition, the package sh
 numgeo, in src/pynumgeo/catalogue/data/:
 
   * docs/reference/  - the keyword reference pages of the numgeo documentation
-                       (numgeo documentation base a689073e with the solver and controls updates of 12.12.2026);
+                       (numgeo documentation base a689073e with the solver and controls updates of 12.12.2026
+                       and the element reference and figures from dacec2af);
   * catalogue.json,
     messages.json    - keyword, option and message tables derived from the numgeo source code
-                       (numgeo source commit db7d9c77).
+                       (numgeo source commit 73f32eb8).
 
 These numgeo texts are
 

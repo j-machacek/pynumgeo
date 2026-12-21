@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="682" viewBox="0 0 840 682" role="img" aria-labelledby="title description">
+<title id="title">Shells · 3D</title>
+<desc id="description">U3-SHELL. u + r at nodes 1, 2, 3. F1 (1, 2, 3). F2 (1, 3, 2). U6-SHELL. u + r at nodes 1, 2, 3, 4, 5, 6. F1 (1, 2, 3, 4, 5, 6). F2 (1, 3, 2, 6, 5, 4). U4-SHELL. u + r at nodes 1, 2, 3, 4. F1 (1, 2, 3, 4). F2 (1, 4, 3, 2). U8-SHELL. u + r at nodes 1, 2, 3, 4, 5, 6, 7, 8. F1 (1, 2, 3, 4, 5, 6, 7, 8). F2 (1, 4, 3, 2, 8, 7, 6, 5).</desc>
+<rect width="840" height="682" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="240" cy="29" r="11" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="261" y="36" font-size="19" fill="#193b58" font-weight="600" text-anchor="start">u + r</text>
+<polyline points="367,33 375,25" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="367,25 375,33" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<text x="392" y="36" font-size="19" fill="#193b58" font-weight="600" text-anchor="start">Integration point</text>
+<polyline points="20,58 820,58" stroke="#d5dfe6" stroke-width="1.3" fill="none"/>
+<g data-element="U3-SHELL">
+<text x="210" y="88" font-size="20" fill="#193b58" font-weight="600" text-anchor="middle">U3-SHELL</text>
+<g data-face="F1" data-order="1, 2, 3">
+<polygon points="33,296 193,296 113,126" stroke="#425e73" stroke-width="2.2" fill="#f6efe9"/>
+<polyline points="69,271.67 77,263.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="69,263.67 77,271.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="149,271.67 157,263.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="149,263.67 157,271.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="109,186.67 117,178.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="109,178.67 117,186.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<g data-node="1" data-fields="u + r">
+<circle cx="33" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="33" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="2" data-fields="u + r">
+<circle cx="193" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="193" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="3" data-fields="u + r">
+<circle cx="113" cy="126" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="113" y="131" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<text x="113" y="339" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F1  (+n)</text>
+</g>
+<g data-face="F2" data-order="1, 3, 2">
+<polygon points="227,296 387,296 307,126" stroke="#425e73" stroke-width="2.2" fill="#eef1f7"/>
+<polyline points="263,271.67 271,263.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="263,263.67 271,271.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="343,271.67 351,263.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="343,263.67 351,271.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="303,186.67 311,178.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="303,178.67 311,186.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<g data-node="1" data-fields="u + r">
+<circle cx="227" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="227" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="3" data-fields="u + r">
+<circle cx="387" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="387" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="2" data-fields="u + r">
+<circle cx="307" cy="126" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="307" y="131" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<text x="307" y="339" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F2  (−n)</text>
+</g>
+</g>
+<g data-element="U6-SHELL">
+<text x="630" y="88" font-size="20" fill="#193b58" font-weight="600" text-anchor="middle">U6-SHELL</text>
+<g data-face="F1" data-order="1, 2, 3, 4, 5, 6">
+<polygon points="453,296 613,296 533,126" stroke="#425e73" stroke-width="2.2" fill="#f6efe9"/>
+<polyline points="489,271.67 497,263.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="489,263.67 497,271.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="569,271.67 577,263.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="569,263.67 577,271.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="529,186.67 537,178.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="529,178.67 537,186.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<g data-node="1" data-fields="u + r">
+<circle cx="453" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="453" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="2" data-fields="u + r">
+<circle cx="613" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="613" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="3" data-fields="u + r">
+<circle cx="533" cy="126" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="533" y="131" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="4" data-fields="u + r">
+<circle cx="533" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="533" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<g data-node="5" data-fields="u + r">
+<circle cx="573" cy="211" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="573" y="216" font-size="14" fill="white" font-weight="700" text-anchor="middle">5</text>
+</g>
+<g data-node="6" data-fields="u + r">
+<circle cx="493" cy="211" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="493" y="216" font-size="14" fill="white" font-weight="700" text-anchor="middle">6</text>
+</g>
+<text x="533" y="339" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F1  (+n)</text>
+</g>
+<g data-face="F2" data-order="1, 3, 2, 6, 5, 4">
+<polygon points="647,296 807,296 727,126" stroke="#425e73" stroke-width="2.2" fill="#eef1f7"/>
+<polyline points="683,271.67 691,263.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="683,263.67 691,271.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="763,271.67 771,263.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="763,263.67 771,271.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="723,186.67 731,178.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="723,178.67 731,186.67" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<g data-node="1" data-fields="u + r">
+<circle cx="647" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="647" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="3" data-fields="u + r">
+<circle cx="807" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="807" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="2" data-fields="u + r">
+<circle cx="727" cy="126" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="727" y="131" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="6" data-fields="u + r">
+<circle cx="727" cy="296" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="727" y="301" font-size="14" fill="white" font-weight="700" text-anchor="middle">6</text>
+</g>
+<g data-node="5" data-fields="u + r">
+<circle cx="767" cy="211" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="767" y="216" font-size="14" fill="white" font-weight="700" text-anchor="middle">5</text>
+</g>
+<g data-node="4" data-fields="u + r">
+<circle cx="687" cy="211" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="687" y="216" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<text x="727" y="339" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F2  (−n)</text>
+</g>
+</g>
+<polyline points="20,364 820,364" stroke="#d5dfe6" stroke-width="1.3" fill="none"/>
+<g data-element="U4-SHELL">
+<text x="210" y="394" font-size="20" fill="#193b58" font-weight="600" text-anchor="middle">U4-SHELL</text>
+<g data-face="F1" data-order="1, 2, 3, 4">
+<polygon points="33,602 193,602 193,432 33,432" stroke="#425e73" stroke-width="2.2" fill="#f6efe9"/>
+<polyline points="62.81,471.93 70.81,463.93" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="62.81,463.93 70.81,471.93" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="62.81,570.07 70.81,562.07" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="62.81,562.07 70.81,570.07" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="155.19,471.93 163.19,463.93" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="155.19,463.93 163.19,471.93" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="155.19,570.07 163.19,562.07" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="155.19,562.07 163.19,570.07" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<g data-node="1" data-fields="u + r">
+<circle cx="33" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="33" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="2" data-fields="u + r">
+<circle cx="193" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="193" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="3" data-fields="u + r">
+<circle cx="193" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="193" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="4" data-fields="u + r">
+<circle cx="33" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="33" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<text x="113" y="645" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F1  (+n)</text>
+</g>
+<g data-face="F2" data-order="1, 4, 3, 2">
+<polygon points="227,602 387,602 387,432 227,432" stroke="#425e73" stroke-width="2.2" fill="#eef1f7"/>
+<polyline points="256.81,471.93 264.81,463.93" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="256.81,463.93 264.81,471.93" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="256.81,570.07 264.81,562.07" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="256.81,562.07 264.81,570.07" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="349.19,471.93 357.19,463.93" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="349.19,463.93 357.19,471.93" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="349.19,570.07 357.19,562.07" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="349.19,562.07 357.19,570.07" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<g data-node="1" data-fields="u + r">
+<circle cx="227" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="227" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="4" data-fields="u + r">
+<circle cx="387" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="387" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<g data-node="3" data-fields="u + r">
+<circle cx="387" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="387" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="2" data-fields="u + r">
+<circle cx="227" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="227" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<text x="307" y="645" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F2  (−n)</text>
+</g>
+</g>
+<g data-element="U8-SHELL">
+<text x="630" y="394" font-size="20" fill="#193b58" font-weight="600" text-anchor="middle">U8-SHELL</text>
+<g data-face="F1" data-order="1, 2, 3, 4, 5, 6, 7, 8">
+<polygon points="453,602 613,602 613,432 453,432" stroke="#425e73" stroke-width="2.2" fill="#f6efe9"/>
+<polyline points="467.03,455.16 475.03,447.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="467.03,447.16 475.03,455.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="467.03,521 475.03,513" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="467.03,513 475.03,521" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="467.03,586.84 475.03,578.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="467.03,578.84 475.03,586.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="529,455.16 537,447.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="529,447.16 537,455.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="529,521 537,513" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="529,513 537,521" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="529,586.84 537,578.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="529,578.84 537,586.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="590.97,455.16 598.97,447.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="590.97,447.16 598.97,455.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="590.97,521 598.97,513" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="590.97,513 598.97,521" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="590.97,586.84 598.97,578.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="590.97,578.84 598.97,586.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<g data-node="1" data-fields="u + r">
+<circle cx="453" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="453" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="2" data-fields="u + r">
+<circle cx="613" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="613" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="3" data-fields="u + r">
+<circle cx="613" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="613" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="4" data-fields="u + r">
+<circle cx="453" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="453" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<g data-node="5" data-fields="u + r">
+<circle cx="533" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="533" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">5</text>
+</g>
+<g data-node="6" data-fields="u + r">
+<circle cx="613" cy="517" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="613" y="522" font-size="14" fill="white" font-weight="700" text-anchor="middle">6</text>
+</g>
+<g data-node="7" data-fields="u + r">
+<circle cx="533" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="533" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">7</text>
+</g>
+<g data-node="8" data-fields="u + r">
+<circle cx="453" cy="517" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="453" y="522" font-size="14" fill="white" font-weight="700" text-anchor="middle">8</text>
+</g>
+<text x="533" y="645" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F1  (+n)</text>
+</g>
+<g data-face="F2" data-order="1, 4, 3, 2, 8, 7, 6, 5">
+<polygon points="647,602 807,602 807,432 647,432" stroke="#425e73" stroke-width="2.2" fill="#eef1f7"/>
+<polyline points="661.03,455.16 669.03,447.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="661.03,447.16 669.03,455.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="661.03,521 669.03,513" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="661.03,513 669.03,521" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="661.03,586.84 669.03,578.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="661.03,578.84 669.03,586.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="723,455.16 731,447.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="723,447.16 731,455.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="723,521 731,513" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="723,513 731,521" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="723,586.84 731,578.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="723,578.84 731,586.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="784.97,455.16 792.97,447.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="784.97,447.16 792.97,455.16" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="784.97,521 792.97,513" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="784.97,513 792.97,521" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="784.97,586.84 792.97,578.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<polyline points="784.97,578.84 792.97,586.84" stroke="#a05a2c" stroke-width="2.4" fill="none"/>
+<g data-node="1" data-fields="u + r">
+<circle cx="647" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="647" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g data-node="4" data-fields="u + r">
+<circle cx="807" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="807" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+</g>
+<g data-node="3" data-fields="u + r">
+<circle cx="807" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="807" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g data-node="2" data-fields="u + r">
+<circle cx="647" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="647" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g data-node="8" data-fields="u + r">
+<circle cx="727" cy="602" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="727" y="607" font-size="14" fill="white" font-weight="700" text-anchor="middle">8</text>
+</g>
+<g data-node="7" data-fields="u + r">
+<circle cx="807" cy="517" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="807" y="522" font-size="14" fill="white" font-weight="700" text-anchor="middle">7</text>
+</g>
+<g data-node="6" data-fields="u + r">
+<circle cx="727" cy="432" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="727" y="437" font-size="14" fill="white" font-weight="700" text-anchor="middle">6</text>
+</g>
+<g data-node="5" data-fields="u + r">
+<circle cx="647" cy="517" r="13" fill="#623f79" stroke="white" stroke-width="1.6"/>
+<text x="647" y="522" font-size="14" fill="white" font-weight="700" text-anchor="middle">5</text>
+</g>
+<text x="727" y="645" font-size="18" fill="#7a401c" font-weight="700" text-anchor="middle">F2  (−n)</text>
+</g>
+</g>
+</g>
+</svg>
