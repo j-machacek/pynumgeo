@@ -46,6 +46,8 @@ History
                           nodal force control, u-T material checks and solver timings.
 20.12.2026, J. Machacek - Version 2026.2.0.dev12 for numgeo-src 783321b. Soil models, initial
                           state profiles, Coulomb adhesion and pressure-controlled termination.
+21.12.2026, J. Machacek - Version 2026.2.0.dev13 for numgeo-src 463db620. Saturated quadratic
+                          tetrahedra, signed member and shell strain, and tendon prestress.
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -89,11 +91,15 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev12` is a pre-release for `numgeo2026-v2` (numgeo-src `73f32eb8`).
+pynumgeo `2026.2.0.dev13` is a pre-release for `numgeo2026-v2` (numgeo-src `463db620`).
 The bundled reference pages extend the numgeo documentation at `a689073e` with updates for
 materials, contact, solvers and controls. The element catalogue and its node and face diagrams
-follow numgeo manual `dacec2af`. The input file header records the pynumgeo version,
-author and target numgeo build.
+follow numgeo manual `dacec2af`. The structural load reference follows `c760d584`.
+The input file header records the pynumgeo version, author and target numgeo build.
+
+Use `Step.contraction()` for signed axial or directional shell strains and
+`Step.tendon_prestress()` to jack a truss to a specified force. Validation checks the
+selected elements and flags conflicting strain and force targets in the same step.
 
 The catalogue includes `Soft-Soil`, `Hardening-Soil-MC` and `Hardening-Soil-MC-Bricks`.
 Validation covers spatial initial state profiles, directional conductivity tables and

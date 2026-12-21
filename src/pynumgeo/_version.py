@@ -27,7 +27,7 @@
 #                           (with help of Claude Opus 5.5)
 # 12.12.2026, J. Machacek - Version 2026.2.0.dev11 for numgeo-src db7d9c7
 # 20.12.2026, J. Machacek - Version 2026.2.0.dev12 for numgeo-src 783321b
-# 21.12.2026, J. Machacek - Catalogue with U10P10-SAT-STAB for numgeo-src 73f32eb8
+# 21.12.2026, J. Machacek - Version 2026.2.0.dev13 for numgeo-src 463db620 with U10P10-SAT-STAB and structural strains
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Version of pynumgeo and of the numgeo source it was derived from.
 
@@ -35,11 +35,11 @@ pynumgeo follows the numgeo version: numgeo ``numgeo2026-v2`` corresponds to pyn
 (``.devN`` until it is released together with numgeo).
 """
 
-__version__ = "2026.2.0.dev12"
+__version__ = "2026.2.0.dev13"
 
 #: numgeo version string this pynumgeo was derived from (console banner of the solver).
 NUMGEO_VERSION = "numgeo2026-v2"
 #: numgeo-src commit the catalogue was generated from.
-NUMGEO_SOURCE_COMMIT = "73f32eb895e1461e89ed121b682881e9b7fbcb7f"
-#: Base documentation commit, with additional material, contact, solver, controls and element pages.
+NUMGEO_SOURCE_COMMIT = "463db620e1ca728da55483286dee96f931ce2a36"
+#: Base documentation commit, with additional material, contact, solver, controls, element and structural load pages.
 NUMGEO_DOCS_COMMIT = "a689073e407760d24be18aa3f4e2eee07c9eb6f3"
