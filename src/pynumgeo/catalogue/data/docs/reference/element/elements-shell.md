@@ -56,6 +56,16 @@ Contact pairs cannot be defined on surfaces of shell elements. The loads are ver
 
 Like all loads, the loads of shell elements act only in the step in which they are defined, see [Loads in a sequence of steps](../boundary-conditions/index.md#loads-in-a-sequence-of-steps).
 
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+
+### Shortening and expansion
+
+Use [shell contraction](../boundary-conditions/dload.md#shell-contraction) for a signed membrane
+strain across X, Y or Z projected into the surface. Positive values shorten, negative values expand.
+Use the longitudinal direction of a cylinder as the axis for circumferential loading.
+See the [panel and cylinder checks](../../benchmark/structures/structural-strain.md#shells).
+
 ## Construction stages, reset and restart
 
 Shell elements are linear elastic and have no strain or stress state of their own: their strains follow from the degrees of freedom relative to a *stress-free reference state* of the element. The reference state is the initial configuration unless it is changed by one of the following options:

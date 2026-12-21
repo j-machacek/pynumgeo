@@ -7,10 +7,10 @@ numgeo, in src/pynumgeo/catalogue/data/:
 
   * docs/reference/  - the keyword reference pages of the numgeo documentation
                        (numgeo documentation base a689073e with the solver and controls updates of 12.12.2026
-                       and the element reference and figures from dacec2af);
+                       the element reference and figures from dacec2af, and structural loads from c760d584);
   * catalogue.json,
     messages.json    - keyword, option and message tables derived from the numgeo source code
-                       (numgeo source commit 73f32eb8).
+                       (numgeo source commit 463db620).
 
 These numgeo texts are
 

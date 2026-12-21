@@ -1,3 +1,5 @@
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
 # Boundary conditions and loads
 
 Boundary conditions specify the behavior of a problem’s solution on the boundaries of the computational domain. They are essential for correctly formulating and solving partial differential equations using the finite element method. In broad terms, boundary conditions are usually classified into:
@@ -16,7 +18,7 @@ Boundary conditions specify the behavior of a problem’s solution on the bounda
 
 * [Others:](#others)
 
-    Other options to apply loading or constraints include the definition of body forces, mass points or spring-damper elements.
+    Other options to apply loading or constraints include the definition of body forces, the prestress of tendons, mass points or spring-damper elements.
 
 ## Essential (Dirichlet) Boundary Conditions
 
@@ -52,6 +54,10 @@ Boundary conditions specify the behavior of a problem’s solution on the bounda
     ---
 
     [:octicons-arrow-right-24: Pressure, traction and heat flux acting on element faces](./dload.md)
+
+    [:octicons-arrow-right-24: Beam and truss shortening or expansion](./dload.md#axial-shortening-and-expansion)
+
+    [:octicons-arrow-right-24: Shell shortening or expansion](./dload.md#shell-contraction)
 
 - :material-arrow-collapse-down:{ .lg .middle } __Distributed surface loads__
 
@@ -112,6 +118,12 @@ A typical geotechnical analysis consists of the following phases:
     ---
 
     [:octicons-arrow-right-24: Body/volume forces](./body-force.md)
+
+- :material-arrow-expand-horizontal:{ .lg .middle } __*Tendon prestress__
+
+    ---
+
+    [:octicons-arrow-right-24: Prescribed axial force of truss elements: jacking, holding and lock-off of anchors and tie rods](./tendon-prestress.md)
 
 - :material-thermometer:{ .lg .middle } __Volume heat sources__
 

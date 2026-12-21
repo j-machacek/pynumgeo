@@ -44,6 +44,17 @@ For 3D beam elements, the active nodal degrees of freedom are `u1`, `u2`, `u3`, 
 
 The 3-node elements `u3-beam` and `u3-beam-3D` interpolate the displacements and rotations quadratically; with the middle node off the straight line between the end nodes they follow a curved beam axis (e.g. a tunnel lining). The transverse shear strains and the axial strain are *assumed strains*: they are evaluated at the two points $\xi=\pm1/\sqrt{3}$ of the element and interpolated linearly in between (see the [Theory Manual](../../theory/elements/beam.md#assumed-strains)). This avoids shear locking of slender beams and membrane locking of curved beams. A straight cantilever with a tip load is reproduced exactly with one element, a quarter circle with four elements to 0.01 %, see the benchmarks [Cantilever Beam (slender)](../../benchmark/beam/cantilever-beam-slender.md) and [Curved Cantilever Beam (quarter circle)](../../benchmark/beam/curved-cantilever-beam.md).
 
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+
+## Axial shortening and expansion
+
+[CONTRACTION, AXIAL](../boundary-conditions/dload.md#axial-shortening-and-expansion) changes
+the free length along the local axis of a two- or three-node beam in 2D or 3D.
+It imposes no curvature or shear. Restraints, eccentric joints and curved geometry can still produce moments.
+Read the axial force as `beam-force-n`. For a force-controlled tendon use truss elements.
+See the [free and restrained checks](../../benchmark/structures/structural-strain.md).
+
 ## Construction stages, reset and restart
 
 Beam elements are linear elastic and have no strain or stress state of their own: their strains follow from the degrees of freedom relative to a *stress-free reference state* of the element. The reference state is the initial configuration unless it is changed by one of the following options:
@@ -89,3 +100,9 @@ Beam elements which are embedded with [`*Embedded region, interaction`](../embed
 Forces and moments are calculated at the integration points. The 2-node elements have one integration point in the centre of the element: normal force and shear force are constant along the element, the bending moment is that of the centre. The 3-node elements have three integration points. The element output is the mean of the integration points. For output at the nodes ([`*Output, field`](../output/field.md#node-output)) the values are extrapolated to the nodes of each element and averaged over the line elements (truss and beam elements) which share the node, weighted with their length.
 
 See the [Theory Manual](../../theory/elements/beam.md#7-output-of-forces-and-moments) for information about the calculation of forces and bending moments.
+
+## Contact on a plane wall
+
+Both plane Timoshenko beams can act as [single-pass IPS masters](../contacts/contact-pair.md#plane-beam-elements-as-master-surface). Define the wall with independent nodes. Use separate soil meshes on its sides where slip or separation is required. `F1` points right along end nodes 1 to 2, `F2` left. The wall section controls its stiffness, weight and internal forces. Its dimensions do not move the contact points off the axis.
+
+After excavating a submerged layer, use [linear pressure](../boundary-conditions/dsload.md#hydrostatic-and-triangular-pressure) on the exposed wall. A global-axis ground spring can support either plane beam order. Apply a spring once per supported length. Contact stress output is on the soil slave. Use beam forces and moments to examine the structural response.

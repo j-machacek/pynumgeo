@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek
+# author: Jan Machacek, jan-machacek@outlook.com
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -17,6 +17,7 @@
 # 03.11.2026, J. Machacek - NG-REF-001 for *Assign material, from-file (with help of Claude Opus 5.5)
 # 20.11.2026, J. Machacek - Line numbers of read_step_.f90 of numgeo-src 1f48283
 # 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
+# 21.12.2026, J. Machacek - Refresh load and step reader source references
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Core rules: mesh, names, references, materials, steps.
 
@@ -479,7 +480,7 @@ _PROCEDURE_DATA = {
     "NG-STEP-010",
     "error",
     "the procedure line needs its time data",
-    source="src/input/read_step_.f90:384-666",
+    source="src/input/read_step_.f90:386-668",
 )
 def procedure_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -507,7 +508,7 @@ def procedure_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-011",
     "error",
     "field output must name its format (vtk or gid)",
-    source="src/input/read_step_.f90:1822-1826",
+    source="src/input/read_step_.f90:1824-1828",
 )
 def field_output_format(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -549,7 +550,7 @@ def increments(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-013 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:293-300")
+@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:295-302")
 def step_names(ctx: Context) -> Iterator[Finding]:
     for i, st in enumerate(ctx.deck.steps):
         if not st.name:

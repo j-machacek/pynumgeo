@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek
+# author: Jan Machacek, jan-machacek@outlook.com
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -18,6 +18,7 @@
 #                           test_numgeo_10_12_2026.py); nigp of *Contact pair with the numbers allowed for the faces;
 #                           allocation= instead of sliding distance and message lines of numgeo-src d4f4389
 # 12.12.2026, J. Machacek - Check source locations against numgeo-src db7d9c7
+# 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src 415c09f (07.12.2026): the features since numgeo-src 1f48283.
 
@@ -111,15 +112,15 @@ def test_catalogue_sanisand_ms_and_element_types():
 def test_new_messages_lead_to_their_rules():
     cases = {
         ("src/input/read_contact_pairing_.f90", 221): "NG-CONT-137",
-        ("src/contacts/contact_.f90", 4127): "NG-CONT-138",
+        ("src/contacts/contact_.f90", 4180): "NG-CONT-138",
         ("src/input/read_input.f90", 734): "NG-OUT-105",
         ("src/input/read_material_.f90", 1876): "NG-MAT-116",
         ("src/input/read_material_.f90", 1920): "NG-MAT-133",
         ("src/input/read_material_.f90", 875): "NG-MAT-134",
-        ("src/input/read_dload_.f90", 1100): "NG-LOAD-116",
-        ("src/input/read_step_.f90", 610): "NG-STEP-138",
-        ("src/input/read_step_.f90", 3181): "NG-STEP-136",
-        ("src/input/read_step_.f90", 3230): "NG-STEP-137",
+        ("src/input/read_dload_.f90", 1138): "NG-LOAD-116",
+        ("src/input/read_step_.f90", 612): "NG-STEP-138",
+        ("src/input/read_step_.f90", 3183): "NG-STEP-136",
+        ("src/input/read_step_.f90", 3232): "NG-STEP-137",
         ("src/main.f90", 1418): "NG-IC-112",
         ("src/main.f90", 1447): "NG-IC-113",
     }

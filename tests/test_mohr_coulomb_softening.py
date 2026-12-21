@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek
+# author: Jan Machacek, jan-machacek@outlook.com
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -14,6 +14,7 @@
 #
 # History
 # 07.11.2026, J. Machacek - Initial version
+# 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Softening of the Mohr-Coulomb friction (uncommitted numgeo-src of 06.11.2026): data line
 ``[eps_T,] tan(delta), tan(theta), c [, tan(delta_r), u_r]`` of ``*Friction`` and ``*Model change, friction``
@@ -205,11 +206,11 @@ def _pairs(first, second, faces=("S1", "S2"), discretisation="IPS") -> ng.Deck:
 
 def test_merged_ips_pairs_with_and_without_softening():
     found = _found(_pairs(SOFT, PLAIN), "NG-CONT-127")
-    assert len(found) == 1 and found[0].severity == "warning"
+    assert len(found) == 1 and found[0].severity == "error"
     assert found[0].message == (
         "IPS contact pair Slave-b, Master-b (interaction B) shares slave nodes with the pair Slave-a, Master-a "
-        "(interaction A) and is merged into it: Mohr-Coulomb friction with softening in A, without in B; numgeo uses "
-        "the interaction A also on the master faces of this pair (merged pairs: all with softening or all without)"
+        "(interaction A). The pairs cannot merge because they use Mohr-Coulomb friction with softening in A, "
+        "without in B. Use the same softening option for both interactions. Their friction parameters can differ."
     )
     assert "with softening in B, without in A" in _messages(_pairs(PLAIN, SOFT), "NG-CONT-127")[0]
 
@@ -256,12 +257,10 @@ def test_merged_ips_pairs_with_unresolved_surfaces():
             "NG-CONT-126",
         ),
         (
-            "IPS: the contact pairs with the interactions GROUT-STEEL and GROUT-SOIL are merged (their slave surfaces "
-            "share nodes). The interactions differ in the normal contact model or its penalty, the friction model "
-            "(e.g. Coulomb with a friction coefficient of zero instead of frictionless, or Mohr-Coulomb with and "
-            "without softening) or the contact options check_disp / check_dist: the interaction GROUT-STEEL is used "
-            "on all faces of the merged pair.",
-            "warning",
+            "IPS: cannot merge the interactions GROUT-STEEL and GROUT-SOIL on surfaces with shared slave nodes. "
+            "Check the normal model, user interaction, friction model and softening state layout, and check_disp / "
+            "check_dist. Penalties and friction parameters may differ.",
+            "error",
             "NG-CONT-127",
         ),
     ],

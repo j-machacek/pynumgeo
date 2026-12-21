@@ -53,9 +53,42 @@ The strain of a truss element is not integrated incrementally: the elongation fo
 * **`*Model change, add`** ([element activation](../model-change/elements.md)): an element that has never been active is activated strain-free and without force in the current position of its nodes, e.g. a strut installed after an excavation stage. It carries only the loads applied after its activation.
 * **`*Model change, remove`**: a removed element is not evaluated. The nodal forces it exerted on the remaining model are ramped down over the step. If it is activated again later, it comes back with the elongation (and therefore with the normal force) it had at the removal.
 * **`*Reset, Displacement`** ([reset](../reset.md)): the displacements start again from zero, the truss elements keep their elongation and normal force.
+* **`*Tendon prestress`** ([tendon prestress](#tendon-prestress)): while the force of an element is prescribed, the travel of the jack is added to its reference state at the end of every increment.
 * **Restart** ([`*Restart write` / `*Restart read`](../restart.md)): the reference state and the plastic strain are part of the restart files. Restart files written by earlier versions can be read.
 
 `*Model change, material` assigns new `*Truss properties`; since the elements are elastic, the new stiffness acts on the complete elongation relative to the reference state (see the anchor of the tutorial [Excavation pit with a retaining wall](../../tutorial/staged-construction/excavation.md#installation-and-prestressing)).
+
+---
+
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+
+## Prescribed free length
+
+Use [CONTRACTION, AXIAL](../boundary-conditions/dload.md#axial-shortening-and-expansion) to shorten
+or extend the free length of a truss in a 2D or 3D model. A positive fraction increases tensile force
+if the ends cannot move. A negative fraction can slacken a tension-only member.
+The axial law uses the displacement strain plus this fraction, including the plastic return if required.
+For a specified tensile force see the next section.
+
+## Tendon prestress
+
+Truss elements can be stressed to a prescribed axial force with the step keyword [`*Tendon prestress`](../boundary-conditions/tendon-prestress.md), e.g. the free length of a ground anchor or a tie rod:
+
+```numgeo
+*Tendon prestress
+WestAnchor, 200.
+EastAnchor, 200.
+```
+
+Each data line gives an element set and the positive target force **per element** in the force unit of the model (here 200 kN in a model with m and kN). The keyword is available in `*Static` and `*Transient` steps without `nlgeom`. While it is defined for a tendon, the force is ramped to the target over the step (jack) or kept (hold). In the first step without the keyword the tendon is locked off and continues as an ordinary truss. The syntax, the requirements, the error messages and a complete example are given on the [keyword page](../boundary-conditions/tendon-prestress.md). For the elements note:
+
+* **Reference state.** The travel of the jack is stored in the stress-free reference state of the element at the end of every converged increment. After lock-off the force changes by $EA\,\Delta L/L$ from the locked value: a two-node bar of 2 m with $EA=20\,000$ kN which was locked at 200 kN carries 250 kN after an additional elongation of 5 mm. `*Reset, Displacement` and a restart keep the locked force.
+* **Output.** `stress-truss` is the total tensile force of the tendon and `strain-truss` the strain relative to the adjusted reference state. Do not add the target to this result and do not apply a second pair of jacking loads.
+* **Two-node trusses** have no axial stiffness while they are force-controlled: the remaining model must hold both ends in the direction of the tendon. They support the options of `*Truss properties`; the target must stay below the tensile capacity $A\,f_t$.
+* **Three-node trusses** must be straight, with the third node at the midpoint, and linear elastic (no `tension-only`, no tensile strength). The force control acts on the mean elongation; the midpoint node keeps its elastic stiffness. The target is the mean force of the element: an axial force on the midpoint node varies the force along the element, see the [note on the keyword page](../boundary-conditions/tendon-prestress.md#notes).
+
+For both orders the usual restraints against transverse mechanisms are necessary. Seating losses of the jack, creep and relaxation are outside this model.
 
 ---
 
@@ -64,7 +97,7 @@ The strain of a truss element is not integrated incrementally: the elongation fo
 For truss elements additional output variables are available. In addition to general output in cartesian coordinates such as displacements, stress and strain, local quantities in direction of the truss axis can be requested:
 
 * `stress-truss`: normal force $N = A\,\sigma$ of the truss in F, tension positive. With $A = 1$ it is the axial stress in F/L² or, for a geosynthetic layer in a plane strain model, the tensile force per unit width.
-* `strain-truss`: strain in direction of the truss axis, relative to the stress-free reference state
+* `strain-truss`: axial strain entering the truss law, including prescribed shortening and before subtraction of plastic strain
 * `pstrain-truss`: plastic strain in direction of the truss axis (elements with a tensile strength)
 * `state-truss`: state of the axial law: -1 slack (`tension-only`), 0 elastic, 1 at the tensile strength
 

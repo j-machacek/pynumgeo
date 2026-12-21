@@ -39,7 +39,8 @@ Each `*Dload` keyword is followed by exactly one data line. Use separate `*Dload
      |[Water weight](#water-weight) |
      |[Hydrostatic and triangular pressure](#hydrostatic-and-triangular-pressure) |
      |[Compliant base boundary condition](#compliant-base-boundary-condition) |
-     |[Shell elements: pressure and traction on the mid-surface](#shell-elements) |
+     |[Beam and truss shortening or expansion](#axial-shortening-and-expansion) |
+     |[Shell elements, mid-surface loads and contraction](#shell-elements) |
      |[Faces of elements cut by an embedded shell](#faces-of-elements-cut-by-an-embedded-shell) |
 
 ------
@@ -207,6 +208,8 @@ top_elements, HP3, X, -40.0, 10.0, 0.0, 14.0
 ```
 
 * `instant`, `ramp` and `amplitude=<amplitude name>` scale the pressure. The options `user` and `side` are not available.
+* For [plane beam faces](../surface.md#plane-beam-faces) use `HP1` or `HP2` on the exposed segments of `U2-BEAM` or `U3-BEAM`. A negative pressure acts into the selected face. The load acts through the axis. Two Gauss points on a linear segment and three on a quadratic segment integrate the pressure and its first moment. Split the beam at water levels and excavation levels. Avoid double loading an active wet interface. The other loads of element faces (`Pi`, `Di`, `SWPi`, ...) are not available for beams and trusses; numgeo stops with an error message when the input file is read.
+
 * The load is available for the faces of 2D, axisymmetric and 3D continuum elements. It is not available for shell elements and for faces of elements cut by an [embedded shell](../embedded-regions/interaction-surface-plate.md) (`host=split`); numgeo stops with an error message.
 * The pressure is evaluated at the integration points of the face from their coordinate, with the integration rule of the uniform pressure. **The coordinates `<c1>` and `<c2>` should coincide with element boundaries.** The resultant force is then exact for plane faces, and so is its line of action for elements with full integration. A face which is crossed by one of the two coordinates is loaded at its integration points inside the interval only: with three elements over the loaded height the resultant deviated by 0.3 to 3.6 % in the verification, the more the larger the pressure at the crossed coordinate.
 * Faces with a single integration point (linear triangles and tetrahedra, linear quadrilaterals with reduced integration) carry the pressure of their centre as a uniform pressure: the resultant is exact in plane strain and 3D, its line of action and, in axisymmetric models, the resultant itself deviate by a term which decreases with the square of the element size (4 to 6 % with two to three elements over the loaded length).
@@ -242,6 +245,57 @@ Two types of springs are implemented, which can be chosen by setting `<compliant
 
 ------
 
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+
+## Axial shortening and expansion
+
+Use one `*Dload` keyword per row. Select a nonempty element set of beams or trusses.
+The local axis follows each element. Reversing the node order does not reverse the sign.
+
+```numgeo
+*Dload, ramp
+Tie, CONTRACTION, AXIAL, 0.0025
+```
+
+The last number is a signed **fraction of the reference length**. Positive shortens and
+negative extends. For example, enter `-0.0025` for 0.25% expansion. In an elastic
+member of length $L$ and stiffness $EA$, a free end moves by $-cL$ along the axis
+from the fixed end. With both ends restrained, $N=EA c$ is positive in tension.
+Actual displacement follows from equilibrium with the surrounding structure or soil.
+Always use a small strain. numgeo rejects a magnitude of one or more.
+
+* Available on two- and three-node [trusses](../element/elements-u-truss.md) and
+  [beams](../element/elements-beam.md) in 2D and 3D, including embedded members.
+  Use `*Static` or `*Transient` without `nlgeom`.
+* `instant`, `ramp` and a named amplitude scale the prescribed fraction in the current step.
+  Overlapping strain loads add. The AXIAL form takes no gradient, datum, face, side or user routine.
+* For an elastic truss, `stress-truss` gives $N$ and `strain-truss` gives the strain entering
+  the axial law. This includes $c$ before the plastic-strain correction. A tension-only
+  truss can go slack. A tensile limit can cause permanent strain. For a beam, read
+  `beam-force-n`. The general strain output `E` excludes this prescribed contribution.
+* For jacking to a target force, use [tendon prestress](./tendon-prestress.md).
+  The same truss cannot receive both controls in one step, even through different sets.
+
+**Holding and changing a value.** The strain load is local to the step.
+After ramping to 0.0025, repeat that value with `instant` in a hold step.
+To move continuously from 0.0025 shortening to 0.0025 expansion, use both cards below in the next step.
+
+```numgeo
+*Dload, instant
+Tie, CONTRACTION, AXIAL, 0.0025
+*Dload, ramp
+Tie, CONTRACTION, AXIAL, -0.005
+```
+
+To release gradually from a positive value, use its negative as the ramp contribution.
+Omitting the load removes the imposed strain at the start of the step.
+Accumulated plastic strain and the reference configuration still apply.
+
+See the [analytical checks for members, shells and tendons](../../benchmark/structures/structural-strain.md).
+
+------
+
 ## Shell elements
 
 [Shell elements](../element/elements-shell.md) have no faces in the sense of the continuum elements; they are loaded on their mid-surface. The face labels (`Pi`, `Di`, ...) of the continuum elements are not available for shell elements, instead the subsequent line reads:
@@ -274,6 +328,57 @@ roof, z, -2.0
 The loads are verified in the benchmark [Shell elements: loads](../../benchmark/shell/shell-loads.md).
 
 ------
+
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 21.12.2026, J. Machacek - Directional shell contraction -->
+
+### Shell contraction
+
+Use `CONTRACTION` to prescribe stress-free transverse shortening on a set of 3D shell elements.
+The axis is the longitudinal direction. For a tunnel parallel to global Y, shortening acts around the circumference.
+
+```numgeo
+*Dload, ramp
+Shield, CONTRACTION, Y, 0.0025
+```
+
+The value is a **linear strain fraction**. Positive values shorten the shell and negative values extend it.
+The example gives 0.25% shortening, corresponding to approximately 0.5% area loss for an unconstrained
+circular cross-section in small-strain theory. The actual change in diameter also depends on the surrounding material
+and constraints.
+
+The optional last two numbers are the gradient in inverse model length and the datum in model length.
+With the following data, the prescribed shortening decreases from 0.0025 at Y = 4 to zero at Y = 9.
+
+```numgeo
+*Dload, ramp
+Taper, CONTRACTION, Y, 0.0025, -0.0005, 4
+```
+
+* Use X, Y or Z. The axis must have a nonzero projection onto the shell tangent plane.
+  The unit transverse vector $\mathbf{t}$ lies in that plane and is perpendicular to the specified axis.
+  Reversing the shell normal leaves shortening unchanged.
+* The field $c=c_0+g(x_{\mathrm{axis}}-x_0)$ applies to the complete set without clipping.
+  Use separate sets for separate bands. Keep the strain small. The solver rejects a magnitude of one or more at an integration point.
+* The membrane eigenstrain is $-c\,\mathbf{t}\otimes\mathbf{t}$.
+  The shell integrates the initial strain with the section constitutive matrix and the same strain interpolation used for stiffness.
+  `E` reports the kinematic strain relative to the shell reference configuration.
+  Stress, membrane resultants and fibre stresses use the elastic strain after subtraction of the eigenstrain.
+  A restrained shell can develop tension even when `E` is zero.
+* The current step controls the complete strain field. An amplitude acts as a multiplier, including for an absolute amplitude.
+  To hold an earlier value, repeat the previous field with `instant`. To change it gradually, add a second
+  `*Dload, ramp` containing the signed difference. A removed shell has no active contraction load.
+* Available for `u3-shell`, `u4-shell`, `u6-shell` and `u8-shell`, including orthotropic sections.
+  Use an element set with `*Dload`. The `user` and `side` options are unavailable.
+  Keep equivalent forces for the same shortening out of the model to avoid double counting.
+
+For expansion of a free, 8.5 m diameter ring along Y use a negative value.
+The diameter increases by 21.25 mm at full amplitude.
+
+```numgeo
+*Dload, ramp
+Ring, CONTRACTION, Y, -0.0025
+```
 
 ## Faces of elements cut by an embedded shell
 

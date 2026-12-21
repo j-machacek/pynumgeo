@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek
+# author: Jan Machacek, jan-machacek@outlook.com
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -14,6 +14,7 @@
 #
 # History
 # 10.12.2026, J. Machacek - Initial version
+# 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src d4f4389 (10.12.2026): numgeo chooses the integration of the faces of IPS contact pairs itself; options
 of ``*Contact pair`` of numgeo-src 03d9a10 (07.12.2026).
@@ -430,7 +431,7 @@ def test_entries_of_this_update_match_the_source():
     ids = {
         "src/input/read_contact_pairing_.f90": (108, 192, 197, 203, 221, 264, 268),
         "src/input/read_input.f90": (403,),
-        "src/contacts/contact_.f90": (293, 300, 348, 2521, 4127),
+        "src/contacts/contact_.f90": (294, 301, 349, 2523, 4180),
         "src/contacts/contact_ips_library_.f90": (642, 658),
     }
     entries = [m for m in cat.load().messages() if m["line"] in ids.get(m["file"], ())]

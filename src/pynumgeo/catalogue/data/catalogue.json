@@ -17,7 +17,7 @@
        "source": {
         "anchor": "4f3c4f0ec5211c51",
         "file": "src/input/read_step_.f90",
-        "line": 3000,
+        "line": 3002,
         "routine": "read_step"
        },
        "type": "real",
@@ -30,7 +30,7 @@
        "source": {
         "anchor": "4f3c4f0ec5211c51",
         "file": "src/input/read_step_.f90",
-        "line": 3000,
+        "line": 3002,
         "routine": "read_step"
        },
        "type": "real",
@@ -41,7 +41,7 @@
      "source": {
       "anchor": "786d549c5db5ff7e",
       "file": "src/input/read_step_.f90",
-      "line": 2991,
+      "line": 2993,
       "routine": "read_step"
      }
     },
@@ -56,7 +56,7 @@
        "source": {
         "anchor": "423ada453cffacd2",
         "file": "src/input/read_step_.f90",
-        "line": 3044,
+        "line": 3046,
         "routine": "read_step"
        },
        "type": "real",
@@ -67,7 +67,7 @@
      "source": {
       "anchor": "786d549c5db5ff7e",
       "file": "src/input/read_step_.f90",
-      "line": 3035,
+      "line": 3037,
       "routine": "read_step"
      }
     },
@@ -82,7 +82,7 @@
        "source": {
         "anchor": "aeb27c1bcba2108b",
         "file": "src/input/read_step_.f90",
-        "line": 3066,
+        "line": 3068,
         "routine": "read_step"
        },
        "type": "real",
@@ -95,7 +95,7 @@
        "source": {
         "anchor": "aeb27c1bcba2108b",
         "file": "src/input/read_step_.f90",
-        "line": 3066,
+        "line": 3068,
         "routine": "read_step"
        },
        "type": "int",
@@ -106,7 +106,7 @@
      "source": {
       "anchor": "786d549c5db5ff7e",
       "file": "src/input/read_step_.f90",
-      "line": 3057,
+      "line": 3059,
       "routine": "read_step"
      }
     }
@@ -114,7 +114,7 @@
    "dispatch": {
     "anchor": "57abe8ccf27cf7a0",
     "file": "src/input/read_step_.f90",
-    "line": 2956,
+    "line": 2958,
     "routine": "read_step"
    },
    "display": "*Accelerator",
@@ -122,7 +122,7 @@
    "handler": {
     "anchor": "57abe8ccf27cf7a0",
     "file": "src/input/read_step_.f90",
-    "line": 2956,
+    "line": 2958,
     "routine": "read_step"
    },
    "keyword": "*ACCELERATOR",
@@ -145,7 +145,7 @@
      "source": {
       "anchor": "5317cecada1bfee5",
       "file": "src/input/read_step_.f90",
-      "line": 2967,
+      "line": 2969,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -167,7 +167,7 @@
      "source": {
       "anchor": "ef80f604c6960cc6",
       "file": "src/input/read_step_.f90",
-      "line": 2984,
+      "line": 2986,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -523,7 +523,7 @@
    "dispatch": {
     "anchor": "68f12423e822e287",
     "file": "src/input/read_step_.f90",
-    "line": 655,
+    "line": 657,
     "routine": "read_step"
    },
    "display": "*Backward euler",
@@ -531,7 +531,7 @@
    "handler": {
     "anchor": "68f12423e822e287",
     "file": "src/input/read_step_.f90",
-    "line": 655,
+    "line": 657,
     "routine": "read_step"
    },
    "keyword": "*BACKWARDEULER",
@@ -871,7 +871,7 @@
    "dispatch": {
     "anchor": "5e236af01998a4b4",
     "file": "src/input/read_step_.f90",
-    "line": 1613,
+    "line": 1615,
     "routine": "read_step"
    },
    "display": "*Body force",
@@ -1067,7 +1067,7 @@
        "source": {
         "anchor": "47837b9ffd026f57",
         "file": "src/input/read_step_.f90",
-        "line": 1587,
+        "line": 1589,
         "routine": "read_step"
        },
        "type": "name",
@@ -1080,7 +1080,7 @@
        "source": {
         "anchor": "47837b9ffd026f57",
         "file": "src/input/read_step_.f90",
-        "line": 1587,
+        "line": 1589,
         "routine": "read_step"
        },
        "type": "string(len=3)",
@@ -1093,7 +1093,7 @@
        "source": {
         "anchor": "cdb9c052b3edb2db",
         "file": "src/input/read_step_.f90",
-        "line": 1588,
+        "line": 1590,
         "routine": "read_step"
        },
        "type": "real",
@@ -1104,7 +1104,7 @@
      "source": {
       "anchor": "8b54427936ee9cfa",
       "file": "src/input/read_step_.f90",
-      "line": 1545,
+      "line": 1547,
       "routine": "read_step"
      }
     },
@@ -1119,7 +1119,7 @@
        "source": {
         "anchor": "47837b9ffd026f57",
         "file": "src/input/read_step_.f90",
-        "line": 1560,
+        "line": 1562,
         "routine": "read_step"
        },
        "type": "name",
@@ -1132,7 +1132,7 @@
        "source": {
         "anchor": "47837b9ffd026f57",
         "file": "src/input/read_step_.f90",
-        "line": 1560,
+        "line": 1562,
         "routine": "read_step"
        },
        "type": "string(len=3)",
@@ -1145,7 +1145,7 @@
        "source": {
         "anchor": "f0619ff30949da86",
         "file": "src/input/read_step_.f90",
-        "line": 1561,
+        "line": 1563,
         "routine": "read_step"
        },
        "type": "real",
@@ -1158,7 +1158,7 @@
        "source": {
         "anchor": "f0619ff30949da86",
         "file": "src/input/read_step_.f90",
-        "line": 1561,
+        "line": 1563,
         "routine": "read_step"
        },
        "type": "real",
@@ -1169,7 +1169,7 @@
      "source": {
       "anchor": "9543596264dfc68e",
       "file": "src/input/read_step_.f90",
-      "line": 1534,
+      "line": 1536,
       "routine": "read_step"
      }
     },
@@ -1184,7 +1184,7 @@
        "source": {
         "anchor": "3fac0d79c8aef02d",
         "file": "src/input/read_step_.f90",
-        "line": 1568,
+        "line": 1570,
         "routine": "read_step"
        },
        "type": "name",
@@ -1197,7 +1197,7 @@
        "source": {
         "anchor": "3fac0d79c8aef02d",
         "file": "src/input/read_step_.f90",
-        "line": 1568,
+        "line": 1570,
         "routine": "read_step"
        },
        "type": "string(len=3)",
@@ -1210,7 +1210,7 @@
        "source": {
         "anchor": "313a1c6e06bc8b40",
         "file": "src/input/read_step_.f90",
-        "line": 1572,
+        "line": 1574,
         "routine": "read_step"
        },
        "type": "real (int 1|2|3; 3 not allowed in 2D)",
@@ -1223,7 +1223,7 @@
        "source": {
         "anchor": "f86a0c7312502277",
         "file": "src/input/read_step_.f90",
-        "line": 1569,
+        "line": 1571,
         "routine": "read_step"
        },
        "type": "real",
@@ -1236,7 +1236,7 @@
        "source": {
         "anchor": "f86a0c7312502277",
         "file": "src/input/read_step_.f90",
-        "line": 1569,
+        "line": 1571,
         "routine": "read_step"
        },
        "type": "real",
@@ -1249,7 +1249,7 @@
        "source": {
         "anchor": "f86a0c7312502277",
         "file": "src/input/read_step_.f90",
-        "line": 1569,
+        "line": 1571,
         "routine": "read_step"
        },
        "type": "real",
@@ -1262,7 +1262,7 @@
        "source": {
         "anchor": "f86a0c7312502277",
         "file": "src/input/read_step_.f90",
-        "line": 1569,
+        "line": 1571,
         "routine": "read_step"
        },
        "type": "real",
@@ -1275,7 +1275,7 @@
        "source": {
         "anchor": "f86a0c7312502277",
         "file": "src/input/read_step_.f90",
-        "line": 1569,
+        "line": 1571,
         "routine": "read_step"
        },
        "type": "real",
@@ -1286,7 +1286,7 @@
      "source": {
       "anchor": "95b343344765780e",
       "file": "src/input/read_step_.f90",
-      "line": 1540,
+      "line": 1542,
       "routine": "read_step"
      }
     }
@@ -1294,7 +1294,7 @@
    "dispatch": {
     "anchor": "cb8b89487cefd4ef",
     "file": "src/input/read_step_.f90",
-    "line": 1358,
+    "line": 1360,
     "routine": "read_step"
    },
    "display": "*Boundary",
@@ -1302,7 +1302,7 @@
    "handler": {
     "anchor": "cb8b89487cefd4ef",
     "file": "src/input/read_step_.f90",
-    "line": 1358,
+    "line": 1360,
     "routine": "read_step"
    },
    "keyword": "*BOUNDARY",
@@ -1317,7 +1317,7 @@
      "default_source": {
       "anchor": "a4064f64d0961b18",
       "file": "src/input/read_step_.f90",
-      "line": 1442,
+      "line": 1444,
       "routine": "read_step"
      },
      "doc": "docs/reference/boundary-conditions/boundary.md",
@@ -1328,7 +1328,7 @@
      "source": {
       "anchor": "a1db001b047a5435",
       "file": "src/input/read_step_.f90",
-      "line": 1427,
+      "line": 1429,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -1346,7 +1346,7 @@
      "default_source": {
       "anchor": "e980edcba70e2ffd",
       "file": "src/input/read_step_.f90",
-      "line": 1516,
+      "line": 1518,
       "routine": "read_step"
      },
      "doc": "docs/reference/boundary-conditions/boundary.md",
@@ -1357,7 +1357,7 @@
      "source": {
       "anchor": "10af939df02a3a80",
       "file": "src/input/read_step_.f90",
-      "line": 1462,
+      "line": 1464,
       "routine": "read_step"
      },
      "value_type": "name",
@@ -1374,7 +1374,7 @@
      "source": {
       "anchor": "f7da3b1b98f329bf",
       "file": "src/input/read_step_.f90",
-      "line": 1447,
+      "line": 1449,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -1499,7 +1499,7 @@
    "dispatch": {
     "anchor": "ef2196922a5f627b",
     "file": "src/input/read_step_.f90",
-    "line": 1760,
+    "line": 1762,
     "routine": "read_step"
    },
    "display": "*Boundary-flexible",
@@ -1730,7 +1730,7 @@
    "dispatch": {
     "anchor": "1eb738b8dd015603",
     "file": "src/input/read_step_.f90",
-    "line": 1637,
+    "line": 1639,
     "routine": "read_step"
    },
    "display": "*Cload",
@@ -1893,7 +1893,7 @@
    "dispatch": {
     "anchor": "198907da6dd0d731",
     "file": "src/input/read_step_.f90",
-    "line": 1720,
+    "line": 1722,
     "routine": "read_step"
    },
    "display": "*Connector element",
@@ -1960,7 +1960,7 @@
      "default_source": {
       "anchor": "42250db603979602",
       "file": "src/contacts/contact_.f90",
-      "line": 4100,
+      "line": 4152,
       "routine": "initialize_contact_pair"
      },
      "doc": null,
@@ -1982,7 +1982,7 @@
      "default_source": {
       "anchor": "b2579b7d7cb9e898",
       "file": "src/contacts/contact_.f90",
-      "line": 4104,
+      "line": 4156,
       "routine": "initialize_contact_pair"
      },
      "doc": null,
@@ -2004,7 +2004,7 @@
      "default_source": {
       "anchor": "fa07174ebeabf126",
       "file": "src/contacts/contact_.f90",
-      "line": 4107,
+      "line": 4159,
       "routine": "initialize_contact_pair"
      },
      "doc": null,
@@ -2026,7 +2026,7 @@
      "default_source": {
       "anchor": "5708fdc3f664b4a9",
       "file": "src/database/contact_ty_.f90",
-      "line": 386,
+      "line": 389,
       "routine": "contact_options_obj"
      },
      "doc": null,
@@ -2245,13 +2245,13 @@
      "default_source": {
       "anchor": "d4283692c6cfdac5",
       "file": "src/database/contact_ty_.f90",
-      "line": 361,
+      "line": 364,
       "routine": "surface_pairing_obj"
      },
      "doc": null,
      "match": "substring 'NIGP' or 'NGP'; integer value after '='",
      "name": "NIGP",
-     "notes": "IPS integration points per face; non-numeric -> error (151-154). numgeo chooses the integration rule of the faces; NIGP selects one of the numbers allowed for the face type (contact_face_allowed_ngp, src/contacts/contact_ips_library_.f90:551-576, numgeo-src d4f4389), 2D and 3D: edges of linear 2D elements 2-7 (default 2), of quadratic 2D elements 3-7 (default 3); faces of 4-node tetrahedra 3, 6, 7 (default 3), of 10-node tetrahedra 6, 7 (default 7), of 8-node hexahedra 4, 9 (default 4), of 20- and 27-node hexahedra 9 (default 9). The number must be allowed for the faces of both surfaces of the pair, otherwise error with the allowed numbers (contact_face_ngp_message, src/contacts/contact_ips_library_.f90:619-667, checked in initialize_contact_pair, src/contacts/contact_.f90:4221-4241); faces of tetrahedra and of hexahedra in one pair have no number in common. 3D: only for DISCRETISATION=IPS, a positive integer (262-271). Merged contact pairs need the same NIGP in 3D (src/contacts/contact_.f90:4122-4130). The option INTEGRATION= and *Contact integration (numgeo-src 4c44fff) are removed: an input with either stops with (105-110; src/input/read_input.f90:401-404) 'numgeo chooses the integration of the contact faces itself.'",
+     "notes": "IPS integration points per face; non-numeric -> error (151-154). numgeo chooses the integration rule of the faces; NIGP selects one of the numbers allowed for the face type (contact_face_allowed_ngp, src/contacts/contact_ips_library_.f90:551-576, numgeo-src d4f4389), 2D and 3D: edges of linear 2D elements 2-7 (default 2), of quadratic 2D elements 3-7 (default 3); faces of 4-node tetrahedra 3, 6, 7 (default 3), of 10-node tetrahedra 6, 7 (default 7), of 8-node hexahedra 4, 9 (default 4), of 20- and 27-node hexahedra 9 (default 9). The number must be allowed for the faces of both surfaces of the pair, otherwise error with the allowed numbers (contact_face_ngp_message, src/contacts/contact_ips_library_.f90:619-667, checked in initialize_contact_pair, src/contacts/contact_.f90:4274-4294); faces of tetrahedra and of hexahedra in one pair have no number in common. 3D: only for DISCRETISATION=IPS, a positive integer (262-271). Merged contact pairs need the same NIGP in 3D (src/contacts/contact_.f90:4175-4183). The option INTEGRATION= and *Contact integration (numgeo-src 4c44fff) are removed: an input with either stops with (105-110; src/input/read_input.f90:401-404) 'numgeo chooses the integration of the contact faces itself.'",
      "required": false,
      "source": {
       "anchor": "de3abac6c1f83058",
@@ -2267,7 +2267,7 @@
      "default_source": {
       "anchor": "a865aff10a638997",
       "file": "src/database/contact_ty_.f90",
-      "line": 360,
+      "line": 363,
       "routine": "surface_pairing_obj"
      },
      "doc": null,
@@ -2295,7 +2295,7 @@
      "doc": "docs/reference/contacts/contact-pair.md",
      "match": "substring 'SLIDING=SMALL' / 'SLIDING=FINITE'",
      "name": "SLIDING",
-     "notes": "SMALL (contact kinematics in a reference configuration) for NTS (element mortar: 3D and without PERTURBATION, contact_discretisation_EBM_.f90:151-155) and for IPS (2D, axisymmetric and 3D; numgeo-src 1f48283); other discretisations -> error (239-246). IPS: error together with DOUBLEPASS or GENERAL (247-260); the reference of an integration point is the mesh for faces active from the start and the configuration at the beginning of the activation step for faces activated by *Model change, add; no way back to FINITE. A pair with FINITE can be changed at the beginning of a step with *Model change, contact pair, sliding=small. Error in a step with *PFEM remeshing (src/contacts/contact_.f90:1975-1981). A face that belongs to the slave surfaces of several IPS pairs needs the same sliding formulation in all of them (src/contacts/contact_.f90:2010-2012, ambiguous_face).",
+     "notes": "SMALL (contact kinematics in a reference configuration) for NTS (element mortar: 3D and without PERTURBATION, contact_discretisation_EBM_.f90:151-155) and for IPS (2D, axisymmetric and 3D; numgeo-src 1f48283); other discretisations -> error (239-246). IPS: error together with DOUBLEPASS or GENERAL (247-260); the reference of an integration point is the mesh for faces active from the start and the configuration at the beginning of the activation step for faces activated by *Model change, add; no way back to FINITE. A pair with FINITE can be changed at the beginning of a step with *Model change, contact pair, sliding=small. Error in a step with *PFEM remeshing (src/contacts/contact_.f90:1978-1984). A face that belongs to the slave surfaces of several IPS pairs needs the same sliding formulation in all of them (src/contacts/contact_.f90:2013-2015, ambiguous_face).",
      "required": false,
      "source": {
       "anchor": "9a4d31e80638002d",
@@ -2314,7 +2314,7 @@
      "default_source": {
       "anchor": "706b97b07761d354",
       "file": "src/database/contact_ty_.f90",
-      "line": 368,
+      "line": 371,
       "routine": "surface_pairing_obj"
      },
      "doc": null,
@@ -2345,7 +2345,7 @@
      "doc": "docs/reference/contacts/contact-pair.md",
      "match": "token beginning with 'ALLOCATION='; value after '=': NEAREST, ALL or a radius (number >= 0)",
      "name": "ALLOCATION",
-     "notes": "IPS only, otherwise error (219-223): entries of the system matrix allocated for the contact pair. NEAREST (default of IPS pairs, sparsity_mode 1): per integration point the faces of the opposite surface nearest to its projection point; <radius> (sparsity_mode 2): the faces closer than the radius, the largest sliding of a contact point within a step (0: only the faces the points are projected onto); ALL (sparsity_mode 0): all node pairs of the two surfaces. Missing value, a value that is neither NEAREST, ALL nor a number, or a negative radius -> error (190-205). Merged contact pairs with different options use the widest (ALL before the largest radius before NEAREST), with a warning (src/contacts/contact_.f90:2521, merge_allocation). Replaces SLIDING DISTANCE (numgeo-src 03d9a10, 07.12.2026): SLIDING DISTANCE without value -> ALLOCATION=NEAREST, SLIDING DISTANCE=d -> ALLOCATION=d; without the option IPS pairs allocated all node pairs before (now ALLOCATION=ALL).",
+     "notes": "IPS only, otherwise error (219-223): entries of the system matrix allocated for the contact pair. NEAREST (default of IPS pairs, sparsity_mode 1): per integration point the faces of the opposite surface nearest to its projection point; <radius> (sparsity_mode 2): the faces closer than the radius, the largest sliding of a contact point within a step (0: only the faces the points are projected onto); ALL (sparsity_mode 0): all node pairs of the two surfaces. Missing value, a value that is neither NEAREST, ALL nor a number, or a negative radius -> error (190-205). Merged contact pairs with different options use the widest (ALL before the largest radius before NEAREST), with a warning (src/contacts/contact_.f90:2523, merge_allocation). Replaces SLIDING DISTANCE (numgeo-src 03d9a10, 07.12.2026): SLIDING DISTANCE without value -> ALLOCATION=NEAREST, SLIDING DISTANCE=d -> ALLOCATION=d; without the option IPS pairs allocated all node pairs before (now ALLOCATION=ALL).",
      "required": false,
      "source": {
       "anchor": "1d4e04f855cf0bc8",
@@ -2410,7 +2410,7 @@
    "dispatch": {
     "anchor": "394fa3f31d3d0a75",
     "file": "src/input/read_step_.f90",
-    "line": 1706,
+    "line": 1708,
     "routine": "read_step"
    },
    "display": "*Contact penalty",
@@ -2547,7 +2547,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 2619,
+      "line": 2621,
       "routine": "read_step"
      }
     },
@@ -2562,7 +2562,7 @@
        "source": {
         "anchor": "1892d6ab4bdd6347",
         "file": "src/input/read_step_.f90",
-        "line": 2601,
+        "line": 2603,
         "routine": "read_step"
        },
        "type": "real",
@@ -2573,7 +2573,7 @@
      "source": {
       "anchor": "acc8feef205e08ca",
       "file": "src/input/read_step_.f90",
-      "line": 2595,
+      "line": 2597,
       "routine": "read_step"
      }
     }
@@ -2581,7 +2581,7 @@
    "dispatch": {
     "anchor": "948087e08bde2d88",
     "file": "src/input/read_step_.f90",
-    "line": 2511,
+    "line": 2513,
     "routine": "read_step"
    },
    "display": "*Controls",
@@ -2589,7 +2589,7 @@
    "handler": {
     "anchor": "948087e08bde2d88",
     "file": "src/input/read_step_.f90",
-    "line": 2511,
+    "line": 2513,
     "routine": "read_step"
    },
    "keyword": "*CONTROLS",
@@ -2610,7 +2610,7 @@
      "source": {
       "anchor": "1592d256c459f8d5",
       "file": "src/input/read_step_.f90",
-      "line": 2531,
+      "line": 2533,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -2636,7 +2636,7 @@
      "source": {
       "anchor": "21afb545d65738a4",
       "file": "src/input/read_step_.f90",
-      "line": 2537,
+      "line": 2539,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -2658,7 +2658,7 @@
      "source": {
       "anchor": "4f9cbcc30a500bed",
       "file": "src/input/read_step_.f90",
-      "line": 2592,
+      "line": 2594,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -2842,7 +2842,7 @@
        "source": {
         "anchor": "af22fc1594a4803a",
         "file": "src/input/read_dload_.f90",
-        "line": 332,
+        "line": 336,
         "routine": "read_dload"
        },
        "type": "name",
@@ -2855,7 +2855,7 @@
        "source": {
         "anchor": "af22fc1594a4803a",
         "file": "src/input/read_dload_.f90",
-        "line": 332,
+        "line": 336,
         "routine": "read_dload"
        },
        "type": "string(len=50)",
@@ -2866,7 +2866,7 @@
      "source": {
       "anchor": "49897e55a694297a",
       "file": "src/input/read_dload_.f90",
-      "line": 320,
+      "line": 324,
       "routine": "read_dload"
      }
     }
@@ -2874,7 +2874,7 @@
    "dispatch": {
     "anchor": "931f3a6a2a8e7a44",
     "file": "src/input/read_step_.f90",
-    "line": 1624,
+    "line": 1626,
     "routine": "read_step"
    },
    "display": "*Dload",
@@ -2882,7 +2882,7 @@
    "handler": {
     "anchor": "efb0c234b131bc81",
     "file": "src/input/read_dload_.f90",
-    "line": 79,
+    "line": 83,
     "routine": "read_dload"
    },
    "keyword": "*DLOAD",
@@ -2890,14 +2890,14 @@
     "*DLOAD",
     "*DLOAD,"
    ],
-   "notes": "Element set must exist (1006-1012). Shell labels require an all-shell set; face labels on shell elements -> error (1014-1042). Several definitions add up. The option TYPE= of *DSLOAD is an error here (157-162). Line numbers of read_dload_.f90 refer to numgeo-src 415c09f.",
+   "notes": "Element set must exist (1006-1012). Shell labels require an all-shell set; face labels on shell elements -> error (1014-1042). Several definitions add up. The option TYPE= of *DSLOAD is an error here (157-162). Line numbers of read_dload_.f90 refer to numgeo-src 415c09f. CONTRACTION uses AXIAL for beam/truss free shortening and X, Y, Z for transverse shell shortening. Positive shortens and negative extends.",
    "options": [
     {
      "default": 0,
      "default_source": {
       "anchor": "5d07f794f9a669d7",
       "file": "src/input/read_dload_.f90",
-      "line": 144,
+      "line": 148,
       "routine": "read_dload"
      },
      "doc": "docs/reference/boundary-conditions/dload.md",
@@ -2908,7 +2908,7 @@
      "source": {
       "anchor": "2a7f4e83537da79c",
       "file": "src/input/read_dload_.f90",
-      "line": 145,
+      "line": 149,
       "routine": "read_dload"
      },
      "value_type": "int",
@@ -2928,7 +2928,7 @@
      "source": {
       "anchor": "46c828c854104010",
       "file": "src/input/read_dload_.f90",
-      "line": 233,
+      "line": 237,
       "routine": "read_dload"
      },
      "value_type": "flag",
@@ -2947,7 +2947,7 @@
      "source": {
       "anchor": "b56e59a2a38372e8",
       "file": "src/input/read_dload_.f90",
-      "line": 239,
+      "line": 243,
       "routine": "read_dload"
      },
      "value_type": "flag",
@@ -2966,7 +2966,7 @@
      "source": {
       "anchor": "d05f4bf9f46345d1",
       "file": "src/input/read_dload_.f90",
-      "line": 245,
+      "line": 249,
       "routine": "read_dload"
      },
      "value_type": "name",
@@ -2983,7 +2983,7 @@
      "source": {
       "anchor": "4afb4bb65509d7d2",
       "file": "src/input/read_dload_.f90",
-      "line": 258,
+      "line": 262,
       "routine": "read_dload"
      },
      "value_type": "flag",
@@ -2992,6 +2992,74 @@
      ]
     }
    ],
+   "parent": "*STEP",
+   "public_version_restricted": false
+  },
+  {
+   "area": "loads",
+   "context": "step",
+   "data_lines": [
+    {
+     "count_rule": "exactly two fields",
+     "description": "truss element set, target force",
+     "fields": [
+      {
+       "default": null,
+       "name": "elset",
+       "required": true,
+       "source": {
+        "anchor": "f2d48914fac55f32",
+        "file": "src/input/read_step_.f90",
+        "line": 3507,
+        "routine": "read_tendon_prestress"
+       },
+       "type": "name",
+       "unit": null
+      },
+      {
+       "default": null,
+       "name": "force",
+       "required": true,
+       "source": {
+        "anchor": "b87cd4434392183f",
+        "file": "src/input/read_step_.f90",
+        "line": 3514,
+        "routine": "read_tendon_prestress"
+       },
+       "type": "real",
+       "unit": "force"
+      }
+     ],
+     "repeat": "one or more lines",
+     "source": {
+      "anchor": "b87cd4434392183f",
+      "file": "src/input/read_step_.f90",
+      "line": 3514,
+      "routine": "read_tendon_prestress"
+     }
+    }
+   ],
+   "dispatch": {
+    "anchor": "17f227460ed5097c",
+    "file": "src/input/read_step_.f90",
+    "line": 1778,
+    "routine": "read_step"
+   },
+   "display": "*Tendon prestress",
+   "doc": "docs/reference/boundary-conditions/tendon-prestress.md",
+   "handler": {
+    "anchor": "6dfb48d6493996bb",
+    "file": "src/input/read_step_.f90",
+    "line": 3472,
+    "routine": "read_tendon_prestress"
+   },
+   "keyword": "*TENDONPRESTRESS",
+   "match_forms": [
+    "*TENDONPRESTRESS",
+    "*TENDONPRESTRESS,"
+   ],
+   "notes": "Positive force per active truss. Repeat to hold, omit to lock off. Small-displacement static or transient steps.",
+   "options": [],
    "parent": "*STEP",
    "public_version_restricted": false
   },
@@ -3010,7 +3078,7 @@
        "source": {
         "anchor": "6957408a0082fe43",
         "file": "src/input/read_dload_.f90",
-        "line": 340,
+        "line": 344,
         "routine": "read_dload"
        },
        "type": "name",
@@ -3023,7 +3091,7 @@
        "source": {
         "anchor": "6957408a0082fe43",
         "file": "src/input/read_dload_.f90",
-        "line": 340,
+        "line": 344,
         "routine": "read_dload"
        },
        "type": "string(len=50)",
@@ -3034,7 +3102,7 @@
      "source": {
       "anchor": "49897e55a694297a",
       "file": "src/input/read_dload_.f90",
-      "line": 320,
+      "line": 324,
       "routine": "read_dload"
      }
     }
@@ -3042,7 +3110,7 @@
    "dispatch": {
     "anchor": "931f3a6a2a8e7a44",
     "file": "src/input/read_step_.f90",
-    "line": 1624,
+    "line": 1626,
     "routine": "read_step"
    },
    "display": "*Dsload",
@@ -3050,7 +3118,7 @@
    "handler": {
     "anchor": "efb0c234b131bc81",
     "file": "src/input/read_dload_.f90",
-    "line": 79,
+    "line": 83,
     "routine": "read_dload"
    },
    "keyword": "*DSLOAD",
@@ -3065,7 +3133,7 @@
      "default_source": {
       "anchor": "5d07f794f9a669d7",
       "file": "src/input/read_dload_.f90",
-      "line": 144,
+      "line": 148,
       "routine": "read_dload"
      },
      "doc": "docs/reference/boundary-conditions/dload.md",
@@ -3076,7 +3144,7 @@
      "source": {
       "anchor": "2a7f4e83537da79c",
       "file": "src/input/read_dload_.f90",
-      "line": 145,
+      "line": 149,
       "routine": "read_dload"
      },
      "value_type": "int",
@@ -3090,17 +3158,17 @@
      "default_source": {
       "anchor": "b0a19968073c16fd",
       "file": "src/database/load_ty_.f90",
-      "line": 99
+      "line": 101
      },
      "doc": null,
      "match": "'TYPE=' at the beginning of the option text or after ',' or ' '; value up to the next ',' (adjustl); the option is cut out of the string before the amplitude option is evaluated",
      "name": "TYPE",
-     "notes": "Geometrically nonlinear steps (nlgeom), load labels P, T, X, Y, Z (numgeo-src f2e90be/56f6951, 24.11.2026): FOLLOWER (default, also without the option) is a follower load on the current iterate u(t+dt) whose load stiffness enters the left-hand side (not in explicit dynamics; src/load/load.f90:211-228, src/fem/fem_global_assemble_loads_.f90:158-168); CONSERVATIVE is a dead load on the undeformed configuration. Other values -> error (169-177); only *DSLOAD (157-162); other load labels -> error (1068-1074); faces of shell elements -> error when the loads are assembled (src/fem/fem_global_assemble_loads_.f90:141-148). If TYPE= was the only option the option becomes INSTANT (188).",
+     "notes": "Geometrically nonlinear steps (nlgeom), load labels P, T, X, Y, Z (numgeo-src f2e90be/56f6951, 24.11.2026): FOLLOWER (default, also without the option) is a follower load on the current iterate u(t+dt) whose load stiffness enters the left-hand side (not in explicit dynamics; src/load/load.f90:211-228, src/fem/fem_global_assemble_loads_.f90:160-170); CONSERVATIVE is a dead load on the undeformed configuration. Other values -> error (169-177); only *DSLOAD (157-162); other load labels -> error (1068-1074); faces of shell elements -> error when the loads are assembled (src/fem/fem_global_assemble_loads_.f90:143-150). If TYPE= was the only option the option becomes INSTANT (188).",
      "required": false,
      "source": {
       "anchor": "12a9032eda81ee88",
       "file": "src/input/read_dload_.f90",
-      "line": 180,
+      "line": 184,
       "routine": "read_dload"
      },
      "value_type": "enum",
@@ -3120,7 +3188,7 @@
      "source": {
       "anchor": "46c828c854104010",
       "file": "src/input/read_dload_.f90",
-      "line": 233,
+      "line": 237,
       "routine": "read_dload"
      },
      "value_type": "flag",
@@ -3139,7 +3207,7 @@
      "source": {
       "anchor": "b56e59a2a38372e8",
       "file": "src/input/read_dload_.f90",
-      "line": 239,
+      "line": 243,
       "routine": "read_dload"
      },
      "value_type": "flag",
@@ -3158,7 +3226,7 @@
      "source": {
       "anchor": "d05f4bf9f46345d1",
       "file": "src/input/read_dload_.f90",
-      "line": 245,
+      "line": 249,
       "routine": "read_dload"
      },
      "value_type": "name",
@@ -3175,7 +3243,7 @@
      "source": {
       "anchor": "4afb4bb65509d7d2",
       "file": "src/input/read_dload_.f90",
-      "line": 258,
+      "line": 262,
       "routine": "read_dload"
      },
      "value_type": "flag",
@@ -3202,7 +3270,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 625,
+        "line": 627,
         "routine": "read_step"
        },
        "type": "real",
@@ -3215,7 +3283,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 625,
+        "line": 627,
         "routine": "read_step"
        },
        "type": "real",
@@ -3228,7 +3296,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 625,
+        "line": 627,
         "routine": "read_step"
        },
        "type": "real",
@@ -3241,7 +3309,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 625,
+        "line": 627,
         "routine": "read_step"
        },
        "type": "real",
@@ -3252,7 +3320,7 @@
      "source": {
       "anchor": "32f36b0754e85e72",
       "file": "src/input/read_step_.f90",
-      "line": 618,
+      "line": 620,
       "routine": "read_step"
      }
     },
@@ -3264,7 +3332,7 @@
      "source": {
       "anchor": "32f36b0754e85e72",
       "file": "src/input/read_step_.f90",
-      "line": 629,
+      "line": 631,
       "routine": "read_step"
      }
     }
@@ -3272,7 +3340,7 @@
    "dispatch": {
     "anchor": "d11e8d1d983c6a15",
     "file": "src/input/read_step_.f90",
-    "line": 604,
+    "line": 606,
     "routine": "read_step"
    },
    "display": "*Dynamic",
@@ -3280,7 +3348,7 @@
    "handler": {
     "anchor": "d11e8d1d983c6a15",
     "file": "src/input/read_step_.f90",
-    "line": 604,
+    "line": 606,
     "routine": "read_step"
    },
    "keyword": "*DYNAMIC",
@@ -3301,7 +3369,7 @@
      "source": {
       "anchor": "a4addd97ed5add52",
       "file": "src/input/read_step_.f90",
-      "line": 609,
+      "line": 611,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -3536,7 +3604,7 @@
        "source": {
         "anchor": "41ca57bebfe935a9",
         "file": "src/input/read_step_.f90",
-        "line": 1960,
+        "line": 1962,
         "routine": "read_step"
        },
        "type": "string list",
@@ -3547,7 +3615,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 1954,
+      "line": 1956,
       "routine": "read_step"
      }
     }
@@ -3555,7 +3623,7 @@
    "dispatch": {
     "anchor": "19d1f99e96c73985",
     "file": "src/input/read_step_.f90",
-    "line": 1936,
+    "line": 1938,
     "routine": "read_step"
    },
    "display": "*Element output",
@@ -3563,7 +3631,7 @@
    "handler": {
     "anchor": "0d2f79341c81b89f",
     "file": "src/input/read_step_.f90",
-    "line": 4490,
+    "line": 4502,
     "routine": "validate_field_element_options"
    },
    "keyword": "*ELEMENT",
@@ -3586,7 +3654,7 @@
      "source": {
       "anchor": "f9c5ec0ba158b622",
       "file": "src/input/read_step_.f90",
-      "line": 4525,
+      "line": 4537,
       "routine": "validate_field_element_options"
      },
      "value_type": "name",
@@ -3611,7 +3679,7 @@
        "source": {
         "anchor": "fc4104375d93bd8a",
         "file": "src/input/read_step_.f90",
-        "line": 2200,
+        "line": 2202,
         "routine": "read_step"
        },
        "type": "string list",
@@ -3622,7 +3690,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 2194,
+      "line": 2196,
       "routine": "read_step"
      }
     }
@@ -3630,7 +3698,7 @@
    "dispatch": {
     "anchor": "20dc39a3d4c6158f",
     "file": "src/input/read_step_.f90",
-    "line": 2162,
+    "line": 2164,
     "routine": "read_step"
    },
    "display": "*Element output",
@@ -3638,7 +3706,7 @@
    "handler": {
     "anchor": "20dc39a3d4c6158f",
     "file": "src/input/read_step_.f90",
-    "line": 2162,
+    "line": 2164,
     "routine": "read_step"
    },
    "keyword": "*ELEMENT",
@@ -3661,7 +3729,7 @@
      "source": {
       "anchor": "6e24166290784d3e",
       "file": "src/input/read_step_.f90",
-      "line": 2169,
+      "line": 2171,
       "routine": "read_step"
      },
      "value_type": "name",
@@ -3686,7 +3754,7 @@
        "source": {
         "anchor": "77373b82e511cc90",
         "file": "src/input/read_step_.f90",
-        "line": 2414,
+        "line": 2416,
         "routine": "read_step"
        },
        "type": "string list",
@@ -3697,7 +3765,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 2408,
+      "line": 2410,
       "routine": "read_step"
      }
     }
@@ -3705,7 +3773,7 @@
    "dispatch": {
     "anchor": "19d1f99e96c73985",
     "file": "src/input/read_step_.f90",
-    "line": 2377,
+    "line": 2379,
     "routine": "read_step"
    },
    "display": "*Element output",
@@ -3713,7 +3781,7 @@
    "handler": {
     "anchor": "19d1f99e96c73985",
     "file": "src/input/read_step_.f90",
-    "line": 2377,
+    "line": 2379,
     "routine": "read_step"
    },
    "keyword": "*ELEMENT",
@@ -3736,7 +3804,7 @@
      "source": {
       "anchor": "6e24166290784d3e",
       "file": "src/input/read_step_.f90",
-      "line": 2384,
+      "line": 2386,
       "routine": "read_step"
      },
      "value_type": "name",
@@ -4298,7 +4366,7 @@
    "dispatch": {
     "anchor": "5788ee72a784ac83",
     "file": "src/input/read_step_.f90",
-    "line": 3374,
+    "line": 3376,
     "routine": "read_step"
    },
    "display": "*End step",
@@ -4306,7 +4374,7 @@
    "handler": {
     "anchor": "0980cace4d06262d",
     "file": "src/input/read_step_.f90",
-    "line": 3375,
+    "line": 3377,
     "routine": "read_step"
    },
    "keyword": "*ENDSTEP",
@@ -4522,7 +4590,7 @@
    "dispatch": {
     "anchor": "121c0f7470b7ff92",
     "file": "src/input/read_step_.f90",
-    "line": 1729,
+    "line": 1731,
     "routine": "read_step"
    },
    "display": "*Equation",
@@ -4597,7 +4665,7 @@
        "source": {
         "anchor": "1e467073996f7420",
         "file": "src/input/read_step_.f90",
-        "line": 3336,
+        "line": 3338,
         "routine": "read_step"
        },
        "type": "string (256 chars; '$' removed and lower-cased at execution)",
@@ -4608,7 +4676,7 @@
      "source": {
       "anchor": "32f36b0754e85e72",
       "file": "src/input/read_step_.f90",
-      "line": 3331,
+      "line": 3333,
       "routine": "read_step"
      }
     }
@@ -4616,7 +4684,7 @@
    "dispatch": {
     "anchor": "bd13a6e5e07e907a",
     "file": "src/input/read_step_.f90",
-    "line": 3323,
+    "line": 3325,
     "routine": "read_step"
    },
    "display": "*Execute command",
@@ -4624,7 +4692,7 @@
    "handler": {
     "anchor": "82f04dfb5f4882e6",
     "file": "src/input/read_step_.f90",
-    "line": 3597,
+    "line": 3609,
     "routine": "read_execution_command"
    },
    "keyword": "*EXECUTECOMMAND",
@@ -4639,7 +4707,7 @@
      "default_source": {
       "anchor": "0c6fe2ba108d4e60",
       "file": "src/input/read_step_.f90",
-      "line": 3325,
+      "line": 3327,
       "routine": "read_step"
      },
      "doc": "docs/reference/execute-command.md",
@@ -4650,7 +4718,7 @@
      "source": {
       "anchor": "8c56cab4bc9b4d4f",
       "file": "src/input/read_step_.f90",
-      "line": 3609,
+      "line": 3621,
       "routine": "read_execution_command"
      },
      "value_type": "int",
@@ -4675,7 +4743,7 @@
        "source": {
         "anchor": "166f2adc2940e314",
         "file": "src/input/read_step_.f90",
-        "line": 553,
+        "line": 555,
         "routine": "read_step"
        },
        "type": "real",
@@ -4688,7 +4756,7 @@
        "source": {
         "anchor": "166f2adc2940e314",
         "file": "src/input/read_step_.f90",
-        "line": 553,
+        "line": 555,
         "routine": "read_step"
        },
        "type": "real",
@@ -4701,7 +4769,7 @@
        "source": {
         "anchor": "371a6a3ee7f1cc63",
         "file": "src/input/read_step_.f90",
-        "line": 554,
+        "line": 556,
         "routine": "read_step"
        },
        "type": "real",
@@ -4714,7 +4782,7 @@
        "source": {
         "anchor": "371a6a3ee7f1cc63",
         "file": "src/input/read_step_.f90",
-        "line": 554,
+        "line": 556,
         "routine": "read_step"
        },
        "type": "real",
@@ -4725,7 +4793,7 @@
      "source": {
       "anchor": "32f36b0754e85e72",
       "file": "src/input/read_step_.f90",
-      "line": 550,
+      "line": 552,
       "routine": "read_step"
      }
     },
@@ -4737,7 +4805,7 @@
      "source": {
       "anchor": "32f36b0754e85e72",
       "file": "src/input/read_step_.f90",
-      "line": 581,
+      "line": 583,
       "routine": "read_step"
      }
     }
@@ -4745,7 +4813,7 @@
    "dispatch": {
     "anchor": "b1b8ea5c7396b1c0",
     "file": "src/input/read_step_.f90",
-    "line": 517,
+    "line": 519,
     "routine": "read_step"
    },
    "display": "*Explicit dynamic",
@@ -4753,7 +4821,7 @@
    "handler": {
     "anchor": "b1b8ea5c7396b1c0",
     "file": "src/input/read_step_.f90",
-    "line": 517,
+    "line": 519,
     "routine": "read_step"
    },
    "keyword": "*EXPLICITDYNAMIC",
@@ -4829,7 +4897,7 @@
    "dispatch": {
     "anchor": "13d96455139bfbb2",
     "file": "src/input/read_step_.f90",
-    "line": 688,
+    "line": 690,
     "routine": "read_step"
    },
    "display": "*Extrapolation",
@@ -4837,7 +4905,7 @@
    "handler": {
     "anchor": "13d96455139bfbb2",
     "file": "src/input/read_step_.f90",
-    "line": 688,
+    "line": 690,
     "routine": "read_step"
    },
    "keyword": "*EXTRAPOLATION",
@@ -4852,7 +4920,7 @@
      "default_source": {
       "anchor": "73b97d08949116ab",
       "file": "src/input/read_step_.f90",
-      "line": 277,
+      "line": 279,
       "routine": "read_step"
      },
      "doc": "docs/reference/extrapolation.md",
@@ -4863,7 +4931,7 @@
      "source": {
       "anchor": "a6b14f702842c64d",
       "file": "src/input/read_step_.f90",
-      "line": 692,
+      "line": 694,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -5111,7 +5179,7 @@
    "dispatch": {
     "anchor": "4764005bcc399670",
     "file": "src/input/read_step_.f90",
-    "line": 1886,
+    "line": 1888,
     "routine": "read_step"
    },
    "display": "*Frequency",
@@ -5119,7 +5187,7 @@
    "handler": {
     "anchor": "4764005bcc399670",
     "file": "src/input/read_step_.f90",
-    "line": 1886,
+    "line": 1888,
     "routine": "read_step"
    },
    "keyword": "*FREQUENCY",
@@ -5133,7 +5201,7 @@
      "default_source": {
       "anchor": "6e6b6425a2ecf42f",
       "file": "src/input/read_step_.f90",
-      "line": 1876,
+      "line": 1878,
       "routine": "read_step"
      },
      "doc": "docs/reference/output/field.md",
@@ -5144,7 +5212,7 @@
      "source": {
       "anchor": "8ec3d75b02229d2e",
       "file": "src/input/read_step_.f90",
-      "line": 1890,
+      "line": 1892,
       "routine": "read_step"
      },
      "value_type": "int",
@@ -5286,7 +5354,7 @@
    "dispatch": {
     "anchor": "ed7e558992f8bf5b",
     "file": "src/input/read_step_.f90",
-    "line": 384,
+    "line": 386,
     "routine": "read_step"
    },
    "display": "*Geostatic",
@@ -5294,7 +5362,7 @@
    "handler": {
     "anchor": "ed7e558992f8bf5b",
     "file": "src/input/read_step_.f90",
-    "line": 384,
+    "line": 386,
     "routine": "read_step"
    },
    "keyword": "*GEOSTATIC",
@@ -5458,7 +5526,7 @@
    "dispatch": {
     "anchor": "50396716b5d788f7",
     "file": "src/input/read_step_.f90",
-    "line": 630,
+    "line": 632,
     "routine": "read_step"
    },
    "display": "*Hilber-hughes-taylor",
@@ -5466,7 +5534,7 @@
    "handler": {
     "anchor": "50396716b5d788f7",
     "file": "src/input/read_step_.f90",
-    "line": 630,
+    "line": 632,
     "routine": "read_step"
    },
    "keyword": "*HILBER-HUGHES-TAYLOR",
@@ -5487,7 +5555,7 @@
      "source": {
       "anchor": "800de75682c27e7e",
       "file": "src/input/read_step_.f90",
-      "line": 641,
+      "line": 643,
       "routine": "read_step"
      },
      "value_type": "real",
@@ -6132,7 +6200,7 @@
        "source": {
         "anchor": "3034f6639fd0b5f8",
         "file": "src/input/read_step_.f90",
-        "line": 1992,
+        "line": 1994,
         "routine": "read_step"
        },
        "type": "string list",
@@ -6143,7 +6211,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 1986,
+      "line": 1988,
       "routine": "read_step"
      }
     }
@@ -6151,7 +6219,7 @@
    "dispatch": {
     "anchor": "aa7fe61bbd980a3e",
     "file": "src/input/read_step_.f90",
-    "line": 1964,
+    "line": 1966,
     "routine": "read_step"
    },
    "display": "*Integration point",
@@ -6159,7 +6227,7 @@
    "handler": {
     "anchor": "aa7fe61bbd980a3e",
     "file": "src/input/read_step_.f90",
-    "line": 1964,
+    "line": 1966,
     "routine": "read_step"
    },
    "keyword": "*INTEGRATIONPOINT",
@@ -6187,7 +6255,7 @@
        "source": {
         "anchor": "4598a7a8ec29af18",
         "file": "src/input/read_step_.f90",
-        "line": 2258,
+        "line": 2260,
         "routine": "read_step"
        },
        "type": "string list",
@@ -6198,7 +6266,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 2252,
+      "line": 2254,
       "routine": "read_step"
      }
     }
@@ -6206,7 +6274,7 @@
    "dispatch": {
     "anchor": "aa7fe61bbd980a3e",
     "file": "src/input/read_step_.f90",
-    "line": 2220,
+    "line": 2222,
     "routine": "read_step"
    },
    "display": "*Integration point",
@@ -6214,7 +6282,7 @@
    "handler": {
     "anchor": "aa7fe61bbd980a3e",
     "file": "src/input/read_step_.f90",
-    "line": 2220,
+    "line": 2222,
     "routine": "read_step"
    },
    "keyword": "*INTEGRATIONPOINT",
@@ -6235,7 +6303,7 @@
      "source": {
       "anchor": "6e24166290784d3e",
       "file": "src/input/read_step_.f90",
-      "line": 2227,
+      "line": 2229,
       "routine": "read_step"
      },
      "value_type": "name",
@@ -6711,7 +6779,7 @@
    "dispatch": {
     "anchor": "260e6201a7e00b38",
     "file": "src/input/read_step_.f90",
-    "line": 1693,
+    "line": 1695,
     "routine": "read_step"
    },
    "display": "*Mass point",
@@ -6795,7 +6863,7 @@
    "dispatch": {
     "anchor": "df229c84f76fb2d4",
     "file": "src/input/read_step_.f90",
-    "line": 583,
+    "line": 585,
     "routine": "read_step"
    },
    "display": "*Mass scaling",
@@ -6803,7 +6871,7 @@
    "handler": {
     "anchor": "df229c84f76fb2d4",
     "file": "src/input/read_step_.f90",
-    "line": 583,
+    "line": 585,
     "routine": "read_step"
    },
    "keyword": "*MASSSCALING",
@@ -6817,7 +6885,7 @@
      "default_source": {
       "anchor": "13364e5acf98be5f",
       "file": "src/input/read_step_.f90",
-      "line": 532,
+      "line": 534,
       "routine": "read_step"
      },
      "doc": "docs/reference/step/explicit-dynamic.md",
@@ -6828,7 +6896,7 @@
      "source": {
       "anchor": "5d5fd090602af726",
       "file": "src/input/read_step_.f90",
-      "line": 593,
+      "line": 595,
       "routine": "read_step"
      },
      "value_type": "real",
@@ -7438,7 +7506,7 @@
    "dispatch": {
     "anchor": "2dd1041bc563e892",
     "file": "src/input/read_step_.f90",
-    "line": 1780,
+    "line": 1782,
     "routine": "read_step"
    },
    "display": "*Model change",
@@ -7454,7 +7522,7 @@
     "*MODELCHANGE",
     "*MODELCHANGE,"
    ],
-   "notes": "REMOVE/ADD refused in *Reduction and explicit dynamic steps, with *Embedded region absorbed/<private>/plate and with general contact (l.384-409); an element in a REMOVE and an ADD set of the same step -> error (l.476-490). docs/reference/model-change/elements.md carries front matter 'level: confidential'. FRICTION (numgeo-src 60fca8b5): the parameters of the friction model of an interaction from this step on, see docs/reference/model-change/friction.md. Mohr-Coulomb friction with softening (uncommitted numgeo-src of 06.11.2026): also tan(delta_r) and u_r; the accumulated plastic slip is reset at the change. CONTACTPAIR (numgeo-src 1f48283): surface pairs of IPS contact pairs change from finite to small sliding at the beginning of the step, see docs/reference/model-change/contact-pair.md; read first (l.98-227), applied at the beginning of the step after the restart read and the rebuild of the contact topology (apply_contact_pair_sliding, src/contacts/contact_.f90:1911-2226) and replayed for the skipped steps of a restart (replay_contact_pair_sliding, src/contacts/contact_.f90:2240). Line numbers refer to numgeo-src 415c09f, those of contact_.f90 to numgeo-src d4f4389.",
+   "notes": "REMOVE/ADD refused in *Reduction and explicit dynamic steps, with *Embedded region absorbed/<private>/plate and with general contact (l.384-409); an element in a REMOVE and an ADD set of the same step -> error (l.476-490). docs/reference/model-change/elements.md carries front matter 'level: confidential'. FRICTION (numgeo-src 60fca8b5): the parameters of the friction model of an interaction from this step on, see docs/reference/model-change/friction.md. Mohr-Coulomb friction with softening (uncommitted numgeo-src of 06.11.2026): also tan(delta_r) and u_r; the accumulated plastic slip is reset at the change. CONTACTPAIR (numgeo-src 1f48283): surface pairs of IPS contact pairs change from finite to small sliding at the beginning of the step, see docs/reference/model-change/contact-pair.md; read first (l.98-227), applied at the beginning of the step after the restart read and the rebuild of the contact topology (apply_contact_pair_sliding, src/contacts/contact_.f90:1914-2229) and replayed for the skipped steps of a restart (replay_contact_pair_sliding, src/contacts/contact_.f90:2243). Line numbers refer to numgeo-src 415c09f, those of contact_.f90 to numgeo-src d4f4389.",
    "options": [
     {
      "default": null,
@@ -7563,7 +7631,7 @@
      "doc": "docs/reference/model-change/contact-pair.md",
      "match": "substring 'CONTACTPAIR' (written 'contact pair'; checked first, before MATERIAL)",
      "name": "CONTACTPAIR",
-     "notes": "Numgeo-src 1f48283. The surface pairs of the data lines use small sliding from the beginning of the step on, with the configuration at the beginning of the step as reference; needs SLIDING=SMALL. With CONTACTPAIR the options are split at the commas and compared exactly: any other option -> error (l.102-119). Each data line names one surface pair (data line) of a *Contact pair by its slave and its master surface, in that order: both surfaces defined (l.150-164); exactly one *Contact pair with this pair, error also for the reversed order (l.166-199); DISCRETISATION=IPS without DOUBLEPASS (l.201-213); a pair once per step (l.215-223). A pair that already uses small sliding keeps its reference (warning, src/contacts/contact_.f90:1943-1964). Available in all step types with IPS contact, also *Reduction; error in a step with *PFEM remeshing (src/contacts/contact_.f90:1975-1981).",
+     "notes": "Numgeo-src 1f48283. The surface pairs of the data lines use small sliding from the beginning of the step on, with the configuration at the beginning of the step as reference; needs SLIDING=SMALL. With CONTACTPAIR the options are split at the commas and compared exactly: any other option -> error (l.102-119). Each data line names one surface pair (data line) of a *Contact pair by its slave and its master surface, in that order: both surfaces defined (l.150-164); exactly one *Contact pair with this pair, error also for the reversed order (l.166-199); DISCRETISATION=IPS without DOUBLEPASS (l.201-213); a pair once per step (l.215-223). A pair that already uses small sliding keeps its reference (warning, src/contacts/contact_.f90:1946-1967). Available in all step types with IPS contact, also *Reduction; error in a step with *PFEM remeshing (src/contacts/contact_.f90:1978-1984).",
      "required": false,
      "source": {
       "anchor": "4dab0462b403ebd1",
@@ -7659,7 +7727,7 @@
    "dispatch": {
     "anchor": "eef26e64c377df9f",
     "file": "src/input/read_step_.f90",
-    "line": 3362,
+    "line": 3364,
     "routine": "read_step"
    },
    "display": "*Modify",
@@ -7732,7 +7800,7 @@
    "dispatch": {
     "anchor": "f9d6851d8e9827f7",
     "file": "src/input/read_step_.f90",
-    "line": 1682,
+    "line": 1684,
     "routine": "read_step"
    },
    "display": "*Nodal dynamic force",
@@ -7862,7 +7930,7 @@
        "source": {
         "anchor": "0e13846ee9a1ef08",
         "file": "src/input/read_step_.f90",
-        "line": 1933,
+        "line": 1935,
         "routine": "read_step"
        },
        "type": "string list",
@@ -7873,7 +7941,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 1927,
+      "line": 1929,
       "routine": "read_step"
      }
     }
@@ -7881,7 +7949,7 @@
    "dispatch": {
     "anchor": "632cf529cad26029",
     "file": "src/input/read_step_.f90",
-    "line": 1903,
+    "line": 1905,
     "routine": "read_step"
    },
    "display": "*Node output",
@@ -7889,7 +7957,7 @@
    "handler": {
     "anchor": "f798a6ac708767b3",
     "file": "src/input/read_step_.f90",
-    "line": 4399,
+    "line": 4411,
     "routine": "validate_field_node_options"
    },
    "keyword": "*NODE",
@@ -7912,7 +7980,7 @@
      "source": {
       "anchor": "0053d20eeb626852",
       "file": "src/input/read_step_.f90",
-      "line": 4446,
+      "line": 4458,
       "routine": "validate_field_node_options"
      },
      "value_type": "name",
@@ -7923,7 +7991,7 @@
      "default_source": {
       "anchor": "72d2e6ca1053b8bf",
       "file": "src/input/read_step_.f90",
-      "line": 4414,
+      "line": 4426,
       "routine": "validate_field_node_options"
      },
      "doc": "docs/reference/output/field.md",
@@ -7934,7 +8002,7 @@
      "source": {
       "anchor": "f20ae89ca52ef01a",
       "file": "src/input/read_step_.f90",
-      "line": 4437,
+      "line": 4449,
       "routine": "validate_field_node_options"
      },
      "value_type": "flag",
@@ -7961,7 +8029,7 @@
        "source": {
         "anchor": "0d65bc3753998e8f",
         "file": "src/input/read_step_.f90",
-        "line": 2102,
+        "line": 2104,
         "routine": "read_step"
        },
        "type": "string list",
@@ -7972,7 +8040,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 2096,
+      "line": 2098,
       "routine": "read_step"
      }
     }
@@ -7980,7 +8048,7 @@
    "dispatch": {
     "anchor": "632cf529cad26029",
     "file": "src/input/read_step_.f90",
-    "line": 2059,
+    "line": 2061,
     "routine": "read_step"
    },
    "display": "*Node output",
@@ -7988,7 +8056,7 @@
    "handler": {
     "anchor": "632cf529cad26029",
     "file": "src/input/read_step_.f90",
-    "line": 2059,
+    "line": 2061,
     "routine": "read_step"
    },
    "keyword": "*NODE",
@@ -8011,7 +8079,7 @@
      "source": {
       "anchor": "7d16be2a8749283c",
       "file": "src/input/read_step_.f90",
-      "line": 2074,
+      "line": 2076,
       "routine": "read_step"
      },
      "value_type": "name",
@@ -8022,7 +8090,7 @@
      "default_source": {
       "anchor": "4aad9d2c927dc528",
       "file": "src/input/read_step_.f90",
-      "line": 2076,
+      "line": 2078,
       "routine": "read_step"
      },
      "doc": null,
@@ -8033,7 +8101,7 @@
      "source": {
       "anchor": "bc62e8bbd717359d",
       "file": "src/input/read_step_.f90",
-      "line": 2105,
+      "line": 2107,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -8060,7 +8128,7 @@
        "source": {
         "anchor": "30c31197bb195571",
         "file": "src/input/read_step_.f90",
-        "line": 2359,
+        "line": 2361,
         "routine": "read_step"
        },
        "type": "string list",
@@ -8071,7 +8139,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 2353,
+      "line": 2355,
       "routine": "read_step"
      }
     }
@@ -8079,7 +8147,7 @@
    "dispatch": {
     "anchor": "ecc65c1bc554e550",
     "file": "src/input/read_step_.f90",
-    "line": 2322,
+    "line": 2324,
     "routine": "read_step"
    },
    "display": "*Node output",
@@ -8087,7 +8155,7 @@
    "handler": {
     "anchor": "ecc65c1bc554e550",
     "file": "src/input/read_step_.f90",
-    "line": 2322,
+    "line": 2324,
     "routine": "read_step"
    },
    "keyword": "*NODE",
@@ -8110,7 +8178,7 @@
      "source": {
       "anchor": "7d16be2a8749283c",
       "file": "src/input/read_step_.f90",
-      "line": 2337,
+      "line": 2339,
       "routine": "read_step"
      },
      "value_type": "name",
@@ -8135,7 +8203,7 @@
        "source": {
         "anchor": "c94bca3b9002ffe8",
         "file": "src/input/read_step_.f90",
-        "line": 4067,
+        "line": 4079,
         "routine": "read_nonlocal_options"
        },
        "type": "real",
@@ -8146,7 +8214,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 4058,
+      "line": 4070,
       "routine": "read_nonlocal_options"
      }
     }
@@ -8154,7 +8222,7 @@
    "dispatch": {
     "anchor": "54a27bf4b1491436",
     "file": "src/input/read_step_.f90",
-    "line": 3353,
+    "line": 3355,
     "routine": "read_step"
    },
    "display": "*Non-local",
@@ -8162,7 +8230,7 @@
    "handler": {
     "anchor": "9e2ee6f935bfd40c",
     "file": "src/input/read_step_.f90",
-    "line": 4033,
+    "line": 4045,
     "routine": "read_nonlocal_options"
    },
    "keyword": "*NON-LOCAL",
@@ -8183,7 +8251,7 @@
      "source": {
       "anchor": "dc886367d46cd3a5",
       "file": "src/input/read_step_.f90",
-      "line": 4050,
+      "line": 4062,
       "routine": "read_nonlocal_options"
      },
      "value_type": "name",
@@ -8200,7 +8268,7 @@
      "source": {
       "anchor": "7dd9b2cc04ed7f05",
       "file": "src/input/read_step_.f90",
-      "line": 4046,
+      "line": 4058,
       "routine": "read_nonlocal_options"
      },
      "value_type": "real",
@@ -8217,7 +8285,7 @@
      "source": {
       "anchor": "c361519e97db9f29",
       "file": "src/input/read_step_.f90",
-      "line": 4048,
+      "line": 4060,
       "routine": "read_nonlocal_options"
      },
      "value_type": "int",
@@ -8228,7 +8296,7 @@
      "default_source": {
       "anchor": "9a6195821b474bcb",
       "file": "src/input/read_step_.f90",
-      "line": 3356,
+      "line": 3358,
       "routine": "read_step"
      },
      "doc": "docs/reference/non-local.md",
@@ -8239,7 +8307,7 @@
      "source": {
       "anchor": "8c56cab4bc9b4d4f",
       "file": "src/input/read_step_.f90",
-      "line": 4047,
+      "line": 4059,
       "routine": "read_nonlocal_options"
      },
      "value_type": "int",
@@ -8256,7 +8324,7 @@
      "source": {
       "anchor": "6c43125779ffc17b",
       "file": "src/input/read_step_.f90",
-      "line": 4049,
+      "line": 4061,
       "routine": "read_nonlocal_options"
      },
      "value_type": "flag",
@@ -9201,7 +9269,7 @@
    "dispatch": {
     "anchor": "801cd9973684ff1c",
     "file": "src/input/read_step_.f90",
-    "line": 1789,
+    "line": 1791,
     "routine": "read_step"
    },
    "display": "*Output",
@@ -9209,7 +9277,7 @@
    "handler": {
     "anchor": "801cd9973684ff1c",
     "file": "src/input/read_step_.f90",
-    "line": 1789,
+    "line": 1791,
     "routine": "read_step"
    },
    "keyword": "*OUTPUT",
@@ -9230,7 +9298,7 @@
      "source": {
       "anchor": "7262af0e867c4ee5",
       "file": "src/input/read_step_.f90",
-      "line": 1792,
+      "line": 1794,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9249,7 +9317,7 @@
      "source": {
       "anchor": "26d245c69a355fd6",
       "file": "src/input/read_step_.f90",
-      "line": 2025,
+      "line": 2027,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9268,7 +9336,7 @@
      "source": {
       "anchor": "7f11c65c3e572b52",
       "file": "src/input/read_step_.f90",
-      "line": 2292,
+      "line": 2294,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9287,7 +9355,7 @@
      "source": {
       "anchor": "9e69a1022da9b0f4",
       "file": "src/input/read_step_.f90",
-      "line": 1804,
+      "line": 1806,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9306,7 +9374,7 @@
      "source": {
       "anchor": "afbbed30a1428f49",
       "file": "src/input/read_step_.f90",
-      "line": 1801,
+      "line": 1803,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9319,7 +9387,7 @@
      "default_source": {
       "anchor": "fe5e96395f6df0b3",
       "file": "src/input/read_step_.f90",
-      "line": 1859,
+      "line": 1861,
       "routine": "read_step"
      },
      "doc": "docs/reference/output/field.md",
@@ -9330,7 +9398,7 @@
      "source": {
       "anchor": "6b8ca804686911c0",
       "file": "src/input/read_step_.f90",
-      "line": 1829,
+      "line": 1831,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9349,7 +9417,7 @@
      "source": {
       "anchor": "11eae47c4bb926c2",
       "file": "src/input/read_step_.f90",
-      "line": 1832,
+      "line": 1834,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9368,7 +9436,7 @@
      "source": {
       "anchor": "d03ae0772d8a86af",
       "file": "src/input/read_step_.f90",
-      "line": 1842,
+      "line": 1844,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9387,7 +9455,7 @@
      "source": {
       "anchor": "0273e025aacad331",
       "file": "src/input/read_step_.f90",
-      "line": 1845,
+      "line": 1847,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9400,7 +9468,7 @@
      "default_source": {
       "anchor": "dcfdbe11a5f7baab",
       "file": "src/input/read_step_.f90",
-      "line": 1872,
+      "line": 1874,
       "routine": "read_step"
      },
      "doc": "docs/reference/output/field.md",
@@ -9411,7 +9479,7 @@
      "source": {
       "anchor": "de839d886e1d83d4",
       "file": "src/input/read_step_.f90",
-      "line": 1869,
+      "line": 1871,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9665,7 +9733,7 @@
        "source": {
         "anchor": "9c02db7114c3fb89",
         "file": "src/input/read_step_.f90",
-        "line": 3219,
+        "line": 3221,
         "routine": "read_step"
        },
        "type": "name",
@@ -9679,7 +9747,7 @@
        "source": {
         "anchor": "d9a267da8eeb1245",
         "file": "src/input/read_step_.f90",
-        "line": 3229,
+        "line": 3231,
         "routine": "read_step"
        },
        "type": "name",
@@ -9690,7 +9758,7 @@
      "source": {
       "anchor": "65b23d9dd3889ac6",
       "file": "src/input/read_step_.f90",
-      "line": 3191,
+      "line": 3193,
       "routine": "read_step"
      }
     }
@@ -9698,7 +9766,7 @@
    "dispatch": {
     "anchor": "3ca1cbc93070efc7",
     "file": "src/input/read_step_.f90",
-    "line": 3143,
+    "line": 3145,
     "routine": "read_step"
    },
    "display": "*Pfem write",
@@ -9706,7 +9774,7 @@
    "handler": {
     "anchor": "3ca1cbc93070efc7",
     "file": "src/input/read_step_.f90",
-    "line": 3143,
+    "line": 3145,
     "routine": "read_step"
    },
    "keyword": "*PFEMWRITE",
@@ -9721,7 +9789,7 @@
      "default_source": {
       "anchor": "2f433dacf087f320",
       "file": "src/input/read_step_.f90",
-      "line": 3152,
+      "line": 3154,
       "routine": "read_step"
      },
      "doc": null,
@@ -9732,7 +9800,7 @@
      "source": {
       "anchor": "29838138b39bb650",
       "file": "src/input/read_step_.f90",
-      "line": 3149,
+      "line": 3151,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9749,7 +9817,7 @@
      "source": {
       "anchor": "77f4b514c6c0dec2",
       "file": "src/input/read_step_.f90",
-      "line": 3155,
+      "line": 3157,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -9771,7 +9839,7 @@
      "source": {
       "anchor": "d219058ceff3df2a",
       "file": "src/input/read_step_.f90",
-      "line": 3165,
+      "line": 3167,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -9791,7 +9859,7 @@
    "dispatch": {
     "anchor": "6f1422ce095a3ad1",
     "file": "src/input/read_step_.f90",
-    "line": 3256,
+    "line": 3258,
     "routine": "read_step"
    },
    "display": "*PFEM remeshing",
@@ -9799,7 +9867,7 @@
    "handler": {
     "anchor": "e05636f4d041303c",
     "file": "src/input/read_step_.f90",
-    "line": 3644,
+    "line": 3656,
     "routine": "read_pfem_remeshing_options"
    },
    "keyword": "*PFEMREMESHING",
@@ -9807,14 +9875,14 @@
     "*PFEMREMESHING",
     "*PFEMREMESHING,"
    ],
-   "notes": "Criteria for a PFEM remeshing during the step (numgeo-src ab1f76b, 03.11.2026): when a criterion is fulfilled after a converged increment, the step is interrupted, the state is written (*PFEM write) and the step continues after the remeshing in a new run (*PFEM read). Every option is option=value; an unknown option, a missing or invalid value and an option given twice are errors (src/input/read_step_.f90:3644-3765). Checked after the step is read (:3668-3785): at least one of INTERVAL, INCREMENTS, QUALITY; QUALITY needs DROP and/or LIMIT; DROP, LIMIT, ELSET only with QUALITY; EXACT only with INTERVAL; MININTERVAL <= INTERVAL; MININCREMENTS <= INCREMENTS; ELSET must exist; *PFEM write in the same step; not in the first step; only *Static, *Dynamic (implicit) and *Transient; not with *Model change, remove/add; not with amplitudes of type LAB-*. Not in a step in which an IPS contact pair uses small sliding (SLIDING=SMALL of *Contact pair or *Model change, contact pair in this or an earlier step): the reference configuration belongs to the mesh (src/contacts/contact_.f90:1975-1981; numgeo-src 1f48283).",
+   "notes": "Criteria for a PFEM remeshing during the step (numgeo-src ab1f76b, 03.11.2026): when a criterion is fulfilled after a converged increment, the step is interrupted, the state is written (*PFEM write) and the step continues after the remeshing in a new run (*PFEM read). Every option is option=value; an unknown option, a missing or invalid value and an option given twice are errors (src/input/read_step_.f90:3656-3777). Checked after the step is read (:3668-3785): at least one of INTERVAL, INCREMENTS, QUALITY; QUALITY needs DROP and/or LIMIT; DROP, LIMIT, ELSET only with QUALITY; EXACT only with INTERVAL; MININTERVAL <= INTERVAL; MININCREMENTS <= INCREMENTS; ELSET must exist; *PFEM write in the same step; not in the first step; only *Static, *Dynamic (implicit) and *Transient; not with *Model change, remove/add; not with amplitudes of type LAB-*. Not in a step in which an IPS contact pair uses small sliding (SLIDING=SMALL of *Contact pair or *Model change, contact pair in this or an earlier step): the reference configuration belongs to the mesh (src/contacts/contact_.f90:1978-1984; numgeo-src 1f48283).",
    "options": [
     {
      "default": 0.0,
      "default_source": {
       "anchor": "9c69f21edae27a40",
       "file": "src/database/step_ty_.f90",
-      "line": 153,
+      "line": 154,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -9825,7 +9893,7 @@
      "source": {
       "anchor": "2438bd1f6d689252",
       "file": "src/input/read_step_.f90",
-      "line": 3677,
+      "line": 3689,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "real",
@@ -9836,7 +9904,7 @@
      "default_source": {
       "anchor": "12ead5fe6e438883",
       "file": "src/database/step_ty_.f90",
-      "line": 154,
+      "line": 155,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -9847,7 +9915,7 @@
      "source": {
       "anchor": "95af74e7c66b28ba",
       "file": "src/input/read_step_.f90",
-      "line": 3682,
+      "line": 3694,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "enum",
@@ -9865,7 +9933,7 @@
      "default_source": {
       "anchor": "e43d4d46f071a020",
       "file": "src/database/step_ty_.f90",
-      "line": 156,
+      "line": 157,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -9876,7 +9944,7 @@
      "source": {
       "anchor": "47c9976a0bfd41d0",
       "file": "src/input/read_step_.f90",
-      "line": 3693,
+      "line": 3705,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "enum",
@@ -9894,7 +9962,7 @@
      "default_source": {
       "anchor": "41f753327a266220",
       "file": "src/database/step_ty_.f90",
-      "line": 158,
+      "line": 159,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -9905,7 +9973,7 @@
      "source": {
       "anchor": "fdc874468d5421a8",
       "file": "src/input/read_step_.f90",
-      "line": 3704,
+      "line": 3716,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "int",
@@ -9916,7 +9984,7 @@
      "default_source": {
       "anchor": "9ccb40cab86e3355",
       "file": "src/database/step_ty_.f90",
-      "line": 159,
+      "line": 160,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -9927,7 +9995,7 @@
      "source": {
       "anchor": "da929fcb143324b8",
       "file": "src/input/read_step_.f90",
-      "line": 3709,
+      "line": 3721,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "enum",
@@ -9942,7 +10010,7 @@
      "default_source": {
       "anchor": "eabb44bdb2380276",
       "file": "src/database/step_ty_.f90",
-      "line": 160,
+      "line": 161,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -9953,7 +10021,7 @@
      "source": {
       "anchor": "a4c658b7e910623f",
       "file": "src/input/read_step_.f90",
-      "line": 3720,
+      "line": 3732,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "real",
@@ -9964,7 +10032,7 @@
      "default_source": {
       "anchor": "0a2185143c9043b5",
       "file": "src/database/step_ty_.f90",
-      "line": 162,
+      "line": 163,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -9975,7 +10043,7 @@
      "source": {
       "anchor": "5a878911f4a5e43b",
       "file": "src/input/read_step_.f90",
-      "line": 3726,
+      "line": 3738,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "real",
@@ -9986,7 +10054,7 @@
      "default_source": {
       "anchor": "b802df2a484e70fd",
       "file": "src/database/step_ty_.f90",
-      "line": 164,
+      "line": 165,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -9997,7 +10065,7 @@
      "source": {
       "anchor": "1bad40e52d1a1ef6",
       "file": "src/input/read_step_.f90",
-      "line": 3731,
+      "line": 3743,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "name",
@@ -10008,7 +10076,7 @@
      "default_source": {
       "anchor": "d2b2c2a4e3e3d9b0",
       "file": "src/database/step_ty_.f90",
-      "line": 165,
+      "line": 166,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10019,7 +10087,7 @@
      "source": {
       "anchor": "26bad5dbc97f9528",
       "file": "src/input/read_step_.f90",
-      "line": 3735,
+      "line": 3747,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "real",
@@ -10030,7 +10098,7 @@
      "default_source": {
       "anchor": "ecb2ba31ba1bfbbe",
       "file": "src/database/step_ty_.f90",
-      "line": 166,
+      "line": 167,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10041,7 +10109,7 @@
      "source": {
       "anchor": "4b227a70de78a20c",
       "file": "src/input/read_step_.f90",
-      "line": 3739,
+      "line": 3751,
       "routine": "read_pfem_remeshing_options"
      },
      "value_type": "int",
@@ -10283,7 +10351,7 @@
    "dispatch": {
     "anchor": "5c48b2f96fd59eed",
     "file": "src/input/read_step_.f90",
-    "line": 1668,
+    "line": 1670,
     "routine": "read_step"
    },
    "display": "*Reaction force",
@@ -10367,7 +10435,7 @@
    "dispatch": {
     "anchor": "abdca114c112f1c9",
     "file": "src/input/read_step_.f90",
-    "line": 3314,
+    "line": 3316,
     "routine": "read_step"
    },
    "display": "*Read state",
@@ -10375,7 +10443,7 @@
    "handler": {
     "anchor": "f9a5296cdb6dd31d",
     "file": "src/input/read_step_.f90",
-    "line": 3553,
+    "line": 3565,
     "routine": "read_user_state"
    },
    "keyword": "*READSTATE",
@@ -10392,7 +10460,7 @@
      "default_source": {
       "anchor": "c2ece67a4ff40498",
       "file": "src/input/read_step_.f90",
-      "line": 3317,
+      "line": 3319,
       "routine": "read_step"
      },
      "doc": "docs/reference/read-state.md",
@@ -10403,7 +10471,7 @@
      "source": {
       "anchor": "8c56cab4bc9b4d4f",
       "file": "src/input/read_step_.f90",
-      "line": 3565,
+      "line": 3577,
       "routine": "read_user_state"
      },
      "value_type": "int",
@@ -10420,7 +10488,7 @@
    "dispatch": {
     "anchor": "96622f40a93d60fa",
     "file": "src/input/read_step_.f90",
-    "line": 3264,
+    "line": 3266,
     "routine": "read_step"
    },
    "display": "*Read stress",
@@ -10428,7 +10496,7 @@
    "handler": {
     "anchor": "96622f40a93d60fa",
     "file": "src/input/read_step_.f90",
-    "line": 3264,
+    "line": 3266,
     "routine": "read_step"
    },
    "keyword": "*READSTRESS",
@@ -10539,7 +10607,7 @@
        "source": {
         "anchor": "642ca861686da977",
         "file": "src/input/read_step_.f90",
-        "line": 447,
+        "line": 449,
         "routine": "read_step"
        },
        "type": "real",
@@ -10552,7 +10620,7 @@
        "source": {
         "anchor": "41bece93d9f757d7",
         "file": "src/input/read_step_.f90",
-        "line": 448,
+        "line": 450,
         "routine": "read_step"
        },
        "type": "real",
@@ -10565,7 +10633,7 @@
        "source": {
         "anchor": "2719842e6c93de13",
         "file": "src/input/read_step_.f90",
-        "line": 449,
+        "line": 451,
         "routine": "read_step"
        },
        "type": "real",
@@ -10578,7 +10646,7 @@
        "source": {
         "anchor": "d9eb7fa4921d713d",
         "file": "src/input/read_step_.f90",
-        "line": 450,
+        "line": 452,
         "routine": "read_step"
        },
        "type": "real",
@@ -10589,7 +10657,7 @@
      "source": {
       "anchor": "32f36b0754e85e72",
       "file": "src/input/read_step_.f90",
-      "line": 425,
+      "line": 427,
       "routine": "read_step"
      }
     }
@@ -10597,7 +10665,7 @@
    "dispatch": {
     "anchor": "e496e01a2d1a3fc3",
     "file": "src/input/read_step_.f90",
-    "line": 414,
+    "line": 416,
     "routine": "read_step"
    },
    "display": "*Reduction",
@@ -10605,7 +10673,7 @@
    "handler": {
     "anchor": "e496e01a2d1a3fc3",
     "file": "src/input/read_step_.f90",
-    "line": 414,
+    "line": 416,
     "routine": "read_step"
    },
    "keyword": "*REDUCTION",
@@ -10613,14 +10681,14 @@
     "*REDUCTION",
     "*REDUCTION,<ignored>"
    ],
-   "notes": "public_version -> error (411-415). Sets calc%reduction (417); the options of the line are read first (read_reduction_options, 418); data line: four entries (422-426), read as numbers (428-433: error if the read fails); dFoS=dFoS0 (447); dt0=1, t_end=maxInc, dtmin=1/maxInc, dtmax=1 (448-451); FoS=FoS_0-dFoS_0 without arc-length control (453-455); all materials reduction_step=istep (459-461); extrapolation FOS-LINEAR (464); U controls modify (467-474); maxIter=100 unless MAXITER given (478). Runtime dt=1 always (src/fem/fem_global_estimate_current_dt_.f90:71-74). Options of the line: read_reduction_options (src/input/read_step_.f90:4131-4225) evaluates the text after the first comma only if one comma token is exactly ARC-LENGTH; without it the options are ignored. ARC-LENGTH: arc-length control of the factor of safety; the four values of the data line must then be finite and positive with dFoS_min <= dFoS_0 <= dFoS_max (434-441), FoS_0 is used directly for the first increment; the .sta rows get the column Ctrl (F/A) and the step ends with a summary, the history CSV gets the columns inc and control. Without a confirmed plateau the limiting factor of safety is undetermined (warning and line in the .sta, src/fem/arc_length_.f90:1141-1145,1170-1172). Line numbers: numgeo-src 783321b.",
+   "notes": "public_version -> error (411-415). Sets calc%reduction (417); the options of the line are read first (read_reduction_options, 418); data line: four entries (422-426), read as numbers (428-433: error if the read fails); dFoS=dFoS0 (447); dt0=1, t_end=maxInc, dtmin=1/maxInc, dtmax=1 (448-451); FoS=FoS_0-dFoS_0 without arc-length control (453-455); all materials reduction_step=istep (459-461); extrapolation FOS-LINEAR (464); U controls modify (467-474); maxIter=100 unless MAXITER given (478). Runtime dt=1 always (src/fem/fem_global_estimate_current_dt_.f90:71-74). Options of the line: read_reduction_options (src/input/read_step_.f90:4143-4237) evaluates the text after the first comma only if one comma token is exactly ARC-LENGTH; without it the options are ignored. ARC-LENGTH: arc-length control of the factor of safety; the four values of the data line must then be finite and positive with dFoS_min <= dFoS_0 <= dFoS_max (434-441), FoS_0 is used directly for the first increment; the .sta rows get the column Ctrl (F/A) and the step ends with a summary, the history CSV gets the columns inc and control. Without a confirmed plateau the limiting factor of safety is undetermined (warning and line in the .sta, src/fem/arc_length_.f90:1141-1145,1170-1172). Line numbers: numgeo-src 783321b.",
    "options": [
     {
      "default": null,
      "default_source": {
       "anchor": "c5327bb5db891919",
       "file": "src/database/step_ty_.f90",
-      "line": 89,
+      "line": 90,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10631,7 +10699,7 @@
      "source": {
       "anchor": "f7c0ec271cdd6950",
       "file": "src/input/read_step_.f90",
-      "line": 4147,
+      "line": 4159,
       "routine": "read_reduction_options"
      },
      "value_type": "flag",
@@ -10642,7 +10710,7 @@
      "default_source": {
       "anchor": "0bf4278692b7fac5",
       "file": "src/database/step_ty_.f90",
-      "line": 98,
+      "line": 99,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10653,7 +10721,7 @@
      "source": {
       "anchor": "7ba699da6d6bbf9a",
       "file": "src/input/read_step_.f90",
-      "line": 4203,
+      "line": 4215,
       "routine": "read_reduction_options"
      },
      "value_type": "int",
@@ -10664,7 +10732,7 @@
      "default_source": {
       "anchor": "d344e0ca4d729cc7",
       "file": "src/database/step_ty_.f90",
-      "line": 95,
+      "line": 96,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10675,7 +10743,7 @@
      "source": {
       "anchor": "7fe39dfdf3d29e65",
       "file": "src/input/read_step_.f90",
-      "line": 4184,
+      "line": 4196,
       "routine": "read_reduction_options"
      },
      "value_type": "real",
@@ -10686,7 +10754,7 @@
      "default_source": {
       "anchor": "acd16c3c3e11e488",
       "file": "src/database/step_ty_.f90",
-      "line": 96,
+      "line": 97,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10697,7 +10765,7 @@
      "source": {
       "anchor": "157318b67a27bc7a",
       "file": "src/input/read_step_.f90",
-      "line": 4186,
+      "line": 4198,
       "routine": "read_reduction_options"
      },
      "value_type": "real",
@@ -10708,7 +10776,7 @@
      "default_source": {
       "anchor": "ab14597d2761e5b6",
       "file": "src/database/step_ty_.f90",
-      "line": 97,
+      "line": 98,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10719,7 +10787,7 @@
      "source": {
       "anchor": "ebc27622c00c09c0",
       "file": "src/input/read_step_.f90",
-      "line": 4192,
+      "line": 4204,
       "routine": "read_reduction_options"
      },
      "value_type": "int",
@@ -10730,7 +10798,7 @@
      "default_source": {
       "anchor": "ea0e3145c12c0b86",
       "file": "src/database/step_ty_.f90",
-      "line": 94,
+      "line": 95,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10741,7 +10809,7 @@
      "source": {
       "anchor": "e673b1128acb68ea",
       "file": "src/input/read_step_.f90",
-      "line": 4188,
+      "line": 4200,
       "routine": "read_reduction_options"
      },
      "value_type": "real",
@@ -10845,7 +10913,7 @@
        "source": {
         "anchor": "e3ba389d78b3b29c",
         "file": "src/input/read_step_.f90",
-        "line": 3105,
+        "line": 3107,
         "routine": "read_step"
        },
        "type": "string",
@@ -10856,7 +10924,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 3096,
+      "line": 3098,
       "routine": "read_step"
      }
     }
@@ -10864,7 +10932,7 @@
    "dispatch": {
     "anchor": "872c080c3155f192",
     "file": "src/input/read_step_.f90",
-    "line": 3091,
+    "line": 3093,
     "routine": "read_step"
    },
    "display": "*Reset",
@@ -10872,7 +10940,7 @@
    "handler": {
     "anchor": "872c080c3155f192",
     "file": "src/input/read_step_.f90",
-    "line": 3091,
+    "line": 3093,
     "routine": "read_step"
    },
    "keyword": "*RESET",
@@ -11027,7 +11095,7 @@
    "match_forms": [
     "*RESTARTWRITE"
    ],
-   "notes": "see area step. No-op at top level; only the form without comma is accepted outside a step (read_input.f90:478); inside *STEP handled by read_step (src/input/read_step_.f90:3116).",
+   "notes": "see area step. No-op at top level; only the form without comma is accepted outside a step (read_input.f90:478); inside *STEP handled by read_step (src/input/read_step_.f90:3118).",
    "options": [],
    "parent": null,
    "public_version_restricted": false
@@ -11039,7 +11107,7 @@
    "dispatch": {
     "anchor": "f35003d05ad0ef7a",
     "file": "src/input/read_step_.f90",
-    "line": 3116,
+    "line": 3118,
     "routine": "read_step"
    },
    "display": "*Restart write",
@@ -11047,7 +11115,7 @@
    "handler": {
     "anchor": "f35003d05ad0ef7a",
     "file": "src/input/read_step_.f90",
-    "line": 3116,
+    "line": 3118,
     "routine": "read_step"
    },
    "keyword": "*RESTARTWRITE",
@@ -11062,7 +11130,7 @@
      "default_source": {
       "anchor": "283637b5fc5ab54c",
       "file": "src/input/read_step_.f90",
-      "line": 233,
+      "line": 235,
       "routine": "read_step"
      },
      "doc": "docs/reference/restart.md",
@@ -11073,7 +11141,7 @@
      "source": {
       "anchor": "a7e0bcbe4bb461cc",
       "file": "src/input/read_step_.f90",
-      "line": 3132,
+      "line": 3134,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -11117,7 +11185,7 @@
    "dispatch": {
     "anchor": "121c0f7470b7ff92",
     "file": "src/input/read_step_.f90",
-    "line": 1729,
+    "line": 1731,
     "routine": "read_step"
    },
    "display": "*Rigid body",
@@ -11311,7 +11379,7 @@
    "dispatch": {
     "anchor": "99611b988189ec6e",
     "file": "src/input/read_step_.f90",
-    "line": 1743,
+    "line": 1745,
     "routine": "read_step"
    },
    "display": "*Robin",
@@ -11404,7 +11472,7 @@
    "dispatch": {
     "anchor": "cc2759f36627cdc7",
     "file": "src/input/read_step_.f90",
-    "line": 1654,
+    "line": 1656,
     "routine": "read_step"
    },
    "display": "*Save reaction force",
@@ -11593,7 +11661,7 @@
    "dispatch": {
     "anchor": "69f1e17604c48be3",
     "file": "src/input/read_step_.f90",
-    "line": 716,
+    "line": 718,
     "routine": "read_step"
    },
    "display": "*Solver",
@@ -11601,7 +11669,7 @@
    "handler": {
     "anchor": "69f1e17604c48be3",
     "file": "src/input/read_step_.f90",
-    "line": 716,
+    "line": 718,
     "routine": "read_step"
    },
    "keyword": "*SOLVER",
@@ -11627,7 +11695,7 @@
      "source": {
       "anchor": "32a71f82a50bdb92",
       "file": "src/input/read_step_.f90",
-      "line": 729,
+      "line": 731,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -11651,7 +11719,7 @@
      "default_source": {
       "anchor": "d78d616f845fd597",
       "file": "src/input/read_step_.f90",
-      "line": 4265,
+      "line": 4277,
       "routine": "read_direct_solver_options"
      },
      "doc": "docs/reference/solver.md",
@@ -11662,7 +11730,7 @@
      "source": {
       "anchor": "6f083fb3ed1b1090",
       "file": "src/input/read_step_.f90",
-      "line": 4290,
+      "line": 4302,
       "routine": "read_direct_solver_options"
      },
      "value_type": "flag",
@@ -11742,7 +11810,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 410,
+        "line": 412,
         "routine": "read_step"
        },
        "type": "real",
@@ -11755,7 +11823,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 410,
+        "line": 412,
         "routine": "read_step"
        },
        "type": "real",
@@ -11768,7 +11836,7 @@
        "source": {
         "anchor": "6fde9e23a26ba59c",
         "file": "src/input/read_step_.f90",
-        "line": 411,
+        "line": 413,
         "routine": "read_step"
        },
        "type": "real",
@@ -11781,7 +11849,7 @@
        "source": {
         "anchor": "6fde9e23a26ba59c",
         "file": "src/input/read_step_.f90",
-        "line": 411,
+        "line": 413,
         "routine": "read_step"
        },
        "type": "real",
@@ -11792,7 +11860,7 @@
      "source": {
       "anchor": "32f36b0754e85e72",
       "file": "src/input/read_step_.f90",
-      "line": 403,
+      "line": 405,
       "routine": "read_step"
      }
     }
@@ -11800,7 +11868,7 @@
    "dispatch": {
     "anchor": "2cfafd02960467e2",
     "file": "src/input/read_step_.f90",
-    "line": 401,
+    "line": 403,
     "routine": "read_step"
    },
    "display": "*Static",
@@ -11808,7 +11876,7 @@
    "handler": {
     "anchor": "2cfafd02960467e2",
     "file": "src/input/read_step_.f90",
-    "line": 401,
+    "line": 403,
     "routine": "read_step"
    },
    "keyword": "*STATIC",
@@ -11836,7 +11904,7 @@
        "source": {
         "anchor": "cfba839ca43966c2",
         "file": "src/input/read_step_.f90",
-        "line": 377,
+        "line": 379,
         "routine": "read_step"
        },
        "type": "name",
@@ -11847,7 +11915,7 @@
      "source": {
       "anchor": "e163bec8317095b2",
       "file": "src/input/read_step_.f90",
-      "line": 381,
+      "line": 383,
       "routine": "read_step"
      }
     }
@@ -11863,7 +11931,7 @@
    "handler": {
     "anchor": "88d848ff0548507f",
     "file": "src/input/read_step_.f90",
-    "line": 166,
+    "line": 168,
     "routine": "read_step"
    },
    "keyword": "*STEP",
@@ -11884,7 +11952,7 @@
      "source": {
       "anchor": "71d4575e03f77156",
       "file": "src/input/read_step_.f90",
-      "line": 293,
+      "line": 295,
       "routine": "read_step"
      },
      "value_type": "name",
@@ -11895,7 +11963,7 @@
      "default_source": {
       "anchor": "c6e8aec0550339dd",
       "file": "src/input/read_step_.f90",
-      "line": 353,
+      "line": 355,
       "routine": "read_step"
      },
      "doc": "docs/reference/step/index.md",
@@ -11906,7 +11974,7 @@
      "source": {
       "anchor": "65c7a80d31ceb346",
       "file": "src/input/read_step_.f90",
-      "line": 319,
+      "line": 321,
       "routine": "read_step"
      },
      "value_type": "int",
@@ -11917,7 +11985,7 @@
      "default_source": {
       "anchor": "ac7b125de8985d13",
       "file": "src/input/read_step_.f90",
-      "line": 271,
+      "line": 273,
       "routine": "read_step"
      },
      "doc": "docs/reference/step/index.md",
@@ -11928,7 +11996,7 @@
      "source": {
       "anchor": "ddfa5ec85baaff22",
       "file": "src/input/read_step_.f90",
-      "line": 324,
+      "line": 326,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -11939,7 +12007,7 @@
      "default_source": {
       "anchor": "bfa67f8e3b8d69db",
       "file": "src/input/read_step_.f90",
-      "line": 274,
+      "line": 276,
       "routine": "read_step"
      },
      "doc": "docs/reference/step/index.md",
@@ -11950,7 +12018,7 @@
      "source": {
       "anchor": "30aee4b06c9be50f",
       "file": "src/input/read_step_.f90",
-      "line": 329,
+      "line": 331,
       "routine": "read_step"
      },
      "value_type": "flag",
@@ -11961,7 +12029,7 @@
      "default_source": {
       "anchor": "330424588f6ba667",
       "file": "src/input/read_step_.f90",
-      "line": 256,
+      "line": 258,
       "routine": "read_step"
      },
      "doc": "docs/reference/step/index.md",
@@ -11972,7 +12040,7 @@
      "source": {
       "anchor": "13f4a8efc857e98a",
       "file": "src/input/read_step_.f90",
-      "line": 334,
+      "line": 336,
       "routine": "read_step"
      },
      "value_type": "int",
@@ -11983,7 +12051,7 @@
      "default_source": {
       "anchor": "1c82c6018236baef",
       "file": "src/input/read_step_.f90",
-      "line": 260,
+      "line": 262,
       "routine": "read_step"
      },
      "doc": "docs/reference/step/index.md",
@@ -11994,7 +12062,7 @@
      "source": {
       "anchor": "4ceb9eb8c9c68134",
       "file": "src/input/read_step_.f90",
-      "line": 339,
+      "line": 341,
       "routine": "read_step"
      },
      "value_type": "int",
@@ -12005,7 +12073,7 @@
      "default_source": {
       "anchor": "1e60f5e453ef8e50",
       "file": "src/input/read_step_.f90",
-      "line": 544,
+      "line": 546,
       "routine": "read_step"
      },
      "doc": "docs/reference/step/index.md",
@@ -12016,7 +12084,7 @@
      "source": {
       "anchor": "ba82cdc4914f972c",
       "file": "src/input/read_step_.f90",
-      "line": 545,
+      "line": 547,
       "routine": "read_step"
      },
      "value_type": "real",
@@ -12041,7 +12109,7 @@
        "source": {
         "anchor": "c94bca3b9002ffe8",
         "file": "src/input/read_step_.f90",
-        "line": 3975,
+        "line": 3987,
         "routine": "read_submodel_options"
        },
        "type": "real",
@@ -12052,7 +12120,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 3966,
+      "line": 3978,
       "routine": "read_submodel_options"
      }
     }
@@ -12060,7 +12128,7 @@
    "dispatch": {
     "anchor": "11a7351ecd0960da",
     "file": "src/input/read_step_.f90",
-    "line": 3345,
+    "line": 3347,
     "routine": "read_step"
    },
    "display": "*Submodel",
@@ -12068,7 +12136,7 @@
    "handler": {
     "anchor": "9d977096e583dfb2",
     "file": "src/input/read_step_.f90",
-    "line": 3910,
+    "line": 3922,
     "routine": "read_submodel_options"
    },
    "keyword": "*SUBMODEL",
@@ -12083,7 +12151,7 @@
      "default_source": {
       "anchor": "2f66bccd531f5ed4",
       "file": "src/input/read_step_.f90",
-      "line": 3960,
+      "line": 3972,
       "routine": "read_submodel_options"
      },
      "doc": "docs/reference/submodel.md",
@@ -12094,7 +12162,7 @@
      "source": {
       "anchor": "8c56cab4bc9b4d4f",
       "file": "src/input/read_step_.f90",
-      "line": 3927,
+      "line": 3939,
       "routine": "read_submodel_options"
      },
      "value_type": "int",
@@ -12111,7 +12179,7 @@
      "source": {
       "anchor": "c361519e97db9f29",
       "file": "src/input/read_step_.f90",
-      "line": 3928,
+      "line": 3940,
       "routine": "read_submodel_options"
      },
      "value_type": "flag",
@@ -12128,7 +12196,7 @@
      "source": {
       "anchor": "09bd39b304717fbc",
       "file": "src/input/read_step_.f90",
-      "line": 3929,
+      "line": 3941,
       "routine": "read_submodel_options"
      },
      "value_type": "flag",
@@ -12145,7 +12213,7 @@
      "source": {
       "anchor": "24b5fa1464b38963",
       "file": "src/input/read_step_.f90",
-      "line": 3930,
+      "line": 3942,
       "routine": "read_submodel_options"
      },
      "value_type": "flag",
@@ -12162,7 +12230,7 @@
      "source": {
       "anchor": "d11b95bed6d98d44",
       "file": "src/input/read_step_.f90",
-      "line": 3925,
+      "line": 3937,
       "routine": "read_submodel_options"
      },
      "value_type": "string",
@@ -12179,7 +12247,7 @@
      "source": {
       "anchor": "a9c2faacaa5fdcc4",
       "file": "src/input/read_step_.f90",
-      "line": 3926,
+      "line": 3938,
       "routine": "read_submodel_options"
      },
      "value_type": "string",
@@ -12217,7 +12285,7 @@
        "source": {
         "anchor": "f5b98b5c35b61fb9",
         "file": "src/contacts/contact_.f90",
-        "line": 858,
+        "line": 859,
         "routine": "construct_connected_surface_nodes"
        },
        "type": "enum F1..F6 | S1..S6",
@@ -12438,7 +12506,7 @@
        "source": {
         "anchor": "3f944ac9f5a26854",
         "file": "src/input/read_step_.f90",
-        "line": 2478,
+        "line": 2480,
         "routine": "read_step"
        },
        "type": "name",
@@ -12451,7 +12519,7 @@
        "source": {
         "anchor": "52c4fed5f8343816",
         "file": "src/input/read_step_.f90",
-        "line": 2479,
+        "line": 2481,
         "routine": "read_step"
        },
        "type": "string(3)",
@@ -12464,7 +12532,7 @@
        "source": {
         "anchor": "52c4fed5f8343816",
         "file": "src/input/read_step_.f90",
-        "line": 2479,
+        "line": 2481,
         "routine": "read_step"
        },
        "type": "real",
@@ -12475,7 +12543,7 @@
      "source": {
       "anchor": "cfba839ca43966c2",
       "file": "src/input/read_step_.f90",
-      "line": 2466,
+      "line": 2468,
       "routine": "read_step"
      }
     }
@@ -12483,7 +12551,7 @@
    "dispatch": {
     "anchor": "4e5ae59bd5768396",
     "file": "src/input/read_step_.f90",
-    "line": 2457,
+    "line": 2459,
     "routine": "read_step"
    },
    "display": "*Termination",
@@ -12491,7 +12559,7 @@
    "handler": {
     "anchor": "4e5ae59bd5768396",
     "file": "src/input/read_step_.f90",
-    "line": 2457,
+    "line": 2459,
     "routine": "read_step"
    },
    "keyword": "*TERMINATION",
@@ -12676,7 +12744,7 @@
    "dispatch": {
     "anchor": "f5ae8436658c9f5b",
     "file": "src/input/read_step_.f90",
-    "line": 3270,
+    "line": 3272,
     "routine": "read_step"
    },
    "display": "*Time integration",
@@ -12684,7 +12752,7 @@
    "handler": {
     "anchor": "f5ae8436658c9f5b",
     "file": "src/input/read_step_.f90",
-    "line": 3270,
+    "line": 3272,
     "routine": "read_step"
    },
    "keyword": "*TIMEINTEGRATION",
@@ -12705,7 +12773,7 @@
      "source": {
       "anchor": "3a4e7436a4893687",
       "file": "src/input/read_step_.f90",
-      "line": 3275,
+      "line": 3277,
       "routine": "read_step"
      },
      "value_type": "name",
@@ -12730,7 +12798,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 497,
+        "line": 499,
         "routine": "read_step"
        },
        "type": "real",
@@ -12743,7 +12811,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 497,
+        "line": 499,
         "routine": "read_step"
        },
        "type": "real",
@@ -12756,7 +12824,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 497,
+        "line": 499,
         "routine": "read_step"
        },
        "type": "real",
@@ -12769,7 +12837,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 497,
+        "line": 499,
         "routine": "read_step"
        },
        "type": "real",
@@ -12780,7 +12848,7 @@
      "source": {
       "anchor": "32f36b0754e85e72",
       "file": "src/input/read_step_.f90",
-      "line": 490,
+      "line": 492,
       "routine": "read_step"
      }
     }
@@ -12788,7 +12856,7 @@
    "dispatch": {
     "anchor": "6980f92bf0a792fc",
     "file": "src/input/read_step_.f90",
-    "line": 488,
+    "line": 490,
     "routine": "read_step"
    },
    "display": "*Transient",
@@ -12796,7 +12864,7 @@
    "handler": {
     "anchor": "6980f92bf0a792fc",
     "file": "src/input/read_step_.f90",
-    "line": 488,
+    "line": 490,
     "routine": "read_step"
    },
    "keyword": "*TRANSIENT",
@@ -12824,7 +12892,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 513,
+        "line": 515,
         "routine": "read_step"
        },
        "type": "real",
@@ -12837,7 +12905,7 @@
        "source": {
         "anchor": "43a78a8476e42cd2",
         "file": "src/input/read_step_.f90",
-        "line": 513,
+        "line": 515,
         "routine": "read_step"
        },
        "type": "real",
@@ -12850,7 +12918,7 @@
        "source": {
         "anchor": "6fde9e23a26ba59c",
         "file": "src/input/read_step_.f90",
-        "line": 514,
+        "line": 516,
         "routine": "read_step"
        },
        "type": "real",
@@ -12863,7 +12931,7 @@
        "source": {
         "anchor": "6fde9e23a26ba59c",
         "file": "src/input/read_step_.f90",
-        "line": 514,
+        "line": 516,
         "routine": "read_step"
        },
        "type": "real",
@@ -12874,7 +12942,7 @@
      "source": {
       "anchor": "32f36b0754e85e72",
       "file": "src/input/read_step_.f90",
-      "line": 506,
+      "line": 508,
       "routine": "read_step"
      }
     }
@@ -12882,7 +12950,7 @@
    "dispatch": {
     "anchor": "777167ef9b27362e",
     "file": "src/input/read_step_.f90",
-    "line": 501,
+    "line": 503,
     "routine": "read_step"
    },
    "display": "*Transient-critical",
@@ -12890,7 +12958,7 @@
    "handler": {
     "anchor": "777167ef9b27362e",
     "file": "src/input/read_step_.f90",
-    "line": 501,
+    "line": 503,
     "routine": "read_step"
    },
    "keyword": "*TRANSIENT-CRITICAL",
@@ -13023,7 +13091,7 @@
        "source": {
         "anchor": "47837b9ffd026f57",
         "file": "src/input/read_step_.f90",
-        "line": 1587,
+        "line": 1589,
         "routine": "read_step"
        },
        "type": "name",
@@ -13036,7 +13104,7 @@
        "source": {
         "anchor": "47837b9ffd026f57",
         "file": "src/input/read_step_.f90",
-        "line": 1587,
+        "line": 1589,
         "routine": "read_step"
        },
        "type": "string(len=3)",
@@ -13049,7 +13117,7 @@
        "source": {
         "anchor": "cdb9c052b3edb2db",
         "file": "src/input/read_step_.f90",
-        "line": 1588,
+        "line": 1590,
         "routine": "read_step"
        },
        "type": "real",
@@ -13060,7 +13128,7 @@
      "source": {
       "anchor": "8b54427936ee9cfa",
       "file": "src/input/read_step_.f90",
-      "line": 1545,
+      "line": 1547,
       "routine": "read_step"
      }
     }
@@ -13068,7 +13136,7 @@
    "dispatch": {
     "anchor": "cb8b89487cefd4ef",
     "file": "src/input/read_step_.f90",
-    "line": 1358,
+    "line": 1360,
     "routine": "read_step"
    },
    "display": "*Uboundary",
@@ -13076,7 +13144,7 @@
    "handler": {
     "anchor": "009db902def49a80",
     "file": "src/input/read_step_.f90",
-    "line": 1375,
+    "line": 1377,
     "routine": "read_step"
    },
    "keyword": "*UBOUNDARY",
@@ -13091,7 +13159,7 @@
      "default_source": {
       "anchor": "a4064f64d0961b18",
       "file": "src/input/read_step_.f90",
-      "line": 1442,
+      "line": 1444,
       "routine": "read_step"
      },
      "doc": "docs/reference/boundary-conditions/boundary.md",
@@ -13102,7 +13170,7 @@
      "source": {
       "anchor": "a1db001b047a5435",
       "file": "src/input/read_step_.f90",
-      "line": 1427,
+      "line": 1429,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -13120,7 +13188,7 @@
      "default_source": {
       "anchor": "e980edcba70e2ffd",
       "file": "src/input/read_step_.f90",
-      "line": 1516,
+      "line": 1518,
       "routine": "read_step"
      },
      "doc": "docs/reference/boundary-conditions/boundary.md",
@@ -13131,7 +13199,7 @@
      "source": {
       "anchor": "10af939df02a3a80",
       "file": "src/input/read_step_.f90",
-      "line": 1462,
+      "line": 1464,
       "routine": "read_step"
      },
      "value_type": "name",
@@ -13148,7 +13216,7 @@
      "source": {
       "anchor": "f7da3b1b98f329bf",
       "file": "src/input/read_step_.f90",
-      "line": 1447,
+      "line": 1449,
       "routine": "read_step"
      },
      "value_type": "enum",
@@ -13520,7 +13588,7 @@
      "dispatch": {
       "anchor": "b9156ddf6be0900e",
       "file": "src/contacts/contact_.f90",
-      "line": 267,
+      "line": 268,
       "routine": "add_contact"
      },
      "doc_spelling": "element mortar",
@@ -13544,7 +13612,7 @@
      "dispatch": {
       "anchor": "b9156ddf6be0900e",
       "file": "src/contacts/contact_.f90",
-      "line": 267,
+      "line": 268,
       "routine": "add_contact"
      },
      "doc_spelling": null,
@@ -13568,7 +13636,7 @@
      "dispatch": {
       "anchor": "18f08b6b33b74d62",
       "file": "src/contacts/contact_.f90",
-      "line": 268,
+      "line": 269,
       "routine": "add_contact"
      },
      "doc_spelling": "NTN",
@@ -13592,7 +13660,7 @@
      "dispatch": {
       "anchor": "35d0d18c89410d87",
       "file": "src/contacts/contact_.f90",
-      "line": 262,
+      "line": 263,
       "routine": "add_contact"
      },
      "doc_spelling": "segment mortar",
@@ -13616,7 +13684,7 @@
      "dispatch": {
       "anchor": "fd761738ae5bbcc6",
       "file": "src/contacts/contact_.f90",
-      "line": 270,
+      "line": 271,
       "routine": "add_contact"
      },
      "doc_spelling": "IPS",
@@ -13626,7 +13694,7 @@
      "routine": {
       "anchor": "b5564e3fbbd19b67",
       "file": "src/contacts/contact_discretisation_IPS_.f90",
-      "line": 231,
+      "line": 234,
       "routine": "contact_discretisation_IPS"
      },
      "source": {
@@ -13640,7 +13708,7 @@
      "dispatch": {
       "anchor": "fd761738ae5bbcc6",
       "file": "src/contacts/contact_.f90",
-      "line": 270,
+      "line": 271,
       "routine": "add_contact"
      },
      "doc_spelling": null,
@@ -13650,7 +13718,7 @@
      "routine": {
       "anchor": "b5564e3fbbd19b67",
       "file": "src/contacts/contact_discretisation_IPS_.f90",
-      "line": 231,
+      "line": 234,
       "routine": "contact_discretisation_IPS"
      },
      "source": {
@@ -13667,7 +13735,7 @@
      "library_entry": {
       "anchor": "203015401ee8cbc1",
       "file": "src/contacts/contact_.f90",
-      "line": 3644,
+      "line": 3695,
       "routine": "build_contact_model_library"
      },
      "name": "PENALTY",
@@ -13690,7 +13758,7 @@
      "library_entry": {
       "anchor": "3de666b1c620c661",
       "file": "src/contacts/contact_.f90",
-      "line": 3649,
+      "line": 3700,
       "routine": "build_contact_model_library"
      },
      "name": "KRAGELSKY",
@@ -13717,7 +13785,7 @@
      "library_entry": {
       "anchor": "c106119920047a24",
       "file": "src/contacts/contact_.f90",
-      "line": 3654,
+      "line": 3705,
       "routine": "build_contact_model_library"
      },
      "name": "AUGMENTED_LAGRANGE",
@@ -13739,7 +13807,7 @@
      "library_entry": {
       "anchor": "b12c89fa6202a1c2",
       "file": "src/contacts/contact_.f90",
-      "line": 3659,
+      "line": 3710,
       "routine": "build_contact_model_library"
      },
      "name": "SOFT",
@@ -13755,7 +13823,7 @@
      "library_entry": {
       "anchor": "86d3c3689ed28dcc",
       "file": "src/contacts/contact_.f90",
-      "line": 3664,
+      "line": 3715,
       "routine": "build_contact_model_library"
      },
      "name": "COULOMB",
@@ -13790,7 +13858,7 @@
      "library_entry": {
       "anchor": "e9e8da8ffded8733",
       "file": "src/contacts/contact_.f90",
-      "line": 3669,
+      "line": 3720,
       "routine": "build_contact_model_library"
      },
      "name": "MC",
@@ -13843,7 +13911,7 @@
      "library_entry": {
       "anchor": "c0543519975a2e81",
       "file": "src/contacts/contact_.f90",
-      "line": 3674,
+      "line": 3725,
       "routine": "build_contact_model_library"
      },
      "name": "MOHR-COULOMB",
@@ -13890,7 +13958,7 @@
      "library_entry": {
       "anchor": "dab117aaf6d59e41",
       "file": "src/contacts/contact_.f90",
-      "line": 3721,
+      "line": 3772,
       "routine": "build_contact_model_library"
      },
      "name": "MOHR-COULOMB-2",
@@ -15478,7 +15546,7 @@
      "keyword": "*BOUNDARY/*UBOUNDARY",
      "meaning": "total value of the dof: u = value*amp(1), v = value*amp(2), a = value*amp(3)",
      "model_level": true,
-     "source": "src/input/read_step_.f90:1442; src/soe/soe_apply_boundary_conditions_.f90:140-144",
+     "source": "src/input/read_step_.f90:1444; src/soe/soe_apply_boundary_conditions_.f90:140-144",
      "step_level": true,
      "type": "(none) -> 0",
      "user": "u, v, a from user routine"
@@ -15489,7 +15557,7 @@
      "keyword": "*BOUNDARY/*UBOUNDARY",
      "meaning": "v = value*amp(1), a = value*amp(2), u = u0 + (v0+v)*dt/2 (u0 = last converged increment)",
      "model_level": false,
-     "source": "src/input/read_step_.f90:1428-1429; src/soe/soe_apply_boundary_conditions_.f90:149-153; model level: error only when it is the 2nd+ option, src/input/read_boundary_condition_.f90:77-80",
+     "source": "src/input/read_step_.f90:1430-1431; src/soe/soe_apply_boundary_conditions_.f90:149-153; model level: error only when it is the 2nd+ option, src/input/read_boundary_condition_.f90:77-80",
      "step_level": true,
      "type": "VELOCITY",
      "user": "v,a from user routine"
@@ -15500,7 +15568,7 @@
      "keyword": "*BOUNDARY/*UBOUNDARY",
      "meaning": "a = value*amp(1), v = v0 + dt*(a0+a)/2, u = u0 + (v0+v)*dt/2",
      "model_level": false,
-     "source": "src/input/read_step_.f90:1430-1431; src/soe/soe_apply_boundary_conditions_.f90:158-162",
+     "source": "src/input/read_step_.f90:1432-1433; src/soe/soe_apply_boundary_conditions_.f90:158-162",
      "step_level": true,
      "type": "ACCELERATION",
      "user": "a from user routine"
@@ -15511,7 +15579,7 @@
      "keyword": "*BOUNDARY",
      "meaning": "u = dz*slope*amp(1) with dz = zero_level - x_v if |zero_level| > 1e-7, else dz = +x_v (x_v = y in 2D, z in 3D)",
      "model_level": false,
-     "source": "src/input/read_step_.f90:1432-1434,1560-1561; src/soe/soe_apply_boundary_conditions_.f90:167-189",
+     "source": "src/input/read_step_.f90:1434-1436,1562-1563; src/soe/soe_apply_boundary_conditions_.f90:167-189",
      "step_level": true,
      "type": "HYDROSTATIC (must start before column 10 of the option string, i.e. be the first option)",
      "user": "no effect"
@@ -15522,7 +15590,7 @@
      "keyword": "*BOUNDARY",
      "meaning": "pore water pressure taken from the water contact of the contact surfaces containing the node (value unused); error if no contact pair",
      "model_level": false,
-     "source": "src/input/read_step_.f90:1435-1436; src/soe/soe_apply_boundary_conditions_.f90:194-228",
+     "source": "src/input/read_step_.f90:1437-1438; src/soe/soe_apply_boundary_conditions_.f90:194-228",
      "step_level": true,
      "type": "CONTACTPRESSURE",
      "user": "no effect"
@@ -15533,7 +15601,7 @@
      "keyword": "*BOUNDARY",
      "meaning": "du = value*amp(1) per increment relative to the last converged increment u0 (value 0 = hold current position)",
      "model_level": false,
-     "source": "src/input/read_step_.f90:1437-1438; src/soe/soe_apply_boundary_conditions_.f90:233-237; u0 update src/soe/soe_.f90:875 (soe_save_converged_state)",
+     "source": "src/input/read_step_.f90:1439-1440; src/soe/soe_apply_boundary_conditions_.f90:233-237; u0 update src/soe/soe_.f90:875 (soe_save_converged_state)",
      "step_level": true,
      "type": "INCREMENT",
      "user": "no effect"
@@ -15544,7 +15612,7 @@
      "keyword": "*BOUNDARY",
      "meaning": "u = (z(t) - x_dir)*slope*amp(1), z linear between (t0,z0) and (t1,z1) in step time, constant outside",
      "model_level": false,
-     "source": "src/input/read_step_.f90:1439-1440,1563-1584; src/soe/soe_apply_boundary_conditions_.f90:242-265",
+     "source": "src/input/read_step_.f90:1441-1442,1565-1586; src/soe/soe_apply_boundary_conditions_.f90:242-265",
      "step_level": true,
      "type": "MOVING-HYDROSTATIC",
      "user": "no effect"
@@ -15596,11 +15664,11 @@
    ],
    "counts": {
     "bc_types": 11,
-    "data_fields": 78,
-    "data_line_forms": 26,
+    "data_fields": 80,
+    "data_line_forms": 27,
     "dof_names": 15,
-    "keywords": 18,
-    "load_types": 30,
+    "keywords": 19,
+    "load_types": 32,
     "options": 44
    },
    "dof_names": [
@@ -15693,7 +15761,7 @@
       }
      ],
      "restrictions": "continuum face i of 2D (tri/rect) or 3D (tet/hex) elements; not shell; USER: no value (narg 2)",
-     "source": "src/input/read_dload_.f90:402-433; src/load/load.f90:262-280",
+     "source": "src/input/read_dload_.f90:406-437; src/load/load.f90:262-280",
      "stored_label": "Pi",
      "type_literal": "P1..P6 (Pi)"
     },
@@ -15708,7 +15776,7 @@
       }
      ],
      "restrictions": "acts on the water phase (u-p-U / u-U elements per comment l.355); USER allowed (narg 2)",
-     "source": "src/input/read_dload_.f90:436-469; src/load/load.f90:577-596",
+     "source": "src/input/read_dload_.f90:440-473; src/load/load.f90:577-596",
      "stored_label": "PiW",
      "type_literal": "P1W..P6W (PiW)"
     },
@@ -15717,7 +15785,7 @@
      "notes": "narg == 2; magnitude computed from pore pressure",
      "parameters": [],
      "restrictions": "2D (tri/rect) only; 3D prints 'ERROR' to stdout and adds no load",
-     "source": "src/input/read_dload_.f90:472-489; src/load/load.f90:435-450",
+     "source": "src/input/read_dload_.f90:476-493; src/load/load.f90:435-450",
      "stored_label": "SWPi",
      "type_literal": "SWP1..SWP4 (SWPi)"
     },
@@ -15726,7 +15794,7 @@
      "notes": "undocumented",
      "parameters": [],
      "restrictions": "2D only, water phase",
-     "source": "src/input/read_dload_.f90:492-510; src/load/load.f90:601-618",
+     "source": "src/input/read_dload_.f90:496-514; src/load/load.f90:601-618",
      "stored_label": "SWPiW",
      "type_literal": "SWP1W..SWP4W (SWPiW)"
     },
@@ -15763,7 +15831,7 @@
       }
      ],
      "restrictions": "continuum face i of 2D (tri/rect) or 3D (tet/hex) elements; not shell, not a face of an element cut by an embedded shell; no USER, no SIDE; coordinate <= ndim; c1 /= c2",
-     "source": "src/input/read_dload_.f90:515-521,1552-1618; src/load/load.f90:433; src/load/load_pressure_.f90:489-506 (linear_pressure)",
+     "source": "src/input/read_dload_.f90:519-525,1654-1720; src/load/load.f90:433; src/load/load_pressure_.f90:489-506 (linear_pressure)",
      "stored_label": "HPi",
      "type_literal": "HP1..HP6 (HPi)"
     },
@@ -15784,7 +15852,7 @@
       }
      ],
      "restrictions": "continuum face i; not shell",
-     "source": "src/input/read_dload_.f90:523-549; src/load/load.f90:551-571",
+     "source": "src/input/read_dload_.f90:527-553; src/load/load.f90:551-571",
      "stored_label": "Di",
      "type_literal": "D1..D6 (Di)"
     },
@@ -15805,7 +15873,7 @@
       }
      ],
      "restrictions": "2D/3D continuum faces",
-     "source": "src/input/read_dload_.f90:552-569; src/load/load.f90:475-505",
+     "source": "src/input/read_dload_.f90:556-573; src/load/load.f90:475-505",
      "stored_label": "COMPLIANT",
      "type_literal": "COMPLIANT1..COMPLIANT6"
     },
@@ -15826,7 +15894,7 @@
       }
      ],
      "restrictions": "2D/3D continuum faces; explicit variant (v0, no tangent)",
-     "source": "src/input/read_dload_.f90:572-589; src/load/load.f90:507-545",
+     "source": "src/input/read_dload_.f90:576-593; src/load/load.f90:507-545",
      "stored_label": "COMPLIANT0",
      "type_literal": "COMPLIANT01..COMPLIANT06"
     },
@@ -15842,7 +15910,7 @@
       }
      ],
      "restrictions": "element set must contain shell elements only; no USER",
-     "source": "src/input/read_dload_.f90:592-630,1054-1065",
+     "source": "src/input/read_dload_.f90:599-637,1061-1103",
      "stored_label": "SHELL-P",
      "type_literal": "P (shell)"
     },
@@ -15858,7 +15926,7 @@
       }
      ],
      "restrictions": "shell-only element set; no USER",
-     "source": "src/input/read_dload_.f90:592-630",
+     "source": "src/input/read_dload_.f90:599-637",
      "stored_label": "SHELL-X|SHELL-Y|SHELL-Z",
      "type_literal": "X|Y|Z|1|2|3 (shell)"
     },
@@ -15874,7 +15942,7 @@
       }
      ],
      "restrictions": "u-T solid elements only; no USER, no SIDE",
-     "source": "src/input/read_dload_.f90:351-400,1075-1088",
+     "source": "src/input/read_dload_.f90:355-404,1113-1126",
      "stored_label": "HV",
      "type_literal": "HV"
     },
@@ -15890,7 +15958,7 @@
       }
      ],
      "restrictions": "u-T solid; face <= nfaces; no USER/SIDE",
-     "source": "src/input/read_dload_.f90:351-400,1075-1088",
+     "source": "src/input/read_dload_.f90:355-404,1113-1126",
      "stored_label": "HFi",
      "type_literal": "HF1..HF6 (HFi)"
     },
@@ -15912,7 +15980,7 @@
       }
      ],
      "restrictions": "u-T solid; no USER/SIDE; narg == 4",
-     "source": "src/input/read_dload_.f90:367-383",
+     "source": "src/input/read_dload_.f90:371-387",
      "stored_label": "FILMi",
      "type_literal": "FILM1..FILM6 (FILMi)"
     },
@@ -15928,7 +15996,7 @@
       }
      ],
      "restrictions": "2D/3D continuum faces and shell faces F1/F2; USER: no value",
-     "source": "src/input/read_dload_.f90:650-671; src/load/load.f90:286-316",
+     "source": "src/input/read_dload_.f90:657-678; src/load/load.f90:286-316",
      "stored_label": "P",
      "type_literal": "P"
     },
@@ -15943,7 +16011,7 @@
       }
      ],
      "restrictions": "2D only (error in 3D at input and assembly)",
-     "source": "src/input/read_dload_.f90:682-712; src/load/load.f90:321-348",
+     "source": "src/input/read_dload_.f90:689-719; src/load/load.f90:321-348",
      "stored_label": "T",
      "type_literal": "T"
     },
@@ -15958,7 +16026,7 @@
       }
      ],
      "restrictions": "2D/3D continuum faces, shell faces",
-     "source": "src/input/read_dload_.f90:714-755; src/load/load.f90:353-388",
+     "source": "src/input/read_dload_.f90:721-762; src/load/load.f90:353-388",
      "stored_label": "X|Y|Z",
      "type_literal": "X|Y|Z|1|2|3"
     },
@@ -15967,7 +16035,7 @@
      "notes": "",
      "parameters": [],
      "restrictions": "2D only (3D: stdout message, no load)",
-     "source": "src/input/read_dload_.f90:759-782; src/load/load.f90:452-471",
+     "source": "src/input/read_dload_.f90:766-789; src/load/load.f90:452-471",
      "stored_label": "SWP",
      "type_literal": "SWP"
     },
@@ -16003,8 +16071,8 @@
        "unit": "length"
       }
      ],
-     "restrictions": "2D/3D continuum faces; shell faces rejected (src/load/load_shell_.f90:124), faces of elements cut by an embedded shell rejected (src/database/database_build_embedded_plates_.f90:691); no USER, no SIDE; coordinate <= ndim; c1 /= c2",
-     "source": "src/input/read_dload_.f90:683-689,1552-1618; src/load/load.f90:433; src/load/load_pressure_.f90:489-506 (linear_pressure)",
+     "restrictions": "2D/3D continuum faces; shell faces rejected (src/load/load_shell_.f90:125), faces of elements cut by an embedded shell rejected (src/database/database_build_embedded_plates_.f90:691); no USER, no SIDE; coordinate <= ndim; c1 /= c2",
+     "source": "src/input/read_dload_.f90:690-696,1654-1720; src/load/load.f90:433; src/load/load_pressure_.f90:489-506 (linear_pressure)",
      "stored_label": "HP",
      "type_literal": "HP"
     },
@@ -16020,7 +16088,7 @@
       }
      ],
      "restrictions": "2D/3D",
-     "source": "src/input/read_dload_.f90:785-809; src/load/load.f90:622-659",
+     "source": "src/input/read_dload_.f90:792-816; src/load/load.f90:622-659",
      "stored_label": "DRAINAGE-W",
      "type_literal": "DRAINAGE-W"
     },
@@ -16036,13 +16104,13 @@
       }
      ],
      "restrictions": "2D/3D",
-     "source": "src/input/read_dload_.f90:811-835; src/load/load.f90:662-681",
+     "source": "src/input/read_dload_.f90:818-842; src/load/load.f90:662-681",
      "stored_label": "FLOW-W",
      "type_literal": "FLOW-W"
     },
     {
      "keyword": "*DSLOAD",
-     "notes": "RELATIVE: reference displacement captured at activation, inherited from previous step if same label+surface (src/fem/fem_global_assemble_loads_.f90:790-813)",
+     "notes": "RELATIVE: reference displacement captured at activation, inherited from previous step if same label+surface (src/fem/fem_global_assemble_loads_.f90:796-819)",
      "parameters": [
       {
        "name": "stiffness",
@@ -16057,7 +16125,7 @@
       }
      ],
      "restrictions": "2D solid (tri/rect) faces only, error otherwise",
-     "source": "src/input/read_dload_.f90:838-882,1278-1305; src/load/load_spring_.f90:102-122",
+     "source": "src/input/read_dload_.f90:845-889,1380-1407; src/load/load_spring_.f90:102-122",
      "stored_label": "same",
      "type_literal": "SPRING-GROUND-N | SPRING-GROUND-T"
     },
@@ -16078,7 +16146,7 @@
       }
      ],
      "restrictions": "beam elements or 3D (tet/hex) faces only",
-     "source": "src/input/read_dload_.f90:885-930; src/load/load_spring_.f90:124-154",
+     "source": "src/input/read_dload_.f90:892-937; src/load/load_spring_.f90:124-154",
      "stored_label": "same",
      "type_literal": "SPRING-GROUND-X|Y|Z"
     },
@@ -16099,7 +16167,7 @@
       }
      ],
      "restrictions": "beam elements or 3D faces",
-     "source": "src/input/read_dload_.f90:933-981; src/load/load_spring_.f90:124-154",
+     "source": "src/input/read_dload_.f90:940-988; src/load/load_spring_.f90:124-154",
      "stored_label": "same",
      "type_literal": "SPRING-GROUND-X|Y|Z-TABULAR"
     },
@@ -16120,7 +16188,7 @@
       }
      ],
      "restrictions": "2D/3D faces",
-     "source": "src/input/read_dload_.f90:984-1000; src/load/load.f90:475-505",
+     "source": "src/input/read_dload_.f90:991-1007; src/load/load.f90:475-505",
      "stored_label": "COMPLIANT-S",
      "type_literal": "COMPLIANT"
     },
@@ -16141,7 +16209,7 @@
       }
      ],
      "restrictions": "2D/3D faces",
-     "source": "src/input/read_dload_.f90:1003-1019; src/load/load.f90:507-545",
+     "source": "src/input/read_dload_.f90:1010-1026; src/load/load.f90:507-545",
      "stored_label": "COMPLIANT0-S",
      "type_literal": "COMPLIANT0"
     },
@@ -16173,7 +16241,7 @@
       }
      ],
      "restrictions": "nodes with R1/R2/R3 (beam, shell), else error at assembly",
-     "source": "src/input/read_cload_ .f90:195-218; src/fem/fem_global_assemble_loads_.f90:711-723",
+     "source": "src/input/read_cload_ .f90:195-218; src/fem/fem_global_assemble_loads_.f90:717-729",
      "stored_label": "same (direction 4..6)",
      "type_literal": "MX|MY|MZ|4|5|6"
     },
@@ -16189,7 +16257,7 @@
       }
      ],
      "restrictions": "temperature corner nodes of u-T solids, else error",
-     "source": "src/input/read_cload_ .f90:153-171; src/fem/fem_global_assemble_loads_.f90:691-707",
+     "source": "src/input/read_cload_ .f90:153-171; src/fem/fem_global_assemble_loads_.f90:697-713",
      "stored_label": "TT",
      "type_literal": "TT"
     },
@@ -16205,7 +16273,7 @@
       }
      ],
      "restrictions": "nodes with PW/PA dof; not u-p-U nodes (W dofs) -> error",
-     "source": "src/input/read_cload_ .f90:153-171; src/fem/fem_global_assemble_loads_.f90:670-688",
+     "source": "src/input/read_cload_ .f90:153-171; src/fem/fem_global_assemble_loads_.f90:676-694",
      "stored_label": "same",
      "type_literal": "PW|PA"
     },
@@ -16239,6 +16307,56 @@
      "source": "src/input/read_bodyforce_.f90:142-153",
      "stored_label": "GRAV",
      "type_literal": "GRAV"
+    },
+    {
+     "keyword": "*DLOAD",
+     "notes": "Free linear strain fraction. Positive shortens and negative extends.",
+     "parameters": [
+      {
+       "name": "axis",
+       "type": "enum AXIAL",
+       "unit": null
+      },
+      {
+       "name": "fraction",
+       "type": "real",
+       "unit": "dimensionless"
+      }
+     ],
+     "restrictions": "2D and 3D trusses and beams, incompatible with simultaneous tendon jacking",
+     "source": "src/input/read_dload_.f90:1061-1090,1170-1222",
+     "stored_label": "AXIAL-CONTRACTION",
+     "type_literal": "CONTRACTION, AXIAL"
+    },
+    {
+     "keyword": "*DLOAD",
+     "notes": "Free linear strain fraction. Positive shortens and negative extends.",
+     "parameters": [
+      {
+       "name": "axis",
+       "type": "enum X|Y|Z",
+       "unit": null
+      },
+      {
+       "name": "fraction",
+       "type": "real",
+       "unit": "dimensionless"
+      },
+      {
+       "name": "gradient (optional with datum)",
+       "type": "real",
+       "unit": "1/length"
+      },
+      {
+       "name": "datum (optional with gradient)",
+       "type": "real",
+       "unit": "length"
+      }
+     ],
+     "restrictions": "3D shells only, transverse to projected axis",
+     "source": "src/input/read_dload_.f90:1061-1090,1170-1222",
+     "stored_label": "SHELL-CONTRACTION",
+     "type_literal": "CONTRACTION, X|Y|Z"
     }
    ],
    "model_change": {
@@ -16288,7 +16406,7 @@
      },
      {
       "item": "loads on removed elements",
-      "source": "src/fem/fem_global_assemble_loads_.f90:134,199,238,278,320,379,524; src/fem/fem_global_assemble_elements_.f90:372",
+      "source": "src/fem/fem_global_assemble_loads_.f90:136,201,240,280,322,381,530; src/fem/fem_global_assemble_elements_.f90:372",
       "text": "DSLOAD/DLOAD faces and element assembly skip inactive elements (no stiffness, no internal force, no body force)"
      },
      {
@@ -16311,15 +16429,15 @@
    "persistence": {
     "docs": "docs/reference/boundary-conditions/index.md 'Loads in a sequence of steps' states the same rule (consistent)",
     "evidence": [
-     "per-step counters reset at the start of read_step: src/input/read_step_.f90:206-218; activity flags reset: 211-229",
-     "the only copy from the previous step in read_step is the field output: src/input/read_step_.f90:3401",
+     "per-step counters reset at the start of read_step: src/input/read_step_.f90:208-220; activity flags reset: 211-229",
+     "the only copy from the previous step in read_step is the field output: src/input/read_step_.f90:3403",
      "BCs applied from cdb%step(istep)%bcs only: src/soe/soe_initialize_boundary_conditions_.f90:103; src/soe/soe_apply_boundary_conditions_.f90:92",
      "f_ext zeroed every iteration and rebuilt from the current step's loads: src/soe/soe_.f90:830; src/load/load_library.f90 get_load_at_time",
      "database.f90:1001-1086 compares BC sets of consecutive steps only to decide whether the sparsity pattern must be rebuilt"
     ],
     "exceptions": [
      "model-level *BOUNDARY is stored in step 1 and acts in step 1 only (src/input/read_input.f90:444)",
-     "SPRING-GROUND-* RELATIVE: reference field u_ref inherited from step istep-1 when the same label and surface is redefined (src/fem/fem_global_assemble_loads_.f90:790-813)",
+     "SPRING-GROUND-* RELATIVE: reference field u_ref inherited from step istep-1 when the same label and surface is redefined (src/fem/fem_global_assemble_loads_.f90:796-819)",
      "*REACTIONFORCE uses forces saved by *SAVEREACTIONFORCE in the last earlier step with any saved reaction force (src/soe/soe_reaction_force_.f90:109-116)",
      "*MODELCHANGE element flags and material assignments persist (global element data)",
      "the solution state (u, stresses) of course carries over; BC INCREMENT with value 0 holds the current position"
@@ -53862,7 +53980,7 @@
    "mesh_handoff": {
     "coordinates": "2D: label,x,y (a third coordinate is accepted with one warning and ignored, read_nodes_.f90:115-121); 3D: exactly label,x,y,z",
     "element_lines": "<=256 characters per line; otherwise split into exactly two lines whose field counts differ",
-    "labels": "positive int32, unique (per part), and every node label must equal its position in input order (1..N, ascending, no gaps): node-set members are stored as labels (src/input/read_set_.f90:405-433) and labels from node sets and element connectivities are used directly as positions in nodes%no (e.g. src/soe/soe_apply_boundary_conditions_.f90:119-120, src/fem/fem_global_assemble_loads_.f90:666-671, src/fem/fem_global_gather_and_scatter_.f90:77, src/database/element_ty_.f90:312 with src/main.f90:281, src/output/VTK_write_cells_.f90:100); node_topology (database.f90:643-672) is used only in some places; only embedded plates check the rule (database_build_embedded_plates_.f90:171-185). Corrected: session 1 wrongly said labels need not be sorted or contiguous.",
+    "labels": "positive int32, unique (per part), and every node label must equal its position in input order (1..N, ascending, no gaps): node-set members are stored as labels (src/input/read_set_.f90:405-433) and labels from node sets and element connectivities are used directly as positions in nodes%no (e.g. src/soe/soe_apply_boundary_conditions_.f90:119-120, src/fem/fem_global_assemble_loads_.f90:672-677, src/fem/fem_global_gather_and_scatter_.f90:77, src/database/element_ty_.f90:312 with src/main.f90:281, src/output/VTK_write_cells_.f90:100); node_topology (database.f90:643-672) is used only in some places; only embedded plates check the rule (database_build_embedded_plates_.f90:171-185). Corrected: session 1 wrongly said labels need not be sorted or contiguous.",
     "mixing_types": "several *ELEMENT blocks of different types allowed; at a shared node the dof list of every element must be a leading part of the longest one (database.f90:693-733), e.g. U1,U2 + U1,U2,PW or U1,U2 + U1,U2,R3 ok; PW-only P elements cannot share nodes with u-p elements",
     "ndim": "global: 3 as soon as one element type has ndim 3 (scanning_for_numbers_.f90:217); no per-element check of mixed 2D/3D types",
     "orphan_nodes": "every defined node must belong to at least one element, otherwise stop (database.f90:1862-1872)",
@@ -54001,7 +54119,7 @@
      "source": {
       "anchor": "c3e5a9104b057e0a",
       "file": "src/database/contact_ty_.f90",
-      "line": 286,
+      "line": 288,
       "routine": "surface_obj"
      }
     },
@@ -54012,7 +54130,7 @@
      "source": {
       "anchor": "b6f06d571622a130",
       "file": "src/database/contact_ty_.f90",
-      "line": 287,
+      "line": 289,
       "routine": "surface_obj"
      }
     },
@@ -54140,19 +54258,19 @@
     "selection_of_face_table": {
      "anchor": "e296acdd91423ec2",
      "file": "src/contacts/contact_.f90",
-     "line": 773,
+     "line": 774,
      "routine": "construct_connected_surface_nodes"
     },
     "shell_restriction": {
      "anchor": "fde1b1a38f5a2ebf",
      "file": "src/contacts/contact_.f90",
-     "line": 848,
+     "line": 849,
      "routine": "construct_connected_surface_nodes"
     },
     "source": {
      "anchor": "f5b98b5c35b61fb9",
      "file": "src/contacts/contact_.f90",
-     "line": 858,
+     "line": 859,
      "routine": "construct_connected_surface_nodes"
     }
    },
@@ -56045,7 +56163,7 @@
      "writer": {
       "anchor": "6f28b8cbba9cfe33",
       "file": "src/database/step_ty_.f90",
-      "line": 656,
+      "line": 658,
       "routine": "reduction_save_history_to_file"
      },
      "writer_arc_length": {
@@ -56506,7 +56624,7 @@
     "environment_variables": 12,
     "files": 39,
     "log_patterns": 38,
-    "messages": 2271
+    "messages": 2289
    },
    "environment": {
     "child_processes": [
@@ -57154,7 +57272,7 @@
      "source": {
       "anchor": "6f28b8cbba9cfe33",
       "file": "src/database/step_ty_.f90",
-      "line": 656
+      "line": 658
      },
      "unit": "newunit"
     },
@@ -57940,7 +58058,7 @@
       "template": "The *VISCOUSDAMPING definition has to be followed by a line containing the viscous damping coefficient alpha "
      },
      {
-      "id": "src/input/read_step_.f90:1848",
+      "id": "src/input/read_step_.f90:1850",
       "note": "assigned without a report call in its branch; only an unrelated later call at line 1907 would print it (suspected source bug: message never reported in its context)",
       "raw": "'Output definition in step ' // trim(cdb%step(istep)%name) // ' ' //                                'uses the combination VTK + HDF5 which is currently not supported.'",
       "routine": "read_step",
@@ -58081,7 +58199,7 @@
      },
      "nonzero_paths": [
       "ERROR STOP (108 statements; e.g. report file cannot be opened src/report/report_construct_.f90:136, external solver failure src/solver/solver_external_.f90:168-175, workload/METIS consistency checks)",
-      "STOP 1 in src/database/step_ty_.f90:607 (strength-reduction CSV cannot be opened)",
+      "STOP 1 in src/database/step_ty_.f90:609 (strength-reduction CSV cannot be opened)",
       "Fortran runtime errors (e.g. non-integer ncpus=, read EOF in guided mode with closed stdin, out-of-bounds with checks, segmentation fault, forrtl severe) -> non-zero",
       "killed by signal / timeout"
      ],
@@ -58124,7 +58242,7 @@
      {
       "behaviour": "increment_loop 'do while (iinc <= maxinc)' ends without message; the step is reported as 'Step sucessfully terminated' and the next step starts / the run ends normally",
       "case": "maximum number of increments exhausted",
-      "notes": "maxInc default 1000000 (src/input/read_step_.f90:353); the loop actually admits maxinc+1 increment numbers (iinc incremented at the top, src/main.f90:742); docs/reference/step/index.md:24 claims the analysis stops",
+      "notes": "maxInc default 1000000 (src/input/read_step_.f90:355); the loop actually admits maxinc+1 increment numbers (iinc incremented at the top, src/main.f90:742); docs/reference/step/index.md:24 claims the analysis stops",
       "source": {
        "anchor": "dd49bf08a26d7e47",
        "file": "src/main.f90",
@@ -58191,14 +58309,14 @@
      "source": {
       "anchor": "500e355862bfb259",
       "file": "src/input/read_step_.f90",
-      "line": 2533,
+      "line": 2535,
       "routine": "read_step"
      }
     },
     {
      "block": "U",
      "defaults": {
-      "REDUCTION": "1e3, 1e-12, 1e-3, 1e-6, 1e-6, 1 (src/input/read_step_.f90:472-479)",
+      "REDUCTION": "1e3, 1e-12, 1e-3, 1e-6, 1e-6, 1 (src/input/read_step_.f90:474-481)",
       "active": true,
       "max_energy_ratio": 0.01,
       "max_flux_ratio": 0.01,
@@ -58231,7 +58349,7 @@
      "source": {
       "anchor": "18001945a1c8c051",
       "file": "src/input/read_step_.f90",
-      "line": 2573,
+      "line": 2575,
       "routine": "read_step"
      }
     },
@@ -58264,7 +58382,7 @@
      "source": {
       "anchor": "9629a5151d6b4353",
       "file": "src/input/read_step_.f90",
-      "line": 2895,
+      "line": 2897,
       "routine": "read_step"
      }
     },
@@ -58302,7 +58420,7 @@
      "source": {
       "anchor": "f399cd259981ea8f",
       "file": "src/input/read_step_.f90",
-      "line": 2665,
+      "line": 2667,
       "routine": "read_step"
      }
     },
@@ -58340,7 +58458,7 @@
      "source": {
       "anchor": "afe2c61b73bd5f71",
       "file": "src/input/read_step_.f90",
-      "line": 2717,
+      "line": 2719,
       "routine": "read_step"
      }
     },
@@ -58378,7 +58496,7 @@
      "source": {
       "anchor": "71b97f5c301244d0",
       "file": "src/input/read_step_.f90",
-      "line": 2769,
+      "line": 2771,
       "routine": "read_step"
      }
     },
@@ -58416,7 +58534,7 @@
      "source": {
       "anchor": "5c25754600b24859",
       "file": "src/input/read_step_.f90",
-      "line": 2843,
+      "line": 2845,
       "routine": "read_step"
      }
     },
@@ -58442,7 +58560,7 @@
      "source": {
       "anchor": "93a660cf8a68c7e4",
       "file": "src/input/read_step_.f90",
-      "line": 2821,
+      "line": 2823,
       "routine": "read_step"
      }
     },
@@ -58459,7 +58577,7 @@
      "source": {
       "anchor": "683e32c5be68ac69",
       "file": "src/input/read_step_.f90",
-      "line": 2947,
+      "line": 2949,
       "routine": "read_step"
      }
     },
@@ -58468,7 +58586,7 @@
      "defaults": {
       "maxIter": 24,
       "minIter": 1,
-      "source": "src/input/read_step_.f90:256,260"
+      "source": "src/input/read_step_.f90:258,262"
      },
      "literal": [],
      "modes": {},
@@ -58480,7 +58598,7 @@
      "source": {
       "anchor": "330424588f6ba667",
       "file": "src/input/read_step_.f90",
-      "line": 256,
+      "line": 258,
       "routine": "read_step"
      }
     }
@@ -58492,7 +58610,7 @@
      "notes": "No solution (correction = 0, src/solver/solver.f90:284-286).",
      "options": [],
      "solver": "NONE",
-     "source": "src/input/read_step_.f90:729-733",
+     "source": "src/input/read_step_.f90:731-735",
      "strategy": "DIRECT"
     },
     {
@@ -58501,7 +58619,7 @@
      "notes": "If mdb%nelems > 10: warning and PARDISO (735-740).",
      "options": [],
      "solver": "SIMPLE",
-     "source": "src/input/read_step_.f90:737-748",
+     "source": "src/input/read_step_.f90:739-750",
      "strategy": "DIRECT"
     },
     {
@@ -58512,11 +58630,11 @@
       {
        "allowed": "flag",
        "default": "strategy DIRECT",
-       "default_source": "src/input/read_step_.f90:4264",
+       "default_source": "src/input/read_step_.f90:4276",
        "match": "exact token",
        "notes": "",
        "option": "DIRECT",
-       "source": "src/input/read_step_.f90:4282"
+       "source": "src/input/read_step_.f90:4294"
       },
       {
        "allowed": "flag (reuse of factorization, GMRES)",
@@ -58525,16 +58643,16 @@
        "match": "exact token",
        "notes": "",
        "option": "ITERATIVE",
-       "source": "src/input/read_step_.f90:4286"
+       "source": "src/input/read_step_.f90:4298"
       },
       {
        "allowed": "flag, DIRECT only",
        "default": false,
-       "default_source": "src/input/read_step_.f90:4265",
+       "default_source": "src/input/read_step_.f90:4277",
        "match": "exact token",
        "notes": "Keep the diagonal and all entries used so far in the step. Repeat symbolic analysis if the pattern changes.",
        "option": "COMPACT",
-       "source": "src/input/read_step_.f90:4290-4292,4344-4347"
+       "source": "src/input/read_step_.f90:4302-4304,4356-4359"
       },
       {
        "allowed": "flag, no effect",
@@ -58543,47 +58661,47 @@
        "match": "exact token",
        "notes": "",
        "option": "FACTORIZATION",
-       "source": "src/input/read_step_.f90:4294"
+       "source": "src/input/read_step_.f90:4306"
       },
       {
        "allowed": "CPU|GPU (MUMPS only, else error)",
        "default": "CPU",
-       "default_source": "src/input/read_step_.f90:4268",
+       "default_source": "src/input/read_step_.f90:4280",
        "match": "prefix",
        "notes": "",
        "option": "DEVICE=",
-       "source": "src/input/read_step_.f90:4298-4305"
+       "source": "src/input/read_step_.f90:4310-4317"
       },
       {
        "allowed": "int >= 1",
        "default": 30,
-       "default_source": "src/input/read_step_.f90:4267",
+       "default_source": "src/input/read_step_.f90:4279",
        "match": "prefix",
        "notes": "",
        "option": "MAX_ITER=",
-       "source": "src/input/read_step_.f90:4307-4314"
+       "source": "src/input/read_step_.f90:4319-4326"
       },
       {
        "allowed": "0 < tol < 1",
        "default": 1e-08,
-       "default_source": "src/input/read_step_.f90:4266",
+       "default_source": "src/input/read_step_.f90:4278",
        "match": "prefix",
        "notes": "",
        "option": "TOL=",
-       "source": "src/input/read_step_.f90:4316-4323"
+       "source": "src/input/read_step_.f90:4328-4335"
       },
       {
        "allowed": "PARDISO|MUMPS|NO",
        "default": "DEFAULT",
-       "default_source": "src/input/read_step_.f90:4269",
+       "default_source": "src/input/read_step_.f90:4281",
        "match": "prefix (cuDSS only; other solvers: warning 'not known and ignored')",
        "notes": "",
        "option": "FALLBACK=",
-       "source": "src/input/read_step_.f90:4325-4332"
+       "source": "src/input/read_step_.f90:4337-4344"
       }
      ],
      "solver": "PARDISO",
-     "source": "src/input/read_step_.f90:752-762",
+     "source": "src/input/read_step_.f90:754-764",
      "strategy": "DIRECT|ITERATIVE"
     },
     {
@@ -58594,11 +58712,11 @@
       {
        "allowed": "flag",
        "default": "strategy DIRECT",
-       "default_source": "src/input/read_step_.f90:4264",
+       "default_source": "src/input/read_step_.f90:4276",
        "match": "exact token",
        "notes": "",
        "option": "DIRECT",
-       "source": "src/input/read_step_.f90:4282"
+       "source": "src/input/read_step_.f90:4294"
       },
       {
        "allowed": "flag (reuse of factorization, GMRES)",
@@ -58607,16 +58725,16 @@
        "match": "exact token",
        "notes": "",
        "option": "ITERATIVE",
-       "source": "src/input/read_step_.f90:4286"
+       "source": "src/input/read_step_.f90:4298"
       },
       {
        "allowed": "flag, DIRECT only",
        "default": false,
-       "default_source": "src/input/read_step_.f90:4265",
+       "default_source": "src/input/read_step_.f90:4277",
        "match": "exact token",
        "notes": "Keep the diagonal and all entries used so far in the step. Repeat symbolic analysis if the pattern changes.",
        "option": "COMPACT",
-       "source": "src/input/read_step_.f90:4290-4292,4344-4347"
+       "source": "src/input/read_step_.f90:4302-4304,4356-4359"
       },
       {
        "allowed": "flag, no effect",
@@ -58625,47 +58743,47 @@
        "match": "exact token",
        "notes": "",
        "option": "FACTORIZATION",
-       "source": "src/input/read_step_.f90:4294"
+       "source": "src/input/read_step_.f90:4306"
       },
       {
        "allowed": "CPU|GPU (MUMPS only, else error)",
        "default": "CPU",
-       "default_source": "src/input/read_step_.f90:4268",
+       "default_source": "src/input/read_step_.f90:4280",
        "match": "prefix",
        "notes": "",
        "option": "DEVICE=",
-       "source": "src/input/read_step_.f90:4298-4305"
+       "source": "src/input/read_step_.f90:4310-4317"
       },
       {
        "allowed": "int >= 1",
        "default": 30,
-       "default_source": "src/input/read_step_.f90:4267",
+       "default_source": "src/input/read_step_.f90:4279",
        "match": "prefix",
        "notes": "",
        "option": "MAX_ITER=",
-       "source": "src/input/read_step_.f90:4307-4314"
+       "source": "src/input/read_step_.f90:4319-4326"
       },
       {
        "allowed": "0 < tol < 1",
        "default": 1e-08,
-       "default_source": "src/input/read_step_.f90:4266",
+       "default_source": "src/input/read_step_.f90:4278",
        "match": "prefix",
        "notes": "",
        "option": "TOL=",
-       "source": "src/input/read_step_.f90:4316-4323"
+       "source": "src/input/read_step_.f90:4328-4335"
       },
       {
        "allowed": "PARDISO|MUMPS|NO",
        "default": "DEFAULT",
-       "default_source": "src/input/read_step_.f90:4269",
+       "default_source": "src/input/read_step_.f90:4281",
        "match": "prefix (cuDSS only; other solvers: warning 'not known and ignored')",
        "notes": "",
        "option": "FALLBACK=",
-       "source": "src/input/read_step_.f90:4325-4332"
+       "source": "src/input/read_step_.f90:4337-4344"
       }
      ],
      "solver": "MUMPS",
-     "source": "src/input/read_step_.f90:766-770",
+     "source": "src/input/read_step_.f90:768-772",
      "strategy": "DIRECT|ITERATIVE"
     },
     {
@@ -58676,11 +58794,11 @@
       {
        "allowed": "flag",
        "default": "strategy DIRECT",
-       "default_source": "src/input/read_step_.f90:4264",
+       "default_source": "src/input/read_step_.f90:4276",
        "match": "exact token",
        "notes": "",
        "option": "DIRECT",
-       "source": "src/input/read_step_.f90:4282"
+       "source": "src/input/read_step_.f90:4294"
       },
       {
        "allowed": "flag (reuse of factorization, GMRES)",
@@ -58689,7 +58807,7 @@
        "match": "exact token",
        "notes": "",
        "option": "ITERATIVE",
-       "source": "src/input/read_step_.f90:4286"
+       "source": "src/input/read_step_.f90:4298"
       },
       {
        "allowed": "flag, no effect",
@@ -58698,47 +58816,47 @@
        "match": "exact token",
        "notes": "",
        "option": "FACTORIZATION",
-       "source": "src/input/read_step_.f90:4294"
+       "source": "src/input/read_step_.f90:4306"
       },
       {
        "allowed": "CPU|GPU (MUMPS only, else error)",
        "default": "CPU",
-       "default_source": "src/input/read_step_.f90:4268",
+       "default_source": "src/input/read_step_.f90:4280",
        "match": "prefix",
        "notes": "",
        "option": "DEVICE=",
-       "source": "src/input/read_step_.f90:4298-4305"
+       "source": "src/input/read_step_.f90:4310-4317"
       },
       {
        "allowed": "int >= 1",
        "default": 30,
-       "default_source": "src/input/read_step_.f90:4267",
+       "default_source": "src/input/read_step_.f90:4279",
        "match": "prefix",
        "notes": "",
        "option": "MAX_ITER=",
-       "source": "src/input/read_step_.f90:4307-4314"
+       "source": "src/input/read_step_.f90:4319-4326"
       },
       {
        "allowed": "0 < tol < 1",
        "default": 1e-08,
-       "default_source": "src/input/read_step_.f90:4266",
+       "default_source": "src/input/read_step_.f90:4278",
        "match": "prefix",
        "notes": "",
        "option": "TOL=",
-       "source": "src/input/read_step_.f90:4316-4323"
+       "source": "src/input/read_step_.f90:4328-4335"
       },
       {
        "allowed": "PARDISO|MUMPS|NO",
        "default": "DEFAULT",
-       "default_source": "src/input/read_step_.f90:4269",
+       "default_source": "src/input/read_step_.f90:4281",
        "match": "prefix (cuDSS only; other solvers: warning 'not known and ignored')",
        "notes": "",
        "option": "FALLBACK=",
-       "source": "src/input/read_step_.f90:4325-4332"
+       "source": "src/input/read_step_.f90:4337-4344"
       }
      ],
      "solver": "CUDSS",
-     "source": "src/input/read_step_.f90:776-780",
+     "source": "src/input/read_step_.f90:778-782",
      "strategy": "DIRECT|ITERATIVE"
     },
     {
@@ -58753,47 +58871,47 @@
        "match": "substring in comma token; value after '=', '$' removed, lower-cased",
        "notes": "",
        "option": "EXE=",
-       "source": "src/input/read_step_.f90:820-827"
+       "source": "src/input/read_step_.f90:822-829"
       },
       {
        "allowed": "string",
        "default": "''",
-       "default_source": "src/input/read_step_.f90:872",
+       "default_source": "src/input/read_step_.f90:874",
        "match": "substring; value after '=', '$' removed, lower-cased",
        "notes": "",
        "option": "ARG=",
-       "source": "src/input/read_step_.f90:829-836"
+       "source": "src/input/read_step_.f90:831-838"
       },
       {
        "allowed": ">= 2 (else error)",
        "default": 1,
-       "default_source": "src/input/read_step_.f90:798",
+       "default_source": "src/input/read_step_.f90:800",
        "match": "substring; int",
        "notes": "also sets ncpus",
        "option": "MPI=",
-       "source": "src/input/read_step_.f90:838-848"
+       "source": "src/input/read_step_.f90:840-850"
       },
       {
        "allowed": ">= 1",
        "default": 1,
-       "default_source": "src/input/read_step_.f90:803",
+       "default_source": "src/input/read_step_.f90:805",
        "match": "substring; int",
        "notes": "",
        "option": "OMP=",
-       "source": "src/input/read_step_.f90:850-859"
+       "source": "src/input/read_step_.f90:852-861"
       },
       {
        "allowed": "flag",
        "default": false,
-       "default_source": "src/input/read_step_.f90:792",
+       "default_source": "src/input/read_step_.f90:794",
        "match": "substring flag",
        "notes": "",
        "option": "ONEAPI",
-       "source": "src/input/read_step_.f90:861-864"
+       "source": "src/input/read_step_.f90:863-866"
       }
      ],
      "solver": "EXTERNAL",
-     "source": "src/input/read_step_.f90:785-872",
+     "source": "src/input/read_step_.f90:787-874",
      "strategy": "'' (772)"
     },
     {
@@ -58808,11 +58926,11 @@
        "match": "everything after the first '=' of the line, '$' removed, lower-cased, stored in iterative%preconditioner",
        "notes": "",
        "option": "=<options>",
-       "source": "src/input/read_step_.f90:885-890"
+       "source": "src/input/read_step_.f90:887-892"
       }
      ],
      "solver": "LIS",
-     "source": "src/input/read_step_.f90:877-890",
+     "source": "src/input/read_step_.f90:879-892",
      "strategy": "ITERATIVE"
     },
     {
@@ -58823,42 +58941,42 @@
       {
        "allowed": "> 0",
        "default": 1000,
-       "default_source": "src/input/read_step_.f90:911",
+       "default_source": "src/input/read_step_.f90:913",
        "match": "substring; int",
        "notes": "",
        "option": "MAX_ITER",
-       "source": "src/input/read_step_.f90:921-929"
+       "source": "src/input/read_step_.f90:923-931"
       },
       {
        "allowed": "> 0",
        "default": 0.001,
-       "default_source": "src/input/read_step_.f90:913",
+       "default_source": "src/input/read_step_.f90:915",
        "match": "substring; real",
        "notes": "",
        "option": "TOL",
-       "source": "src/input/read_step_.f90:931-939"
+       "source": "src/input/read_step_.f90:933-941"
       },
       {
        "allowed": "NONE|DIAGONAL|LS-DIAGONAL|ILU0",
        "default": "LS-DIAGONAL",
-       "default_source": "src/input/read_step_.f90:914",
+       "default_source": "src/input/read_step_.f90:916",
        "match": "substring; value exact",
        "notes": "",
        "option": "PC",
-       "source": "src/input/read_step_.f90:941-958"
+       "source": "src/input/read_step_.f90:943-960"
       },
       {
        "allowed": "convergence check",
        "default": "CHECK_REL_RESIDUUM",
-       "default_source": "src/input/read_step_.f90:912",
+       "default_source": "src/input/read_step_.f90:914",
        "match": "substring flag",
        "notes": "",
        "option": "CHECK_SOLUTION|CHECK_REL_SOLUTION|CHECK_RESIDUUM|CHECK_REL_RESIDUUM",
-       "source": "src/input/read_step_.f90:960-984"
+       "source": "src/input/read_step_.f90:962-986"
       }
      ],
      "solver": "BICGSTAB",
-     "source": "src/input/read_step_.f90:894-995",
+     "source": "src/input/read_step_.f90:896-997",
      "strategy": "ITERATIVE"
     },
     {
@@ -58869,42 +58987,42 @@
       {
        "allowed": "> 0",
        "default": 1000,
-       "default_source": "src/input/read_step_.f90:1016",
+       "default_source": "src/input/read_step_.f90:1018",
        "match": "substring",
        "notes": "",
        "option": "MAX_ITER=",
-       "source": "src/input/read_step_.f90:1026-1034"
+       "source": "src/input/read_step_.f90:1028-1036"
       },
       {
        "allowed": "> 0",
        "default": 0.001,
-       "default_source": "src/input/read_step_.f90:1018",
+       "default_source": "src/input/read_step_.f90:1020",
        "match": "substring",
        "notes": "",
        "option": "TOL=",
-       "source": "src/input/read_step_.f90:1036-1044"
+       "source": "src/input/read_step_.f90:1038-1046"
       },
       {
        "allowed": "2..8 (name BICGSTAB(<l>))",
        "default": 2,
-       "default_source": "src/input/read_step_.f90:1002",
+       "default_source": "src/input/read_step_.f90:1004",
        "match": "substring",
        "notes": "",
        "option": "L=",
-       "source": "src/input/read_step_.f90:1046-1056"
+       "source": "src/input/read_step_.f90:1048-1058"
       },
       {
        "allowed": "NONE|DIAGONAL|LS-DIAGONAL|ILU0",
        "default": "NONE",
-       "default_source": "src/input/read_step_.f90:1019",
+       "default_source": "src/input/read_step_.f90:1021",
        "match": "substring; value exact",
        "notes": "",
        "option": "PC=",
-       "source": "src/input/read_step_.f90:1058-1075"
+       "source": "src/input/read_step_.f90:1060-1077"
       }
      ],
      "solver": "BICGSTAB(L)",
-     "source": "src/input/read_step_.f90:999-1086",
+     "source": "src/input/read_step_.f90:1001-1088",
      "strategy": "ITERATIVE"
     },
     {
@@ -58915,60 +59033,60 @@
       {
        "allowed": "0 <= x < 1",
        "default": 0.001,
-       "default_source": "src/input/read_step_.f90:1112",
+       "default_source": "src/input/read_step_.f90:1114",
        "match": "prefix",
        "notes": "",
        "option": "DROPTOL=",
-       "source": "src/input/read_step_.f90:1134-1138"
+       "source": "src/input/read_step_.f90:1136-1140"
       },
       {
        "allowed": ">= 1",
        "default": 3.0,
-       "default_source": "src/input/read_step_.f90:1113",
+       "default_source": "src/input/read_step_.f90:1115",
        "match": "prefix",
        "notes": "",
        "option": "FILL=",
-       "source": "src/input/read_step_.f90:1140-1143"
+       "source": "src/input/read_step_.f90:1142-1145"
       },
       {
        "allowed": ">= 1",
        "default": 100,
-       "default_source": "src/input/read_step_.f90:1114",
+       "default_source": "src/input/read_step_.f90:1116",
        "match": "prefix",
        "notes": "",
        "option": "RESTART=",
-       "source": "src/input/read_step_.f90:1129-1132"
+       "source": "src/input/read_step_.f90:1131-1134"
       },
       {
        "allowed": ">= 1",
        "default": 300,
-       "default_source": "src/input/read_step_.f90:1108",
+       "default_source": "src/input/read_step_.f90:1110",
        "match": "prefix",
        "notes": "",
        "option": "MAX_ITER=",
-       "source": "src/input/read_step_.f90:1124-1127"
+       "source": "src/input/read_step_.f90:1126-1129"
       },
       {
        "allowed": "0 < tol < 1",
        "default": 1e-08,
-       "default_source": "src/input/read_step_.f90:1110",
+       "default_source": "src/input/read_step_.f90:1112",
        "match": "prefix",
        "notes": "",
        "option": "TOL=",
-       "source": "src/input/read_step_.f90:1145-1149"
+       "source": "src/input/read_step_.f90:1147-1151"
       },
       {
        "allowed": "PARDISO|MUMPS|NO",
        "default": "DEFAULT",
-       "default_source": "src/input/read_step_.f90:1115",
+       "default_source": "src/input/read_step_.f90:1117",
        "match": "prefix",
        "notes": "",
        "option": "FALLBACK=",
-       "source": "src/input/read_step_.f90:1151-1153"
+       "source": "src/input/read_step_.f90:1153-1155"
       }
      ],
      "solver": "GMRES",
-     "source": "src/input/read_step_.f90:1092-1171",
+     "source": "src/input/read_step_.f90:1094-1173",
      "strategy": "ITERATIVE"
     },
     {
@@ -58979,47 +59097,47 @@
       {
        "allowed": "CPU|GPU",
        "default": "CPU",
-       "default_source": "src/input/read_step_.f90:1199",
+       "default_source": "src/input/read_step_.f90:1201",
        "match": "prefix; value exact",
        "notes": "",
        "option": "DEVICE=",
-       "source": "src/input/read_step_.f90:1225-1234"
+       "source": "src/input/read_step_.f90:1227-1236"
       },
       {
        "allowed": "0 < tol < 1",
        "default": 1e-08,
-       "default_source": "src/input/read_step_.f90:1196",
+       "default_source": "src/input/read_step_.f90:1198",
        "match": "prefix",
        "notes": "",
        "option": "TOL=",
-       "source": "src/input/read_step_.f90:1219-1223"
+       "source": "src/input/read_step_.f90:1221-1225"
       },
       {
        "allowed": ">= 1",
        "default": 300,
-       "default_source": "src/input/read_step_.f90:1194",
+       "default_source": "src/input/read_step_.f90:1196",
        "match": "prefix",
        "notes": "",
        "option": "MAX_ITER=",
-       "source": "src/input/read_step_.f90:1209-1212"
+       "source": "src/input/read_step_.f90:1211-1214"
       },
       {
        "allowed": ">= 1",
        "default": 50,
-       "default_source": "src/input/read_step_.f90:1198",
+       "default_source": "src/input/read_step_.f90:1200",
        "match": "prefix",
        "notes": "",
        "option": "RESTART=",
-       "source": "src/input/read_step_.f90:1214-1217"
+       "source": "src/input/read_step_.f90:1216-1219"
       },
       {
        "allowed": "PARDISO|MUMPS|NO",
        "default": "DEFAULT",
-       "default_source": "src/input/read_step_.f90:1200",
+       "default_source": "src/input/read_step_.f90:1202",
        "match": "prefix",
        "notes": "",
        "option": "FALLBACK=",
-       "source": "src/input/read_step_.f90:1244-1246"
+       "source": "src/input/read_step_.f90:1246-1248"
       },
       {
        "allowed": "rejected with error",
@@ -59028,11 +59146,11 @@
        "match": "prefix",
        "notes": "replaced by *Assign material, ..., amgcl=direct",
        "option": "DIRECTSET= | DIRECT_SET=",
-       "source": "src/input/read_step_.f90:1236-1242"
+       "source": "src/input/read_step_.f90:1238-1244"
       }
      ],
      "solver": "AMGCL",
-     "source": "src/input/read_step_.f90:1177-1264",
+     "source": "src/input/read_step_.f90:1179-1266",
      "strategy": "ITERATIVE"
     },
     {
@@ -59043,33 +59161,33 @@
       {
        "allowed": "> 0",
        "default": 1000,
-       "default_source": "src/input/read_step_.f90:1284",
+       "default_source": "src/input/read_step_.f90:1286",
        "match": "substring",
        "notes": "",
        "option": "MAX_ITER=",
-       "source": "src/input/read_step_.f90:1294-1302"
+       "source": "src/input/read_step_.f90:1296-1304"
       },
       {
        "allowed": "> 0",
        "default": 1e-06,
-       "default_source": "src/input/read_step_.f90:1286",
+       "default_source": "src/input/read_step_.f90:1288",
        "match": "substring",
        "notes": "",
        "option": "TOL=",
-       "source": "src/input/read_step_.f90:1304-1312"
+       "source": "src/input/read_step_.f90:1306-1314"
       },
       {
        "allowed": "ILU0|ILUT",
        "default": "ILU0",
-       "default_source": "src/input/read_step_.f90:1287",
+       "default_source": "src/input/read_step_.f90:1289",
        "match": "substring; value exact",
        "notes": "",
        "option": "PC=",
-       "source": "src/input/read_step_.f90:1314-1327"
+       "source": "src/input/read_step_.f90:1316-1329"
       }
      ],
      "solver": "FGMRES",
-     "source": "src/input/read_step_.f90:1268-1338",
+     "source": "src/input/read_step_.f90:1270-1340",
      "strategy": "ITERATIVE"
     },
     {
@@ -59078,7 +59196,7 @@
      "notes": "Set automatically for *EXPLICITDYNAMIC (530).",
      "options": [],
      "solver": "DIAGONAL",
-     "source": "src/input/read_step_.f90:535",
+     "source": "src/input/read_step_.f90:537",
      "strategy": "-"
     },
     {
@@ -59087,7 +59205,7 @@
      "notes": "Warning; current solver kept (PARDISO / DIAGONAL).",
      "options": [],
      "solver": "<unknown>",
-     "source": "src/input/read_step_.f90:1342-1348",
+     "source": "src/input/read_step_.f90:1344-1350",
      "strategy": "-"
     }
    ],
@@ -59097,7 +59215,7 @@
      "match": "must be first option; substring 'NAME' in first token",
      "option": "NAME",
      "required": true,
-     "source": "src/input/read_step_.f90:293-300",
+     "source": "src/input/read_step_.f90:295-302",
      "type": "name"
     },
     {
@@ -59105,7 +59223,7 @@
      "match": "substring 'INC' in token, value after '=' as real -> int",
      "option": "INC",
      "required": false,
-     "source": "src/input/read_step_.f90:319,347-354",
+     "source": "src/input/read_step_.f90:321,349-356",
      "type": "int"
     },
     {
@@ -59113,7 +59231,7 @@
      "match": "substring flag",
      "option": "NLGEOM",
      "required": false,
-     "source": "src/input/read_step_.f90:271,324-327",
+     "source": "src/input/read_step_.f90:273,326-329",
      "type": "flag"
     },
     {
@@ -59121,7 +59239,7 @@
      "match": "substring flag",
      "option": "NOCUTBACK",
      "required": false,
-     "source": "src/input/read_step_.f90:274,329-332",
+     "source": "src/input/read_step_.f90:276,331-334",
      "type": "flag"
     },
     {
@@ -59129,7 +59247,7 @@
      "match": "substring, value after '=' int",
      "option": "MAXITER",
      "required": false,
-     "source": "src/input/read_step_.f90:256,334-337,357-362,483,530",
+     "source": "src/input/read_step_.f90:258,336-339,359-364,485,532",
      "type": "int"
     },
     {
@@ -59137,7 +59255,7 @@
      "match": "substring, value after '=' int",
      "option": "MINITER",
      "required": false,
-     "source": "src/input/read_step_.f90:260,339-342,365-370",
+     "source": "src/input/read_step_.f90:262,341-344,367-372",
      "type": "int"
     },
     {
@@ -59145,7 +59263,7 @@
      "match": "substring 'SCALEFACTOR=' in header remainder; value after FIRST '=' of remainder",
      "option": "SCALEFACTOR",
      "required": false,
-     "source": "src/input/read_step_.f90:544-548 (only *EXPLICITDYNAMIC)",
+     "source": "src/input/read_step_.f90:546-550 (only *EXPLICITDYNAMIC)",
      "type": "real"
     }
    ],
@@ -59153,37 +59271,37 @@
     {
      "behaviour": "INHERITED: copied from step istep-1 if the step defines none and the previous one is active (warning)",
      "setting": "field output (*OUTPUT,FIELD)",
-     "source": "src/input/read_step_.f90:3396-3406"
+     "source": "src/input/read_step_.f90:3398-3408"
     },
     {
      "behaviour": "not inherited (flags set but unused)",
      "setting": "print / user output",
-     "source": "src/input/read_step_.f90:221-222"
+     "source": "src/input/read_step_.f90:223-224"
     },
     {
      "behaviour": "reset every step to PARDISO/DIRECT (explicit: DIAGONAL)",
      "setting": "solver (*SOLVER)",
-     "source": "src/input/read_step_.f90:267-268; src/database/solver_ty_.f90:97-111"
+     "source": "src/input/read_step_.f90:269-270; src/database/solver_ty_.f90:97-111"
     },
     {
      "behaviour": "reset to LINEAR (REDUCTION: FOS-LINEAR)",
      "setting": "extrapolation",
-     "source": "src/input/read_step_.f90:277,469"
+     "source": "src/input/read_step_.f90:279,471"
     },
     {
      "behaviour": "reset to .false.",
      "setting": "NLGEOM, NOCUTBACK",
-     "source": "src/input/read_step_.f90:271,274"
+     "source": "src/input/read_step_.f90:273,276"
     },
     {
      "behaviour": "reset to 24 / 1 / 1000000",
      "setting": "MAXITER / MINITER / INC",
-     "source": "src/input/read_step_.f90:256,260,353"
+     "source": "src/input/read_step_.f90:258,262,355"
     },
     {
      "behaviour": "reset to .false.",
      "setting": "*CONTROLS modify flags",
-     "source": "src/input/read_step_.f90:246-252"
+     "source": "src/input/read_step_.f90:248-254"
     },
     {
      "behaviour": "not reset by reader but each step element is freshly default-initialised (field active=.true., max_dpw/global .false.)",
@@ -59193,42 +59311,42 @@
     {
      "behaviour": "active reset to .false.; parameters type defaults",
      "setting": "*ACCELERATOR / *LINESEARCH",
-     "source": "src/input/read_step_.f90:240; src/database/controls_ty_.f90:96-109"
+     "source": "src/input/read_step_.f90:242; src/database/controls_ty_.f90:96-109"
     },
     {
      "behaviour": "reset each step",
      "setting": "load/BC flags, write_restart(_stress), submodel, read_initial_*, execute_command",
-     "source": "src/input/read_step_.f90:225-243"
+     "source": "src/input/read_step_.f90:227-245"
     },
     {
      "behaviour": "per-step components with type defaults (.false./unallocated)",
      "setting": "*TERMINATION, *RESET, *NON-LOCAL, *MODIFY",
-     "source": "src/database/step_ty_.f90:174,187; src/database/calculation_ty_.f90:66,85"
+     "source": "src/database/step_ty_.f90:175,188; src/database/calculation_ty_.f90:66,85"
     },
     {
      "behaviour": "per step from the procedure; no carry-over",
      "setting": "time (dt0,t_end,dtmin,dtmax), dyn (HHT)",
-     "source": "src/input/read_step_.f90:381-672"
+     "source": "src/input/read_step_.f90:383-674"
     },
     {
      "behaviour": "GLOBAL module state set while reading: the last *PFEMWRITE or *RESTARTWRITE in the file wins for all steps",
      "setting": "pfem_restart%pfem_write / write_igp_as_node_data / area_weighted / remeshing_units",
-     "source": "src/input/read_step_.f90:3129,3145-3159,3209-3210; src/output/restart_.f90:209"
+     "source": "src/input/read_step_.f90:3131,3147-3161,3211-3212; src/output/restart_.f90:209"
     },
     {
      "behaviour": "GLOBAL: set to the last *REDUCTION step for all materials",
      "setting": "material%mechanical%reduction_step",
-     "source": "src/input/read_step_.f90:464-466"
+     "source": "src/input/read_step_.f90:466-468"
     },
     {
      "behaviour": "GLOBAL: any *EXPLICITDYNAMIC step sets it for all materials (all steps)",
      "setting": "material%anti_hourglass%viscous",
-     "source": "src/input/read_step_.f90:565-567"
+     "source": "src/input/read_step_.f90:567-569"
     },
     {
      "behaviour": "GLOBAL: any *TIMEINTEGRATION sets it",
      "setting": "instance(1)%switch_time_integration",
-     "source": "src/input/read_step_.f90:3282"
+     "source": "src/input/read_step_.f90:3284"
     },
     {
      "behaviour": "continues across steps (physical state); *RESET zeroes displacement/strain; *RESTARTREAD skips steps <= STEP",
@@ -59249,7 +59367,7 @@
       "dt0": 1.0,
       "dtmax": 1.0,
       "dtmin": 1.0,
-      "source": "src/input/read_step_.f90:389-392",
+      "source": "src/input/read_step_.f90:391-394",
       "t_end": 1.0
      },
      "doc": "docs/reference/step/geostatic.md",
@@ -59261,7 +59379,7 @@
      "source": {
       "anchor": "ed7e558992f8bf5b",
       "file": "src/input/read_step_.f90",
-      "line": 384,
+      "line": 386,
       "routine": "read_step"
      }
     },
@@ -59283,7 +59401,7 @@
      "source": {
       "anchor": "2cfafd02960467e2",
       "file": "src/input/read_step_.f90",
-      "line": 401,
+      "line": 403,
       "routine": "read_step"
      }
     },
@@ -59298,7 +59416,7 @@
       },
       "option": "ARC-LENGTH (exact token), then MAX-DISPLACEMENT=, PLATEAU-TOLERANCE=, PLATEAU-INCREMENTS=, ARC-INCREMENTS=, PERTURBATION=",
       "requires": "*Solver, Pardiso or MUMPS without iterative; no *Accelerator, type=anderson; no NOCUTBACK; MAXITER >= 1 and MAXITER >= MINITER (error at the start of the step); data line: finite positive values with dFoS_min <= dFoS_0 <= dFoS_max (error when the input is read)",
-      "source": "src/input/read_step_.f90:439-446,4131-4225; src/fem/arc_length_.f90:144-322 (numgeo-src e15b379, lines of 415c09f)"
+      "source": "src/input/read_step_.f90:441-448,4143-4237; src/fem/arc_length_.f90:144-322 (numgeo-src e15b379, lines of 415c09f)"
      },
      "count_rule": "narg == 4",
      "data_line_fields": [
@@ -59316,7 +59434,7 @@
       "extrapolation": "FOS-LINEAR",
       "material reduction_step": "istep (all materials)",
       "maxIter": "100 unless MAXITER",
-      "source": "src/input/read_step_.f90:452-485",
+      "source": "src/input/read_step_.f90:454-487",
       "t_end": "maxInc"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -59328,7 +59446,7 @@
      "source": {
       "anchor": "e496e01a2d1a3fc3",
       "file": "src/input/read_step_.f90",
-      "line": 414,
+      "line": 416,
       "routine": "read_step"
      }
     },
@@ -59350,7 +59468,7 @@
      "source": {
       "anchor": "6980f92bf0a792fc",
       "file": "src/input/read_step_.f90",
-      "line": 488,
+      "line": 490,
       "routine": "read_step"
      }
     },
@@ -59364,7 +59482,7 @@
      ],
      "defaults_set_by_solver": {
       "dtcrit(initial)": 1e-12,
-      "source": "src/input/read_step_.f90:504"
+      "source": "src/input/read_step_.f90:506"
      },
      "doc": "docs/reference/step/transient-critical.md",
      "flags_set": [
@@ -59375,7 +59493,7 @@
      "source": {
       "anchor": "777167ef9b27362e",
       "file": "src/input/read_step_.f90",
-      "line": 501,
+      "line": 503,
       "routine": "read_step"
      }
     },
@@ -59395,7 +59513,7 @@
       "maxInc": ">= 1000000",
       "maxIter": 0,
       "solver": "DIAGONAL",
-      "source": "src/input/read_step_.f90:519-567"
+      "source": "src/input/read_step_.f90:521-569"
      },
      "doc": "docs/reference/step/explicit-dynamic.md",
      "flags_set": [
@@ -59406,7 +59524,7 @@
      "source": {
       "anchor": "b1b8ea5c7396b1c0",
       "file": "src/input/read_step_.f90",
-      "line": 517,
+      "line": 519,
       "routine": "read_step"
      }
     },
@@ -59422,7 +59540,7 @@
      "defaults_set_by_solver": {
       "BWE": "alpha=0, beta=1, gamma=1",
       "HHT (1 value)": "beta=(1-alpha)^2/4, gamma=1/2-alpha",
-      "source": "src/input/read_step_.f90:628-666"
+      "source": "src/input/read_step_.f90:630-668"
      },
      "doc": "docs/reference/step/dynamic.md",
      "flags_set": [
@@ -59434,14 +59552,14 @@
      "source": {
       "anchor": "d11e8d1d983c6a15",
       "file": "src/input/read_step_.f90",
-      "line": 604,
+      "line": 606,
       "routine": "read_step"
      }
     }
    ]
   }
  },
- "source_commit": "73f32eb895e1461e89ed121b682881e9b7fbcb7f",
+ "source_commit": "463db620e1ca728da55483286dee96f931ce2a36",
  "units": [
   {
    "affects": "*Mechanical=bathytropic-elasticity",
@@ -59746,7 +59864,7 @@
    "id": "U28",
    "literal": "1e-6 (u increment), 1e-5 (u energy), 1e-3 (pw, pa, tt, cc increment), 1e-10 (pw, pa, tt, cc energy), 1e-5 (w, J, pmean)",
    "note": "",
-   "overridable": "yes for u, pw, tt, pa, w: *Controls, field=..., modify (src/input/read_step_.f90:2573-2894); no for J, pmean, cc",
+   "overridable": "yes for u, pw, tt, pa, w: *Controls, field=..., modify (src/input/read_step_.f90:2575-2896); no for J, pmean, cc",
    "presupposes": "m, kN m, kPa, K",
    "quantity": "zero-solution and zero-energy thresholds of the convergence checks",
    "where": "src/soe/convergence_.f90:304-365 (set_criteria); compared absolutely at :685-686"
@@ -59760,7 +59878,7 @@
    "overridable": "yes: *Controls, field=u, modify",
    "presupposes": "m, kN m",
    "quantity": "zero-solution increment (m) and zero-energy threshold (kN m) of strength-reduction steps",
-   "where": "src/input/read_step_.f90:477-478 (read_step)"
+   "where": "src/input/read_step_.f90:479-480 (read_step)"
   },
   {
    "affects": "U3PMEAN3-SOLID(-MINI)(-AX) with *PPP-stabilisation, method elementwise (branch :490-517)",

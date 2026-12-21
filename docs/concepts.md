@@ -210,3 +210,13 @@ numgeo has no unit system of its own; the values must be consistent. pynumgeo's 
 use metres, kilonewtons, kilopascals, tonnes and seconds (m, kN, kPa, t, s). 38 constants inside numgeo
 presuppose a unit system (for example the bulk modulus of the solid grains in some saturated u-p
 elements, `15e6`, i.e. 15 GPa in kPa); the catalogue lists them with their source lines under `units`.
+
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+
+## Signed strain or jacking force
+
+Use [Step.contraction and Step.tendon_prestress](api/deck.md#structural-loads) in a step.
+A positive fraction shortens the member or the shell's transverse direction, and a negative fraction
+extends it. Tendon jacking takes a positive tensile force per truss. Repeat the force target to hold it
+and omit it to lock off. Each strain load needs its own time law in each step.

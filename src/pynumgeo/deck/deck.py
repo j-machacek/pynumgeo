@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek
+# author: Jan Machacek, jan-machacek@outlook.com
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -18,6 +18,7 @@
 #                           amplitudes read as numbers
 # 03.11.2026, J. Machacek - Section.from_file and Deck.assign_from_file (*Assign material, from-file) (with help of
 #                           Claude Opus 5.5)
+# 21.12.2026, J. Machacek - Add contraction and tendon helpers
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """The semantic model of a numgeo input deck.
 
@@ -51,6 +52,7 @@ Example (a one-element beam, benchmark ``beam-slender-1elem``):
 
 from __future__ import annotations
 
+import math
 import os
 from collections.abc import Iterable, Sequence
 from typing import Any
@@ -256,6 +258,53 @@ class Step(BaseModel):
         kw = Keyword.make(keyword, value=value, options=options, data=data, children=children, comment=comment)
         self.items.append(kw)
         return kw
+
+    # 21.12.2026, J. Machacek - Signed stress-free shortening
+    def contraction(
+        self,
+        elset: str,
+        fraction: float,
+        *,
+        axis: str = "AXIAL",
+        gradient: float | None = None,
+        datum: float | None = None,
+        application: str = "ramp",
+        amplitude: str | None = None,
+    ) -> Keyword:
+        """Prescribe free shortening (+) or extension (-) as a fraction of length.
+
+        AXIAL follows a beam or truss. X, Y and Z select a shell's longitudinal
+        direction. Shell shortening acts transversely. A shell gradient (1/length)
+        requires its datum (length). A named amplitude replaces the default ramp.
+        """
+        axis = axis.strip().upper()
+        if not elset.strip() or axis not in ("AXIAL", "X", "Y", "Z"):
+            raise ValueError("contraction needs an element set and AXIAL or X, Y, Z")
+        if isinstance(fraction, bool) or not abs(fraction) < 1:
+            raise ValueError("use a finite strain fraction with magnitude below one")
+        data: list[Token] = [elset, "CONTRACTION", axis, fraction]
+        if gradient is not None or datum is not None:
+            if axis == "AXIAL" or gradient is None or datum is None:
+                raise ValueError("gradient and datum belong together on a shell")
+            if not all(math.isfinite(x) and not isinstance(x, bool) for x in (gradient, datum)):
+                raise ValueError("gradient and datum must be finite")
+            data.extend([gradient, datum])
+        if amplitude is not None:
+            if application != "ramp" or not amplitude.strip():
+                raise ValueError("supply a named amplitude without an instant application")
+            options: list[OptionInput] = [("amplitude", amplitude)]
+        elif application in ("instant", "ramp"):
+            options = [application]
+        else:
+            raise ValueError("choose ramp or instant, or give amplitude=...")
+        return self.add("*Dload", options=options, data=[data])
+
+    # 21.12.2026, J. Machacek - Force-controlled truss prestress
+    def tendon_prestress(self, elset: str, force: float) -> Keyword:
+        """Jack each truss in the set to a positive force. Omit in the lock-off step."""
+        if not elset.strip() or isinstance(force, bool) or not math.isfinite(force) or force <= 0.0:
+            raise ValueError("tendon prestress needs a truss set and a finite positive force")
+        return self.add("*Tendon prestress", data=[[elset, force]])
 
     def keywords(self, keyword: str) -> list[Keyword]:
         """All step keywords of one kind, in order."""

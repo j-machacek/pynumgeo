@@ -98,3 +98,11 @@ Where:
 - [Beam Elements](../element/elements-beam.md)
 - [Theory Manual: Timoshenko Beams](../../theory/elements/beam.md)
 - [Output of Beam Forces and Moments](../../reference/output/index.md)
+
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+
+## Prescribed free strain
+
+The section determines stiffness. Define shortening or expansion in the step with
+[CONTRACTION](../boundary-conditions/dload.md#axial-shortening-and-expansion). The fraction is dimensionless.

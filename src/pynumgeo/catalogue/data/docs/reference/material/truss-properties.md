@@ -54,3 +54,11 @@ The interaction of the layer with the soil on both faces is defined with [`*Embe
 
     - The strength is elastic - perfectly plastic: there is no softening and no rupture. An element at its strength keeps the force $A\,f_t$ however far it is stretched; check the strain (`strain-truss`, `pstrain-truss`) against the strain at rupture of the product.
     - The elements are geometrically linear. The membrane effect of a layer which deflects by a large amount (e.g. over a void or between piles) is not included.
+
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+
+## Prescribed free strain
+
+The section determines stiffness. Define shortening or expansion in the step with
+[CONTRACTION](../boundary-conditions/dload.md#axial-shortening-and-expansion). For a prescribed tensile force see [tendon prestress](../boundary-conditions/tendon-prestress.md).
