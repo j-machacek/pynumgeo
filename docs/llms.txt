@@ -1,6 +1,6 @@
 # pynumgeo
 
-> Python API for the finite element code numgeo (pynumgeo 2026.2.0.dev13, numgeo build numgeo2026-v2, source 463db620). Read, build, validate and write numgeo input decks, run the solver and read its results; headless, Windows and Linux.
+> Python API for the finite element code numgeo (pynumgeo 2026.2.0.dev14, numgeo build numgeo2026-v2, source eefd3b41). Read, build, validate and write numgeo input decks, run the solver and read its results; headless, Windows and Linux.
 
 Rules for agents: take every numgeo keyword, option, parameter order and default from the catalogue (`pynumgeo.catalogue.describe(name)`, `keyword()`, `material_model()`, `element_type()`), never from memory. Validate before running (`validate`), fix every error. numgeo's exit status is 0 also after errors: use `RunResult.status`. Node labels must be 1..N in the order of definition. Do not use option words (find, generate, internal, instance, ...) inside names. Write input files in normal case, never all capitals. Units must be consistent; examples use m, kN, kPa, t, s.
 
@@ -58,7 +58,7 @@ IPS timings, compact matrix sizes and discarded intervals.
 
 ## Validator
 
-205 rules with stable ids `NG-<AREA>-<nnn>` (areas: AMPL, BC, CONT, IC, KW, LOAD, MAT, MESH, NAME, OUT, REF, STEP); reader issues are `NG-READ-*`. Each issue has `id`, `severity` (error/warning/info), `message`, `location`, `keyword` and `source` (numgeo source lines the rule mirrors); `Issue.as_dict()` gives JSON. `pynumgeo.validation.rules()` lists all rules with their titles.
+208 rules with stable ids `NG-<AREA>-<nnn>` (areas: AMPL, BC, CONT, IC, KW, LOAD, MAT, MESH, NAME, OUT, REF, STEP); reader issues are `NG-READ-*`. Each issue has `id`, `severity` (error/warning/info), `message`, `location`, `keyword` and `source` (numgeo source lines the rule mirrors); `Issue.as_dict()` gives JSON. `pynumgeo.validation.rules()` lists all rules with their titles.
 
 ## Command line (`--json` on every command; exit 0 fine, 1 errors/failed run, 2 usage error)
 
@@ -78,5 +78,5 @@ IPS timings, compact matrix sizes and discarded intervals.
 <!-- Author: Jan Machacek, jan-machacek@outlook.com
 History
 12.12.2026, J. Machacek - Update catalogue counts, direct solver options and timing reports
-22.12.2026, J. Machacek - Material damping, catalogue counts
+22.12.2026, J. Machacek - Material damping, volumetric contraction, catalogue counts
 -->

@@ -28,6 +28,7 @@
 # 12.12.2026, J. Machacek - Version 2026.2.0.dev11 for numgeo-src db7d9c7
 # 20.12.2026, J. Machacek - Version 2026.2.0.dev12 for numgeo-src 783321b
 # 21.12.2026, J. Machacek - Version 2026.2.0.dev13 for numgeo-src 463db620 with U10P10-SAT-STAB and structural strains
+# 22.12.2026, J. Machacek - Version 2026.2.0.dev14 for numgeo-src eefd3b41: Maxwell damping, axisymmetric u-T elements
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Version of pynumgeo and of the numgeo source it was derived from.
 
@@ -35,7 +36,7 @@ pynumgeo follows the numgeo version: numgeo ``numgeo2026-v2`` corresponds to pyn
 (``.devN`` until it is released together with numgeo).
 """
 
-__version__ = "2026.2.0.dev13"
+__version__ = "2026.2.0.dev14"
 
 #: numgeo version string this pynumgeo was derived from (console banner of the solver).
 NUMGEO_VERSION = "numgeo2026-v2"

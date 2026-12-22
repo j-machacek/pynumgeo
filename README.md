@@ -48,6 +48,10 @@ History
                           state profiles, Coulomb adhesion and pressure-controlled termination.
 21.12.2026, J. Machacek - Version 2026.2.0.dev13 for numgeo-src 463db620. Saturated quadratic
                           tetrahedra, signed member and shell strain, and tendon prestress.
+22.12.2026, J. Machacek - Version 2026.2.0.dev14 for numgeo-src eefd3b41. Maxwell damping
+                          (*Damping, type=Maxwell), axisymmetric u-T solid elements, volumetric contraction of solid elements,
+                          time dependency of the Concrete model and bulk viscosity of explicit steps
+                          (*Mechanical viscosity=bulk_rate).
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -91,7 +95,7 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev13` is a pre-release for `numgeo2026-v2` (numgeo-src `463db620`).
+pynumgeo `2026.2.0.dev14` is a pre-release for `numgeo2026-v2` (numgeo-src `eefd3b41`).
 The bundled reference pages extend the numgeo documentation at `a689073e` with updates for
 materials, contact, solvers and controls. The element catalogue and its node and face diagrams
 follow numgeo manual `dacec2af`. The structural load reference follows `c760d584`.
