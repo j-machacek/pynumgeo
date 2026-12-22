@@ -32,6 +32,7 @@
 #                           to write instead), line numbers of read_contact_pairing_.f90 and read_input.f90
 # 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
 # 21.12.2026, J. Machacek - Refresh load and step reader source references
+# 22.12.2026, J. Machacek - Option type= of *Damping
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Catalogue-driven checks of every generic keyword of a deck.
 
@@ -702,7 +703,7 @@ _OPTION_POLICY: dict[tuple[str, str], _Policy] = {
         "exact", "error", "src/input/read_material_.f90:1859-1881", names=("FORMULATION",)
     ),
     ("material", "*DAMPING"): _Policy(
-        "substring", "warning", "src/input/read_material_.f90:1665-1675", names=("STIFFNESS",)
+        "substring", "error", "src/input/read_material_.f90:1679-1707", names=("TYPE", "STIFFNESS")
     ),
     ("step", "*MODIFY"): _Policy("exact", "error", "src/input/read_modify_.f90:83-111", ("AMPLITUDE",), True),
     ("step", "*CONTACTPENALTY"): _Policy("substring", "warning", "src/input/read_penalty_factor_.f90:86-112"),

@@ -16,6 +16,8 @@ Note that:
 
 * Changing the stress-strain relation model (`*Mechanical` model) requires careful consideration, particularly when failure criteria are involved, as admissible stress states may change. This can cause numerical difficulties if the current stress state is invalid under the new model, potentially resulting in sudden plastic strain jumps.
 
+* Viscous stresses belong to the material: if the new material has [Maxwell damping](../material/damping.md#maxwell-damping), its components start without stress; if it has neither Maxwell damping nor a [mechanical viscosity](../material/mechanical_viscosity.md), the damping stress of the former material is removed.
+
 * In a [restart analysis](../restart.md) the material changes of the skipped steps are applied when the analysis is restarted (log message `Model change of the skipped step ... replayed (restart)`); the state variables are read from the restart files.
 
 * For challenging material transitions, consider a two-step approach:

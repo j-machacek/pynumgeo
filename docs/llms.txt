@@ -26,6 +26,11 @@ MUMPS also supports `compact`. With displacement control active in an implicit s
 `ng.open_results(workdir, job).time_statistics()` reports wall time, direct solver phase counts,
 IPS timings, compact matrix sizes and discarded intervals.
 
+## Material damping (`pynumgeo.damping`)
+
+- `rayleigh_coefficients(ratio, f1, f2)`: coefficients `(alpha_R, beta_R)` with the damping ratio (fraction) at two frequencies; `rayleigh_ratio(alpha, beta, f)`: damping ratio at the frequency `f`.
+- `MaxwellDamping.constant(ratio, f1, f2, components=3)` and `MaxwellDamping.from_rayleigh(alpha, beta, f1, f2, components=3)`: components of `*Damping, type=Maxwell`; `.keyword()` gives the material keyword, `.deviation` the deviation of the fit, `.stiffness(f)` the stiffness factor during vibration.
+
 ## Classes
 
 - `ng.Deck`: A numgeo input deck (see module docstring). Methods: `assign`, `defined_names`, `material`, `rename`, `safe_names`, `step`, `summary`.
@@ -73,5 +78,5 @@ IPS timings, compact matrix sizes and discarded intervals.
 <!-- Author: Jan Machacek, jan-machacek@outlook.com
 History
 12.12.2026, J. Machacek - Update catalogue counts, direct solver options and timing reports
-22.12.2026, J. Machacek - Catalogue counts
+22.12.2026, J. Machacek - Material damping, catalogue counts
 -->

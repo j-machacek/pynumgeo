@@ -38,6 +38,7 @@ nav = [
     { "Top level" = "api/pynumgeo.md" },
     { "Deck" = "api/deck.md" },
     { "Mesh" = "api/mesh.md" },
+    { "Material damping" = "api/damping.md" },
     { "Reading and writing" = "api/io.md" },
     { "Validation" = "api/validation.md" },
     { "Running numgeo" = "api/solver.md" },

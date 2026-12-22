@@ -19,7 +19,8 @@
 #                           allocation= instead of sliding distance and message lines of numgeo-src d4f4389
 # 12.12.2026, J. Machacek - Check source locations against numgeo-src db7d9c7
 # 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
-# 22.12.2026, J. Machacek - Line numbers of read_material_.f90, read_dload_.f90 and read_step_.f90
+# 22.12.2026, J. Machacek - numgeo stops at unknown options of *Damping; line numbers of read_material_.f90,
+#                           read_dload_.f90 and read_step_.f90
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src 415c09f (07.12.2026): the features since numgeo-src 1f48283.
 
@@ -185,9 +186,9 @@ def test_fpl_stabilisation_and_damping_options():
     d = small_deck()
     d.materials[0].add("*FPL-stabilisation", options=["form=scalar"], data=[[1.0]])
     d.materials[0].add("*Damping", options=["mode=x"], data=[[0.1, 0.01]])
-    found = {i.id: i for i in ng.validate(d) if i.id in ("NG-KW-010", "NG-KW-011")}
-    assert "'form=scalar'" in found["NG-KW-010"].message and "known: formulation" in found["NG-KW-010"].message
-    assert "'mode=x'" in found["NG-KW-011"].message and found["NG-KW-011"].severity == "warning"
+    found = _messages(d, "NG-KW-010")
+    assert any("'form=scalar'" in m and "known: formulation" in m for m in found)
+    assert any("'mode=x'" in m and "known: type, stiffness" in m for m in found)
     d = small_deck()
     d.materials[0].add("*FPL-stabilisation", options=["formulation=vector"], data=[[1.0]])
     d.materials[0].add("*Damping", options=["stiffness=secant"], data=[[0.1, 0.01]])

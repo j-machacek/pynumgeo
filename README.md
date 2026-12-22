@@ -106,6 +106,23 @@ Validation covers spatial initial state profiles, directional conductivity table
 pressure-dependent Coulomb adhesion. For transient steps with a `PEX` criterion, the run
 report checks the set, pressure limit and accepted time before recognising early completion.
 
+### Material damping
+
+`pynumgeo.damping` calculates the coefficients of Rayleigh damping and the components of Maxwell
+damping (`*Damping, type=Maxwell`), which give a nearly constant damping ratio between two
+frequencies or follow the curve of an existing Rayleigh damping.
+
+```python
+from pynumgeo.damping import MaxwellDamping, rayleigh_coefficients
+
+d = MaxwellDamping.constant(0.03, 0.5, 25.0)             # 3 % between 0.5 and 25 Hz
+material.properties.append(d.keyword())
+print(d.deviation, d.stiffness(1.0))                     # deviation from 3 %, stiffness factor at 1 Hz
+
+alpha, beta = rayleigh_coefficients(0.03, 1.0, 9.0)      # Rayleigh damping, 3 % at 1 and 9 Hz
+d = MaxwellDamping.from_rayleigh(alpha, beta, 1.0, 9.0)  # Maxwell components that follow it
+```
+
 ### Compact direct solves and nodal force control
 
 For an implicit step with displacements, the following example enables compact matrix storage

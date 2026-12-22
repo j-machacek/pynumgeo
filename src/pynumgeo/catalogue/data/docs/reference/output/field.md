@@ -74,7 +74,7 @@ The following variables are currently available:
 
     For [Beam](../element/elements-beam.md) and [Truss](../element/elements-u-truss.md) elements, $\sigma_{11}$ is the axial stress and $\sigma_{12}$ and $\sigma_{13}$ correspond to the shear stresses in local xy and xz-direction, respectively. All other components are zero.
 
-- `Phantom-viscosity` (only vtk): Viscous part of the stress contributed by the "mechanical viscosity" model. Single (scalar) components $\sigma^{vis}_{ij}$ for $i,j = \{1,2,3\}$ \[F/A\]. Only for materials where "\*Mechanical viscosity' was defined.
+- `Phantom-viscosity` (only vtk): Viscous part of the stress contributed by the "mechanical viscosity" model and by the [Maxwell damping](../material/damping.md#maxwell-damping). Single (scalar) components $\sigma^{vis}_{ij}$ for $i,j = \{1,2,3\}$ \[F/A\]. Only for materials where `*Mechanical viscosity` or `*Damping, type=Maxwell` was defined.
 
 - `E`: Strain $\varepsilon_{ij}$ for $i,j = \{x,y,z\}$ \[-\]. $\varepsilon_{ij}$ is the total strain; it includes elastic, plastic and thermal contributions where present in the selected material model. The vtk output contains the symmetric tensor `Strain` with the components in the order given for `S`; its shear components are the engineering shear strains $2\varepsilon_{ij}$. With the option `unweighted` the single components `Strain 11`, `Strain 22`, `Strain 33` and `Strain 12 (*2)` (in 3D also `Strain 31 (*2)` and `Strain 23 (*2)`) are written instead.
 
@@ -174,7 +174,7 @@ The following variables are currently available:
 
     For [Beam](../element/elements-beam.md) and [Truss](../element/elements-u-truss.md) elements, $\sigma_{11}$ is the axial stress and $\sigma_{12}$ and $\sigma_{13}$ correspond to the shear stresses in local xy and xz-direction, respectively. All other components are zero.
 
-- `Phantom-viscosity` (only vtk): Viscous part of the stress contributed by the "mechanical viscosity" model, written as the symmetric tensor `Stress-PhVis` (components as for `S`) \[F/A\]. Only for materials where "\*Mechanical viscosity' was defined.
+- `Phantom-viscosity` (only vtk): Viscous part of the stress contributed by the "mechanical viscosity" model and by the [Maxwell damping](../material/damping.md#maxwell-damping), written as the symmetric tensor `Stress-PhVis` (components as for `S`) \[F/A\]. Only for materials where `*Mechanical viscosity` or `*Damping, type=Maxwell` was defined.
 
 - `E`: Strain $\varepsilon_{ij}$ for $i,j = \{x,y,z\}$ \[-\]. $\varepsilon_{ij}$ is the total strain; it includes elastic, plastic and thermal contributions where present in the selected material model. The vtk output contains the symmetric tensor `Strain` (components as for `S`; shear components as engineering shear strains $2\varepsilon_{ij}$).
 

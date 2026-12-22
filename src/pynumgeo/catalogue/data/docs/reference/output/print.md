@@ -85,7 +85,7 @@ For every integration point the coordinates `x1`, `x2`, `x3` in the reference co
 
 -   `Phantom-viscosity`:
 
-    Viscous part of the stress contributed by the "mechanical viscosity" model. Single (scalar) components $\sigma^{vis}_{ij}$ for $i,j = \{1,2,3\}$ \[F/A\]. Only for materials where `*Mechanical viscosity` was defined.
+    Viscous part of the stress contributed by the "mechanical viscosity" model and by the [Maxwell damping](../material/damping.md#maxwell-damping). Single (scalar) components $\sigma^{vis}_{ij}$ for $i,j = \{1,2,3\}$ \[F/A\]. Only for materials where `*Mechanical viscosity` or `*Damping, type=Maxwell` was defined.
 
 -   `E`:
 

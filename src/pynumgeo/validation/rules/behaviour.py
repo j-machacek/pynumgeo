@@ -46,7 +46,7 @@
 # 19.12.2026, J. Machacek - Check interpolation and the axes of spatial initial state variables
 # 20.12.2026, J. Machacek - Check directional conductivity tables and excess pressure termination
 # 21.12.2026, J. Machacek - Check structural strain and tendon input
-# 22.12.2026, J. Machacek - Volumetric contraction (NG-LOAD-120)
+# 22.12.2026, J. Machacek - Maxwell damping (NG-MAT-105, NG-MAT-137), volumetric contraction (NG-LOAD-120)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -669,26 +669,81 @@ def user_optional(ctx: Context) -> Iterator[Finding]:
 #
 # History
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MAT-105 to db7d9c7
+# 22.12.2026, J. Machacek - Components of the Maxwell damping
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-MAT-105",
     "error",
-    "*Damping needs two values, *Viscous damping one",
-    source="src/input/read_material_.f90:1697-1703,1723-1729",
+    "*Damping: two values (Rayleigh), damping ratio and frequency per line (Maxwell); *Viscous damping: one value",
+    source="src/input/read_material_.f90:1718-1745,2280-2332,1754-1771",
 )
 def damping_count(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
-        for kw, n in (("*Damping", 2), ("*Viscous damping", 1)):
-            p = m.property(kw)
-            if p is None:
+        for p in m.properties:
+            if p.keyword == "*DAMPING" and _key(p.option("TYPE") or "") == "MAXWELL":
+                rows = [[_num(t) for t in r] for r in p.data]
+                if not rows or not all(
+                    len(r) == 2 and r[0] is not None and 0 < r[0] < 1 and r[1] is not None and 0 < r[1] < math.inf
+                    for r in rows
+                ):
+                    yield (
+                        f"material {m.name}: *Damping, type=maxwell needs at least one line 'damping ratio, "
+                        "frequency' (ratio as a fraction, 0 < ratio < 1; frequency > 0); numgeo stops otherwise",
+                        _loc(p, _mloc(m)),
+                    )
                 continue
-            if len(p.data) != 1 or len(p.data[0]) != n or not all(is_real_token(t) for t in p.data[0]):
-                yield (
-                    f"material {m.name}: {kw} needs exactly one line with {n} value(s); numgeo silently "
-                    "ignores it otherwise",
-                    _loc(p, _mloc(m)),
-                )
+            n = {"*DAMPING": 2, "*VISCOUSDAMPING": 1}.get(p.keyword)
+            if n is None or (len(p.data) == 1 and len(p.data[0]) == n and all(is_real_token(t) for t in p.data[0])):
+                continue
+            what = "numgeo stops otherwise" if n == 2 else "numgeo silently ignores it otherwise"
+            yield (
+                f"material {m.name}: {'*Damping' if n == 2 else '*Viscous damping'} needs exactly one line with "
+                f"{n} value(s); {what}",
+                _loc(p, _mloc(m)),
+            )
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 22.12.2026
+#
+# History
+# 22.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-137",
+    "error",
+    "Maxwell damping: one *Damping per material, no stiffness option, solid elements only",
+    source="src/input/read_material_.f90:1679-1707,2285-2289; "
+    "src/database/database.f90:1210-1239 (check_maxwell_damping)",
+)
+def maxwell_damping(ctx: Context) -> Iterator[Finding]:
+    types = _material_types(ctx)
+    for m in ctx.deck.materials:
+        cards = [p for p in m.properties if p.keyword == "*DAMPING"]
+        maxwell = [p for p in cards if _key(p.option("TYPE") or "") == "MAXWELL"]
+        if not maxwell:
+            continue
+        loc = _loc(maxwell[0], _mloc(m))
+        if len(cards) > 1:
+            yield (
+                f"material {m.name}: only one *Damping per material together with type=maxwell; Rayleigh and Maxwell "
+                "damping cannot be combined",
+                loc,
+            )
+        if any(p.has_option("STIFFNESS") for p in maxwell):
+            yield f"material {m.name}: the option stiffness of *Damping belongs to Rayleigh damping", loc
+        used = {_canon(ctx, t) for t in types.get(_key(m.name), set())}
+        wrong = sorted(t for t in used if any(s in t for s in ("-BEAM", "-TRUSS", "-SHELL", "-HYPER-")))
+        if wrong:
+            yield (
+                f"material {m.name}: *Damping, type=maxwell is not available for "
+                f"{', '.join(t.lower() for t in wrong)} elements",
+                loc,
+            )
 
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
