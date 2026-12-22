@@ -1,5 +1,6 @@
 <!-- author: Jan Machacek, jan-machacek@outlook.com -->
 <!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+<!-- 22.12.2026, J. Machacek - Added *Robin -->
 # Boundary conditions and loads
 
 Boundary conditions specify the behavior of a problem’s solution on the boundaries of the computational domain. They are essential for correctly formulating and solving partial differential equations using the finite element method. In broad terms, boundary conditions are usually classified into:
@@ -88,6 +89,12 @@ Boundary conditions specify the behavior of a problem’s solution on the bounda
     ---
 
     [:octicons-arrow-right-24: Heat exchange with an ambient temperature using `FILMi` under `*Dload`](./dload.md#film-condition)
+
+- :material-package-variant-closed-remove:{ .lg .middle } __*Robin__
+
+    ---
+
+    [:octicons-arrow-right-24: Prescribed value connected to the nodes through a penalty (spring)](./robin.md)
 
 </div>
 

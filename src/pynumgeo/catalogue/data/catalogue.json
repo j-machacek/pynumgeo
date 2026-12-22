@@ -11443,7 +11443,7 @@
     "routine": "read_step"
    },
    "display": "*Robin",
-   "doc": null,
+   "doc": "docs/reference/boundary-conditions/robin.md",
    "handler": {
     "anchor": "9b2b8c90357dbf03",
     "file": "src/input/read_robin_.f90",
@@ -11455,7 +11455,7 @@
     "*ROBIN",
     "*ROBIN,"
    ],
-   "notes": "Penalty constraint assembled in src/fem/fem_global_assemble_robin_.f90 (lhs += penalty, f_ext += (target-u)*lhs_diag; type 1 skipped where target < 0). Undocumented. TT rejected (database.f90:1372-1377).",
+   "notes": "Penalty constraint assembled in src/fem/fem_global_assemble_robin_.f90 (lhs += penalty, f_ext += (target-u)*penalty; type 1 skipped where target < 0; PW and PA with -penalty, sign of the assembled mass balance, except nodes of u-p-U elements: inflow penalty*(target-p)). TT rejected (database.f90:1372-1377).",
    "options": [
     {
      "default": 0,
@@ -11465,7 +11465,7 @@
       "line": 57,
       "routine": "read_robin"
      },
-     "doc": null,
+     "doc": "docs/reference/boundary-conditions/robin.md",
      "match": "substring 'MOVING-HYDROSTATIC' -> type_=1, else 0",
      "name": "TYPE",
      "notes": "No amplitude parsing: ampl_id=0 always (l.51).",
@@ -15681,7 +15681,7 @@
      "data_line": "nset, dof, target [, penalty=1e10]",
      "internal": 0,
      "keyword": "*ROBIN",
-     "meaning": "penalty: lhs_ii += penalty, f_ext += (target*amp - u)*lhs_ii",
+     "meaning": "penalty: lhs_ii += penalty, f_ext += (target - u)*penalty; inflow for PW and PA",
      "model_level": false,
      "source": "src/input/read_robin_.f90:70-75; src/fem/fem_global_assemble_robin_.f90",
      "step_level": true,

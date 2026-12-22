@@ -13,6 +13,7 @@
  "reference/boundary-conditions/index.md": "Boundary conditions and loads",
  "reference/boundary-conditions/mass_point.md": "Mass points",
  "reference/boundary-conditions/reaction_force.md": "Reaction forces",
+ "reference/boundary-conditions/robin.md": "Robin",
  "reference/boundary-conditions/tendon-prestress.md": "Tendon prestress",
  "reference/contacts/contact-options.md": "Contact options",
  "reference/contacts/contact-pair.md": "Contact pair",
