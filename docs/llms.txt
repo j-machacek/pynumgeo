@@ -41,7 +41,7 @@ IPS timings, compact matrix sizes and discarded intervals.
 
 ## Catalogue (`ng.catalogue`)
 
-128 keywords, 204 element types, 50 constitutive models, 2271 solver message sites, generated from the numgeo source.
+128 keywords, 212 element types, 50 constitutive models, 2309 solver message sites, generated from the numgeo source.
 
 - `catalogue.describe(name: 'str', *, with_docs: 'bool' = True) -> 'str'`: Shortcut for ``load().describe(...)``.
 - `catalogue.keyword(name: 'str', context: 'str | None' = None) -> 'KeywordSpec'`: Shortcut for ``load().keyword(...)``.
@@ -73,4 +73,5 @@ IPS timings, compact matrix sizes and discarded intervals.
 <!-- Author: Jan Machacek, jan-machacek@outlook.com
 History
 12.12.2026, J. Machacek - Update catalogue counts, direct solver options and timing reports
+22.12.2026, J. Machacek - Catalogue counts
 -->

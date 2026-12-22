@@ -19,6 +19,7 @@
 #                           allocation= instead of sliding distance and message lines of numgeo-src d4f4389
 # 12.12.2026, J. Machacek - Check source locations against numgeo-src db7d9c7
 # 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
+# 22.12.2026, J. Machacek - Line numbers of read_material_.f90, read_dload_.f90 and read_step_.f90
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src 415c09f (07.12.2026): the features since numgeo-src 1f48283.
 
@@ -114,13 +115,13 @@ def test_new_messages_lead_to_their_rules():
         ("src/input/read_contact_pairing_.f90", 221): "NG-CONT-137",
         ("src/contacts/contact_.f90", 4180): "NG-CONT-138",
         ("src/input/read_input.f90", 734): "NG-OUT-105",
-        ("src/input/read_material_.f90", 1876): "NG-MAT-116",
-        ("src/input/read_material_.f90", 1920): "NG-MAT-133",
-        ("src/input/read_material_.f90", 875): "NG-MAT-134",
-        ("src/input/read_dload_.f90", 1138): "NG-LOAD-116",
-        ("src/input/read_step_.f90", 612): "NG-STEP-138",
-        ("src/input/read_step_.f90", 3183): "NG-STEP-136",
-        ("src/input/read_step_.f90", 3232): "NG-STEP-137",
+        ("src/input/read_material_.f90", 1919): "NG-MAT-116",
+        ("src/input/read_material_.f90", 1963): "NG-MAT-133",
+        ("src/input/read_material_.f90", 878): "NG-MAT-134",
+        ("src/input/read_dload_.f90", 1170): "NG-LOAD-116",
+        ("src/input/read_step_.f90", 614): "NG-STEP-138",
+        ("src/input/read_step_.f90", 3185): "NG-STEP-136",
+        ("src/input/read_step_.f90", 3234): "NG-STEP-137",
         ("src/main.f90", 1418): "NG-IC-112",
         ("src/main.f90", 1447): "NG-IC-113",
     }

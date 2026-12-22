@@ -89,7 +89,7 @@ For example, a uniform source of $10^5$ W/m³ is defined by:
 heated_elements, HV, 100000
 ```
 
-The source is integrated over the element volume with the temperature shape functions. The options `instant`, `ramp` and `amplitude=<amplitude name>` scale the source density. The options `user` and `side` are not available for heat loads.
+The source is integrated over the element volume (in axisymmetric models over the full circumference) with the temperature shape functions. The options `instant`, `ramp` and `amplitude=<amplitude name>` scale the source density. The options `user` and `side` are not available for heat loads.
 
 ------
 
@@ -112,7 +112,7 @@ For example, a heat flux of 500 W/m² into face 2 is defined by:
 heated_elements, HF2, 500
 ```
 
-The options `instant`, `ramp` and `amplitude=<amplitude name>` scale the flux. The options `user` and `side` are not available. A face without a prescribed temperature, flux or film condition is insulated. In 2D, the integrated heat rate is per unit out-of-plane thickness.
+The options `instant`, `ramp` and `amplitude=<amplitude name>` scale the flux. The options `user` and `side` are not available. A face without a prescribed temperature, flux or film condition is insulated. In plane strain, the integrated heat rate is per unit out-of-plane thickness; in axisymmetric models it refers to the full circumference $2\pi r$.
 
 The face geometry follows the displacement interpolation, while the heat load is distributed with the temperature interpolation. In particular, a flux on a mixed element must not be replaced by equal concentrated heat loads at all displacement nodes.
 

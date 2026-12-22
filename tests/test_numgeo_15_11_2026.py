@@ -18,6 +18,7 @@
 # 20.11.2026, J. Machacek - Note on the entries of read_step_.f90 (checked in test_read_step_references.py)
 # 10.12.2026, J. Machacek - The messages of read_contact_pairing_.f90 cite numgeo-src d4f4389 (checked in
 #                           test_numgeo_19_11_2026.py)
+# 22.12.2026, J. Machacek - One more message of read_step_.f90 names *PFEM REMESHING
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src working tree of 15.11.2026 and features of earlier commits which the catalogue did not have yet:
 
@@ -407,7 +408,8 @@ def test_catalogue_anchors_match_the_source():
     }
     messages = [m for m in c.messages() if m["template"] and any(t in m["template"] for t in new.get(m["file"], ()))]
     # The MN, MC and Bricks models now share the calibration message and three parameter checks.
-    assert len(messages) == 32
+    # 33 with the refusal of the volumetric contraction together with *PFEM REMESHING
+    assert len(messages) == 33
     entries += messages
     for e in entries:
         line = (root / e["file"]).read_text(encoding="latin-1").splitlines()[e["line"] - 1]

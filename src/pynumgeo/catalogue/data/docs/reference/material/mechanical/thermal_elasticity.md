@@ -18,7 +18,7 @@ For a stress-free reference configuration,
 
 $$\boldsymbol\sigma=\mathbb C:\bigl[\boldsymbol\epsilon-\alpha(T-T_{\rm ref})\boldsymbol I\bigr].$$
 
-All three normal components include thermal strain, including the constrained out-of-plane component in plane strain. Shear components have no isotropic thermal strain. The formulation supports plane-strain and three-dimensional [u-T solids](../../element/elements-ut.md); [density](../density.md), [conductivity](../thermal-conductivity.md) and [specific heat at fixed strain](../specific-heat.md) are defined separately.
+All three normal components include thermal strain, including the constrained out-of-plane component in plane strain. Shear components have no isotropic thermal strain. The formulation supports plane-strain, axisymmetric and three-dimensional [u-T solids](../../element/elements-ut.md); [density](../density.md), [conductivity](../thermal-conductivity.md) and [specific heat at fixed strain](../specific-heat.md) are defined separately.
 
 Thermal expansion and reference temperature are the third and fourth parameters of this mechanical model. They are not separate material keywords. Use absolute temperatures throughout the input.
 

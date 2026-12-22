@@ -20,6 +20,7 @@
 # 20.11.2026, J. Machacek - Line numbers of arc_length_.f90 (numgeo-src e15b379)
 # 12.12.2026, J. Machacek - Read the total wall time of current numgeo runs and retain older log formats
 # 20.12.2026, J. Machacek - Read the pressure, set, limit and time of a PEX stop
+# 22.12.2026, J. Machacek - Line numbers of the numgeo source with Maxwell damping
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Parsers for numgeo's report files (``.log``, ``.sta``, ``.msg``) and console output.
 
@@ -27,15 +28,15 @@ Only what decides the outcome of a run is parsed; the formats are those of the s
 
 ``.log``
     banner with ``Version: ...`` (report_construct_.f90:68), ``-> NUMGEO *START*``
-    (report_start_end.f90:56), ``-> PREPROCESSING *END*`` (database.f90:1124, flushed :1127),
+    (report_start_end.f90:56), ``-> PREPROCESSING *END*`` (database.f90:1136, flushed :1127),
     ``-> NUMGEO *END*`` (report_start_end.f90:149; also written right before the dt < dtmin error,
     fem_global_estimate_current_dt_.f90:121-124), error blocks ``-> ERROR:`` / message / blank /
     ``-> ERROR: Calculation stopped due to an error! :-(`` (report_error_.f90:39-43), warning blocks
     ``-> WARNING:`` / message / blank (report_warning_.f90:39-42); messages are written in chunks of
     70 characters indented by 3 blanks, every chunk but the last ending with an inserted ``-``
     (report_.f90:205-238). Errors of ``complete_database`` are written directly as ``  ERROR: ...``
-    without the closing line (database.f90:516-1859), ``thermal_error`` writes its own ``-> ERROR:``
-    block (database.f90:1345-1351), the workload report writes ``Warning: ...`` lines
+    without the closing line (database.f90:519-1914), ``thermal_error`` writes its own ``-> ERROR:``
+    block (database.f90:1400-1406), the workload report writes ``Warning: ...`` lines
     (src/workload/workload_.f90:345-352).
 
 ``.sta``
@@ -90,12 +91,12 @@ _PEX = re.compile(
 )
 _START = re.compile(r"^-> NUMGEO \*START\*\s*$")  # src/report/report_start_end.f90:56
 _END = re.compile(r"^-> NUMGEO \*END\*\s*$")  # src/report/report_start_end.f90:149, :223
-_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1124
-_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:40; src/database/database.f90:1346
-_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2468
+_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1136
+_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:40; src/database/database.f90:1401
+_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2523
 _ABNORMAL = re.compile(r"->\s*ERROR: Calculation stopped due to an error!")  # src/report/report_error_.f90:43,47,51,60
 _SEE_LOG = re.compile(r"^\s*See the \*\.log file for more information\.?\s*$")  # src/report/report_error_.f90:48,52,61
-_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:516-1859
+_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:519-1914
 _DIRECT_WARNING = re.compile(r"^\s*Warning:\s*(?P<text>\S.*)$")  # src/workload/workload_.f90:345-352
 _ANY_ERROR = re.compile(r"->\s*ERROR\b|^\s*ERROR:")  # runtime.json termination.recommended_success_test
 _VERSION = re.compile(r"^\s*\|\s+Version:\s+(?P<version>.+?)\s+\|\s*$")  # src/report/report_construct_.f90:68

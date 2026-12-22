@@ -40,6 +40,6 @@ __version__ = "2026.2.0.dev13"
 #: numgeo version string this pynumgeo was derived from (console banner of the solver).
 NUMGEO_VERSION = "numgeo2026-v2"
 #: numgeo-src commit the catalogue was generated from.
-NUMGEO_SOURCE_COMMIT = "463db620e1ca728da55483286dee96f931ce2a36"
+NUMGEO_SOURCE_COMMIT = "eefd3b41ced0a1ef07b84d538afefdafd669b2fb"
 #: Base documentation commit, with additional material, contact, solver, controls, element and structural load pages.
 NUMGEO_DOCS_COMMIT = "a689073e407760d24be18aa3f4e2eee07c9eb6f3"

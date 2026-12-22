@@ -102,11 +102,11 @@ For a [surface](../surface.md), `F1`, `F2` and so on are local face labels. The 
 
 | Drawing | Element labels |
 |---|---|
-| <a href="./assets/numbering/thermal-2d.svg">2D · Triangle · 3</a> | `u3t3-solid`, `u3t3-solid-stab` |
-| <a href="./assets/numbering/thermal-2d.svg">2D · Quadrilateral · 4</a> | `u4t4-solid`, `u4t4-solid-stab` |
-| <a href="./assets/numbering/thermal-mixed-2d.svg">2D · Triangle · 6</a> | `u6t3-solid` |
-| <a href="./assets/numbering/thermal-mixed-2d.svg">2D · Quadrilateral · 8</a> | `u8t4-solid` |
-| <a href="./assets/numbering/thermal-mixed-2d.svg">2D · Quadrilateral · 9</a> | `u9t4-solid` |
+| <a href="./assets/numbering/thermal-2d.svg">2D · Triangle · 3</a> | `u3t3-solid`, `u3t3-solid-stab`, `u3t3-solid-ax`, `u3t3-solid-stab-ax` |
+| <a href="./assets/numbering/thermal-2d.svg">2D · Quadrilateral · 4</a> | `u4t4-solid`, `u4t4-solid-stab`, `u4t4-solid-ax`, `u4t4-solid-stab-ax` |
+| <a href="./assets/numbering/thermal-mixed-2d.svg">2D · Triangle · 6</a> | `u6t3-solid`, `u6t3-solid-ax` |
+| <a href="./assets/numbering/thermal-mixed-2d.svg">2D · Quadrilateral · 8</a> | `u8t4-solid`, `u8t4-solid-ax` |
+| <a href="./assets/numbering/thermal-mixed-2d.svg">2D · Quadrilateral · 9</a> | `u9t4-solid`, `u9t4-solid-ax` |
 | <a href="./assets/numbering/thermal-3d.svg">3D · Tetrahedron · 4</a> | `u4t4-solid-3d`, `u4t4-solid-3d-stab` |
 | <a href="./assets/numbering/thermal-3d.svg">3D · Hexahedron · 8</a> | `u8t8-solid-3d`, `u8t8-solid-3d-stab` |
 | <a href="./assets/numbering/thermal-mixed-3d.svg">3D · Tetrahedron · 10</a> | `u10t4-solid-3d` |

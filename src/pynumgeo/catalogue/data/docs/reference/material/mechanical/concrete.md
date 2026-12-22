@@ -1,6 +1,6 @@
 # Concrete
 
-Elastoplastic model for concrete, shotcrete, grout and other cementitious materials after Schädlich & Schweiger (2014)[@schaedlich2014shotcrete], known as the "Concrete model" of PLAXIS[@plaxis2019mm]: linear elasticity, a Mohr-Coulomb yield surface with strain hardening and softening in compression, Rankine yield surfaces with linear strain softening in tension (cracking) and non-associated flow in compression. The softening is regularised with the fracture energies and the equivalent length of the finite element (crack band). numgeo implements the rate-independent part of the model with constant (28-day) parameters; the time dependency of stiffness and strength, creep and shrinkage of the original model are not included. The formulation is described in the [theory manual](../../../theory/constitutive-models/mechanical-models/concrete.md).
+Elastoplastic model for concrete, shotcrete, grout and other cementitious materials after Schädlich & Schweiger (2014)[@schaedlich2014shotcrete], known as the "Concrete model" of PLAXIS[@plaxis2019mm]: linear elasticity, a Mohr-Coulomb yield surface with strain hardening and softening in compression, Rankine yield surfaces with linear strain softening in tension (cracking) and non-associated flow in compression. The softening is regularised with the fracture energies and the equivalent length of the finite element (crack band). By default the parameters are constant (28-day values). The [time dependency](#time-dependency) of the original model, i.e. ageing of stiffness, strength and ductility, creep and shrinkage or swelling, is optional. The formulation is described in the [theory manual](../../../theory/constitutive-models/mechanical-models/concrete.md).
 
 ---
 
@@ -69,6 +69,40 @@ The regularisation is a numerical aid: the stress lags behind the rate-independe
 * with quadratic elements the crack still localises inside the elements: the energy lies between 0.81 and 1.16 $G_t$ and changes with the time increment;
 * the viscosity acts in the time of the analysis, so the result of a static step depends on its time scale.
 
+### Time dependency
+
+```numgeo
+*Optional mechanical parameter
+T_DAY, <value>
+<name>, <value>
+```
+
+The time dependency of the original model (shotcrete, grout or concrete which hardens during the analysis) is active with `T_DAY`. The 14 material parameters are then the values of the cured material, $\varepsilon_{cp}^p$ the value from 24 h on.
+
+| Name | Symbol | Unit | Default | Description |
+| :--- | :---: | :---: | :---: | :--- |
+| `T_DAY` | - | T | 0 | Duration of one day in the time unit of the analysis (86400 for seconds, 24 for hours, 1 for days). 0: no time dependency; the other parameters then must not be given |
+| `AGE_0` | $t_0$ | d | 0 | Age at the first evaluation of the material |
+| `T_HYDR` | $t_{hydr}$ | d | 28 | Time of full hydration, > 1 d |
+| `E1_E28` | $E_1/E_{28}$ | - | 1 | Young's modulus after 1 day / cured value, 0 to 1 (1: constant) |
+| `FC1_FC28` | $f_{c,1}/f_{c,28}$ | - | 1 | Compressive strength after 1 day / cured value, 0 to 1 (1: constant) |
+| `EPS_CP_1H` | $\varepsilon_{cp,1h}^p$ | - | as 8 h | Plastic peak strain at 1 h (negative) |
+| `EPS_CP_8H` | $\varepsilon_{cp,8h}^p$ | - | as 24 h | Plastic peak strain at 8 h (negative) |
+| `PHI_CR` | $\varphi_{cr}$ | - | 0 | Creep strain / elastic strain for $t \rightarrow \infty$ (0: no creep) |
+| `T50_CR` | $t_{50}^{cr}$ | d | - | Time at which 50 % of the creep strain is reached, required with `PHI_CR` |
+| `EPS_SHR` | $\varepsilon^{shr}_\infty$ | - | 0 | Final strain in each direction, negative: shrinkage, positive: swelling |
+| `T50_SHR` | $t_{50}^{shr}$ | d | - | Time at which 50 % of `EPS_SHR` is reached, required with `EPS_SHR` |
+
+Typical values (PLAXIS manual[@plaxis2019mm], Schädlich & Schweiger, 2014[@schaedlich2014shotcrete]): cast concrete $E_1/E_{28}$ and $f_{c,1}/f_{c,28}$ = 0.2 to 0.3, shotcrete 0.6 and 0.4; $\varepsilon_{cp}^p$ = -0.01 to -0.03 at 1 h, -0.001 to -0.0015 at 8 h and -0.0007 to -0.0012 at 24 h; $\varphi_{cr}$ = 2 to 3 and $t_{50}^{cr}$ = 1 to 5 d; $\varepsilon^{shr}_\infty$ = -0.0005 to -0.0015 and $t_{50}^{shr}$ = 28 to 100 d.
+
+* The age is counted per integration point from the first increment with the model, i.e. from the step in which the elements are activated or in which `*Model change, material` assigns the model. It advances in every static or transient step by the step time, also in a geostatic step. For a material which is cured at the beginning, set `AGE_0` to at least `T_HYDR`.
+* After a change from one Concrete material to another the age and the creep history are kept.
+* Creep follows the hyperbola $(t-t_0)/(t+t_{50}^{cr})$ and is not linear in time. Its numerical integration is of second order: halving the time increment reduces the error to about one quarter ([theory](../../../theory/constitutive-models/mechanical-models/concrete.md#time-dependency), [benchmark](../../../benchmark/constitutive-models/concrete.md#size-of-the-time-increment)).
+* Time increments must be small against the age, in particular in the first hours (e.g. 0.1 h at an age of 1 h). Apply a sudden load (`instant`) in a short first increment, because the stress is assumed to change continuously within an increment.
+* The stress present at the first evaluation (e.g. the pressure of the fresh grout) causes no creep.
+* Early strength classes (J1 to J3) of the PLAXIS model and safety factors are not included.
+* For a prescribed expansion or shrinkage in time which does not follow $t/(t+t_{50})$, use the load [`CONTRACTION, VOLUMETRIC`](../../boundary-conditions/dload.md#volumetric-contraction-and-expansion).
+
 ---
 
 ## Equivalent length and mesh
@@ -117,6 +151,10 @@ The model can be assigned to continuum elements only (2D, axisymmetric and 3D so
 | `l-eq` | 7 | Equivalent length of the element $L_{eq}$ (L) |
 | `yield-mode` | 8 | Active planes of the last increment: 0 elastic; 1 Mohr-Coulomb, 2 Rankine, 3 both (regular, $\sigma_1 > \sigma_2 > \sigma_3$); 4, 5, 6 the same on the triaxial compression edge ($\sigma_1 = \sigma_2$); 7 Mohr-Coulomb and 9 Mohr-Coulomb with Rankine on the triaxial extension edge ($\sigma_2 = \sigma_3$); 10 hydrostatic tension apex |
 | `q11`, `q22`, `q33`, `q12`, `q13`, `q23` | 9 to 14 | Overstress $Q$ of the viscous regularisation (F/A), 0 without it |
+| `age` | 15 | Age (d), 0 without time dependency |
+| `h11`, `h22`, `h33`, `h12`, `h13`, `h23` | 16 to 21 | Normalised creep strain: accumulated $E(t)\,\boldsymbol{D}:\Delta\boldsymbol{\varepsilon}^{cr}$ (F/A), 0 without creep |
+| `e-t` | 22 | Current Young's modulus $E(t)$ (F/A), $E$ without time dependency |
+| `f-c` | 23 | Current compressive strength $f_c(t)$ (F/A), $f_c$ without time dependency |
 
 The state variables can be requested by name in [element and integration-point output](../../output/field.md#element-output).
 

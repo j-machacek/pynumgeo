@@ -91,7 +91,7 @@ $$
 \epsilon_{mach}^{2/3}F_{char}.
 $$
 
-For IEEE double precision and a unit characteristic force scale, the limit is approximately $3.67\cdot10^{-11}$. A fixed absolute tolerance of $10^{-8}$ is therefore not used and would be too permissive at unit force scale.
+For IEEE double precision and a unit characteristic force scale, the limit is approximately $3.67\cdot10^{-11}$. A fixed absolute tolerance of $10^{-8}$ is therefore not used and would be too permissive at unit force scale. With [u-T solid elements](element/elements-ut.md) the force scale also considers the largest element contributions to the nodal forces and heat flows, see [absolute residual safeguard](../theory/solution-method/convergence-criteria.md#scale-aware-absolute-residual-safeguard).
 
 ### Examples
 

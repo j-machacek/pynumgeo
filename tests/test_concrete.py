@@ -14,9 +14,10 @@
 #
 # History
 # 31.10.2026, J. Machacek - Initial version
+# 22.12.2026, J. Machacek - Optional parameters and state variables of the time dependency
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """*Mechanical = Concrete (numgeo-src working tree of 30./31.10.2026): catalogue entry, number of parameters, the
-optional parameter VISCOSITY, state variables, messages and the bundled reference page."""
+optional parameters (viscosity, time dependency), state variables, messages and the bundled reference page."""
 
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ from pynumgeo.solver.messages import classify
 
 # grout of the grouted-anchor example (examples/grouted_anchor_casing_concrete.py of numgeo-FreeCAD)
 GROUT = [1.5e7, 0.2, 35.0e3, 2.5e3, 37.0, 0.0, 0.15, 0.1, 0.1, 30.0, -1.0e-3, 16.0, 0.0, 0.022]
+TIME = "T_DAY AGE_0 T_HYDR E1_E28 FC1_FC28 EPS_CP_1H EPS_CP_8H PHI_CR T50_CR EPS_SHR T50_SHR".split()
 
 
 def _deck(values=GROUT, optional=None) -> ng.Deck:
@@ -47,16 +49,24 @@ def _ids(deck: ng.Deck, prefix: str = "NG-MAT-") -> list[str]:
 
 def test_catalogue_entry():
     spec = cat.load().material_model("Concrete")
-    assert spec.name == "CONCRETE" and spec.nprops == 14 and spec.nstatev == 14 and spec.public
+    assert spec.name == "CONCRETE" and spec.nprops == 14 and spec.nstatev == 23 and spec.public
     assert [p.name for p in spec.parameters][:6] == ["E", "nu", "f_c", "f_t", "phi_max", "psi"]
     assert [p.unit for p in spec.parameters][9::4] == ["F/L", "F/L"]
-    assert [o["name"] for o in spec.optional_parameters] == ["VISCOSITY"]
-    assert [s["statev_index"] for s in spec.raw["statev_names"]] == list(range(1, 15))
+    assert [o["name"] for o in spec.optional_parameters] == ["VISCOSITY", *TIME]
+    assert [o["position"] for o in spec.optional_parameters] == list(range(1, 13))
+    assert {o["name"]: float(o["default"]) for o in spec.optional_parameters if float(o["default"])} == {
+        "T_HYDR": 28.0,
+        "E1_E28": 1.0,
+        "FC1_FC28": 1.0,
+    }
+    assert [s["statev_index"] for s in spec.raw["statev_names"]] == list(range(1, 24))
     names = [s["name"] for s in spec.raw["statev_names"]]
     assert names[:8] == ["EPS-PL-C", "EPS-PL-T", "H-C", "H-T", "F-CY", "F-TY", "L-EQ", "YIELD-MODE"]
-    assert names[8:] == ["Q11", "Q22", "Q33", "Q12", "Q13", "Q23"]
+    assert names[8:14] == ["Q11", "Q22", "Q33", "Q12", "Q13", "Q23"]
+    assert names[14:] == ["AGE", "H11", "H22", "H33", "H12", "H13", "H23", "E-T", "F-C"]
     page = cat.load().doc_page(spec.doc)
     assert page is not None and page.startswith("# Concrete")
+    assert all(f"`{name}`" in page for name in TIME)
 
 
 def test_concrete_is_accepted():
@@ -99,3 +109,13 @@ def test_numgeo_messages_of_the_model():
         "error",
     )
     assert m is not None and m.routine == "concrete"
+    m = classify("Concrete model, element 12: the creep factor PHI_CR must not be negative.", "error")
+    assert m is not None and m.routine == "check_time_dependency" and m.terminates
+
+
+def test_time_dependency():
+    d = _deck(optional=[["T_DAY", 24.0], ["E1_E28", 0.6], ["PHI_CR", 2.6], ["T50_CR", 1.5], ["EPS_SHR", 5.0e-5], ["T50_SHR", 1.0]])
+    assert _ids(d) == []
+    back = ng.parse_text(ng.write_text(d)).deck
+    p = back.materials[0].property("*Optional mechanical parameter")
+    assert p is not None and [str(r[0]).upper() for r in p.data] == ["T_DAY", "E1_E28", "PHI_CR", "T50_CR", "EPS_SHR", "T50_SHR"]

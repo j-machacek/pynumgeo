@@ -20,6 +20,7 @@
 #                           (numgeo-src e15b379); line numbers of read_step_.f90 of numgeo-src 1f48283
 # 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
 # 20.12.2026, J. Machacek - Check pressure-controlled completion against the deck and the accepted step time
+# 22.12.2026, J. Machacek - Line numbers of the numgeo source with Maxwell damping
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Judge the outcome of a numgeo run from its files.
 
@@ -31,11 +32,11 @@ the next step starts (src/main.f90:712). The decision, in this order:
 
 1. ``TIMEOUT`` if the runner killed the process at the time limit.
 2. With ``check_only``: ``INPUT_ACCEPTED`` if the ``.log`` reached ``-> PREPROCESSING *END*``
-   (database.f90:1125) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
+   (database.f90:1137) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
 3. ``FAILED`` if numgeo reported an error: an error block or ``ERROR:`` line in the ``.log``, the
    ``Calculation stopped`` line in ``.log``/``.sta``/``.msg``/console, an error on the console, an
    unknown command-line argument or a new ``ERROR_Element_elem_<n>.sta`` (element routine failure,
-   no ``.log`` entry, e.g. element_U_.f90:476-550).
+   no ``.log`` entry, e.g. element_U_.f90:491-565).
 4. ``CRASHED`` if the process was killed by a signal / OS exception or a Fortran runtime error was
    printed.
 5. ``FAILED`` if the exit status is not 0, or the end marker ``-> NUMGEO *END*`` is missing.
@@ -336,7 +337,7 @@ def _decide(
             )
             why = (
                 "numgeo read the input and built the model database (-> PREPROCESSING *END*, "
-                f"src/database/database.f90:1125); {how}"
+                f"src/database/database.f90:1137); {how}"
             )
             late = [m for m in errors if m.phase == "analysis"]
             if late:

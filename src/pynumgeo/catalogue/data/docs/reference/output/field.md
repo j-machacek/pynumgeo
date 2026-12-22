@@ -60,7 +60,7 @@ The following variables are currently available:
 
 - `RM`: Reaction moments at nodes with prescribed rotations. Vector field `Reaction moment` with the components $RM_i$ for $i=\{x,y,z\}$.
 
-- `RFL`: Reaction heat flow. Scalar field `Reaction heat flow`, the heat rate supplied by a prescribed-temperature boundary condition. Positive values add heat to the solid (W in a 3D SI model; per unit out-of-plane thickness in 2D). In the VTK output it is zero at nodes without a prescribed temperature; print, user and GiD output give the remaining heat-flow residual there (zero within the convergence tolerance), as for `RF`. Prescribed sources, fluxes and film exchange are separate contributions to a global heat balance; they are not included in `RFL`.
+- `RFL`: Reaction heat flow. Scalar field `Reaction heat flow`, the heat rate supplied by a prescribed-temperature boundary condition. Positive values add heat to the solid (W in a 3D SI model; per unit out-of-plane thickness in plane strain, for the full circumference in axisymmetric models). In the VTK output it is zero at nodes without a prescribed temperature; print, user and GiD output give the remaining heat-flow residual there (zero within the convergence tolerance), as for `RF`. Prescribed sources, fluxes and film exchange are separate contributions to a global heat balance; they are not included in `RFL`.
 
     The physical heat balance includes reversible thermoelastic storage as well as $\rho c_\epsilon\dot T$; see the [coupled heat equation](../../theory/elements/thermoelastic-solids.md#balance-equations-and-thermodynamics).
 
