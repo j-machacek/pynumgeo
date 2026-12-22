@@ -21,6 +21,8 @@
 # 20.11.2026, J. Machacek - Line numbers of read_step_.f90 of numgeo-src 1f48283
 # 10.12.2026, J. Machacek - *Contact integration removed from numgeo: reported with numgeo's message
 # 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
+# 22.12.2026, J. Machacek - Rotation of an instance about the axis from the first to the second point (right-hand
+#                           rule); NG-READ-PART-010 and NG-READ-PART-011 for an axis that numgeo refuses
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Read a numgeo input file into a :class:`~pynumgeo.deck.Deck`.
 
@@ -913,15 +915,24 @@ def _copy_mesh(m: Mesh) -> Mesh:
 
 
 def _transform(coords: np.ndarray, rows: list[list[float]], issues: list[Issue], name: str) -> np.ndarray:
-    """Instance translation (ndim values) and rotation (7 values), rotation first (read_part_.f90:217-238)."""
+    """Instance rotation (7 values) and translation (ndim values), rotation first (``relabel_parts`` of numgeo).
+
+    The axis runs from the first to the second point of the data line, the angle in degrees is positive
+    according to the right-hand rule about this direction. Several lines of the same kind are added up.
+
+    Examples:
+        >>> c = np.array([[2.0, 0.0]])
+        >>> _transform(c, [[1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 90.0], [0.0, 5.0]], [], "I").round(12).tolist()
+        [[1.0, 6.0]]
+    """
     if not rows:
         return coords
     d = coords.shape[1]
     trans = np.zeros(d)
-    rot: list[float] | None = None
+    rot = np.zeros(7)
     for r in rows:
         if len(r) == 7:
-            rot = r
+            rot += r
         elif len(r) in (2, 3):
             trans[: min(d, len(r))] += r[:d]
         else:
@@ -933,15 +944,31 @@ def _transform(coords: np.ndarray, rows: list[list[float]], issues: list[Issue],
                 )
             )
     out = coords.copy()
-    if rot is not None:
-        p1, p2, theta = np.array(rot[:3]), np.array(rot[3:6]), math.radians(rot[6])
-        axis = np.abs((p1 - p2) / np.linalg.norm(p1 - p2))
-        x = np.zeros((out.shape[0], 3))
-        x[:, :d] = out
-        b_ = axis
-        rotated = x * math.cos(theta) + np.cross(x, b_) * math.sin(theta) + np.outer(x @ b_, b_) * (1 - math.cos(theta))
-        out = rotated[:, :d]
-        issues.append(Issue("NG-READ-PART-009", "info", f"instance {name}: rotation applied by pynumgeo"))
+    if np.any(np.abs(rot) > 1e-12):
+        p1, theta = rot[:3], math.radians(rot[6])
+        axis = rot[3:6] - p1
+        length = float(np.linalg.norm(axis))
+        if length <= 1e-12:
+            issues.append(
+                Issue("NG-READ-PART-010", "error", f"instance {name}: the two points of the rotation axis coincide")
+            )
+        elif d == 2 and np.any(np.abs(axis[:2] / length) > 1e-9):
+            issues.append(
+                Issue(
+                    "NG-READ-PART-011",
+                    "error",
+                    f"instance {name}: the rotation axis has to be parallel to the z-axis in a two-dimensional model",
+                )
+            )
+        else:
+            b_ = axis / length
+            x = np.zeros((out.shape[0], 3))
+            x[:, :d] = out
+            x -= p1
+            c, s = math.cos(theta), math.sin(theta)
+            rotated = p1 + x * c + np.cross(b_, x) * s + np.outer(x @ b_, b_) * (1 - c)
+            out = rotated[:, :d]
+            issues.append(Issue("NG-READ-PART-009", "info", f"instance {name}: rotation applied by pynumgeo"))
     transformed: np.ndarray = out + trans
     return transformed
 

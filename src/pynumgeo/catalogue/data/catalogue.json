@@ -6204,7 +6204,7 @@
     "*INSTANCE",
     "*INSTANCE,"
    ],
-   "notes": "Any other argument count -> error (read_instance_.f90:100-106). Defaults: shift 0, rotation 0 (lines 93-96). Applied in relabel_parts: rotation first (only if sum|rotate_vector(1:ndim)|>1e-12, i.e. only if point 1 is not the origin), axis = abs((p1-p2)/|p1-p2|) through the origin, res = A cos(t)+(A x B) sin(t)+B(A.B)(1-cos(t)) with t in degrees (src/math/math.f90:1502-1536), then translation (read_part_.f90:217-238).",
+   "notes": "Any other argument count -> error (read_instance_.f90:100-106). Defaults: shift 0, rotation 0 (lines 93-96). Applied in relabel_parts (src/input/read_part_.f90): rotation first, about the axis through p1 with the direction B = (p2-p1)/|p2-p1|, res = p1+A cos(t)+(B x A) sin(t)+B(A.B)(1-cos(t)) with A = x-p1 and t in degrees (rodrigues_rotation in src/math/math.f90, right-hand rule), then translation. Error if p1 and p2 coincide or, in 2D, if the axis is not parallel to z. Before 22.12.2026 numgeo rotated in the opposite sense about abs(B) through the origin.",
    "options": [
     {
      "default": null,
