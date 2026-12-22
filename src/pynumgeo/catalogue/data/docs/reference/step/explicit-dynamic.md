@@ -34,6 +34,10 @@ Use this keyword to globally scale the mass by the specified factor,
 ```
 Use this keyword to use implicit time integration for the specified instance, while all other instances of the model are using explicit time integration. The specified instance has to be the first instance defined in the model. By default, Backward Euler is used for the implicit time integration. Details on this so-called mixed IMplicit-EXplicit (IMEX) scheme can be found in [@Staubach2024_IMEX].
 
+Material damping: [Maxwell damping](../material/damping.md#maxwell-damping) acts in explicit steps and is included in $\Delta t_{crit}$; Rayleigh damping has no effect in explicit steps.
+
+The integration scheme has no numerical damping. Oscillations of the highest modes of the mesh are damped by the bulk viscosity [`*Mechanical viscosity=bulk_rate`](../material/mechanical_viscosity.md), which has to be defined in the material and is included in $\Delta t_{crit}$.
+
 The following elements are supported in explicit analyses:
 
 | **Element label**|Dim | **Shape** | **Nodes** | **Interpolation Order** | **nIP** | **Remarks**

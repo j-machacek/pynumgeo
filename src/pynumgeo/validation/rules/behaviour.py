@@ -46,7 +46,8 @@
 # 19.12.2026, J. Machacek - Check interpolation and the axes of spatial initial state variables
 # 20.12.2026, J. Machacek - Check directional conductivity tables and excess pressure termination
 # 21.12.2026, J. Machacek - Check structural strain and tendon input
-# 22.12.2026, J. Machacek - Maxwell damping (NG-MAT-105, NG-MAT-137), volumetric contraction (NG-LOAD-120)
+# 22.12.2026, J. Machacek - Maxwell damping (NG-MAT-105, NG-MAT-137), volumetric contraction (NG-LOAD-120),
+#                            bulk viscosity (NG-MAT-138)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -883,6 +884,35 @@ def submodel_params(ctx: Context) -> Iterator[Finding]:
                 yield (
                     f"material {m.name}: {display(ctx.catalogue, p.keyword)}={p.value.lower()} needs {n} "
                     f"parameter(s), {given} given ({spec[1]})",
+                    _loc(p, _mloc(m)),
+                )
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 22.12.2026
+#
+# History
+# 22.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-138",
+    "error",
+    "*Mechanical viscosity=bulk_rate: the two coefficients must not be negative",
+    source="src/input/read_material_.f90:1359-1368 (read_material)",
+)
+def bulk_rate_coefficients(ctx: Context) -> Iterator[Finding]:
+    for m in ctx.deck.materials:
+        for p in m.properties:
+            if p.keyword != "*MECHANICALVISCOSITY" or _key(p.value or "") != "BULK_RATE":
+                continue
+            values = [_num(t) for r in p.data for t in r]
+            if any(v is not None and not 0 <= v < math.inf for v in values):
+                yield (
+                    f"material {m.name}: the coefficients of *Mechanical viscosity=bulk_rate must not be negative; "
+                    "numgeo stops otherwise",
                     _loc(p, _mloc(m)),
                 )
 
