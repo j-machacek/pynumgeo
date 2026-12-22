@@ -47,7 +47,7 @@
 # 20.12.2026, J. Machacek - Check directional conductivity tables and excess pressure termination
 # 21.12.2026, J. Machacek - Check structural strain and tendon input
 # 22.12.2026, J. Machacek - Maxwell damping (NG-MAT-105, NG-MAT-137), volumetric contraction (NG-LOAD-120),
-#                            bulk viscosity (NG-MAT-138)
+#                            bulk viscosity (NG-MAT-138), u4p4-ax-sw is axisymmetric (NG-MESH-107 removed)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -440,22 +440,6 @@ def biquadratic_mix(ctx: Context) -> Iterator[Finding]:
             f"bi-quadratic conversion of {n_conv} of {n_all} elements: numgeo converts only when all elements "
             "are 20-node (or flagged 8-node) 3D elements and stops otherwise; the flag of the last *Element "
             "block decides whether the conversion is done"
-        )
-
-
-@rule(
-    "NG-MESH-107",
-    "warning",
-    "u4p4-ax-sw is computed as plane strain",
-    source="src/database/library_elements_up_stab_swelling_.txt:84-87",
-)
-def u4p4_ax_sw(ctx: Context) -> Iterator[Finding]:
-    # TODO: drop when the library entry is fixed.
-    n = sum(int(b.labels.shape[0]) for b in ctx.deck.mesh.blocks if _canon(ctx, b.type) == "U4P4-AX-SW")
-    if n:
-        yield (
-            f"{n} u4p4-ax-sw element(s): numgeo's library entry has axisymmetric = .false., so they are "
-            "computed as plane strain, not axisymmetric"
         )
 
 

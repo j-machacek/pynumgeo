@@ -13,7 +13,7 @@
 # License: BSD-3-Clause, see LICENSE.
 #
 # History
-# 22.12.2026, J. Machacek - Initial version
+# 22.12.2026, J. Machacek - Initial version, axisymmetric flag of all element types
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Axisymmetric solid elements with displacement and temperature."""
 
@@ -40,6 +40,11 @@ PLANE = {
 }
 # the entries that differ between the axisymmetric and the plane strain element
 OWN = {"accepted_as", "axisymmetric", "doc", "library_label", "library_line", "name"}
+
+
+def test_axisymmetric_flag_follows_the_name():
+    for spec in catalogue.load().element_types:
+        assert spec.axisymmetric == ("AX" in spec.name.upper().split("-")), spec.name
 
 
 @pytest.mark.parametrize(("name", "plane"), PLANE.items())

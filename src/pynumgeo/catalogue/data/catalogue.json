@@ -51910,7 +51910,7 @@
     },
     {
      "accepted_as": "TYPE=U4P4-AX-SW (case-insensitive input)",
-     "axisymmetric": false,
+     "axisymmetric": true,
      "doc": [],
      "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
      "dofs_per_node": [
