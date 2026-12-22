@@ -48,6 +48,7 @@ History
                           state profiles, Coulomb adhesion and pressure-controlled termination.
 21.12.2026, J. Machacek - Version 2026.2.0.dev13 for numgeo-src 463db620. Saturated quadratic
                           tetrahedra, signed member and shell strain, and tendon prestress.
+22.12.2026, J. Machacek - Version 2026.2.0.dev14 with the Soft Soil Creep model.
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -91,7 +92,7 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev13` is a pre-release for `numgeo2026-v2` (numgeo-src `463db620`).
+pynumgeo `2026.2.0.dev14` is a pre-release for `numgeo2026-v2` (numgeo-src `463db620`).
 The bundled reference pages extend the numgeo documentation at `a689073e` with updates for
 materials, contact, solvers and controls. The element catalogue and its node and face diagrams
 follow numgeo manual `dacec2af`. The structural load reference follows `c760d584`.
@@ -101,9 +102,10 @@ Use `Step.contraction()` for signed axial or directional shell strains and
 `Step.tendon_prestress()` to jack a truss to a specified force. Validation checks the
 selected elements and flags conflicting strain and force targets in the same step.
 
-The catalogue includes `Soft-Soil`, `Hardening-Soil-MC` and `Hardening-Soil-MC-Bricks`.
+The catalogue includes `Soft-Soil`, `Soft-Soil-Creep`, `Hardening-Soil-MC` and `Hardening-Soil-MC-Bricks`.
 Validation covers spatial initial state profiles, directional conductivity tables and
-pressure-dependent Coulomb adhesion. For transient steps with a `PEX` criterion, the run
+pressure-dependent Coulomb adhesion. `Soft-Soil-Creep` requires a numgeo build that contains
+the model; it is newer than `463db620`. For transient steps with a `PEX` criterion, the run
 report checks the set, pressure limit and accepted time before recognising early completion.
 
 ### Compact direct solves and nodal force control

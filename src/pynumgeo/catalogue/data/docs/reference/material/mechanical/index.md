@@ -27,6 +27,7 @@ Set this parameter equal to the mechanical model to be used for the calculation 
 [Hardening soil (MN)](./hardening_soil_MN.md) | Hardening soil model with Matsuoka–Nakai (MN) failure surface
 [Hardening soil (MN) Bricks](./hardening_soil_MN_bricks.md) | Hardening soil model with Matsuoka–Nakai (MN) failure surface and small strain (Bricks) extension
 [Soft Soil](./soft-soil.md) | Primary compression, unloading and shear failure of compressible soil
+[Soft Soil Creep](./soft-soil-creep.md) | Soft Soil with secondary compression, influence of the strain rate and stress relaxation
 [Hardening soil (MC)](./hardening_soil_MC.md) | Hardening soil with a Mohr–Coulomb deviatoric section
 [Hardening soil (MC) Bricks](./hardening_soil_MC_bricks.md) | Hardening soil with a Mohr–Coulomb section and BRICK small-strain stiffness
 [Hypo-Clay](./hypo-clay.md) | Hypoplastic constitutive model for clays proposed by Masin (2005)[@masin2005]

@@ -18,6 +18,7 @@
 # 20.11.2026, J. Machacek - Note on the entries of read_step_.f90 (checked in test_read_step_references.py)
 # 10.12.2026, J. Machacek - The messages of read_contact_pairing_.f90 cite numgeo-src d4f4389 (checked in
 #                           test_numgeo_19_11_2026.py)
+# 22.12.2026, J. Machacek - Soft Soil Creep: ten parameters, nine state variables and their reference page
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src working tree of 15.11.2026 and features of earlier commits which the catalogue did not have yet:
 
@@ -181,6 +182,24 @@ def test_soft_soil_catalogue_and_validation():
     deck = small_deck()
     deck.materials[0].set_mechanical("Soft-Soil", [0.05, 0.01, 0.15, 1, 25, 0, 0, 1])
     assert _found(deck, "NG-MAT-115", "NG-MAT-118") == []
+
+
+def test_soft_soil_creep_catalogue_and_validation():
+    spec = cat.material_model("Soft-Soil-Creep")
+    names = ["lambda*", "kappa*", "mu*", "nu_ur", "c", "phi", "psi", "K0nc", "p_min", "tau"]
+    assert (spec.nprops, spec.nstatev) == (10, 9)
+    assert [p.name for p in spec.parameters] == names
+    assert [p.unit for p in spec.parameters] == ["-"] * 4 + ["F/A", "deg", "deg", "-", "F/A", "T"]
+    page = cat.load().doc_page(spec.doc)
+    states = ["stress-precon", "stress-p", "stress-q", "stress-peq", "ocr"]
+    states += ["strain-vol-cr", "strain-dev-pl", "e-ur", "rate-vol-cr"]
+    assert all(f"| `{name}` |" in page for name in names + states)
+    values = [0.05, 0.01, 0.002, 0.15, 1, 25, 0, 0, 1, 86400]
+    deck = small_deck()
+    deck.materials[0].set_mechanical("Soft-Soil-Creep", values)
+    assert _found(deck, "NG-MAT-001", "NG-MAT-115", "NG-MAT-118") == []
+    with pytest.raises(ValueError, match="needs exactly 10 parameters, got 9"):  # tau is required
+        deck.materials[0].set_mechanical("Soft-Soil-Creep", values[:-1])
 
 
 @pytest.mark.parametrize(

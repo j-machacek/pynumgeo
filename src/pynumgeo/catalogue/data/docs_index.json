@@ -93,6 +93,7 @@
  "reference/material/mechanical/sanisand_f.md": "Sanisand-F",
  "reference/material/mechanical/sanisand_ms.md": "Sanisand-MS",
  "reference/material/mechanical/sanisand_msf.md": "Sanisand-MSf",
+ "reference/material/mechanical/soft-soil-creep.md": "Soft Soil Creep",
  "reference/material/mechanical/soft-soil.md": "Soft Soil",
  "reference/material/mechanical/ta-ger.md": "Ta-Ger",
  "reference/material/mechanical/thermal_elasticity.md": "Thermal elasticity",
