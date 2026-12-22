@@ -40,6 +40,7 @@ Each `*Dload` keyword is followed by exactly one data line. Use separate `*Dload
      |[Hydrostatic and triangular pressure](#hydrostatic-and-triangular-pressure) |
      |[Compliant base boundary condition](#compliant-base-boundary-condition) |
      |[Beam and truss shortening or expansion](#axial-shortening-and-expansion) |
+     |[Volumetric contraction and expansion (`CONTRACTION, VOLUMETRIC`)](#volumetric-contraction-and-expansion) |
      |[Shell elements, mid-surface loads and contraction](#shell-elements) |
      |[Faces of elements cut by an embedded shell](#faces-of-elements-cut-by-an-embedded-shell) |
 
@@ -145,6 +146,47 @@ exposed_elements, FILM2, 15, 293.15
 The options `instant`, `ramp` and `amplitude=<amplitude name>` scale $h$; the ambient temperature remains constant. The scaled coefficient must remain nonnegative; numgeo stops with an error otherwise. The options `user` and `side` are not available. The film contribution and its temperature derivative are included in the coupled equations. Requirements for a temperature reference in steady conduction are described under [`*Static`](../step/static.md).
 
 The heat-load labels `HV`, `HFi` and `FILMi` belong to `*Dload`; they are not labels of [`*Dsload`](dsload.md). The benchmark [Heat sources, flux and film exchange](../../benchmark/thermal/thermal-loads.md) gives examples and heat-balance checks.
+
+------
+
+## Volumetric contraction and expansion
+
+A volumetric strain which is free of stress, e.g. the shrinkage or the expansion of cement grout during hydration, is prescribed for continuum elements by:
+
+```numgeo
+*Dload, <option>
+<element set name>, CONTRACTION, VOLUMETRIC, <volumetric strain>
+```
+
+- `<volumetric strain>`: total volumetric strain as a fraction with a magnitude below 1. Positive values are a loss of volume, negative values an expansion; one third acts in each direction, in plane strain also out of plane and in axisymmetric elements also in the circumferential direction.
+
+An element which can deform freely takes this strain without stress. If the deformation is restrained, stresses develop: the constitutive model receives the strain of the element plus the contraction. The printed strains and the void ratio are those of the element.
+
+The load prescribes the strain which is free of stress, not the volume of the body. The body keeps its stiffness and strength and deforms under further loads as without the expansion; the expansion only shifts the strain at which the stress is zero. For a linear elastic body which is fixed laterally and free axially, a volume expansion $\varepsilon_v$ gives the lateral compressive stress $E\varepsilon_v/(3(1-\nu))$. This stress decreases if the surrounding soil yields, or if the body creeps or cracks.
+
+For example, the grout body expands by 0.3 % of its volume during the step:
+
+```numgeo
+*Dload, ramp
+Grout, CONTRACTION, VOLUMETRIC, -0.003
+```
+
+The value is the total strain at the current time, not an increment, and the general rule for [loads in a sequence of steps](./index.md#loads-in-a-sequence-of-steps) applies. In the following steps repeat the load with `instant` to keep the strain:
+
+```numgeo
+*Dload, instant
+Grout, CONTRACTION, VOLUMETRIC, -0.003
+```
+
+!!! warning "Steps without the load"
+
+    If the load is not repeated, the volumetric strain returns to zero in the first increment of the step. The expansion is then removed and the stresses change accordingly.
+
+- The options `instant`, `ramp` and `amplitude=<amplitude name>` are available. Several loads on the same element add up.
+- Supported elements: single-phase displacement elements ([u elements](../element/elements-u.md)) in 2D, axisymmetric and 3D, in static and transient steps, with every constitutive model except Neo-Hooke. Other elements are refused with an error message. For beams and trusses use `CONTRACTION, AXIAL`.
+- With `nlgeom` the value is the logarithmic volumetric strain.
+- If an element is removed and activated again, the strain at the time of its removal is the reference for the next increment, as for its stress.
+- The load is not available together with a PFEM remeshing.
 
 ------
 

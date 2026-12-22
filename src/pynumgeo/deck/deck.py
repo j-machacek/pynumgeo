@@ -19,6 +19,7 @@
 # 03.11.2026, J. Machacek - Section.from_file and Deck.assign_from_file (*Assign material, from-file) (with help of
 #                           Claude Opus 5.5)
 # 21.12.2026, J. Machacek - Add contraction and tendon helpers
+# 22.12.2026, J. Machacek - Volumetric contraction of solid elements
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """The semantic model of a numgeo input deck.
 
@@ -260,6 +261,7 @@ class Step(BaseModel):
         return kw
 
     # 21.12.2026, J. Machacek - Signed stress-free shortening
+    # 22.12.2026, J. Machacek - Volumetric contraction of solid elements
     def contraction(
         self,
         elset: str,
@@ -271,20 +273,22 @@ class Step(BaseModel):
         application: str = "ramp",
         amplitude: str | None = None,
     ) -> Keyword:
-        """Prescribe free shortening (+) or extension (-) as a fraction of length.
+        """Prescribe free contraction (+) or expansion (-) as a strain fraction.
 
         AXIAL follows a beam or truss. X, Y and Z select a shell's longitudinal
         direction. Shell shortening acts transversely. A shell gradient (1/length)
-        requires its datum (length). A named amplitude replaces the default ramp.
+        requires its datum (length). VOLUMETRIC prescribes the total volumetric strain
+        of solid elements, one third in each direction, e.g. -0.003 for grout which
+        expands by 0.3 % of its volume. A named amplitude replaces the default ramp.
         """
         axis = axis.strip().upper()
-        if not elset.strip() or axis not in ("AXIAL", "X", "Y", "Z"):
-            raise ValueError("contraction needs an element set and AXIAL or X, Y, Z")
+        if not elset.strip() or axis not in ("AXIAL", "VOLUMETRIC", "X", "Y", "Z"):
+            raise ValueError("contraction needs an element set and AXIAL, VOLUMETRIC or X, Y, Z")
         if isinstance(fraction, bool) or not abs(fraction) < 1:
             raise ValueError("use a finite strain fraction with magnitude below one")
         data: list[Token] = [elset, "CONTRACTION", axis, fraction]
         if gradient is not None or datum is not None:
-            if axis == "AXIAL" or gradient is None or datum is None:
+            if axis in ("AXIAL", "VOLUMETRIC") or gradient is None or datum is None:
                 raise ValueError("gradient and datum belong together on a shell")
             if not all(math.isfinite(x) and not isinstance(x, bool) for x in (gradient, datum)):
                 raise ValueError("gradient and datum must be finite")

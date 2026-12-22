@@ -46,6 +46,7 @@
 # 19.12.2026, J. Machacek - Check interpolation and the axes of spatial initial state variables
 # 20.12.2026, J. Machacek - Check directional conductivity tables and excess pressure termination
 # 21.12.2026, J. Machacek - Check structural strain and tendon input
+# 22.12.2026, J. Machacek - Volumetric contraction (NG-LOAD-120)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -3492,10 +3493,11 @@ def reaction_saved(ctx: Context) -> Iterator[Finding]:
 
 
 # 21.12.2026, J. Machacek - Check structural control mode and element membership
+# 22.12.2026, J. Machacek - Volumetric contraction of solid elements
 @rule(
     "NG-LOAD-120",
     "error",
-    "Axial and shell contraction and force-controlled tendons",
+    "Axial, volumetric and shell contraction and force-controlled tendons",
     source="src/input/read_dload_.f90:1063-1116,1202-1262; src/input/read_step_.f90:3429,3435-3440,3481-3553; "
     "src/load/load_library.f90:431,439,593-620",
 )
@@ -3504,6 +3506,11 @@ def structural_strain(ctx: Context) -> Iterator[Finding]:
     trusses = {f"U{n}-TRUSS{suffix}" for n in (2, 3) for suffix in ("", "-3D")}
     members = trusses | {t.replace("TRUSS", "BEAM") for t in trusses}
     shells = {f"U{n}-SHELL" for n in (3, 4, 6, 8)}
+    # single-phase continuum elements of read_dload
+    solids = {f"U{n}{s}" for n in (4, 6, 8) for s in ("", "-AX", "-SOLID", "-SOLID-AX")}
+    solids |= {f"U{n}{s}-RED" for n in (4, 8) for s in ("-AX", "-SOLID", "-SOLID-AX")}
+    solids |= {"U3-SOLID", "U3-SOLID-AX", "U4-SOLID-3D", "U8-SOLID-3D", "U8-SOLID-3D-RED", "U10-SOLID-3D"}
+    solids |= {"U20-SOLID", "U20-SOLID-RED", "U27-SOLID", "U27-SOLID-RED"}
     mesh = ctx.deck.mesh
     for st in ctx.deck.steps:
         jack: set[int] = set()
@@ -3536,18 +3543,24 @@ def structural_strain(ctx: Context) -> Iterator[Finding]:
                     axis = _key(str(r[2])) if len(r) >= 3 else ""
                     values = [_num(v) for v in r[3:]]
                     if (
-                        axis not in ("AXIAL", "X", "Y", "Z")
-                        or len(r) not in ((4,) if axis == "AXIAL" else (4, 6))
+                        axis not in ("AXIAL", "VOLUMETRIC", "X", "Y", "Z")
+                        or len(r) not in ((4,) if axis in ("AXIAL", "VOLUMETRIC") else (4, 6))
                         or any(v is None or not math.isfinite(v) for v in values)
-                        or (axis == "AXIAL" and values[0] is not None and abs(values[0]) >= 1)
+                        or (axis in ("AXIAL", "VOLUMETRIC") and values[0] is not None and abs(values[0]) >= 1)
                     ):
                         yield (
                             f"step {st.name}: invalid CONTRACTION axis, strain fraction or shell gradient and datum",
                             loc,
                         )
                         continue
-                    allowed = members if axis == "AXIAL" else shells
-                if allowed != shells and (st.nlgeom or st.procedure.keyword not in ("*STATIC", "*TRANSIENT")):
+                    allowed = {"AXIAL": members, "VOLUMETRIC": solids}.get(axis, shells)
+                static = st.procedure.keyword in ("*STATIC", "*TRANSIENT")
+                if allowed == solids:
+                    if not static:
+                        yield f"step {st.name}: CONTRACTION VOLUMETRIC requires *Static or *Transient", loc
+                    if any(k.keyword in ("*PFEMREMESHING", "*PFEMWRITE") for k in st.items):
+                        yield f"step {st.name}: CONTRACTION VOLUMETRIC is not available with a PFEM remeshing", loc
+                elif allowed != shells and (st.nlgeom or not static):
                     yield f"step {st.name}: axial control requires small-displacement *Static or *Transient", loc
                 name = str(r[0])
                 ids = _elset_members(ctx.deck, name)
@@ -3560,7 +3573,13 @@ def structural_strain(ctx: Context) -> Iterator[Finding]:
                 if not ids or any(
                     _canon(ctx, b.type) not in allowed and not ids.isdisjoint(b.labels) for b in mesh.blocks
                 ):
-                    target = "trusses" if tendon else "shells" if allowed == shells else "beams or trusses"
+                    target = "beams or trusses"
+                    if tendon:
+                        target = "trusses"
+                    elif allowed == shells:
+                        target = "shells"
+                    elif allowed == solids:
+                        target = "single-phase continuum elements (u, u-solid)"
                     yield f"step {st.name}: {name!r} must contain only {target} and must be nonempty", loc
                 if tendon:
                     if not jack.isdisjoint(ids):

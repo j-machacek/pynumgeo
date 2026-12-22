@@ -1,5 +1,6 @@
 # author: Jan Machacek, jan-machacek@outlook.com
 # 21.12.2026, J. Machacek - Signed strain, jacking and deck round trips
+# 22.12.2026, J. Machacek - Volumetric contraction of solid elements
 """Structural load API and validation of manually written cards."""
 
 import pytest
@@ -7,6 +8,7 @@ import pytest
 import pynumgeo as ng
 from pynumgeo.deck import Keyword
 from pynumgeo.io.reader import parse_text
+from pynumgeo.solver.messages import classify, rules_for_source
 
 
 def make(kind="u2-truss"):
@@ -110,3 +112,56 @@ def test_bad_axis_and_application():
                  dict(application="hold"), dict(amplitude=""), dict(amplitude="A", application="instant")):
         with pytest.raises(ValueError):
             step.contraction("Bar", 0.01, **args)
+
+
+def solid(kind="u4-solid"):
+    deck = ng.Deck()
+    deck.mesh.add_nodes([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]])
+    deck.mesh.add_elements(kind, [[1, 2, 3, 4]])
+    deck.mesh.add_elset("Grout", [1])
+    deck.steps.append(ng.Step(name="Curing", procedure=Keyword.make("*Static", data=[[1, 1, 0.1, 1]])))
+    return deck
+
+
+@pytest.mark.parametrize("kind", ["u4-solid", "u4-solid-ax", "u4-solid-3d", "u4", "u4-ax"])
+@pytest.mark.parametrize("nlgeom", [False, True])
+def test_volumetric(kind, nlgeom):
+    deck = solid(kind)
+    step = deck.steps[0]
+    step.nlgeom = nlgeom
+    kw = step.contraction("Grout", -0.003, axis="volumetric")
+    assert kw.data == [["Grout", "CONTRACTION", "VOLUMETRIC", -0.003]] and kw.has_option("ramp")
+    assert not errors(deck)
+    assert parse_text(ng.write_text(deck)).deck.steps[0].items == step.items
+
+
+def test_volumetric_restrictions():
+    deck = solid("u4p4-solid-sat")
+    deck.steps[0].contraction("Grout", -0.003, axis="VOLUMETRIC")
+    assert "single-phase continuum elements" in errors(deck)[0]
+    deck = make()
+    deck.steps[0].contraction("Bar", 0.001, axis="VOLUMETRIC")
+    assert "single-phase continuum elements" in errors(deck)[0]
+    deck = solid()
+    deck.steps[0].contraction("Grout", 0.001)
+    assert "beams or trusses" in errors(deck)[0]
+    deck = solid()
+    deck.steps[0].contraction("Grout", 0.001, axis="VOLUMETRIC")
+    deck.steps[0].procedure = Keyword.make("*Dynamic", data=[[1, 1, 0.1, 1]])
+    assert "*Static or *Transient" in errors(deck)[0]
+    for row in (["Grout", "CONTRACTION", "VOLUMETRIC", 1], ["Grout", "CONTRACTION", "VOLUMETRIC", 0.1, 0, 0],
+                ["Grout", "CONTRACTION", "VOLUMETRIC"]):
+        deck = solid()
+        deck.steps[0].add("*Dload", data=[row])
+        assert "invalid CONTRACTION" in errors(deck)[0]
+    with pytest.raises(ValueError):
+        deck.steps[0].contraction("Grout", 0.001, axis="VOLUMETRIC", gradient=1.0, datum=0.0)
+
+
+def test_volumetric_messages():
+    m = classify("*DLOAD CONTRACTION, VOLUMETRIC requires a set of single-phase continuum elements (u and u-solid elements), "
+                 "element set GROUT, element 12.", "error")
+    assert m is not None and m.routine == "read_dload" and "NG-LOAD-120" in rules_for_source(m.file, m.line)
+    m = classify("Invalid volumetric strain in *DLOAD CONTRACTION, VOLUMETRIC in step CURING. Use a fraction with magnitude "
+                 "below one.", "error")
+    assert m is not None and "NG-LOAD-120" in rules_for_source(m.file, m.line)

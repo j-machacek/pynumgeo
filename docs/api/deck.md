@@ -22,6 +22,7 @@ History
 
 <!-- author: Jan Machacek, jan-machacek@outlook.com -->
 <!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+<!-- 22.12.2026, J. Machacek - Volumetric contraction of solid elements -->
 
 ## Structural loads
 
@@ -35,10 +36,13 @@ step.contraction("Tie", 0.0025)                         # 0.25% axial shortening
 step.contraction("Strut", -0.0025, application="instant")
 step.contraction("Ring", 0.0025, axis="Y")             # transverse to Y
 step.contraction("Taper", 0.0025, axis="Y", gradient=-0.0005, datum=4.0)
+step.contraction("Grout", -0.003, axis="VOLUMETRIC")    # solid elements expand by 0.3 % of their volume
 ```
 
 `AXIAL` is the default for 2D and 3D beams and trusses. The shell's longitudinal
 axis is X, Y or Z. Its gradient and datum are a pair in inverse length and length.
+`VOLUMETRIC` is the total volumetric strain of single-phase solid elements (u and
+u-solid, plane strain, axisymmetric and 3D), one third in each direction.
 For a named amplitude use `amplitude="Travel"` with an amplitude defined on the deck.
 A later step needs its own load. Repeat with `application="instant"` to hold.
 For a continuous change, add an instant starting value and a ramped difference
