@@ -52,6 +52,7 @@ History
                           (*Damping, type=Maxwell), axisymmetric u-T solid elements, volumetric contraction of solid elements,
                           time dependency of the Concrete model and bulk viscosity of explicit steps
                           (*Mechanical viscosity=bulk_rate).
+22.12.2026, J. Machacek - Version 2026.2.0.dev14 with the Soft Soil Creep model.
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -105,9 +106,10 @@ Use `Step.contraction()` for signed axial or directional shell strains and
 `Step.tendon_prestress()` to jack a truss to a specified force. Validation checks the
 selected elements and flags conflicting strain and force targets in the same step.
 
-The catalogue includes `Soft-Soil`, `Hardening-Soil-MC` and `Hardening-Soil-MC-Bricks`.
+The catalogue includes `Soft-Soil`, `Soft-Soil-Creep`, `Hardening-Soil-MC` and `Hardening-Soil-MC-Bricks`.
 Validation covers spatial initial state profiles, directional conductivity tables and
-pressure-dependent Coulomb adhesion. For transient steps with a `PEX` criterion, the run
+pressure-dependent Coulomb adhesion. `Soft-Soil-Creep` requires a numgeo build that contains
+the model; it is newer than `463db620`. For transient steps with a `PEX` criterion, the run
 report checks the set, pressure limit and accepted time before recognising early completion.
 
 ### Material damping

@@ -15,6 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 20.12.2026, J. Machacek - Include the local Soft Soil model alongside the published catalogue
+# 22.12.2026, J. Machacek - Include the Soft Soil Creep model
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """What numgeo accepts: keywords, options, element types, constitutive models, messages.
 
@@ -469,6 +470,37 @@ def load() -> Catalogue:
                     )
                 ],
                 "notes": "K0nc = 0 selects Jaky. Specify the cap through STRESS-PRECON.",
+            }
+        )
+    if not any(model["name"] == "SOFT-SOIL-CREEP" for model in models):
+        models.append(
+            {
+                "name": "SOFT-SOIL-CREEP",
+                "doc": "docs/reference/material/mechanical/soft-soil-creep.md",
+                "nprops": {"exact": 10},
+                "nstatev": 9,
+                "parameters": [
+                    {"index": i, "name": name, "unit": unit, "meaning": meaning}
+                    for i, (name, unit, meaning) in enumerate(
+                        (
+                            ("lambda*", "-", "modified compression index"),
+                            ("kappa*", "-", "modified swelling index"),
+                            ("mu*", "-", "modified creep index"),
+                            ("nu_ur", "-", "Poisson's ratio for unloading and reloading"),
+                            ("c", "F/A", "effective cohesion"),
+                            ("phi", "deg", "effective friction angle"),
+                            ("psi", "deg", "dilatancy angle"),
+                            ("K0nc", "-", "earth pressure coefficient at rest, normally consolidated"),
+                            ("p_min", "F/A", "lower bound of the stiffness pressure and the preconsolidation"),
+                            ("tau", "T", "one day in the time unit of the analysis"),
+                        ),
+                        1,
+                    )
+                ],
+                "notes": (
+                    "K0nc = 0 selects 1 - sin(phi). Specify the preconsolidation pressure through STRESS-PRECON. "
+                    "Step times are real durations; tau = 86400 for an analysis in seconds."
+                ),
             }
         )
     return Catalogue(data)

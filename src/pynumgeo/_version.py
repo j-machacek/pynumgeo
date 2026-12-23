@@ -29,6 +29,7 @@
 # 20.12.2026, J. Machacek - Version 2026.2.0.dev12 for numgeo-src 783321b
 # 21.12.2026, J. Machacek - Version 2026.2.0.dev13 for numgeo-src 463db620 with U10P10-SAT-STAB and structural strains
 # 22.12.2026, J. Machacek - Version 2026.2.0.dev14 for numgeo-src eefd3b41: Maxwell damping, axisymmetric u-T elements
+# 22.12.2026, J. Machacek - Version 2026.2.0.dev14 with the Soft Soil Creep model
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Version of pynumgeo and of the numgeo source it was derived from.
 
