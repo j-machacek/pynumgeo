@@ -14,6 +14,9 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
+# 22.12.2026, J. Machacek - Header of numgeo since 22.12.2026: FDYN after the contact and connector columns, strain
+#                           components 12, 13, 23, names of the integration point columns of element files, no limit of
+#                           the length
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for numgeo's print output (``*Output, print``), ``<job>-print-out/<SET>_<kind>_<n>.dat``.
 
@@ -39,6 +42,10 @@ Node rows (``print_get_output_array_node``, :582-983)::
     TEMP Temp* | DTEMP dTemp* | TEMP_RATE Temp_rate* | RFL RFL* | PA Pa | RPW RPW* | RPA RPA* |
     RF RF1-3 | RM RM1-3 | CONTACT (2D 5, 3D 7 columns)* (+ Normal water stress*) |
     CONTACT_SDV 13 columns* (+ 6 HCA columns*) | CON_F Connector force | FDYN FDYN1-3
+
+Files of numgeo since 22.12.2026 have the same columns in the header and in the rows, one set for the whole
+analysis (all requests of a set combined). The following deviations concern files of earlier versions; the reader
+accepts both (the line numbers refer to the earlier version).
 
 Vector variables always have 3 columns (0 in 2D). The header (:1535-1645) lists ``FDYN`` before
 ``CONTACT``; the data has it last (:967-983), and so does this reader. Columns marked ``*`` are omitted in
@@ -72,8 +79,8 @@ with a two-line header in fields of 15 characters (``IP-<j>`` and the names, :18
 to 15 characters (:1525).
 
 Tensor columns are ``[11, 22, 33, 12, 13, 23]`` (zero-padded in 2D); strain shear columns are
-**engineering** shear strains. The node/element header line is a 500-character variable (:1524):
-longer headers are cut, which the reader reports.
+**engineering** shear strains. The node/element header line of the earlier version is a 500-character variable
+(:1524): longer headers are cut, which the reader reports.
 
 Examples:
     >>> import pathlib, tempfile
@@ -119,7 +126,7 @@ FloatArray = npt.NDArray[np.float64]
 
 _SRC = "src/output/print_type.f90"
 _FILE_RE = re.compile(r"^(?P<set>.+)_(?P<kind>node|element|ip)_(?P<index>\d+)\.dat$")
-_HEADER_LENGTH = 500  # character(len=500) :: header, print_type.f90:1524
+_HEADER_LENGTH = 500  # length of the header line of files written before 22.12.2026, print_type.f90:1524
 _IP_FIELD = 15  # (A15,*(A15)), print_type.f90:1845-1846
 
 
@@ -433,9 +440,10 @@ _NODE_HEADER: tuple[_Group, ...] = (
     _Group("CONTACT_SDV", _SDV, ("CONTACT_SDV",)),
     _Group("CONTACT_SDV_HCA", _SDV_HCA, ("CONTACT_SDV", "HCA")),
     _Group("CON_F", ("Connector force",)),
+    _Group("FDYN", ("FDYN1", "FDYN2", "FDYN3")),  # position since 22.12.2026
 )
 #: Data order (print_get_output_array_node): as the header, but FDYN last (:967-983).
-_NODE_DATA_ORDER = [g.key for g in _NODE_HEADER if g.key != "FDYN"] + ["FDYN"]
+_NODE_DATA_ORDER = [*dict.fromkeys(g.key for g in _NODE_HEADER if g.key != "FDYN"), "FDYN"]
 
 
 def _group_regex(names: tuple[str, ...]) -> re.Pattern[str]:
@@ -467,7 +475,7 @@ def _node_columns(
     rest = line[pos:].strip()
     header = [n for g in found for n in g.names]
     if rest:
-        cut = len(line) >= _HEADER_LENGTH and line[_HEADER_LENGTH - 1] != " "
+        cut = len(line) == _HEADER_LENGTH and line[-1] != " "
         why = f" (header cut at {_HEADER_LENGTH} characters, {_SRC}:1524)" if cut else ""
         raise PrintFormatError(f"{p}: unknown text in the node header{why}: {rest!r}; pass columns=[...]")
     ordered = sorted(found, key=lambda g: _NODE_DATA_ORDER.index(g.key))
@@ -520,12 +528,13 @@ def _node_columns(
 # --------------------------------------------------------------------------------------------------
 # element files
 
-_STRAIN_HEADER = ("STRAIN11", "STRAIN22", "STRAIN33", "STRAIN12", "STRAIN23", "STRAIN13")  # :1682
+_STRAIN_HEADER = ("STRAIN11", "STRAIN22", "STRAIN33", "STRAIN12", "STRAIN23", "STRAIN13")  # :1682, until 22.12.2026
 _STRAIN_DATA = ("STRAIN11", "STRAIN22", "STRAIN33", "STRAIN12", "STRAIN13", "STRAIN23")  # :1149-1166
 _ELEMENT_HEADER: tuple[tuple[str, ...], ...] = (
     ("X1", "X2", "X3"),
     ("STRESS11", "STRESS22", "STRESS33", "STRESS12", "STRESS13", "STRESS23"),
     _STRAIN_HEADER,
+    _STRAIN_DATA,
     (
         "STRAIN_HENCKY11",
         "STRAIN_HENCKY22",
@@ -580,7 +589,7 @@ def _element_columns(p: Path, header_lines: list[str], issues: list[Issue]) -> t
                     )
             i += len(group)
     names.extend(tokens[i:])  # element and material variables, one column each (:1726-1748)
-    if len(line) >= _HEADER_LENGTH and line[_HEADER_LENGTH - 1] != " ":
+    if len(line) == _HEADER_LENGTH and line[-1] != " ":
         issues.append(
             _issue(
                 "NG-RESULT-005",
