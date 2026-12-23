@@ -9,11 +9,13 @@
 
     Flexible boundary conditions were introduced in the [November 2025 release](../../release/release_notes_2025_11.md).
 
-This command is used to prescribe boundary conditions on nodes or node sets. It is possible to define more than one `*Boundary` command per step. However, the defined boundary conditions are only active in the step for which they are defined. 
+This command is used to prescribe boundary conditions on nodes or node sets. It is possible to define more than one `*Boundary-Flexible` command per step. However, the defined boundary conditions are only active in the step for which they are defined. 
 
 !!! note " "
 
     `*Boundary-Flexible` conditions differ from general `*Boundary` conditions in that they **can vary both in time and space**. In particular, they may be active or inactive at individual nodes within the specified node set. Further details can be found in the [Theory Manual](../../theory/solution-method/boundary-conditions.md).
+
+Options other than `amplitude`, `type` and `instant` (the default: full value from the beginning of the step) stop the analysis with an error message.
 
 Temperature (`tt`) is not supported by `*Boundary-Flexible`. Use [`*Boundary`](boundary.md#temperature) to prescribe temperature at independent temperature nodes.
 
@@ -23,7 +25,7 @@ The `*Boundary-Flexible` command has the following keywords:
 
     The optional `amplitude` parameter allows for the specification of an amplitude by which the boundary values are scaled (mainly used for non-linear static and dynamic calculations). This only makes sense for non-zero boundary values. Thus, in that case, the values entered on the sub-lines of the \*Boundary command are interpreted as reference values to be multiplied with the (time dependent) amplitude value to obtain the actual value.
 
-    Example: `*Boundary, amplitude = loading-ramp`
+    Example: `*Boundary-Flexible, amplitude = loading-ramp`
 
 -   `<type>`
 

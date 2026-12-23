@@ -30,6 +30,9 @@
 # 21.12.2026, J. Machacek - Version 2026.2.0.dev13 for numgeo-src 463db620 with U10P10-SAT-STAB and structural strains
 # 22.12.2026, J. Machacek - Version 2026.2.0.dev14 for numgeo-src eefd3b41: Maxwell damping, axisymmetric u-T elements
 # 22.12.2026, J. Machacek - Version 2026.2.0.dev14 with the Soft Soil Creep model
+# 23.12.2026, J. Machacek - Version 2026.2.0.dev15 for numgeo-src 38dbaf8: options read by their exact names, exit
+#                           status after errors; reference pages updated to numgeo documentation b2f90ddd
+#                           (with help of Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Version of pynumgeo and of the numgeo source it was derived from.
 
@@ -37,11 +40,11 @@ pynumgeo follows the numgeo version: numgeo ``numgeo2026-v2`` corresponds to pyn
 (``.devN`` until it is released together with numgeo).
 """
 
-__version__ = "2026.2.0.dev14"
+__version__ = "2026.2.0.dev15"
 
 #: numgeo version string this pynumgeo was derived from (console banner of the solver).
 NUMGEO_VERSION = "numgeo2026-v2"
 #: numgeo-src commit the catalogue was generated from.
-NUMGEO_SOURCE_COMMIT = "eefd3b41ced0a1ef07b84d538afefdafd669b2fb"
+NUMGEO_SOURCE_COMMIT = "38dbaf83b75c4014898177707fb27f6acffab9d9"
 #: Base documentation commit, with additional material, contact, solver, controls, element and structural load pages.
 NUMGEO_DOCS_COMMIT = "a689073e407760d24be18aa3f4e2eee07c9eb6f3"

@@ -22,6 +22,7 @@ History
 20.11.2026, J. Machacek - Arc-length control of numgeo of 18.11.2026: factor of safety undetermined, data line
 07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f (with help of Claude Opus 5.5)
 12.12.2026, J. Machacek - Update the source of the material assignment check
+23.12.2026, J. Machacek - Exact option names of numgeo-src 38dbaf8 (with help of Claude Opus 5.6)
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -94,12 +95,14 @@ file).
 
 ## Things that are easy to get wrong
 
-- **Names containing option words.** numgeo finds options by searching for words inside the option
-  text: a set named `FindFix` switches on `find`, an amplitude named `VelocityRamp` turns a boundary
-  condition into a velocity condition. The validator reports such names (`NG-NAME-002`, `NG-NAME-005`),
-  the writer refuses them, and `deck.safe_names()` renames them with all references.
+- **Option names must be exact.** numgeo stops at an option that it does not know (`*Nset, nset=Top, generat`);
+  the reader reports it (`NG-READ-*`), and the validator checks keywords added in Python (`NG-KW-*`).
+- **Material names containing `elset` or `phases`.** `*Solid section` searches for `elset` and `*Material`
+  for `phases` in the whole line. The validator reports such names (`NG-NAME-002`), the writer refuses them, and
+  `deck.safe_names()` renames them with all references.
 - **Node labels** must be 1..N in the order of definition (`Mesh.add_nodes` does this).
-- **Exit status 0** does not mean success; use `RunResult.status`.
+- **Exit status 0** does not prove success (older executables return it also after errors); use
+  `RunResult.status`.
 - **Units** must be consistent; pynumgeo's examples use m, kN, kPa, t, s.
 - **File names** in the input (amplitude tables, initial-condition files) are lower-cased by numgeo;
   keep them lower case and in the job folder.

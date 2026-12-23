@@ -101,6 +101,10 @@ The material parameters of the "low-cycle" model are described in the correspond
 
 A list of currently supported optional parameters is given below:
 
+-   `isa_update`: update of the intergranular strain in the low-cycle model of `HCA-HYPO-ISA`,
+    0 = explicit (default), 1 = implicit return mapping,
+    see [Hypoplasticity + ISA model](./hypoplasticity_isa.md#optional-parameters).
+
 -   `scale_gA`: A scaling factor
     ($0 \leq c^{gA} \leq 1$) for the cyclic history variable $g^A$. At
     the beginning of each (new) hca phase, the cyclic history variable
@@ -196,8 +200,14 @@ time window for the recording of the strain path. This is defined by:
 
 ```numgeo
 *HCA recording time
-`<start time 1>, <end time 1>, <start time 2>, <end time 2>
+<start time 1>, <end time 1>, <start time 2>, <end time 2>
 ```
+
+The times are step times. The pairs may be distributed over several data lines; an odd number of values is an
+error. A single pair holds for every recording step. Several pairs are used one after the other: several pairs
+that end within the same recording step define several windows of this step (the first of them gives the strain
+amplitude of the following HCA steps), and at least one pair is needed for each recording step. The strain path
+of a window starts with the strain at the beginning of its first increment.
 
 The HCA calculations can be performed using an adaptive strain amplitude
 definition by using
@@ -230,7 +240,7 @@ You may define a maximum strain amplitude by using
 ```
 
 The function $f_{\text{ampl}}$ is constant for values above the
-specified value.
+specified value. The default value is $0.05$.
 
 ## Additional output variables 
 
@@ -247,7 +257,7 @@ command (see [here](../../output/field.md)):
 
 - Factor $f_{\text{ampl}}$: `fampl`
 
-- Factor $f_{\text{e}}$: `fe`
+- Factor $f_{\text{e}}$ of the HCA model: `fe`. If the HCA model is combined with Hypoplasticity + Intergranular Strain or Hypo-ISA (`HCA-Hypo-IGS`, `HCA-Hypo-ISA`), the factor $f_e$ of the hypoplastic model is available as `fe-hypo`
 
 - Factor $f_{\text{p}}$: `fp`
 

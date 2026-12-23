@@ -36,6 +36,7 @@ Each `*Dload` keyword is followed by exactly one data line. Use separate `*Dload
      |[Volume heat source (`HV`)](#volume-heat-source) |
      |[Heat flux (`HFi`)](#heat-flux) |
      |[Film condition (`FILMi`)](#film-condition) |
+     |[Volumetric contraction and expansion (`CONTRACTION, VOLUMETRIC`)](#volumetric-contraction-and-expansion) |
      |[Water weight](#water-weight) |
      |[Hydrostatic and triangular pressure](#hydrostatic-and-triangular-pressure) |
      |[Compliant base boundary condition](#compliant-base-boundary-condition) |
@@ -151,7 +152,7 @@ The heat-load labels `HV`, `HFi` and `FILMi` belong to `*Dload`; they are not la
 
 ## Volumetric contraction and expansion
 
-A volumetric strain which is free of stress, e.g. the shrinkage or the expansion of cement grout during hydration, is prescribed for continuum elements by:
+A volumetric strain which is free of stress, e.g. the shrinkage or the expansion of cement grout during hydration, is prescribed for single-phase displacement elements by:
 
 ```numgeo
 *Dload, <option>
@@ -159,6 +160,19 @@ A volumetric strain which is free of stress, e.g. the shrinkage or the expansion
 ```
 
 - `<volumetric strain>`: total volumetric strain as a fraction with a magnitude below 1. Positive values are a loss of volume, negative values an expansion; one third acts in each direction, in plane strain also out of plane and in axisymmetric elements also in the circumferential direction.
+
+!!! note "Supported elements"
+
+    The load is available for the [single-phase elements](../element/elements-u.md) whose only degrees of freedom are the displacements: the solid elements in 2D, axisymmetric and 3D (e.g. `u4-solid`, `u8-solid-ax`, `u20-solid`) and the porous elements in 2D and axisymmetric (e.g. `u4`, `u8-ax`).
+
+    Continuum elements with further degrees of freedom are **not** supported:
+
+    - [u-T elements](../element/elements-ut.md) (temperature)
+    - two-phase [u-p](../element/elements-up-sat.md), [u-U](../element/elements-uU-sat.md) and [u-p-U](../element/elements-upU-sat.md) elements
+    - three-phase [u-p](../element/elements-up.md) and [u-p-p](../element/elements-upp.md) elements
+    - mixed u-J and u-pmean solid elements
+
+    If the element set contains an element which is not supported, the analysis stops with an error message. For beams and trusses use `CONTRACTION, AXIAL`, for shells `CONTRACTION` with the direction `X`, `Y` or `Z`.
 
 An element which can deform freely takes this strain without stress. If the deformation is restrained, stresses develop: the constitutive model receives the strain of the element plus the contraction. The printed strains and the void ratio are those of the element.
 
@@ -183,7 +197,7 @@ Grout, CONTRACTION, VOLUMETRIC, -0.003
     If the load is not repeated, the volumetric strain returns to zero in the first increment of the step. The expansion is then removed and the stresses change accordingly.
 
 - The options `instant`, `ramp` and `amplitude=<amplitude name>` are available. Several loads on the same element add up.
-- Supported elements: single-phase displacement elements ([u elements](../element/elements-u.md)) in 2D, axisymmetric and 3D, in static and transient steps, with every constitutive model except Neo-Hooke. Other elements are refused with an error message. For beams and trusses use `CONTRACTION, AXIAL`.
+- The load is available in static and transient steps and with every constitutive model except Neo-Hooke.
 - With `nlgeom` the value is the logarithmic volumetric strain.
 - If an element is removed and activated again, the strain at the time of its removal is the reference for the next increment, as for its stress.
 - The load is not available together with a PFEM remeshing.

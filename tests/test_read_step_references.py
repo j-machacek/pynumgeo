@@ -19,6 +19,7 @@
 # 12.12.2026, J. Machacek - Check source locations against numgeo-src db7d9c7
 # 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
 # 22.12.2026, J. Machacek - Volumetric contraction of solid elements
+# 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """References to ``src/input/read_step_.f90``: one line numbering, that of the build of 22.12.2026.
 
@@ -75,7 +76,7 @@ def _references() -> list[dict]:
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_message_ids_are_distinct_and_ordered():
     messages = _messages()
-    assert len(messages) == 203 + 12
+    assert len(messages) == 216
     lines = [m["line"] for m in messages]
     assert lines == sorted(set(lines))
     assert all(m["id"] == f"{FILE}:{m['line']}" for m in messages)

@@ -91,12 +91,12 @@ _PEX = re.compile(
 )
 _START = re.compile(r"^-> NUMGEO \*START\*\s*$")  # src/report/report_start_end.f90:56
 _END = re.compile(r"^-> NUMGEO \*END\*\s*$")  # src/report/report_start_end.f90:149, :223
-_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1136
-_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:40; src/database/database.f90:1401
-_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2523
-_ABNORMAL = re.compile(r"->\s*ERROR: Calculation stopped due to an error!")  # src/report/report_error_.f90:43,47,51,60
-_SEE_LOG = re.compile(r"^\s*See the \*\.log file for more information\.?\s*$")  # src/report/report_error_.f90:48,52,61
-_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:519-1914
+_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1144
+_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:42; src/database/database.f90:1473
+_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2577
+_ABNORMAL = re.compile(r"->\s*ERROR: Calculation stopped due to an error!")  # src/report/report_error_.f90:45,49,53,62
+_SEE_LOG = re.compile(r"^\s*See the \*\.log file for more information\.?\s*$")  # src/report/report_error_.f90:50,54,63
+_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:524-1986
 _DIRECT_WARNING = re.compile(r"^\s*Warning:\s*(?P<text>\S.*)$")  # src/workload/workload_.f90:345-352
 _ANY_ERROR = re.compile(r"->\s*ERROR\b|^\s*ERROR:")  # runtime.json termination.recommended_success_test
 _VERSION = re.compile(r"^\s*\|\s+Version:\s+(?P<version>.+?)\s+\|\s*$")  # src/report/report_construct_.f90:68
@@ -104,7 +104,7 @@ _NATIVE_CHECK = re.compile(r"Input check completed")  # check-input flag propose
 _COUNTS = re.compile(
     r"^\s{3}(?P<n>\d+) (?P<what>parts|nodes|elements|node sets|surfaces|steps|sections|material definitions|"
     r"soil-water-retention curve definitions) have been identified\s*$"
-)  # src/input/read_input.f90:181-196
+)  # src/input/read_input.f90:191-206
 _TOTAL_TIME = re.compile(
     r"^\s*Total (?:CPU|wall(?:-clock)?) time =\s*(?P<s>\S+)\s*seconds\s*$"
 )  # src/report/report_start_end.f90:158
@@ -133,20 +133,20 @@ _INC_EXPLICIT = re.compile(
 
 # console only (no .log): source lines of the messages, severity
 _CONSOLE_PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (
-    (re.compile(r"^Data file not found: "), "error", "src/input/read_command_prompt_.f90:260"),
-    (re.compile(r"^INCLUDE file not found: "), "error", "src/input/input_create_internal_input_.f90:76"),
-    (re.compile(r"^Invalid number of CPUs requested: "), "error", "src/input/read_command_prompt_.f90:219"),
+    (re.compile(r"^Data file not found: "), "error", "src/input/read_command_prompt_.f90:247"),
+    (re.compile(r"^INCLUDE file not found: "), "error", "src/input/input_create_internal_input_.f90:94"),
+    (re.compile(r"^Invalid number of CPUs requested: "), "error", "src/input/read_command_prompt_.f90:217"),
     (
         re.compile(r"^Invalid number of assembly partitions requested: "),
         "error",
-        "src/input/read_command_prompt_.f90:232",
+        "src/input/read_command_prompt_.f90:230",
     ),
     (
         re.compile(r"^Requested \d+ OpenMP threads, but the runtime limit is "),
         "warning",
-        "src/input/read_command_prompt_.f90:226",
+        "src/input/read_command_prompt_.f90:224",
     ),
-    (re.compile(r"^Unknown input parameter: "), "error", "src/input/read_command_prompt_.f90:136"),
+    (re.compile(r"^Unknown input parameter: "), "error", "src/input/read_command_prompt_.f90:141"),
     (re.compile(r"^Unable to open report file: "), "error", "src/report/report_construct_.f90:135"),
 )
 _CRASH = re.compile(
@@ -158,7 +158,7 @@ _CRASH = re.compile(
 _ERROR_DELIMITER = re.compile(
     r"^[-=*~# ]*(?:\*\*\s*)?(?:numgeo\s+)?ERROR\s*(?:\*\*)?[-=*~# ]*$"
 )  # src/solver/solver.f90:244-249
-_CONSOLE_ERROR = re.compile(r"^(?:ERROR|Error)\b\s*(?:[:(=,]|in\b)")  # e.g. src/tools/lookup_table_1D_.f90:63
+_CONSOLE_ERROR = re.compile(r"^(?:ERROR|Error)\b\s*(?:[:(=,]|in\b)")  # e.g. src/tools/lookup_table_1D_.f90:70
 _CONSOLE_WARNING = re.compile(r"^(?:WARNING|Warning)\b\s*[:(,]")
 #: Console messages kept per severity (the rest is counted in ``ConsoleInfo.suppressed``).
 MAX_CONSOLE_MESSAGES = 50
@@ -235,7 +235,7 @@ class StaStep:
         """The accepted attempts.
 
         An attempt is rejected when the next line repeats its increment number (iinc is only advanced
-        without a cutback, src/main.f90:713-718). For the last line: accepted if it carries no
+        without a cutback, src/main.f90:740-745). For the last line: accepted if it carries no
         ``rejected`` label; a ``rejected (niter > maxiter)`` label is also printed for increments
         accepted at the last iteration by numgeo before 18.11.2026 (since then ``rejected (iteration limit)`` only
         on a cutback, report_statistics.f90:270-271) - such a last line counts as

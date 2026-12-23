@@ -14,7 +14,7 @@ This option assigns nodes to a node set and makes this set accessible by using i
     <node i>, ..., <node n> 
     ...
     ```
-    Enter a list of nodes ``<node i>v to be assigned to the set. Any number of entries per line is allowed, as long as the line does not exceed 256 characters. Repeat this line as often as necessary.
+    Enter a list of nodes ``<node i>`` to be assigned to the set. Any number of entries per line is allowed, as long as the line does not exceed 256 characters. Repeat this line as often as necessary.
 	
 * If ``generate`` is active, the ``<subsequent lines>`` takes the following form:
 	
@@ -22,10 +22,10 @@ This option assigns nodes to a node set and makes this set accessible by using i
     <first node>, <last node>, <increment>
     ```
 	
-    where ``<first node>`` and ``<last node>`` are the first and the last node in the set to be generated. ``<increment>`` is the increment in node numbers between the nodes in the set. All parameters are mandatory.
+    where ``<first node>`` and ``<last node>`` are the first and the last node in the set to be generated. ``<increment>`` is the increment in node numbers between the nodes in the set. All parameters are mandatory. The line can be repeated as often as necessary.
 
 
-Note that only previously defined nodes can be assigned to a node set. numgeo checks this only if it is started with the option `check-sets` (see [Running numgeo](../tutorial/running-numgeo.md)).
+A node which is listed several times is used once (a warning is written). A node that is not defined in the model stops the analysis with an error message if the set is used in the input file. If the set is not used, the node is ignored and a warning is written; with the option `check-sets` (see [Running numgeo](../tutorial/running-numgeo.md)) this is an error as well.
 
 Node sets can also be defined by their geometrical position rather than their label. This is done using:
 

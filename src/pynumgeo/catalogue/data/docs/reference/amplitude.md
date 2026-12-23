@@ -81,6 +81,9 @@ loading or boundary conditions).
         `t2, v2`  
         `...`  
 
+        The amplitude is constant before the first and after the last data point: `v1` for times smaller than `t1`, the last value for times
+        larger than the last one. The same holds for `equally_spaced` and its variant with a file.
+
     -   `user`
         The amplitude is defined in a user-defined file described [here](user/index.md). The user may specify up to eight
         amplitude parameters in one line following the keyword line; they are passed to the user

@@ -30,6 +30,10 @@ The optional line
 
 must immediately follow the `*Equation` command. The prescribed value is the multiplier $\alpha_0$ used to scale the equation penalty with the local tangent stiffness. The default value is $\alpha_0=10^3$. The resulting penalty formulation and its stiffness scaling are described in the [Theory Manual](../theory/solution-method/multi-point-constraints.md#penalty-scaling-in-numgeo).
 
+!!! warning "Explicit dynamic steps"
+
+    [Explicit dynamic steps](step/explicit-dynamic.md) solve the equations of motion with a lumped mass matrix and without a stiffness matrix. The penalty is therefore scaled with the lumped mass $m$ of the constrained DOFs, $\alpha_0\,m$. For two equal masses this spring has the angular frequency $\omega=\sqrt{2\alpha_0}$, independent of the stiffness of the model: with the default $\alpha_0=10^3$ the constraint can be too soft. Choose $\alpha_0$ according to the time increment $\Delta t$ of the step, e.g. $\alpha_0 = 0.1/\Delta t^2$ (the explicit time integration requires $\omega\,\Delta t<2$), and check the constraint in the results.
+
 ## General two-set equation
 
 If no type is specified, the command constrains one DOF of a node set to equal one, possibly different, DOF of another node set:

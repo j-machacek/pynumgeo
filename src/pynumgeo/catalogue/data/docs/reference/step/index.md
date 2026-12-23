@@ -8,6 +8,8 @@
 *End Step
 ```
 
+Options that are not listed below stop the analysis with an error message.
+
 In `numgeo` the problem history is divided into separated steps (this concept is being adopted from Abaqus). A step represents any convenient phase of the history, e.g. a static analysis of a load change from one magnitude to another or a transient dynamic analysis of vibratory pile driving.
 
 -   
@@ -21,14 +23,14 @@ In `numgeo` the problem history is divided into separated steps (this concept is
 inc = <max inc>
 ```
 
-    This optional keyword is used to define the upper limit to the number of increments in an analysis. The analysis will stop if this maximum is exceeded before the complete solution for the step has been obtained.
+    This optional keyword is used to define the upper limit to the number of increments in an analysis. The analysis stops with an error message if this maximum is exceeded before the complete solution for the step has been obtained; the following steps are not started.
 
 -   
 ```numgeo 
 nlgeom
 ``` 
 
-    Optional keyword to consider non-linear geometrics. It is not available for u-T solid elements. The current configuration is used for the determination of all quantities and integration is carried out in the deformed state. Note that the Zaremba-Jaumann stress rate is used.
+    Optional keyword to consider non-linear geometrics (`nlgeom` or `nlgeom=yes`; `nlgeom=no` is the default). It is not available for u-T solid elements. The current configuration is used for the determination of all quantities and integration is carried out in the deformed state. Note that the Zaremba-Jaumann stress rate is used.
 
     Using this options has important consequences for analyses with interactions. Not using `nlgeom` will assume that there is a limited number of possible nodes that can come into contact. If
     large relative movements of a contact pair take place, this might result in inferior convergence. The user is informed in this case and it is recommend to use  `nlgeom`. However, **numgeo** will check for all contact combinations in this case resulting in much longer computational times. Therefore,  `nlgeom` has to be used with care. This applies to the discretisations `element mortar`, `segment mortar` and `NTN`; for contact pairs with `discretisation=IPS` the entries of the system matrix are selected with the option [`allocation`](../contacts/contact-pair.md#allocation-of-the-system-matrix) of `*Contact pair`, independently of `nlgeom`.

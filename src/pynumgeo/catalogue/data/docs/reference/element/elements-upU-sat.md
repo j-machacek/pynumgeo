@@ -67,7 +67,7 @@ Similar to the u-p elements, these elements are implemented for simulating the r
 ---|---
 (1) | Due to the full integration, the element will behave badly for isochoric material behavior. This shortcoming is more pronounced for linear interpolated elements and less pronounced for quadratic interpolated ones.
 (2) | Taylor-Hood formulation: The solid and water displacements are interpolated using quadratic shape functions, whereas the pore-fluid pressure $p^w$ is interpolated using linear shape functions. 
-(3) | Reduced integration: This element does not suffer from the same locking issues as fully integrated elements. 
+(3) | Reduced integration: This element does not suffer from the same locking issues as fully integrated elements. In dynamic analyses the mass matrix is integrated with a full rule, see [Mass matrix in dynamic analyses](./index.md#mass-matrix-in-dynamic-analyses).
 (4) | 3D-serendipity elements such as the element are not suitable for contact analysis. The option ``bi-quadratic`` can be used  automatically transform  ``u20p8u20`` to  ``u27p8u27`` elements.
 
 Notice that these elements require the definition of a two-phase material (``*Material,..., Phases=2``), as described in [*Material](../material/index.md).

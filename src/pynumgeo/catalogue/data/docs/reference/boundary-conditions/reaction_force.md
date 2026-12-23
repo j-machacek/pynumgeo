@@ -23,7 +23,7 @@ The table below summarises the possible global directions of the reaction forces
 <node set name>, <Global direction>
 ```
 
-With this option, the reaction forces at the end of the current step are saved in memory and can be used in a subsequent step. The entries of the `<subsequent lines>` are the node-set name `<node set name>` and the global direction `<Global direction {1,2,3}>` for reaction forces of the solid phase, or `<Global direction {w1,w2,w3}>` for reaction forces of the fluid phase if elements discretising fluid displacement are used. A reaction force can be used in a subsequent step only if it was saved for the corresponding set and direction (see [*Reaction force](#apply-reaction-forces)).
+With this option, the reaction forces at the end of the current step are saved in memory and can be used in a subsequent step. The entries of the `<subsequent lines>` are the node-set name `<node set name>` and the global direction `<Global direction {1,2,3}>` for reaction forces of the solid phase, or `<Global direction {w1,w2,w3}>` for reaction forces of the fluid phase if elements discretising fluid displacement are used. A reaction force can be used in a subsequent step only if it was saved for the corresponding set and direction (see [*Reaction force](#apply-reaction-forces)); otherwise the analysis stops with an error message. If it was saved in several steps, the last one is used. Sets and directions may be saved and applied in any order and in different steps.
 
 ## Apply reaction forces
 

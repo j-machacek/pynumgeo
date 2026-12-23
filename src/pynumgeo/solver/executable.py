@@ -18,7 +18,7 @@
 """Executable, command line and environment of a numgeo run.
 
 numgeo reads its arguments with a substring search for fixed lower- or upper-case literals in a fixed
-order, first match wins (src/input/read_command_prompt_.f90:96-148); unknown arguments only print a help
+order, first match wins (src/input/read_command_prompt_.f90:104-153); unknown arguments only print a help
 text and the run continues (:135-148). pynumgeo therefore passes only literals it knows, one per
 argument: ``inp=<job> out=<job> ncpus=<n>`` plus the flags below.
 
@@ -56,7 +56,7 @@ __all__ = [
 #: Environment variable naming the numgeo executable.
 ENV_VARIABLE = "NUMGEO_EXE"
 
-#: Flags numgeo understands (src/input/read_command_prompt_.f90:116-134), with what they do.
+#: Flags numgeo understands (src/input/read_command_prompt_.f90:108-139), with what they do.
 #: ``check-memory`` is accepted by numgeo but has no effect.
 KNOWN_FLAGS: dict[str, str] = {
     "check-sets": "check members of node and element sets (read_set_.f90:446)",

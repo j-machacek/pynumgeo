@@ -547,7 +547,7 @@ def element_faces(element_type: str) -> FaceTable:
     """The face table numgeo uses for element-based surfaces of an element type.
 
     This is the catalogue's ``surface_face_topology`` of the element type (the selection of
-    ``src/contacts/contact_.f90:565-622``: 2D models by interpolation, 3D models by shape; triangles and
+    ``src/contacts/contact_.f90:567-624``: 2D models by interpolation, 3D models by shape; triangles and
     quadrilaterals in 3D models are shells with the faces ``F1`` (side of the normal) and ``F2``).
     """
     e = _cat.element_type(element_type)
@@ -561,7 +561,7 @@ _FACE_RE = re.compile(r"^\s*[FS]?(\d+)\s*$", re.IGNORECASE)
 
 def face_number(face: str | int) -> int:
     """Face number of ``"F3"``, ``"s3"`` or ``3`` (numgeo accepts ``F1``-``F6`` and ``S1``-``S6``,
-    ``src/contacts/contact_.f90:650``).
+    ``src/contacts/contact_.f90:652``).
 
     >>> face_number("S3"), face_number("f2"), face_number(1)
     (3, 2, 1)

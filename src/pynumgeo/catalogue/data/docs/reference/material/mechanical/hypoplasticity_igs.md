@@ -41,7 +41,7 @@ The material parameters of the hypoplastic model with intergranular strain are g
 In addition to the (effective) stress, the hypoplastic constitutive model takes additional state variables. Performing simulations with this model requires the prescription of those. The following state variables are contained in the model:
 
 * Void ratio: $e$, ``void_ratio``. The prescription of the void ratio is mandatory, if the initialization is omitted or wrong values are prescribed the simulation will abort.
-* Intergranular strain: $R_{ij}$, ``int_strain11``, ``int_strain22``, ``int_strain33``, ``int_strain12``, ``int_strain23``, ``int_strain13``. Only in combination with the intergranular strain extension. Prescribing $R_0$ is not mandatory, if omitted, $R_{ij}$ is assumed. $R_{ii} = R_0 / \sqrt{3}$ corresponds to an isotropically consolidated state.
+* Intergranular strain: $R_{ij}$, ``int_strain11``, ``int_strain22``, ``int_strain33``, ``int_strain12``, ``int_strain13``, ``int_strain23``. Only in combination with the intergranular strain extension. Prescribing $R_0$ is not mandatory, if omitted, $R_{ij}$ is assumed. $R_{ii} = -R_0 / \sqrt{3}$ corresponds to an isotropically consolidated state.
 
 The state variables can be initialized in two different ways:
 
@@ -63,15 +63,15 @@ The state variables can be initialized in two different ways:
     * *statev(3)* = $h_{22}$ 
     * *statev(4)* = $h_{33}$ 
     * *statev(5)* = $h_{12}$ 
-    * *statev(6)* = $h_{23}$ 
-    * *statev(7)* = $h_{13}$
+    * *statev(6)* = $h_{13}$ 
+    * *statev(7)* = $h_{23}$
 
 
 ### Additional output variables
 The following additional output variables are available in the [*Output](../../output/index.md) command:
 
 * Void ratio: ``void_ratio``
-* Intergranular strain: ``int_strain11``, ``int_strain22``, ``int_strain33``, ``int_strain12``, ``int_strain23``, ``int_strain13``.
+* Intergranular strain: ``int_strain11``, ``int_strain22``, ``int_strain33``, ``int_strain12``, ``int_strain13``, ``int_strain23``.
 * Stress projection: ``proj``. Flag that indicates if the stress correction is active (see *Theory Manual*). ``iproj`` takes the value of 0 if the stress projection is inactive.
 
 ---
@@ -122,8 +122,7 @@ Optional mechanical parameters can be used to enable locally undrained condition
 In addition to the (effective) stress, the hypoplastic constitutive model takes additional state variables. Performing simulations with this model requires the prescription of those. The following state variables are contained in the model:
 
 * Void ratio: $e$, `void_ratio`. The prescription of the void ratio is mandatory, if the initialization is omitted or wrong values are prescribed the simulation will abort.
-* Intergranular strain: $\mathbf{h}$, `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`. Only in combination with the intergranular strain extension. Prescribing $\mathbf{h}_0$ is not mandatory, if omitted, $\mathbf{h}=\mathbf{0}$ is assumed. $h_{ii} = -R / \sqrt{3}$ for $i=\{x,y,z\}$ corresponds to an isotropically consolidated state.
-* Intergranular back strain: $\mathbf{c}$, `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain23`, `int_back_strain13`. Only in combination with the intergranular strain extension. $\mathbf{c}_0=\mathbf{h}_0/2$, however, prescribing $\mathbf{c}_0$ is not mandatory, if omitted, $\mathbf{c}=\mathbf{0}$ is assumed.
+* Intergranular strain: $\mathbf{h}$, `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`. Only in combination with the intergranular strain extension. Prescribing $\mathbf{h}_0$ is not mandatory, if omitted, $\mathbf{h}=\mathbf{0}$ is assumed. $h_{ii} = -R / \sqrt{3}$ for $i=\{x,y,z\}$ corresponds to an isotropically consolidated state.
 * Relative density, `rel-density`. $D_r = \dfrac{e_c-e}{e_c-e_d}$. Note that $e_c$ and $e_d$ are pressure dependent (see the [Theory manual](../../../theory/constitutive-models/mechanical-models/hypo-isa.md)). The relative density can also be used to initialise the void ratio $e_0$.
 
 The state variables can be initialized in two different ways:
@@ -141,12 +140,12 @@ The state variables can be initialized in two different ways:
 * Using the interface for user-defined initial state variables. In this approach, the vector holding the state variables is filled directly in a fortran subroutine as described in Section User defined state variables. The position of the state variables in the associated vector are as follows: 
 
     * *statev(1)* = $e$ 
-    * *statev(2)* = $h_{11}$ 
-    * *statev(3)* = $h_{22}$ 
-    * *statev(4)* = $h_{33}$ 
-    * *statev(5)* = $h_{12}$ 
-    * *statev(6)* = $h_{23}$ 
-    * *statev(7)* = $h_{13}$
+    * *statev(3)* = $h_{11}$ 
+    * *statev(4)* = $h_{22}$ 
+    * *statev(5)* = $h_{33}$ 
+    * *statev(6)* = $h_{12}$ 
+    * *statev(7)* = $h_{13}$ 
+    * *statev(8)* = $h_{23}$
     * *statev(43)* = $D_{r}$
 
 The relative density can also be used to initialise the void ratio $e_0$. If $D_{r0}$ is provided by the user, e.g. by the following input command:
@@ -168,8 +167,7 @@ where $p'$ is the mean effective stress (compression is positive), $e_{c0}$ and 
 The following additional output variables are available in the [*Output](../../output/index.md) command:
 
 * Void ratio: `void_ratio`
-* Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`.
-* Intergranular back strain: `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain23`, `int_back_strain13`.
+* Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`.
 * Stress projection: `iproj`. Flag that indicates if the stress correction is active (see Theory Manual). `iproj` takes the value of 0 if the stress projection is inactive.
 * Hypoplastic factors: `fz`, `fb`, `fd`, `fe`
 * Mobilised friction angle: `phi_mob`

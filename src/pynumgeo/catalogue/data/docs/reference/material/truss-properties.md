@@ -53,7 +53,8 @@ The interaction of the layer with the soil on both faces is defined with [`*Embe
 !!! warning "Limitations"
 
     - The strength is elastic - perfectly plastic: there is no softening and no rupture. An element at its strength keeps the force $A\,f_t$ however far it is stretched; check the strain (`strain-truss`, `pstrain-truss`) against the strain at rupture of the product.
-    - The elements are geometrically linear. The membrane effect of a layer which deflects by a large amount (e.g. over a void or between piles) is not included.
+    - The elements have no mass and no self-weight: a density assigned to the material is not used (a warning is written). Apply the weight as nodal forces ([`*Cload`](../boundary-conditions/cload.md)) and the inertia as [mass points](../boundary-conditions/mass_point.md), if they matter.
+    - The elements are geometrically linear, also in steps with `nlgeom` (a warning is written). The membrane effect of a layer which deflects by a large amount (e.g. over a void or between piles) is not included.
 
 <!-- author: Jan Machacek, jan-machacek@outlook.com -->
 <!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->

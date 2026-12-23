@@ -51,7 +51,7 @@ Optional mechanical parameters can be used to enable locally undrained condition
 In addition to the (effective) stress, the hypoplastic constitutive model takes additional state variables. Performing simulations with this model requires the prescription of those. The following state variables are contained in the model:
 
 * Void ratio, $e$: `void_ratio`. The prescription of the void ratio is mandatory, if the initialization is omitted or wrong values are prescribed the simulation will abort.
-* Intergranular strain, $\mathbf{h}$: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`. Only in combination with the intergranular strain extension. Prescribing $\mathbf{h}_0$ is not mandatory, if omitted, $\mathbf{h}_0=\mathbf{0}$ is assumed. $h_{ii} = -R / \sqrt{3}$ for $i=\{x,y,z\}$ corresponds to an isotropically consolidated state.
+* Intergranular strain, $\mathbf{h}$: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`. Only in combination with the intergranular strain extension. Prescribing $\mathbf{h}_0$ is not mandatory, if omitted, $\mathbf{h}_0=\mathbf{0}$ is assumed. $h_{ii} = -R / \sqrt{3}$ for $i=\{x,y,z\}$ corresponds to an isotropically consolidated state.
 * Cyclic preloading variable $\Omega$: `GIS-Omega`. If the initialisation is omitted by the user, $\Omega_0=0$ is assumed.
 * Relative density, `rel-density`. $D_r = \dfrac{e_c-e}{e_c-e_d}$. Note that $e_c$ and $e_d$ are pressure dependent (see the [Theory manual](../../../theory/constitutive-models/mechanical-models/hypo-isa.md)). The relative density can also be used to initialise the void ratio $e_0$.
 
@@ -75,8 +75,8 @@ element_set_name, int_strain33, <value>
 * *statev(4)* = $h_{22}$ 
 * *statev(5)* = $h_{33}$ 
 * *statev(6)* = $h_{12}$ 
-* *statev(7)* = $h_{23}$ 
-* *statev(8)* = $h_{13}$
+* *statev(7)* = $h_{13}$ 
+* *statev(8)* = $h_{23}$
 * *statev(43)* = $D_{r}$
 * *statev(44)* = $\Omega$
 
@@ -101,7 +101,7 @@ where $p'$ is the mean effective stress (compression is positive), $e_{c0}$ and 
 The following additional output variables are available in the [*Output](../../output/index.md) command:
 
 * Void ratio: `void_ratio`
-* Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`.
+* Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`.
 * Hypoplastic factors: `fz`, `fb`, `fd`, `fe`
 * Mobilised friction angle: `phi_mob`
 * Relative density: `rel-density`

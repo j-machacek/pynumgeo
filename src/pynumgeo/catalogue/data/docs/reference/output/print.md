@@ -8,6 +8,8 @@ This option is used to write variables to the print output files. It must be use
     On Ubuntu, the default limit for simultaneously open files is set to 1024. To accommodate this, numgeo restricts the number of open files to 300 per output type (node, element, or integration point). If the number of files per output type exceeds this limit, only the first 300 files will remain open during the simulation, while additional files will be closed after each write operation and reopened when needed. This behavior may negatively affect simulation performance. The same functionality is applied across platforms, including both Windows and Linux.
 
 
+A file has one set of columns for the whole analysis: the variables of all requests for a set (in all steps) are combined. A variable which a node, element or integration point does not have gets no column in its file, and a warning is written to the log file. `Contact` gives zero for a node without contact, and `Con_f` zero in steps without a connector element. `Con_f` for a set that has no connector element in any step is an error.
+
 ---
 
 ## Node output
@@ -141,20 +143,22 @@ Depending on the applied element type and material model, the label `SVARS` can 
 <variable 1>, ..., <variable n>
 ```
 
-This option is used to write variables to the user files, where the specified variables are written to (initial) user files explained in [*Initial conditions](../initial-conditions/index.md). It must be used as a sub-keyword of the `*Output` keyword. Set `<set name>` equal to the set name for which the output should be defined. In the subsequent line, the output variables are defined.
+This option is used to write variables to the user files, where the specified variables are written to (initial) user files explained in [*Initial conditions](../initial-conditions/index.md). It must be used as a sub-keyword of the `*Output` keyword. Set `<set name>` equal to the set name for which the output should be defined. In the subsequent line, the output variables are defined. If the output frequency of the step is larger than 1, the files are written at the end of the step as well.
 
 Depending on the variables, the corresponding user routine will be automatically written. The following variables are currently available:
 
--   Supported displacement and pore-pressure variables generate the user-defined boundary data described under [User files](../user/index.md), which can be used with `*UBoundary`.
+-   `U`, `V`, `A`, `PW` and `PA` generate the user-defined boundary data described under [User files](../user/index.md), which can be used with `*UBoundary`.
 
 -   `TEMP`, `DTEMP`, `TEMP_RATE` and `RFL` write nodal snapshots for the selected node sets. Their meanings are given under [Node output](field.md#node-output). A temperature snapshot exports data; `*UBoundary` does not support a temperature callback.
 
 -   `S_IGP`
 
-    The stress of the integration points. In this case, the user defined initial stress field file (see [here](../user/index.md)) is generated.
+    The stress of the integration points (`S` is accepted as well). In this case, the user defined initial stress field file (see [here](../user/index.md)) is generated.
 
 -   `statev<n>`: The state variable with the number n, e.g. `statev1`. In this case, the user defined initial state field file (see [here](../user/index.md)) is generated. For instance, `statev1` is typically the internal void ratio of the constitutive model. For the HCA models (see [here](../material/index.md)), `statev100` is the strain amplitude. Please contact the developers if you need a specific state variable number for your output.
 
-Nodal snapshots use the internal node index for rows and the requested variable order for columns. `U`, `V` and `A` occupy two columns in 2D or three in 3D; each thermal variable occupies one column. Unselected rows are zero. If overlapping sets specify different layouts, the later set replaces the row. Each write replaces the snapshot with the latest selected increment.
+Nodal snapshots use the internal node index for rows. `U`, `V` and `A` occupy two columns in 2D or three in 3D; each thermal variable occupies one column. The columns are written in the order `U`, `V`, `A`, `PW`, `TEMP`, `DTEMP`, `TEMP_RATE`, `RFL`, `PA`, independent of the order of the request. Unselected rows are zero. If overlapping sets specify different layouts, the later set replaces the row. Each write replaces the snapshot with the latest selected increment.
+
+Variables that are not listed above, and variables that a node or an element of the set does not have, stop the analysis with an error message.
 
 The generated material-state files can be read by the main program using [`*Read State`](../read-state.md).

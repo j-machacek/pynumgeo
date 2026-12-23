@@ -18,6 +18,7 @@
 #                           sliding distance of *Contact pair) (with help of Claude Opus 5.5)
 # 10.12.2026, J. Machacek - Source anchors of numgeo-src d4f4389 (allocation= instead of nlgeom and sliding distance
 #                           of *Contact pair, messages of the contact rules)
+# 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src 1f48283 (19.11.2026): small sliding of contact pairs with ``discretisation=IPS``.
 
@@ -593,7 +594,7 @@ def test_replaced_messages():
 @pytest.mark.source
 def test_catalogue_anchors_match_the_source():
     """The entries of the two readers and the messages of contact_.f90 and of the small sliding cite lines of
-    numgeo-src 783321b: their anchors must match it."""
+    numgeo-src 38dbaf8: their anchors must match it."""
     root = Path(os.environ["NUMGEO_SRC"])
     readers = ("src/input/read_contact_pairing_.f90", "src/input/read_model_change_.f90")
     entries: list[dict] = []
@@ -614,10 +615,11 @@ def test_catalogue_anchors_match_the_source():
     assert len(entries) == 47
     messages = [m for m in cat.load().messages() if m["file"] in (*readers, "src/contacts/contact_.f90")]
     # Ten beam and shell diagnostics replace the blanket refusal of shell surfaces.
-    assert len(messages) == 27 + 35 + 38
+    # Three invalid values of discretisation, sliding and gap (numgeo-src 38dbaf8).
+    assert len(messages) == 27 + 35 + 38 + 3
     feature = ("capture_small_sliding_reference", "small_sliding_master_face", "slave_area_ratio")
     messages += [m for m in cat.load().messages() if m["routine"] in feature]
-    assert len(messages) == 27 + 35 + 38 + 4
+    assert len(messages) == 27 + 35 + 38 + 3 + 4
     for e in entries + messages:
         line = (root / e["file"]).read_text(encoding="latin-1").splitlines()[e["line"] - 1]
         assert hashlib.sha256(line.strip().encode()).hexdigest()[:16] == e["anchor"], e

@@ -24,7 +24,7 @@ and output file into it (runtime inventory §3). What goes into the folder:
 
 * a :class:`~pynumgeo.deck.Deck` is written as ``<job>.inp`` with :func:`pynumgeo.io.writer.write`;
 * an input file is copied as ``<job>.inp``. numgeo resolves ``*Include`` names relative to its working
-  directory (input_create_internal_input_.f90:83-104), so includes are resolved relative to the folder
+  directory (input_create_internal_input_.f90:87-110), so includes are resolved relative to the folder
   of the original file and copied **into** ``<job>.inp`` textually, line by line, with numgeo's own rule
   (a line whose upper-cased text before ``**`` starts with ``*INCLUDE`` is replaced by ``<name>.inp``, the
   text after the first ``=``). The input text is not otherwise changed (no reading and re-writing by
@@ -82,7 +82,7 @@ POLL_INTERVAL = 0.05
 #: Seconds an executable with the native input check gets to stop by itself after the marker.
 NATIVE_GRACE = 5.0
 _REPORT_EXTENSIONS = (".log", ".sta", ".msg", ".conv", ".conv.fields", ".console.log")
-_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1136
+_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1144
 
 
 def run(
@@ -205,8 +205,8 @@ def prepare_input(src: Path, workdir: Path, job: str) -> list[str]:
         Notes for the result (e.g. which includes were inlined).
 
     Raises:
-        FileNotFoundError: an include file is missing (numgeo would stop with "INCLUDE file not found",
-            input_create_internal_input_.f90:86-91).
+        FileNotFoundError: an include file is missing (numgeo would stop with an error,
+            input_create_internal_input_.f90:89-97).
         ValueError: an include file contains an include (numgeo does not nest includes).
     """
     target = workdir / f"{job}.inp"
@@ -224,7 +224,7 @@ def prepare_input(src: Path, workdir: Path, job: str) -> list[str]:
         if not inc.is_file():
             raise FileNotFoundError(
                 f"{src}:{no}: INCLUDE file not found: {inc} (numgeo stops; every line whose text before '**' "
-                "starts with *INCLUDE is an include for numgeo, input_create_internal_input_.f90:84)"
+                "starts with *INCLUDE is an include for numgeo, input_create_internal_input_.f90:89)"
             )
         content = inc.read_bytes().decode("latin-1")
         for ino, iraw in enumerate(_split_keep(content), start=1):
@@ -249,7 +249,7 @@ def _include_name(raw: str) -> str | None:
     """numgeo's include test: the first 1024 characters, comment cut at ``**``, the rest starts with ``*INCLUDE``
     after leading blanks (case-insensitive).
 
-    The name is the text after the first ``=`` (src/input/input_create_internal_input_.f90:76-86), with
+    The name is the text after the first ``=`` (src/input/input_create_internal_input_.f90:88-92), with
     blanks removed at both ends like :func:`pynumgeo.io.lexer.preprocess` does.
     """
     line = raw.rstrip("\r\n")[: MAX_RAW_LINE + 1]

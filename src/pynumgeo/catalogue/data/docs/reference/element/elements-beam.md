@@ -38,7 +38,9 @@ For 2D beam elements, the active nodal degrees of freedom are `u1`, `u2` and `r3
 
 \*  nIP = number of integration points
 
-For 3D beam elements, the active nodal degrees of freedom are `u1`, `u2`, `u3`, `r1`, `r2` and `r3`. The local $x$-axis is aligned with the beam axis. The local $y$- and $z$-axes are generated internally from the element orientation. For non-circular or otherwise direction-dependent cross-sections, the orientation of $I_{yy}$, $I_{zz}$, $\kappa_y$ and $\kappa_z$ therefore has to be considered carefully.
+For 3D beam elements, the active nodal degrees of freedom are `u1`, `u2`, `u3`, `r1`, `r2` and `r3`. The local $x$-axis is aligned with the beam axis. The local $y$- and $z$-axes are generated internally from the element orientation. For non-circular or otherwise direction-dependent cross-sections, the orientation of $I_{yy}$, $I_{zz}$, $\kappa_y$ and $\kappa_z$ therefore has to be considered carefully. In a curved `u3-beam-3D` element, the local $y$- and $z$-axes at all integration points are derived from one reference axis of the element, so that they do not change abruptly along the element.
+
+Beam elements are geometrically linear, also in steps with `nlgeom` (a warning is written).
 
 ## Notes on the 3-node elements
 

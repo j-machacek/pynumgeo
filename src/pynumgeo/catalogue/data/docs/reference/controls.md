@@ -265,6 +265,8 @@ The following solution increment can currently be controlled:
 * $\widetilde{\Delta}_{dof}$: target solution increment that should not be exceeded within one increment;
 * $s^{max}$: maximum time-scaling factor.
 
+If the target is exceeded, the next time increment is reduced at once. The time increment stays between the minimum and the maximum time increment of the step.
+
 ### Example
 
 ```numgeo

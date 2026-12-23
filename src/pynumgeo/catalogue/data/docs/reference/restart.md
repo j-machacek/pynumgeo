@@ -14,7 +14,7 @@ The `*Restart write` keyword has to be specified in the step environment. The re
 *Restart write
 ```
 
-Without an additional option, the command generates all files required to continue the analysis using the `*Restart read` command described below. For u-T solids, this includes nodal temperatures and increments, integration-point state and the constitutive temperature `TEMP_MAT` of Thermal elasticity. These values are stored in double precision.
+Without an additional option, the command generates all files required to continue the analysis using the `*Restart read` command described below. For u-T solids, this includes nodal temperatures and increments, integration-point state and the constitutive temperature `TEMP_MAT` of Thermal elasticity. These values are stored in double precision. The solution of all degrees of freedom (displacements, rotations, pore pressures, fluid displacements, volume ratio, mean pressure, concentration, with their velocities and accelerations) and the reference state of the [relative ground springs](boundary-conditions/dsload.md#relative-displacement-installation-formulation) are written in double precision to `<job>_restart/_solution_step_<n>.dat`.
 
 ### Stress field
 
@@ -61,7 +61,15 @@ To write both a complete restart state and a stress field at the end of the same
 
 With this option a restart of a previous calculation is performed. The new analysis starts after the step number specified with `<step number>`. Note that the restart files have to be written beforehand in the specified step using the `*Restart write` command without the `stress` option. The input file specified in the restart analysis has to define the complete database the previous job has used and has to contain the same number of steps the original job had. Technically, the exact same input file can be used again with the addition of the `*Restart read` command. It is also possible to redefine the model (e.g. change material properties). However, the same mesh has to be used. The model changes of the skipped steps (`*Model change` of [elements](model-change/elements.md#restart), [materials](model-change/material.md), [friction parameters](model-change/friction.md) and [contact pairs](model-change/contact-pair.md#restart)) are applied from the input deck before the restart files are read (log message `Model change of the skipped step ... replayed (restart)`).
 
-The restart analysis has to be specified in the command line using `oldjob=<old job name>`, where `<old job name>` is the job name of the analysis the restart is performed for.
+The restart analysis has to be specified in the command line using `oldjob=<old job name>`, where `<old job name>` is the job name of the analysis the restart is performed for. `*Restart read` without `oldjob` stops with an error message. A missing restart file stops the analysis with the name of the file; a warning is written if the input file has no step after `<step number>`.
+
+!!! warning "Name of the restarted job"
+
+    The restarted job needs another name than the job which it continues (`out=<new job name>`), if it writes restart files itself: a job deletes the content of its directory `<job>_restart` at the start. numgeo stops with an error message before any file is deleted if both names are equal.
+
+!!! note "Restart files of earlier versions"
+
+    Restart files written before `_solution_step_<n>.dat` was introduced hold no rotations, fluid displacements, volume ratio, mean pressure and concentration. Models with such degrees of freedom other than rotations and models with relative ground springs which continue in the next step are refused with an error message. For models with beams or shells a warning is written: the rotations start from zero, and the section forces of beams and shells that are activated or reset after the restart are wrong. Write the restart files again with the current version. The elements `U3P3-SAT-MINI-AX` and `U3PMEAN3-SOLID-MINI-AX` have six integration points since then; their earlier restart files cannot be used.
 
 !!! note "Temperature and material history"
 

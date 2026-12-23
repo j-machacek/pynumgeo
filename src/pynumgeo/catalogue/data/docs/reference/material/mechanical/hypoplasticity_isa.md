@@ -44,6 +44,8 @@ Optional mechanical parameters can be used to enable locally undrained condition
 
 * `integrator`: a flag controlling which integration method should be used to advance the stress from time $t_0$ to time $t=t_0 + \Delta t$. integrator=1 (default)corresponds to a Forward Euler (FE) integration scheme, with integrator=2 a Euler-Richards integration scheme with adaptive time incrementation is used.
 
+* `isa_update, value`: update of the intergranular strain and the intergranular back strain in each subincrement. `value=1` (default) corresponds to an [implicit return mapping](../../../theory/constitutive-models/mechanical-models/hypo-isa.md#implicit-update-of-the-intergranular-strain), `value=0` to the explicit update, the only option up to the September 2026 release. With `isa_update, 1` the stress is a continuous function of the strain increment at the yield surface and the results of element tests hardly depend on the size of the increments. With `isa_update, 0` the equilibrium iterations can stagnate and the results can change with the size of the increments. The results of both updates hardly differ for $\beta_{hmax} \leq 3$ and can differ considerably for larger values, see the [Theory Manual](../../../theory/constitutive-models/mechanical-models/hypo-isa.md#implicit-update-of-the-intergranular-strain). Check the constants if they were determined with the explicit update. The option can be combined with both integrators.
+
 
 ??? note "Before 2026-04"
 
@@ -78,9 +80,9 @@ In addition to the (effective) stress, the hypoplastic constitutive model takes 
 
 * Void ratio: $e$, `void_ratio`. The prescription of the void ratio is mandatory, if the initialization is omitted or wrong values are prescribed the simulation will abort.
 
-* Intergranular strain: $\mathbf{h}$, `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`. Only in combination with the intergranular strain extension. Prescribing $\mathbf{h}_0$ is not mandatory, if omitted, $\mathbf{h}=\mathbf{0}$ is assumed. $h_{ii} = -R / \sqrt{3}$ for $i=\{x,y,z\}$ corresponds to an isotropically consolidated state.
+* Intergranular strain: $\mathbf{h}$, `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`. Only in combination with the intergranular strain extension. Prescribing $\mathbf{h}_0$ is not mandatory, if omitted, $\mathbf{h}=\mathbf{0}$ is assumed. $h_{ii} = -R / \sqrt{3}$ for $i=\{x,y,z\}$ corresponds to an isotropically consolidated state.
 
-* Intergranular back strain: $\mathbf{c}$, `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain23`, `int_back_strain13`. Only in combination with the intergranular strain extension. $\mathbf{c}_0=\mathbf{h}_0/2$, however, prescribing $\mathbf{c}_0$ is not mandatory, if omitted, $\mathbf{c}=\mathbf{0}$ is assumed.
+* Intergranular back strain: $\mathbf{c}$, `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain13`, `int_back_strain23`. Only in combination with the intergranular strain extension. $\mathbf{c}_0=\mathbf{h}_0/2$, however, prescribing $\mathbf{c}_0$ is not mandatory, if omitted, $\mathbf{c}=\mathbf{0}$ is assumed.
 
 * Relative density, `rel-density`. $D_r = \dfrac{e_c-e}{e_c-e_d}$. Note that $e_c$ and $e_d$ are pressure dependent (see the [Theory manual](../../../theory/constitutive-models/mechanical-models/hypo-isa.md)). The relative density can also be used to initialise the void ratio $e_0$.
 
@@ -106,14 +108,14 @@ element_set_name, int_back_strain33, <value>
 * *statev(4)* = $h_{22}$ 
 * *statev(5)* = $h_{33}$ 
 * *statev(6)* = $h_{12}$ 
-* *statev(7)* = $h_{23}$ 
-* *statev(8)* = $h_{13}$
+* *statev(7)* = $h_{13}$ 
+* *statev(8)* = $h_{23}$
 * *statev(9)* = $c_{11}$ 
 * *statev(10)* = $c_{22}$ 
 * *statev(11)* = $c_{33}$ 
 * *statev(12)* = $c_{12}$ 
-* *statev(13)* = $c_{23}$ 
-* *statev(14)* = $c_{13}$
+* *statev(13)* = $c_{13}$ 
+* *statev(14)* = $c_{23}$
 * *statev(43)* = $D_{r}$
 
 The relative density can also be used to initialise the void ratio $e_0$. If $D_{r0}$ is provided by the user, e.g. by the following input command:
@@ -137,8 +139,8 @@ where $p'$ is the mean effective stress (compression is positive), $e_{c0}$ and 
 The following additional output variables are available in the [*Output](../../output/index.md) command:
 
 * Void ratio: `void_ratio`
-* Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`.
-* Intergranular back strain: `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain23`, `int_back_strain13`.
+* Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`.
+* Intergranular back strain: `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain13`, `int_back_strain23`.
 * Stress projection: `iproj`. Flag that indicates if the stress correction is active (see Theory Manual). `iproj` takes the value of 0 if the stress projection is inactive.
 * Hypoplastic factors: `fz`, `fb`, `fd`, `fe`
 * Mobilised friction angle: `phi_mob`

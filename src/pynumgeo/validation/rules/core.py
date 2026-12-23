@@ -35,12 +35,12 @@ import numpy as np
 
 from pynumgeo.deck.deck import Material
 from pynumgeo.deck.keyword import Keyword
-from pynumgeo.deck.names import RISKY_WORDS
+from pynumgeo.deck.names import risky_words
 from pynumgeo.io.numbers import is_number
+from pynumgeo.mesh.mesh import NodeSet
 from pynumgeo.validation.engine import Context, Finding, rule
 
 # Option words that numgeo's readers find inside a name (substring matching), per kind of name.
-_RISKY_WORDS = RISKY_WORDS
 _FORBIDDEN_CHARS = re.compile(r"[,=*$\t\"']")
 
 
@@ -62,7 +62,7 @@ def _key(s: str) -> str:
     "NG-MESH-001",
     "error",
     "node labels must be 1..n in the order of definition",
-    source="src/input/read_input.f90:556-562 (labels used as positions)",
+    source="src/input/read_input.f90:583-589 (labels used as positions)",
 )
 def node_labels(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -75,7 +75,7 @@ def node_labels(ctx: Context) -> Iterator[Finding]:
         )
 
 
-@rule("NG-MESH-002", "error", "element labels must be unique", source="src/input/read_elements_.f90:167-179")
+@rule("NG-MESH-002", "error", "element labels must be unique", source="src/input/read_elements_.f90:165-177")
 def element_labels(ctx: Context) -> Iterator[Finding]:
     el = ctx.deck.mesh.element_labels
     if el.size and np.unique(el).size != el.size:
@@ -98,7 +98,7 @@ def element_labels(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-003",
     "error",
     "connectivity must refer to defined nodes",
-    source="src/database/database.f90:1888-1905",
+    source="src/database/database.f90:1960-1977",
 )
 def connectivity(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -124,7 +124,7 @@ def connectivity(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-004",
     "error",
     "every node must be used by an element",
-    source="src/database/database.f90:1917-1927",
+    source="src/database/database.f90:1989-1999",
 )
 def unused_nodes(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -162,16 +162,58 @@ def mixed_dimension(ctx: Context) -> Iterator[Finding]:
         yield f"element types of dimensions {sorted(dims)} are mixed (numgeo treats the whole model as 3D)"
 
 
-@rule("NG-MESH-007", "error", "set members must exist")
+def _undefined_nodes(ctx: Context) -> Iterator[tuple[NodeSet, list[int], str]]:
+    """Node sets with undefined nodes: the set, these nodes and why numgeo stops (empty: it ignores the nodes)."""
+    nodes = set(ctx.deck.mesh.node_labels.tolist())
+    used: set[str] | None = None
+    seen: set[str] = set()
+    for s in ctx.deck.mesh.nsets:
+        if s.kind not in ("list", "generate"):
+            continue
+        first = s.key not in seen  # numgeo uses the first of several sets with the same name
+        seen.add(s.key)
+        members = set(s.members.tolist())
+        missing = sorted(members - nodes)
+        if not missing:
+            continue
+        why = ""
+        if first:
+            used = _names_in_use(ctx) if used is None else used
+            if len(missing) == len(members):
+                why = "the set has no defined node"
+            elif s.key in used or s.key.partition(".")[2] in used:
+                why = "the set is used in the input"
+        yield s, missing, why
+
+
+def _names_in_use(ctx: Context) -> set[str]:
+    """Entries of the input lines in which numgeo looks for the name of a node set (line_with_node_set): values of
+    options except those that name other objects, and entries of data lines."""
+    d = ctx.deck
+    names = {_key(x) for sf in d.mesh.surfaces for row in sf.rows for x in row}
+    for kw in [*d.keywords, *(kw for st in d.steps for kw in st.items)]:
+        names |= {_key(v) for k, v in kw.options if v is not None and k not in _OPTIONS_OF_OTHER_OBJECTS}
+        names |= {_key(t.partition("=")[0]) for row in kw.data for t in row if isinstance(t, str)}
+    return names - {""}
+
+
+_OPTIONS_OF_OTHER_OBJECTS = frozenset({"ELSET", "NAME", "INSTANCE", "PART", "MATERIAL", "AMPLITUDE"})
+
+
+@rule(
+    "NG-MESH-007",
+    "error",
+    "set members must exist",
+    source="src/input/read_input.f90:709-734,752-799; src/input/read_set_.f90:466-506",
+)
 def set_members(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
-    nodes = set(m.node_labels.tolist())
     elems = set(m.element_labels.tolist())
+    for s, undefined, why in _undefined_nodes(ctx):
+        if why:
+            yield f"node set {s.name}: undefined nodes {undefined[:5]}; {why} (numgeo stops)"
     for s in m.nsets:
         if s.kind in ("list", "generate"):
-            missing = set(s.members.tolist()) - nodes
-            if missing:
-                yield f"node set {s.name}: undefined nodes {sorted(missing)[:5]}"
             if not s.members.size:
                 yield f"node set {s.name} is empty (numgeo stops)"
     for e in m.elsets:
@@ -183,6 +225,21 @@ def set_members(ctx: Context) -> Iterator[Finding]:
                 yield f"element set {e.name} is empty (numgeo stops)"
 
 
+@rule(
+    "NG-MESH-009",
+    "warning",
+    "undefined nodes of a node set that is not used are ignored",
+    source="src/input/read_input.f90:709-734,752-799; src/input/read_set_.f90:466-506",
+)
+def undefined_nodes_ignored(ctx: Context) -> Iterator[Finding]:
+    for s, undefined, why in _undefined_nodes(ctx):
+        if not why:
+            yield (
+                f"node set {s.name}: undefined nodes {undefined[:5]}; numgeo ignores them, the set is not used "
+                "(with the option check-sets it stops)"
+            )
+
+
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
 # author: Jan Machacek, jan-machacek@outlook.com
@@ -192,7 +249,7 @@ def set_members(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MESH-008 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:526-534")
+@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:531-539")
 def elements_without_material(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
     if not m.blocks:
@@ -232,8 +289,7 @@ def _names(ctx: Context) -> Iterator[tuple[str, str]]:
 def unsafe_names(ctx: Context) -> Iterator[Finding]:
     for kind, name in _names(ctx):
         k = _key(name)
-        base = k.rsplit(".", 1)[-1]  # instance prefixes are written by numgeo itself
-        words = [w for w in _RISKY_WORDS[kind] if w in base]
+        words = risky_words(kind, name)
         if words:
             listed = ", ".join(w.lower() for w in words)
             yield f"{kind} name {name!r} contains {listed}, which numgeo reads as an option"
@@ -246,32 +302,10 @@ def unsafe_names(ctx: Context) -> Iterator[Finding]:
 
 
 @rule(
-    "NG-NAME-005",
-    "warning",
-    "instance prefixes must not contain option words when the deck is written flat",
-    source="src/input/read_set_.f90:123-152,178-193",
-)
-def unsafe_instance_prefix(ctx: Context) -> Iterator[Finding]:
-    for kind, name in _names(ctx):
-        k = _key(name)
-        if "." not in k:
-            continue
-        prefix, base = k.rsplit(".", 1)
-        words = [w for w in _RISKY_WORDS[kind] if w in prefix and w not in base]
-        if words:
-            listed = ", ".join(w.lower() for w in words)
-            yield (
-                f"{kind} {name!r}: its instance prefix contains {listed}. numgeo reads the original input, but "
-                "pynumgeo writes parts and instances as one flat model, where the prefix is part of the name and "
-                "is read as an option; deck.safe_names() renames such names before writing or running"
-            )
-
-
-@rule(
     "NG-NAME-003",
     "error",
     "names of one kind must be unique (case-insensitive)",
-    source="src/input/read_input.f90:538-551",
+    source="src/input/read_input.f90:565-578",
 )
 def duplicate_names(ctx: Context) -> Iterator[Finding]:
     per_kind: dict[str, Counter[str]] = {}
@@ -300,7 +334,7 @@ def duplicate_steps(ctx: Context) -> Iterator[Finding]:
     "error",
     "material assignments must refer to existing element sets and materials",
     source="src/input/read_solid_section_.f90:133-137,182-185,229-232 (numgeo-src 7052b69); "
-    "src/input/read_input.f90:574-588",
+    "src/input/read_input.f90:617-631",
 )
 def section_refs(ctx: Context) -> Iterator[Finding]:
     d = ctx.deck
@@ -360,7 +394,7 @@ def step_refs(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-001",
     "error",
     "*Mechanical needs a known model with exactly the library's number of parameters",
-    source="src/input/read_material_.f90:305-313,559-564",
+    source="src/input/read_material_.f90:312-320,566-571",
 )
 def mechanical(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -481,7 +515,7 @@ _PROCEDURE_DATA = {
     "NG-STEP-010",
     "error",
     "the procedure line needs its time data",
-    source="src/input/read_step_.f90:388-670",
+    source="src/input/read_step_.f90:414-689",
 )
 def procedure_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -509,7 +543,7 @@ def procedure_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-011",
     "error",
     "field output must name its format (vtk or gid)",
-    source="src/input/read_step_.f90:1826-1830",
+    source="src/input/read_step_.f90:1816-1820",
 )
 def field_output_format(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -551,7 +585,7 @@ def increments(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-013 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:297-304")
+@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:305-312")
 def step_names(ctx: Context) -> Iterator[Finding]:
     for i, st in enumerate(ctx.deck.steps):
         if not st.name:

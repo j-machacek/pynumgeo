@@ -15,6 +15,7 @@
 # History
 # 10.12.2026, J. Machacek - Initial version
 # 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
+# 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src d4f4389 (10.12.2026): numgeo chooses the integration of the faces of IPS contact pairs itself; options
 of ``*Contact pair`` of numgeo-src 03d9a10 (07.12.2026).
@@ -225,13 +226,13 @@ def test_nigp_3d_node_surface_checked_against_the_dimension():
 # ------------------------------------------------------------------------------------------------- nigp in 2D
 def test_nigp_2d_linear_edges():
     d = _plane()
-    d.keywords.append(_pair("discretisation=IPS", "nigp=7"))
+    d.keywords.append(_pair("discretisation=IPS", "nigp=12"))
     assert _ids(d, "NG-CONT-136") == []
     d = _plane()
-    d.keywords.append(_pair("discretisation=IPS", "nigp=8"))
+    d.keywords.append(_pair("discretisation=IPS", "nigp=13"))
     assert _messages(d, "NG-CONT-136") == [
-        "nigp=8 of the contact pair Slave, Master is not allowed for the faces of linear 2D elements; allowed: 2, 3, "
-        "4, 5, 6, 7"
+        "nigp=13 of the contact pair Slave, Master is not allowed for the faces of linear 2D elements; allowed: 2, 3, "
+        "4, 5, 6, 7, 8, 9, 10, 11, 12, 20"
     ]
 
 
@@ -243,7 +244,7 @@ def test_nigp_2d_quadratic_edges():
     d.keywords.append(_pair("discretisation=IPS", "nigp=2"))
     assert _messages(d, "NG-CONT-136") == [
         "nigp=2 of the contact pair Slave, Master is not allowed for the faces of quadratic 2D elements; allowed: 3, "
-        "4, 5, 6, 7"
+        "4, 5, 6, 7, 8, 9, 10, 11, 12, 20"
     ]
 
 
@@ -281,7 +282,7 @@ def test_catalogue_allocation_instead_of_nlgeom_and_sliding_distance():
     assert pair.option("NLGEOM") is None and pair.option("SLIDINGDISTANCE") is None
     allocation = pair.option("ALLOCATION")
     assert allocation.values == ("NEAREST", "ALL") and allocation.default == "NEAREST"
-    assert allocation.source["line"] == 184 and allocation.source["routine"] == "read_contact_pairing"
+    assert allocation.source["line"] == 199 and allocation.source["routine"] == "read_contact_pairing"
 
 
 @pytest.mark.parametrize("value", ["nearest", "all", "0", "2.1"])
@@ -383,17 +384,17 @@ def test_nlgeom_of_the_step_is_untouched():
         ),
         (
             "The option NIGP of *CONTACTPAIRING is only available for DISCRETISATION=IPS in 3D analyses.",
-            "src/input/read_contact_pairing_.f90:264",
+            "src/input/read_contact_pairing_.f90:279",
             "NG-CONT-136",
         ),
         (
             "The option ALLOCATION of *CONTACTPAIRING is only available for DISCRETISATION=IPS",
-            "src/input/read_contact_pairing_.f90:221",
+            "src/input/read_contact_pairing_.f90:236",
             "NG-CONT-137",
         ),
         (
             "The radius of the option ALLOCATION of *CONTACTPAIRING must not be negative.",
-            "src/input/read_contact_pairing_.f90:203",
+            "src/input/read_contact_pairing_.f90:218",
             "NG-CONT-137",
         ),
     ],
@@ -407,7 +408,7 @@ def test_messages_of_the_contact_rules(text, message_id, rule):
 def test_message_of_the_removed_keyword_and_option():
     m = classify("numgeo chooses the integration of the contact faces itself.", "error")
     assert m is not None
-    assert set(m.candidates) == {"src/input/read_input.f90:403", "src/input/read_contact_pairing_.f90:108"}
+    assert set(m.candidates) == {"src/input/read_input.f90:430", "src/input/read_contact_pairing_.f90:114"}
     assert {"NG-CONT-135", "NG-CONT-136"} <= {r for c in m.candidates for r in rules_for_source(*_split(c))}
 
 
@@ -415,7 +416,7 @@ def test_messages_of_removed_options_are_gone():
     templates = [m["template"] for m in cat.load().messages() if m["template"]]
     assert not [t for t in templates if "SLIDING DISTANCE" in t or "*CONTACT INTEGRATION" in t]
     m = classify("Unknown option NLGEOM for *CONTACTPAIRING keyword.", "error")
-    assert m is not None and m.message_id == "src/input/read_contact_pairing_.f90:293"
+    assert m is not None and m.message_id == "src/input/read_contact_pairing_.f90:308"
 
 
 def _split(message_id: str) -> tuple[str, int]:
@@ -426,12 +427,12 @@ def _split(message_id: str) -> tuple[str, int]:
 @pytest.mark.skipif(not os.environ.get("NUMGEO_SRC"), reason="set NUMGEO_SRC")
 @pytest.mark.source
 def test_entries_of_this_update_match_the_source():
-    """The new messages and the option entries of *Contact pair cite lines of numgeo-src 783321b."""
+    """The new messages and the option entries of *Contact pair cite lines of numgeo-src 38dbaf8."""
     root = Path(os.environ["NUMGEO_SRC"])
     ids = {
-        "src/input/read_contact_pairing_.f90": (108, 192, 197, 203, 221, 264, 268),
-        "src/input/read_input.f90": (403,),
-        "src/contacts/contact_.f90": (294, 301, 349, 2523, 4180),
+        "src/input/read_contact_pairing_.f90": (114, 207, 212, 218, 236, 279, 283),
+        "src/input/read_input.f90": (430,),
+        "src/contacts/contact_.f90": (296, 303, 351, 2556, 4219),
         "src/contacts/contact_ips_library_.f90": (642, 658),
     }
     entries = [m for m in cat.load().messages() if m["line"] in ids.get(m["file"], ())]

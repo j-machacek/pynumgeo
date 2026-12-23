@@ -18,7 +18,7 @@
 """Element orientation: positive Jacobian at the element centre (pynumgeo rule).
 
 numgeo does not check the orientation of the elements: the check in ``element_jacobian`` is commented out
-(``src/fem/fem_element_jacobian.f90:46, 149-154``) and only the u-T elements ask for a cutback when the
+(``src/fem/fem_element_jacobian.f90:47, 151-156``) and only the u-T elements ask for a cutback when the
 determinant is not positive (``src/elements/element_UT_solid_.f90:209-212``). An element with clockwise
 nodes (2D) or a mirrored node order (3D) is integrated with a negative volume. pynumgeo therefore requires
 ``det(dx/dxi) > 0`` at the centre of every 2D and 3D continuum element; in 2D this means the corner nodes

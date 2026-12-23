@@ -157,6 +157,16 @@ If `type=hydrostatic` is used to define the boundary condition, the command diff
 - `<slope>` = slope of hydrostatic distribution, e.g. unit weight of water in case of a hydrostatic distribution pore water pressure.
 - `<zero level>` = coordinate (y-coordinate in 2-D and z-coordinate in 3-D) where the distribution is zero, e.g. location of the water table in case of a hydrostatic distribution of pore water pressure
 
+The prescribed value at a node with the coordinate $z$ (y-coordinate in 2-D and z-coordinate in 3-D) is
+
+$$
+\text{value} = \begin{cases} \text{slope} \cdot (\text{zero level} - z) & \text{zero level} \neq 0 \\ \text{slope} \cdot z & \text{zero level} = 0 \end{cases}
+$$
+
+!!! warning "Sign of the slope for a zero level of 0"
+
+    If the zero level is 0, the slope refers to the coordinate itself. For a water table at $z=0$ and a vertical axis pointing upwards, the slope is therefore the *negative* unit weight of water (`-10.0, 0.0`), as in the benchmark [1D infiltration](../../benchmark/three-phase-flow/flow-analytical.md). If the vertical axis points downwards (gravity in positive direction), it is the positive unit weight (`10.0, 0.0`). For every other zero level and a vertical axis pointing upwards, the slope is the positive unit weight of water (e.g. `10.0, 2.0`). The type [`moving-hydrostatic`](#6-moving-hydrostatic) always uses $\text{slope} \cdot (\text{zero level} - z)$.
+
 An example for the `hydrostatic` boundary condition is depicted in [Figure1](#fig_bc_hydrostatic) for two different geometrical settings (scenario 1 and scenario 2).
 
 <figure id="fig_bc_hydrostatic">

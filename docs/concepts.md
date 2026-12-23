@@ -24,6 +24,7 @@ History
                           numbers of read_step_.f90 of numgeo-src 1f48283
 07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f (with help of Claude Opus 5.5)
 12.12.2026, J. Machacek - Update the step reader lines in the validation example
+23.12.2026, J. Machacek - numgeo-src 38dbaf8 compares options by their names (with help of Claude Opus 5.6)
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -72,21 +73,22 @@ after its blanks and its comment are removed (same id). One case has no message 
 character of a line is a blank, the data behind it is not read. The reader warns
 (`NG-READ-INPUT-LINE-CUT`).
 
-numgeo finds options by searching for words inside the option text. A set named `FindFix` therefore
-switches on the `find` option, and numgeo reads the members as the coordinates of a point. The reader
-does the same and reports it:
+numgeo compares the options of most keywords by their exact names and stops at an option that it does not
+know. The reader reports such options as errors:
 
 ```python
-text = "*Node\n1, 0., 0.\n2, 1., 0.\n*Nset, nset=FindFix\n1, 2\n"
+text = "*Node\n1, 0., 0.\n2, 1., 0.\n*Nset, nset=Fix, generat\n1, 2, 1\n"
 result = ng.parse_text(text, name="model.inp")
 print(result.issues[0])
-print(result.deck.mesh.nset("FindFix").kind)
 ```
 
 ```text
-NG-READ-NAME-001 warning  model.inp:4  option 'nset=FindFix' is also read as find (numgeo matches option words inside the text)
-find
+NG-READ-MESH-031 error  model.inp:4  unknown option 'generat'
 ```
+
+numgeo executables built before 23.12.2026 search for the option words inside the option text instead: a set
+named `FindFix` switches on their `find` option. Avoid option words inside names if a deck has to run with such
+an executable; pynumgeo does not report them, because it follows the numgeo source given in its version.
 
 Reader issues have ids `NG-READ-*`; `parse` returns them with the deck, `read` raises `ReadError` if
 one of them is an error.
@@ -127,10 +129,10 @@ tokens of one data line as numgeo reads it (`None` for a blank or comment line);
 `ng.format_material(m)` render single objects, e.g. for a preview.
 
 Parts and instances are read into one flat model; their sets are named `<instance>.<set>`, as numgeo
-names them internally. The writer refuses names that numgeo would read as options (`WriteError`); this
-happens for such sets when the instance name contains an option word (`SoilInstance.All` contains
-`instance`). `deck.safe_names()` renames every such name (sets, surfaces, materials, amplitudes and interactions)
-together with all references and returns the mapping (`{"SoilInstance.All": "SoilInst.All"}`); numgeo then names its print files after the new names.
+names them internally. The writer refuses names that numgeo would read as options (`WriteError`). Only material
+names are affected: `*Solid section` searches for the word `elset` and `*Material` for `phases` in the whole line.
+`deck.safe_names()` renames every such material together with all references and returns the mapping
+(`{"ElsetSand": "ElstSand"}`).
 
 ## Validation
 
@@ -161,7 +163,8 @@ non-public constitutive and contact models.
 
 ## Running numgeo and judging the outcome
 
-numgeo returns exit status 0 also after an error. `ng.run` therefore decides the outcome from the report
+Older numgeo executables return exit status 0 also after an error, and the current one still does in a few
+cases. `ng.run` therefore decides the outcome from the report
 files: the end markers of the `.log`, the step blocks of the `.sta` (was every step completed?), the
 error and warning messages of `.log`, `.msg` and the console. Each solver message is matched against
 the message inventory of the catalogue, so `RunResult.errors` names the source line that wrote it.

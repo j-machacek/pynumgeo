@@ -122,7 +122,7 @@ The stabilised elements use the same interpolation order for displacement and po
 
 **Element label**   | **Dim.** | **Shape** | **Nodes** | **Order** | **nIP\*** | **Remarks**  
 ---|---|---|---|---|---|---       
-``u3p3-sat-mini-ax``     | axisym.       | triangle       | 3              | linear                    | 3             | (1), (5)          
+``u3p3-sat-mini-ax``     | axisym.       | triangle       | 3              | linear                    | 6             | (1), (5)          
 ``u4p4-sat-mini-ax``     | axisym.       | rectangle      | 4              | linear                    | 4             | (1), (5)          
 ``u3p3-sat-stab-ax``     | axisym.       | triangle       | 3              | linear                    | 1             | (1), (7)          
 ``u6p6-sat-stab-ax`` | axisym. | triangle | 6 | quadratic | 3 | (1), (7)
@@ -169,7 +169,7 @@ The element variables at each integration point are `DARCY_W1`, `DARCY_W2`, `DAR
 ---|---
 (1) | Due to the full integration, the element will behave badly for isochoric material behavior. This shortcoming is more pronounced for linear interpolated elements and less pronounced for quadratic interpolated ones.
 (2) | Taylor-Hood formulation: The solid displacements $u$ are interpolated using quadratic shape functions, whereas the pore-fluid pressure $p^w$ is interpolated using linear shape functions. 
-(3) | Reduced integration: This element does not suffer from the same locking issues as fully integrated elements. 
+(3) | Reduced integration: This element does not suffer from the same locking issues as fully integrated elements. In dynamic analyses the mass matrix is integrated with a full rule, see [Mass matrix in dynamic analyses](./index.md#mass-matrix-in-dynamic-analyses).
 (4) | With ``discretisation=IPS``, 20-node elements are suitable for contact analyses (3 x 3 Gauss points on their faces). For the other discretisations, the option ``bi-quadratic`` can be used to automatically transform ``u20p8`` into ``u27p8`` elements
 (5) | MINI-Elements use an additional shape ("bubble") function to satisfy the LBB-condition
 (6) | Unstabilised equal order interpolated elements which do not satisfy the LBB-condition. Significant pore water pressure oscillations near the undrained limit are to be expected.

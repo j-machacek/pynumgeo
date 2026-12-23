@@ -402,6 +402,10 @@ If the options contain no tolerance (`-tol`), numgeo sets `-tol 1.0e-6`. If the 
 
 The LIS library gives access to more than 20 different iterative solvers and 10 preconditioners. A summary is given in the following tables:
 
+!!! warning "Choice of the method"
+
+    The permutation and scaling before each solve make the matrix unsymmetric, also for models with a symmetric stiffness. Methods for symmetric matrices (`cg`, `cr`, `minres`, `cocg`, `cocr`) and the stationary Jacobi iteration (`-i jacobi`) are therefore not suitable. Use a method for unsymmetric matrices such as `gmres`, `fgmres`, `bicgstab`, `gpbicg` or `idrs`, together with a preconditioner such as `ilu`.
+
 * Solvers:
 
     | Solver         | Option                  | Auxiliary Options                                  |
@@ -462,7 +466,7 @@ The LIS library gives access to more than 20 different iterative solvers and 10 
     | `-omp_num_threads t` | Number of threads (*t* represents the maximum number of threads)                                                                               |
     | `-storage [0]`       | The matrix storage format                                                                                                                       |
     | `-storage_block [2]` | The block size of the BSR and BSC formats                                                                                                       |
-    | `-f [0]`             | Precision of the linear solver:<br>`-f {double\|0}` — Double precision<br>`-f {quad\|1}` — Double-double (quadruple) precision                  |
+    | `-f [0]`             | Precision of the linear solver:<br>`-f {double\|0}` — Double precision<br>`-f {quad\|1}` — Double-double (quadruple) precision (not available in the LIS library shipped with numgeo)                  |
 
 ---
 

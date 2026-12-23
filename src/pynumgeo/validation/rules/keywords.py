@@ -33,6 +33,9 @@
 # 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
 # 21.12.2026, J. Machacek - Refresh load and step reader source references
 # 22.12.2026, J. Machacek - Option type= of *Damping
+# 23.12.2026, J. Machacek - numgeo-src 38dbaf8: options of *Interaction, *Normal, *Friction, *Contact pair and
+#                           *Boundary-flexible compared by their names, values of *Contact pair (NG-KW-013), unused
+#                           numeric lines stop numgeo (NG-KW-021) (with help of Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Catalogue-driven checks of every generic keyword of a deck.
 
@@ -175,7 +178,7 @@ class Site:
 def output_type(kw: Keyword) -> str:
     """Type of an ``*Output`` block as numgeo decides it: substring FIELD, then PRINT, then USER.
 
-    ``src/input/read_step_.f90:1796,2029,2296`` (``index(..., back=.true.)`` on the option text).
+    ``src/input/read_step_.f90:1786,2019,2286`` (``index(..., back=.true.)`` on the option text).
 
     >>> output_type(Keyword.make("*Output", options=["print"]))
     'print'
@@ -373,14 +376,14 @@ def line_text(kw: Keyword) -> str:
 def _head(kw: Keyword, ctx: str) -> str:
     """The part of the keyword line numgeo's ``select case`` compares, per reader."""
     line = line_text(kw)
-    if ctx == "material":  # src/input/read_material_.f90:197-210
+    if ctx == "material":  # src/input/read_material_.f90:204-217
         eq, comma = line.find("="), line.find(",")
         if eq >= 0:
             return line[: comma + 1] if 0 <= comma < eq else line[: eq + 1]
         return line
     comma = line.find(",")
     head = line[: comma + 1] if comma >= 0 else line
-    if ctx == "procedure":  # src/input/read_step_.f90:381-383: commas deleted
+    if ctx == "procedure":  # src/input/read_step_.f90:407-409: commas deleted
         head = head.replace(",", "")
     return head
 
@@ -457,8 +460,8 @@ def _values(values: Sequence[str]) -> set[str] | None:
 
 # ----------------------------------------------------------------------------- NG-KW-001 / 002
 _SOURCES_DISPATCH = (
-    "src/input/read_input.f90:508-518 (model); src/input/read_step_.f90:3385-3390 (step); "
-    "src/input/read_material_.f90:2180-2183 (material); src/input/read_step_.f90:673-675 (procedure)"
+    "src/input/read_input.f90:535-545 (model); src/input/read_step_.f90:3375-3380 (step); "
+    "src/input/read_material_.f90:2194-2197 (material); src/input/read_step_.f90:692-694 (procedure)"
 )
 
 
@@ -551,8 +554,8 @@ def _src(d: object) -> str:
     "NG-KW-003",
     "error",
     "sub-keywords that numgeo reads at one position only must stand there",
-    source="src/input/read_material_.f90:332-334,463,794-808,938-951; src/input/read_step_.f90:587-602,"
-    "624-660,1868-1885; src/input/read_equation_.f90:82-97; src/input/read_interaction_.f90:193-352",
+    source="src/input/read_material_.f90:339-341,470,803-817,947-960; src/input/read_step_.f90:606-621,"
+    "624-660,1868-1885; src/input/read_equation_.f90:82-97; src/input/read_interaction_.f90:205-368",
 )
 def placement(ctx: Context) -> Iterator[Finding]:
     cat = ctx.catalogue
@@ -573,7 +576,7 @@ def placement(ctx: Context) -> Iterator[Finding]:
                 if nxt is None or nxt.keyword != "*USERPROPERTIES":
                     yield (
                         f"{s.where}: *Mechanical={_norm(s.kw.value).lower()} must be followed directly by "
-                        "*User properties, props=<n>, statev=<m> (src/input/read_material_.f90:372-423)",
+                        "*User properties, props=<n>, statev=<m> (src/input/read_material_.f90:379-430)",
                         s.loc,
                     )
             if k == "*JACOBIAN" and pk not in ("*HYDRAULIC", "*RELATIVEPERMEABILITY"):
@@ -606,7 +609,7 @@ def placement(ctx: Context) -> Iterator[Finding]:
         elif s.ctx.startswith("output-") and k == "*FREQUENCY" and pk == "*FREQUENCY":
             yield (
                 f"{s.where}: two consecutive *Frequency lines; the second ends the *Output block and numgeo "
-                "stops (src/input/read_step_.f90:1890-2014)",
+                "stops (src/input/read_step_.f90:1880-2004)",
                 s.loc,
             )
 
@@ -633,7 +636,7 @@ class _Policy:
 
 
 _LOAD_OPTIONS = ("INSTANT", "RAMP", "AMPLITUDE")
-# Substrings read_normal_contact_setting recognises (src/input/read_interaction_.f90:571-658).
+# Options of read_normal_contact_setting, compared by their names (src/input/read_interaction_.f90:604-693).
 _NORMAL_WORDS = (
     "NAME",
     "NORMAL",
@@ -646,19 +649,14 @@ _NORMAL_WORDS = (
     "WATER-FILLEDGAP",
     "WATERFILLEDGAP",
 )
-# Substrings read_contact_pairing recognises (src/input/read_contact_pairing_.f90:105-211): INTEGRATION= and
-# ALLOCATION= are read at the beginning of the option. INTEGRATION= is only recognised to stop the analysis (removed
-# with *Contact integration, numgeo-src d4f4389; NG-CONT-136). NLGEOM and SLIDING DISTANCE are not read any more
-# (numgeo-src 03d9a10): numgeo stops at them as unknown options (_REMOVED_OPTIONS).
+# Options of read_contact_pairing, compared by their names (src/input/read_contact_pairing_.f90:110-226). INTEGRATION=
+# is only recognised to stop the analysis (removed with *Contact integration, numgeo-src d4f4389; NG-CONT-136). NLGEOM
+# and SLIDING DISTANCE are not read any more (numgeo-src 03d9a10): numgeo stops at them as unknown options
+# (_REMOVED_OPTIONS).
 _PAIR_WORDS = (
-    "INTEGRATION=",
+    "INTEGRATION",
     "INTERACTION",
-    "DISCRETISATION=ELEMENTMORTAR",
-    "DISCRETISATION=NTS",
-    "DISCRETISATION=IPS",
-    "DISCRETISATION=INTEGRATION-POINT-SURFACE",
-    "DISCRETISATION=SEGMENTMORTAR",
-    "DISCRETISATION=NTN",
+    "DISCRETISATION",
     "ADJUST",
     "PERTURBATION",
     "REFINE",
@@ -666,11 +664,9 @@ _PAIR_WORDS = (
     "NIGP",
     "NGP",
     "DOUBLEPASS",
-    "SLIDING=SMALL",
-    "SLIDING=FINITE",
-    "GAP=ACTIVATION",
-    "GAP=MESH",
-    "ALLOCATION=",
+    "SLIDING",
+    "GAP",
+    "ALLOCATION",
 )
 # Options numgeo no longer reads (it stops at them as unknown options): what to write instead
 _REMOVED_OPTIONS = {
@@ -694,21 +690,21 @@ _OPTION_POLICY: dict[tuple[str, str], _Policy] = {
     ),
     # SIDE= and TYPE= are cut out before the load option is evaluated; TYPE= is checked by NG-LOAD-116
     ("step", "*DLOAD"): _Policy(
-        "exact", "error", "src/input/read_dload_.f90:151-321", (*_LOAD_OPTIONS, "USER"), True, strip=("SIDE", "TYPE")
+        "exact", "error", "src/input/read_dload_.f90:158-328", (*_LOAD_OPTIONS, "USER"), True, strip=("SIDE", "TYPE")
     ),
     ("step", "*DSLOAD"): _Policy(
-        "exact", "error", "src/input/read_dload_.f90:151-321", (*_LOAD_OPTIONS, "USER"), True, strip=("SIDE", "TYPE")
+        "exact", "error", "src/input/read_dload_.f90:158-328", (*_LOAD_OPTIONS, "USER"), True, strip=("SIDE", "TYPE")
     ),
     ("material", "*FPL-STABILISATION"): _Policy(
-        "exact", "error", "src/input/read_material_.f90:1859-1881", names=("FORMULATION",)
+        "exact", "error", "src/input/read_material_.f90:1870-1892", names=("FORMULATION",)
     ),
     ("material", "*DAMPING"): _Policy(
-        "substring", "error", "src/input/read_material_.f90:1679-1707", names=("TYPE", "STIFFNESS")
+        "substring", "error", "src/input/read_material_.f90:1689-1717", names=("TYPE", "STIFFNESS")
     ),
     ("step", "*MODIFY"): _Policy("exact", "error", "src/input/read_modify_.f90:83-111", ("AMPLITUDE",), True),
     ("step", "*CONTACTPENALTY"): _Policy("substring", "warning", "src/input/read_penalty_factor_.f90:86-112"),
     ("step", "*OUTPUT"): _Policy(
-        "substring", "warning", "src/input/read_step_.f90:1796,2029,2296", ("FIELD", "PRINT", "USER")
+        "substring", "warning", "src/input/read_step_.f90:1786,2019,2286", ("FIELD", "PRINT", "USER")
     ),
     ("step", "*MODELCHANGE"): _Policy(
         "substring",
@@ -721,44 +717,49 @@ _OPTION_POLICY: dict[tuple[str, str], _Policy] = {
     ("step", "*READSTATE"): _Policy("substring", "warning", "src/input/read_step_.f90:3574-3612"),
     ("step", "*NON-LOCAL"): _Policy("substring", "warning", "src/input/read_step_.f90:4054-4091"),
     ("step", "*SUBMODEL"): _Policy("substring", "warning", "src/input/read_step_.f90:3931-4031"),
-    ("step", "*TIMEINTEGRATION"): _Policy("substring", "warning", "src/input/read_step_.f90:3274-3314"),
+    ("step", "*TIMEINTEGRATION"): _Policy("substring", "warning", "src/input/read_step_.f90:3264-3304"),
     ("step", "*RIGIDBODY"): _Policy("substring", "warning", "src/input/read_equation_.f90:337-371"),
-    ("step", "*PFEMWRITE"): _Policy("substring", "warning", "src/input/read_step_.f90:3147-3254"),
+    ("step", "*PFEMWRITE"): _Policy("substring", "warning", "src/input/read_step_.f90:3137-3244"),
     # every option is option=value, compared exactly; unknown options stop numgeo
     ("step", "*PFEMREMESHING"): _Policy("exact", "error", "src/input/read_step_.f90:3665-3786"),
     ("step", "*ROBIN"): _Policy("substring", "warning", "src/input/read_robin_.f90:60-80"),
-    ("step", "*BOUNDARY-FLEXIBLE"): _Policy("substring", "warning", "src/input/read_flexible_bc_.f90:60-80"),
+    ("step", "*BOUNDARY-FLEXIBLE"): _Policy(
+        "exact",
+        "error",
+        "src/input/read_flexible_bc_.f90:62-96",
+        names=("TYPE", "MOVING-HYDROSTATIC", "INSTANT", "AMPLITUDE", "AMPL"),
+    ),
     ("step", "*CONNECTORELEMENT"): _Policy("ignored", "warning", "src/input/read_connector_element_.f90:72"),
     ("step", "*SAVEREACTIONFORCE"): _Policy("ignored", "warning", "src/input/read_save_reaction_force_.f90:80-108"),
     ("step", "*NODALDYNAMICFORCE"): _Policy("ignored", "warning", "src/input/read_dynforce_.f90:41-75"),
-    ("step", "*RESET"): _Policy("ignored", "warning", "src/input/read_step_.f90:3095-3116"),
+    ("step", "*RESET"): _Policy("ignored", "warning", "src/input/read_step_.f90:3085-3106"),
     ("model", "*INTERACTION"): _Policy(
-        "substring", "error", "src/input/read_interaction_.f90:571-675", names=_NORMAL_WORDS
+        "exact", "error", "src/input/read_interaction_.f90:604-713", names=_NORMAL_WORDS
     ),
     ("model", "*CONTACTPAIR"): _Policy(
-        "substring", "error", "src/input/read_contact_pairing_.f90:105-296", names=_PAIR_WORDS
+        "exact", "error", "src/input/read_contact_pairing_.f90:110-326", names=_PAIR_WORDS
     ),
     ("interaction", "*NORMAL"): _Policy(
-        "substring", "error", "src/input/read_interaction_.f90:571-675", names=_NORMAL_WORDS
+        "exact", "error", "src/input/read_interaction_.f90:604-713", names=_NORMAL_WORDS
     ),
-    ("interaction", "*FRICTION"): _Policy("substring", "error", "src/input/read_interaction_.f90:336-341"),
+    ("interaction", "*FRICTION"): _Policy("exact", "error", "src/input/read_interaction_.f90:355-360"),
     ("output-field", "*NODE"): _Policy("exact", "error", "src/input/read_step_.f90:4420-4500"),
     ("output-field", "*ELEMENT"): _Policy("exact", "error", "src/input/read_step_.f90:4511-4580"),
     # print and user cards: nset=/elset= are required options of the catalogue (NG-KW-012)
-    ("output-print", "*NODE"): _Policy("exact", "error", "src/input/read_step_.f90:2075-2163"),
-    ("output-print", "*ELEMENT"): _Policy("exact", "error", "src/input/read_step_.f90:2170-2221"),
-    ("output-print", "*INTEGRATIONPOINT"): _Policy("exact", "error", "src/input/read_step_.f90:2224-2277"),
+    ("output-print", "*NODE"): _Policy("exact", "error", "src/input/read_step_.f90:2065-2153"),
+    ("output-print", "*ELEMENT"): _Policy("exact", "error", "src/input/read_step_.f90:2160-2211"),
+    ("output-print", "*INTEGRATIONPOINT"): _Policy("exact", "error", "src/input/read_step_.f90:2214-2267"),
     # field card (numgeo-src working tree of 02.11.2026): no options, the field output covers all elements
-    ("output-field", "*INTEGRATIONPOINT"): _Policy("exact", "error", "src/input/read_step_.f90:1982-1988"),
-    ("output-user", "*NODE"): _Policy("exact", "error", "src/input/read_step_.f90:2326-2379"),
-    ("output-user", "*ELEMENT"): _Policy("exact", "error", "src/input/read_step_.f90:2381-2434"),
-    ("procedure", "*DYNAMIC"): _Policy("exact", "warning", "src/input/read_step_.f90:613-620"),
+    ("output-field", "*INTEGRATIONPOINT"): _Policy("exact", "error", "src/input/read_step_.f90:1972-1978"),
+    ("output-user", "*NODE"): _Policy("exact", "error", "src/input/read_step_.f90:2316-2369"),
+    ("output-user", "*ELEMENT"): _Policy("exact", "error", "src/input/read_step_.f90:2371-2424"),
+    ("procedure", "*DYNAMIC"): _Policy("exact", "warning", "src/input/read_step_.f90:632-639"),
     ("material", "*HOURGLASS"): _Policy(
-        "substring", None, "src/input/read_material_.f90:1816-1826", ("STIFFNESS", "SCALING")
+        "substring", None, "src/input/read_material_.f90:1827-1837", ("STIFFNESS", "SCALING")
     ),
 }
 for _p in ("*STATIC", "*TRANSIENT", "*TRANSIENT-CRITICAL", "*REDUCTION", "*GEOSTATIC", "*EXPLICITDYNAMIC"):
-    _OPTION_POLICY[("procedure", _p)] = _Policy("ignored", "warning", "src/input/read_step_.f90:381-383")
+    _OPTION_POLICY[("procedure", _p)] = _Policy("ignored", "warning", "src/input/read_step_.f90:407-409")
 
 
 def _policy(site: Site, spec: KeywordSpec) -> _Policy | None:
@@ -935,7 +936,6 @@ _VALUES_ELSEWHERE = frozenset(
         "*NORMAL",
         "*INTERACTION",
         "*MATERIAL",
-        "*CONTACTPAIR",
         "*FLUIDINTERACTION",
         "*PPP-STABILISATION",
     }
@@ -945,7 +945,7 @@ _OPTION_VALUES_ELSEWHERE = frozenset({("*MODELCHANGE", "SLIDING"), ("*CONTACTPAI
 # Numeric option values read only in some cases, checked by a specific rule: the options of *Reduction are read
 # only together with arc-length (NG-STEP-132).
 _TYPES_ELSEWHERE = frozenset({"*REDUCTION"})
-# *Jacobian= values per preceding keyword (src/input/read_material_.f90:794-808, 911-924).
+# *Jacobian= values per preceding keyword (src/input/read_material_.f90:803-817, 920-933).
 _JACOBIAN = {
     "*HYDRAULIC": ("ANALYTICAL", "CHORD-SLOPE", "SMOOTHED", "TIME-STEP-CENTERED"),
     "*RELATIVEPERMEABILITY": ("ANALYTICAL", "CHORD-SLOPE", "SMOOTHED"),
@@ -981,7 +981,7 @@ def option_values(ctx: Context) -> Iterator[Finding]:
                 yield (
                     f"{s.where}: *Jacobian={s.kw.value} after {display(cat, prev.keyword if prev else '')} "
                     f"is not one of {', '.join(v.lower() for v in allowed_j)}; numgeo stops "
-                    "(src/input/read_material_.f90:801,944)",
+                    "(src/input/read_material_.f90:810,953)",
                     s.loc,
                 )
             continue
@@ -1109,9 +1109,9 @@ _DATA_ELSEWHERE = frozenset(
 )
 # Keywords whose data lines numgeo reads although the catalogue lists no data-line table.
 _DATA_ALLOWED = frozenset({"*USERPROPERTIES"})
-# Cards of an *Output block: exactly one line of variable names (src/input/read_step_.f90:1930-1937).
+# Cards of an *Output block: exactly one line of variable names (src/input/read_step_.f90:1920-1927).
 _OUTPUT_CARDS = frozenset({"*NODE", "*ELEMENT", "*INTEGRATIONPOINT"})
-# Data lines compared as a whole (src/input/read_material_.f90:268-276; src/input/read_step_.f90:3110-3115).
+# Data lines compared as a whole (src/input/read_material_.f90:275-283; src/input/read_step_.f90:3100-3105).
 _WHOLE_LINE = {
     "*THERMALCAPACITY": ("LUMPED", "CONSISTENT"),
     "*RESET": ("DISPLACEMENT", "DISPLACEMENT,STRAIN"),
@@ -1159,7 +1159,7 @@ def data_lines(ctx: Context) -> Iterator[Finding]:
             if len(rows) != 1:
                 yield (
                     f"{s.where}: {name} in *Output needs exactly one line of variable names, {len(rows)} "
-                    "given (src/input/read_step_.f90:1930-1937)",
+                    "given (src/input/read_step_.f90:1920-1927)",
                     s.loc,
                 )
             continue
@@ -1213,11 +1213,11 @@ def _field_types(s: Site, name: str, fields: Sequence[dict[str, object]], row: l
 
 @rule(
     "NG-KW-021",
-    "warning",
-    "numeric lines after a model keyword that reads none are skipped",
-    source="src/input/read_input.f90:243 (numeric lines are skipped)",
+    "error",
+    "numeric lines after a model keyword that reads none stop numgeo",
+    source="src/input/read_input.f90:255-265",
 )
-def skipped_lines(ctx: Context) -> Iterator[Finding]:
+def unused_lines(ctx: Context) -> Iterator[Finding]:
     cat = ctx.catalogue
     for s in sites(ctx.deck):
         if s.ctx != "model":
@@ -1227,7 +1227,7 @@ def skipped_lines(ctx: Context) -> Iterator[Finding]:
             continue
         if _all_numeric(s.kw.data):
             yield (
-                f"{display(cat, s.kw.keyword)} reads no data line; numgeo skips the {len(s.kw.data)} numeric "
-                "line(s) after it",
+                f"{display(cat, s.kw.keyword)} reads no data line; numgeo stops at the "
+                f"{len(s.kw.data)} numeric line(s) after it",
                 s.loc,
             )

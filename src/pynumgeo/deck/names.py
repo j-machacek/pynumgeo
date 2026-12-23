@@ -20,32 +20,26 @@
 # 19.11.2026, J. Machacek - Line numbers of read_contact_pairing_.f90 (numgeo-src 1f48283)
 # 10.12.2026, J. Machacek - NLGEOM is no longer an option of *Contact pair (numgeo-src 03d9a10); line numbers of
 #                           read_contact_pairing_.f90 of numgeo-src d4f4389
+# 23.12.2026, J. Machacek - numgeo-src 38dbaf8 compares the names of the options: only ELSET and PHASES in material
+#                           names are still misread (with help of Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Names that numgeo reads as options, and renaming them throughout a deck.
 
-numgeo finds the options of a keyword line by searching for words inside each option's text. A
-name that contains such a word switches the option on: ``*Nset, nset=FindFix`` is read as a ``find``
-set, ``*Nset, nset=BodenInstance.All`` as a set of an instance whose name is then empty (numgeo stops).
-:data:`RISKY_WORDS` lists the words per kind of name, from the readers of the keywords:
+Since numgeo-src 38dbaf8, numgeo compares the names of the options of a keyword line, so a set may be called
+``FindFix``. Two words are still searched in the whole text of a line and must not stand in a material name:
 
-* node and element sets: ``src/input/read_set_.f90:123-152, 558-582``; element sets also ``MATERIAL``
-  (``*Solid section`` reads ``ELSET``/``MATERIAL`` by substring);
-* surfaces, materials, amplitudes: the option tests of their readers (``read_surface_``,
-  ``read_material_``, ``read_amplitude_``);
-* interactions: their name stands in ``*Interaction, name=``, ``*Contact pair, interaction=`` and
-  ``*Contact options, name=``, and each of these readers searches its own words in it
-  (``read_interaction_.f90:494-581``, ``read_contact_pairing_.f90:105-211``, ``read_contact_options_.f90:99-123``).
+* ``ELSET``: ``*Solid section, material=<name>, elset=<set>`` (``src/input/read_solid_section_.f90:166``);
+* ``PHASES``: ``*Material, name=<name>, phases=<n>`` (``src/input/read_material_.f90:174-176``).
 
-Sets that pynumgeo creates when it flattens parts and instances are named ``<instance>.<set>`` like
-numgeo's internal names; written as a flat deck, an instance name such as ``BodenInstance`` puts the
-word ``INSTANCE`` into the set's option text. :func:`safe_names` renames all such names (and every
-reference to them) and returns the mapping.
+:data:`RISKY_WORDS` lists the words per kind of name; :func:`safe_names` renames all such names (and every
+reference to them) and returns the mapping. Executables older than numgeo-src 38dbaf8 misread more names (option
+words in names of sets, surfaces, amplitudes and interactions).
 
 Examples:
-    >>> risky_words("node set", "FindFix")
-    ['FIND']
-    >>> safe_name("node set", "BodenInstance.All")
-    'BodenInst.All'
+    >>> risky_words("material", "PhasesSand"), risky_words("node set", "FindFix")
+    (['PHASES'], [])
+    >>> safe_name("material", "PhasesSand")
+    'PhsSand'
 """
 
 from __future__ import annotations
@@ -60,81 +54,18 @@ if TYPE_CHECKING:  # pragma: no cover
 
 __all__ = ["RISKY_WORDS", "named_objects", "rename", "risky_words", "safe_name", "safe_names"]
 
-#: Words that numgeo reads as options when they occur in a name, per kind of name. (Until the numgeo-src of
-#: 29.10.2026, commit aa15af6, the word ``INCLUDE`` anywhere in a line made the line an include; now only a line
-#: that starts with ``*Include`` is one.)
+#: Words that numgeo reads as options when they occur in a name, per kind of name.
 RISKY_WORDS: dict[str, tuple[str, ...]] = {
-    "node set": ("GENERATE", "INTERNAL", "INSTANCE", "FIND", "BOUNDINGBOX", "CYLINDER"),
-    "element set": ("GENERATE", "INTERNAL", "INSTANCE", "FIND", "BOUNDINGBOX", "MATERIAL"),
-    "surface": ("TYPE", "INSTANCE"),
+    "node set": (),
+    "element set": (),
+    "surface": (),
     "material": ("ELSET", "PHASES"),
-    "amplitude": ("NAME", "TYPE", "VELOCITY", "ACCELERATION", "HYDROSTATIC", "INCREMENT", "INSTANT"),
-    "interaction": (
-        # *Interaction, name=... (read_normal_contact_setting)
-        "USER",
-        "NORMAL",
-        "MECHANICAL",
-        "NOSEPARATION",
-        "STIFFNESS_FACTOR",
-        "NONCONSTANT",
-        "VISCOUS",
-        "WATER-FILLEDGAP",
-        "WATERFILLEDGAP",
-        # *Contact pair, interaction=... (read_contact_pairing)
-        "ADJUST",
-        "PERTURBATION",
-        "REFINE",
-        "GENERAL",
-        "NIGP",
-        "NGP",
-        "DOUBLEPASS",
-        # *Contact options, name=... (read_contact_options)
-        "CLEARANCE",
-        "CHECKDISP",
-        "CHECKDIST",
-        "REDUCTION",
-    ),
+    "amplitude": (),
+    "interaction": (),
     "step": (),
 }
 
-_SHORT = {
-    "GENERATE": "Gen",
-    "INTERNAL": "Intl",
-    "INSTANCE": "Inst",
-    "FIND": "Fnd",
-    "BOUNDINGBOX": "Bbox",
-    "CYLINDER": "Cyl",
-    "MATERIAL": "Mat",
-    "TYPE": "Typ",
-    "ELSET": "Elst",
-    "PHASES": "Phs",
-    "NAME": "Nam",
-    "VELOCITY": "Vel",
-    "ACCELERATION": "Acc",
-    "HYDROSTATIC": "Hydro",
-    "INCREMENT": "Incr",
-    "INSTANT": "Inst",
-    "USER": "Usr",
-    "NORMAL": "Nrml",
-    "MECHANICAL": "Mech",
-    "NOSEPARATION": "NoSep",
-    "STIFFNESS_FACTOR": "Stiff_fac",
-    "NONCONSTANT": "NonConst",
-    "VISCOUS": "Visc",
-    "WATER-FILLEDGAP": "Water-gap",
-    "WATERFILLEDGAP": "WaterGap",
-    "ADJUST": "Adj",
-    "PERTURBATION": "Pert",
-    "REFINE": "Refn",
-    "GENERAL": "Genl",
-    "NIGP": "N_igp",
-    "NGP": "N_gp",
-    "DOUBLEPASS": "Dbl_pass",
-    "CLEARANCE": "Clr",
-    "CHECKDISP": "ChkDisp",
-    "CHECKDIST": "ChkDist",
-    "REDUCTION": "Redn",
-}
+_SHORT = {"ELSET": "Elst", "PHASES": "Phs"}
 
 
 def _key(name: str) -> str:
@@ -148,7 +79,7 @@ def risky_words(kind: str, name: str) -> list[str]:
 
 
 def safe_name(kind: str, name: str) -> str:
-    """``name`` with every risky word replaced by a short form (``Instance`` -> ``Inst``), case kept."""
+    """``name`` with every risky word replaced by a short form (``Phases`` -> ``Phs``), case kept."""
     out = name
     for _ in range(10):  # a replacement never creates a new risky word; the loop is a safeguard
         words = risky_words(kind, out)
@@ -170,7 +101,7 @@ def _cased(short: str, original: str) -> str:
         return short.upper()
     if original.islower():
         return short.lower()
-    if original[:1].islower():  # the word starts inside a word of the name ("LongPile" -> "Lon_gpile")
+    if original[:1].islower():  # the word starts with a small letter ("pHASES" -> "phs")
         return short[:1].lower() + short[1:]
     return short
 

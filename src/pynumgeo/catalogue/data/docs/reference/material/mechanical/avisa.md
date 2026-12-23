@@ -50,7 +50,7 @@ contained in the model:
 
 - Void ratio: $e$, `void_ratio`. The prescription of the void ratio is mandatory, if the initialization is omitted or wrong values are prescribed the simulation will abort. In general, the initial void ratio should be prescribed using the following expression: $e_0 = e_{i0}- \lambda \cdot ln(\text{OCR}_0\cdot p_0)$. Therein, $\text{OCR}_0$ is the initial overconsolidation ratio and $p_0$ is the initial mean effective stress.
 
-- Intergranular strain anisotropy: $R_{ij}$, `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`. Only in combination with the intergranular strain extension. Prescribing $R_0$ is not mandatory, if omitted, $R_{ij}$ is assumed. $R_{ii} = R_0 / \sqrt{3}$ corresponds to an isotropically consolidated state.
+- Intergranular strain anisotropy: $R_{ij}$, `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`. Only in combination with the intergranular strain extension. Prescribing $R_0$ is not mandatory, if omitted, $R_{ij}$ is assumed. $R_{ii} = -R_0 / \sqrt{3}$ corresponds to an isotropically consolidated state.
 
 The state variables can be initialized in two different ways:
 
@@ -68,8 +68,8 @@ The state variables can be initialized in two different ways:
     directly in a Fortran [user routine](../../user/initial-statev.md). The position of the state
     variables in the associated vector are as follows: `statev(1)` =
     $e$, `statev(3)` = $R_{11}$, `statev(4)` = $R_{22}$, `statev(5)` =
-    $R_{33}$, `statev(6)` = $R_{12}$, `statev(7)` = $R_{23}$,
-    `statev(8)` = $R_{13}$
+    $R_{33}$, `statev(6)` = $R_{12}$, `statev(7)` = $R_{13}$,
+    `statev(8)` = $R_{23}$
 
 ## Additional output variables {#additional-output-variables-6 .unnumbered}
 
@@ -77,7 +77,7 @@ The following additional output variables are available in the `*Output` command
 
 - Void ratio: `void_ratio`
 
-- Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`.
+- Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`.
 
 - Over consolidation ratio: `ocr`.
 

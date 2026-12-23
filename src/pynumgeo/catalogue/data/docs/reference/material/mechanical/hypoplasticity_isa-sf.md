@@ -44,11 +44,17 @@ Parameters of the SF extension
 
     * `bulk_water, Kw`: Bulk modulus of pore water for locally undrained simulations (and only for those). Per default $K^w=0$ F/A. To activate locally undrained conditions, $K^w>0$ must be set by the user.
 
-    * `projection_dev, value`: specifies the friction angle for the projection of stress states onto the Matsuoka-Nakai failure surface defined by a user defined friction angle $\varphi^{cut}$ in degree. Per default `value=-1` (no projection). For `value=0` the cut-off friction angle is automatically determined by numgeo and for `value=>0°`, $\varphi^{cut}=$ `value` is used. Consultation of the [Theory Manual](../../../theory/constitutive-models/mechanical-models/hypo-isa.md) is strongly advised before use.
+    * `projection_dev, value`: specifies the friction angle for the projection of stress states onto the Matsuoka-Nakai failure surface defined by a user defined friction angle $\varphi^{cut}$ in degree. A negative value switches the projection off. For `value=0` (default) the cut-off friction angle is automatically determined by numgeo and for `value>0`, $\varphi^{cut}=$ `value` is used (in degrees, larger than 1°). Consultation of the [Theory Manual](../../../theory/constitutive-models/mechanical-models/hypo-isa.md) is strongly advised before use.
 
-    * `min_pressure, value`: Minimum mean effective stress in kPa (compression = positive). The default is `value=0.01` kPa.
+    * `projection_iso, value`: projection of inadmissible stress states onto a pseudo primary loading surface. It is active for `value=0` (default) and `value=1`; a negative value switches it off.
+
+    * `min_pressure, value`: Minimum mean effective stress in kPa (compression = positive). The default is `value=0.001` kPa.
 
     * `integrator`: a flag controlling which integration method should be used to advance the stress from time $t_0$ to time $t=t_0 + \Delta t$. integrator=1 (default) corresponds to a Forward Euler (FE) integration scheme, with integrator=2 a Euler-Richards integration scheme with adaptive time incrementation is used.
+
+    * `max_nsub, value`: maximum number of subincrements per increment and integration point (both integrators). The default is `value=50000`. If more subincrements are required, or if the integration fails (NaN), the stress and the state variables remain unchanged and the increment is repeated with a smaller time increment. A smaller value, e.g. `max_nsub, 2000`, limits the calculation time of increments with very large strains at low effective stress.
+
+    * `isa_update, value`: update of the intergranular strain, `value=0` (default) = explicit, `value=1` = [implicit return mapping](../../../theory/constitutive-models/mechanical-models/hypo-isa.md#implicit-update-of-the-intergranular-strain), see [Hypoplasticity + ISA model](./hypoplasticity_isa.md#optional-parameters).
 
 ---
 
@@ -56,8 +62,8 @@ Parameters of the SF extension
 In addition to the (effective) stress, the hypoplastic constitutive model takes additional state variables. Performing simulations with this model requires the prescription of those. The following state variables are contained in the model:
 
 * Void ratio: $e$, `void_ratio`. The prescription of the void ratio is mandatory, if the initialization is omitted or wrong values are prescribed the simulation will abort.
-* Intergranular strain: $\mathbf{h}$, `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`. Only in combination with the intergranular strain extension. Prescribing $\mathbf{h}_0$ is not mandatory, if omitted, $\mathbf{h}=\mathbf{0}$ is assumed. $h_{ii} = -R / \sqrt{3}$ for $i=\{x,y,z\}$ corresponds to an isotropically consolidated state.
-* Intergranular back strain: $\mathbf{c}$, `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain23`, `int_back_strain13`. Only in combination with the intergranular strain extension. $\mathbf{c}_0=\mathbf{h}_0/2$, however, prescribing $\mathbf{c}_0$ is not mandatory, if omitted, $\mathbf{c}=\mathbf{0}$ is assumed.
+* Intergranular strain: $\mathbf{h}$, `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`. Only in combination with the intergranular strain extension. Prescribing $\mathbf{h}_0$ is not mandatory, if omitted, $\mathbf{h}=\mathbf{0}$ is assumed. $h_{ii} = -R / \sqrt{3}$ for $i=\{x,y,z\}$ corresponds to an isotropically consolidated state.
+* Intergranular back strain: $\mathbf{c}$, `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain13`, `int_back_strain23`. Only in combination with the intergranular strain extension. $\mathbf{c}_0=\mathbf{h}_0/2$, however, prescribing $\mathbf{c}_0$ is not mandatory, if omitted, $\mathbf{c}=\mathbf{0}$ is assumed.
 
 The state variables can be initialized in two different ways:
 
@@ -81,14 +87,14 @@ element_set_name, int_back_strain33, <value>
 * *statev(4)* = $h_{22}$ 
 * *statev(5)* = $h_{33}$ 
 * *statev(6)* = $h_{12}$ 
-* *statev(7)* = $h_{23}$ 
-* *statev(8)* = $h_{13}$
+* *statev(7)* = $h_{13}$ 
+* *statev(8)* = $h_{23}$
 * *statev(9)* = $c_{11}$ 
 * *statev(10)* = $c_{22}$ 
 * *statev(11)* = $c_{33}$ 
 * *statev(12)* = $c_{12}$ 
-* *statev(13)* = $c_{23}$ 
-* *statev(14)* = $c_{13}$
+* *statev(13)* = $c_{13}$ 
+* *statev(14)* = $c_{23}$
 
 ---
 
@@ -96,8 +102,8 @@ element_set_name, int_back_strain33, <value>
 The following additional output variables are available in the [*Output](../../output/index.md) command:
 
 * Void ratio: `void_ratio`
-* Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain23`, `int_strain13`.
-* Intergranular back strain: `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain23`, `int_back_strain13`.
+* Intergranular strain: `int_strain11`, `int_strain22`, `int_strain33`, `int_strain12`, `int_strain13`, `int_strain23`.
+* Intergranular back strain: `int_back_strain11`, `int_back_strain22`, `int_back_strain33`, `int_back_strain12`, `int_back_strain13`, `int_back_strain23`.
 * Stress projection: `iproj`. Flag that indicates if the stress correction is active (see Theory Manual). `iproj` takes the value of 0 if the stress projection is inactive.
 * Hypoplastic factors: `fz`, `fb`, `fd`, `fe`,
 * Mobilised friction angle: `phi_mob`

@@ -53,6 +53,9 @@ History
                           time dependency of the Concrete model and bulk viscosity of explicit steps
                           (*Mechanical viscosity=bulk_rate).
 22.12.2026, J. Machacek - Version 2026.2.0.dev14 with the Soft Soil Creep model.
+23.12.2026, J. Machacek - Version 2026.2.0.dev15 for numgeo-src 38dbaf8. Options are read by their exact
+                          names, unknown options are errors; reference pages of the numgeo
+                          documentation b2f90ddd (with help of Claude Opus 5.6)
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -96,10 +99,11 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev14` is a pre-release for `numgeo2026-v2` (numgeo-src `eefd3b41`).
+pynumgeo `2026.2.0.dev15` is a pre-release for `numgeo2026-v2` (numgeo-src `38dbaf83`).
 The bundled reference pages extend the numgeo documentation at `a689073e` with updates for
 materials, contact, solvers and controls. The element catalogue and its node and face diagrams
-follow numgeo manual `dacec2af`. The structural load reference follows `c760d584`.
+follow numgeo manual `dacec2af`. The structural load reference follows `c760d584`. The changes of the
+numgeo documentation up to `b2f90ddd` are included.
 The input file header records the pynumgeo version, author and target numgeo build.
 
 Use `Step.contraction()` for signed axial or directional shell strains and
@@ -109,7 +113,7 @@ selected elements and flags conflicting strain and force targets in the same ste
 The catalogue includes `Soft-Soil`, `Soft-Soil-Creep`, `Hardening-Soil-MC` and `Hardening-Soil-MC-Bricks`.
 Validation covers spatial initial state profiles, directional conductivity tables and
 pressure-dependent Coulomb adhesion. `Soft-Soil-Creep` requires a numgeo build that contains
-the model; it is newer than `463db620`. For transient steps with a `PEX` criterion, the run
+the model, such as `38dbaf83`. For transient steps with a `PEX` criterion, the run
 report checks the set, pressure limit and accepted time before recognising early completion.
 
 ### Material damping

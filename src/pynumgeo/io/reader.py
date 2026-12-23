@@ -23,6 +23,9 @@
 # 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
 # 22.12.2026, J. Machacek - Rotation of an instance about the axis from the first to the second point (right-hand
 #                           rule); NG-READ-PART-010 and NG-READ-PART-011 for an axis that numgeo refuses
+# 23.12.2026, J. Machacek - Options of *Step, *Element, *Nset, *Elset, *Surface compared by their names, several *Node
+#                           and generate lines as numgeo-src 38dbaf8 reads them; sections in parts belong to the
+#                           set of the instance (with help of Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Read a numgeo input file into a :class:`~pynumgeo.deck.Deck`.
 
@@ -70,7 +73,7 @@ from pynumgeo.io.lexer import (
     preprocess,
     preprocess_text,
 )
-from pynumgeo.io.numbers import parse_real, to_token
+from pynumgeo.io.numbers import is_number, parse_real, to_token
 from pynumgeo.io.syntax import _ENDS, MATERIAL_CHILDREN, KeywordBlock, Option, parse_blocks, split_options
 from pynumgeo.issue import Issue, has_errors
 from pynumgeo.mesh.mesh import ElementBlock, ElementSet, Mesh, NodeSet, SetKind, Surface
@@ -178,8 +181,8 @@ class _Reader:
         self.scope: _Scope | None = None
         self.in_assembly = False
         self.flattened = False
-        self.node_blocks = 0
         self.pending_assembly_sets: list[tuple[str, NodeSet | ElementSet, str | None]] = []
+        self.scope_sections: list[tuple[Section, _Scope]] = []  # sections in a part or instance, owner of the set
 
     def issue(self, id: str, severity: str, msg: str, b: KeywordBlock | None = None, **kw: str) -> None:
         self.issues.append(Issue(id, severity, msg, _loc(b) if b else None, b.keyword if b else None, **kw))  # type: ignore[arg-type]
@@ -291,17 +294,8 @@ class _Reader:
     # ------------------------------------------------------------------ mesh
     def nodes(self, b: KeywordBlock) -> None:
         if b.options:
-            self.issue("NG-READ-MESH-010", "info", "*Node options are ignored by numgeo", b)
-        if self.scope is None:
-            self.node_blocks += 1
-            if self.node_blocks == 2:
-                self.issue(
-                    "NG-READ-MESH-011",
-                    "error",
-                    "numgeo reads only one *Node block per model or part",
-                    b,
-                )
-        else:
+            self.issue("NG-READ-MESH-010", "warning", "*Node options are ignored by numgeo", b)
+        if self.scope is not None:
             self.scope.has_mesh = True
         labels, coords = [], []
         for ln, toks, _ in b.data_tokens():
@@ -319,29 +313,40 @@ class _Reader:
     def elements(self, b: KeywordBlock) -> None:
         if self.scope is not None:
             self.scope.has_mesh = True
-        if not b.options or b.options[0].key != "TYPE" or not b.options[0].value:
+        etype = ""
+        others = []
+        for o in b.options:
+            if o.key == "TYPE":
+                etype = o.value_cased or ""
+                continue
+            others.append((o.key, o.value_cased))
+            if o.key == "ELSET":
+                self.issue(
+                    "NG-READ-MESH-026",
+                    "warning",
+                    "elset= of *Element is not evaluated by numgeo; define the element set with *Elset",
+                    b,
+                    source="src/input/scanning_for_numbers_.f90:206-209",
+                )
+            elif o.key not in ("BI-QUADRATIC", "P-REFINEMENT"):
+                self.issue(
+                    "NG-READ-MESH-027",
+                    "error",
+                    f"unknown *Element option {o.key_cased!r}",
+                    b,
+                    source="src/input/scanning_for_numbers_.f90:210-212",
+                )
+        if not etype:
             self.issue(
                 "NG-READ-MESH-020",
                 "error",
-                "*Element needs type= as its first option",
+                "*Element needs type=",
                 b,
-                source="src/input/read_elements_.f90:59-73",
+                source="src/input/scanning_for_numbers_.f90:237-242",
             )
             return
-        etype = b.options[0].value_cased or ""
         try:
-            spec = self.cat.element_type(etype)
-            nn = spec.nnodes
-            if len(b.options) > 1 and spec.name.upper() != etype.upper().replace(" ", ""):
-                # Abaqus names (C3D8, ...) are translated only when type= is the only option
-                self.issue(
-                    "NG-READ-MESH-025",
-                    "error",
-                    f"element type {etype} is translated by numgeo only when type= is the only option of "
-                    f"*Element; use type={spec.name.lower()}",
-                    b,
-                    source="src/input/scanning_for_numbers_.f90:182-214",
-                )
+            nn = self.cat.element_type(etype).nnodes
         except KeyError as e:
             self.issue("NG-READ-MESH-021", "error", str(e).strip('"'), b)
             nn = 0
@@ -370,62 +375,47 @@ class _Reader:
             w = max(widths)
             rows = [r + [0] * (w - len(r)) for r in rows]
         arr = np.array(rows, dtype=np.int64)
-        blk = ElementBlock(etype, arr[:, 0], arr[:, 1:], [(o.key, o.value_cased) for o in b.options[1:]])
+        blk = ElementBlock(etype, arr[:, 0], arr[:, 1:], others)
         self.mesh.blocks.append(blk)
 
     def label_set(self, b: KeywordBlock, cls: type[NodeSet] | type[ElementSet]) -> None:
         key = "NSET" if cls is NodeSet else "ELSET"
         kind: SetKind = "list"
-        # read_set_.f90:123-152 (nsets), :558-582 (elsets): every option is tested for every word with
-        # index(), independently; the last option containing a word wins. *Elset knows no CYLINDER.
+        # read_set_.f90:134-165 (nsets), :613-640 (elsets): the options are compared by their names, the last one
+        # wins. *Elset knows no CYLINDER.
         words = ("GENERATE", "INTERNAL", "INSTANCE", "FIND", "BOUNDINGBOX") + (("CYLINDER",) if key == "NSET" else ())
         flags: set[str] = set()
         name_opt: Option | None = None
         inst_opt: Option | None = None
         for o in b.options:
-            t = o.token
-            matched = [w for w in (key, *words) if w in t]
-            if not matched:
-                if o.key == "NAME":
-                    self.issue(
-                        "NG-READ-MESH-030", "error", f"*{key.capitalize()} does not accept name=, use {key.lower()}=", b
-                    )
-                else:
-                    self.issue("NG-READ-MESH-031", "error", f"unknown option {o.key_cased!r}", b)
-                continue
-            for w in matched:
-                if w == key:
-                    name_opt = o
-                elif w == "INSTANCE":
-                    inst_opt = o
-                else:
-                    flags.add(w)
-                if o.key != w and not (w == key and o.key == key):
-                    self.issue(
-                        "NG-READ-NAME-001",
-                        "warning",
-                        f"option {o.key_cased if o.value is None else o.key_cased + '=' + str(o.value_cased)!r} "
-                        f"is also read as {w.lower()} (numgeo matches option words inside the text)",
-                        b,
-                    )
+            if o.key == key:
+                name_opt = o
+            elif o.key == "INSTANCE":
+                inst_opt = o
+            elif o.key in words:
+                flags.add(o.key)
+            elif o.key == "NAME":
+                self.issue(
+                    "NG-READ-MESH-030", "error", f"*{key.capitalize()} does not accept name=, use {key.lower()}=", b
+                )
+            else:
+                self.issue("NG-READ-MESH-031", "error", f"unknown option {o.key_cased!r}", b)
         name = None if name_opt is None else (name_opt.value_cased or "")
         instance = None if inst_opt is None else (inst_opt.value_cased or "")
-        if inst_opt is not None and inst_opt is name_opt:
-            # the name option is split at "=" first, so the same option then gives an empty instance name
+        if instance == "":
             self.issue(
                 "NG-READ-MESH-039",
                 "error",
-                f"the {key.lower()} name {name!r} contains INSTANCE; numgeo reads the option also as the instance "
-                "name, finds it empty and stops",
+                f"instance= of {key.lower()} {name!r} needs the name of an instance",
                 b,
-                source="src/input/read_set_.f90:178-193" if key == "NSET" else "src/input/read_set_.f90:605-620",
+                source="src/input/read_set_.f90:192-207" if key == "NSET" else "src/input/read_set_.f90:661-676",
             )
             instance = None
         if not name:
             self.issue("NG-READ-MESH-032", "error", f"*{key.capitalize()} needs {key.lower()}=<name>", b)
             return
         what = f"*{key.capitalize()}"
-        src = "src/input/read_set_.f90:160-175" if key == "NSET" else "src/input/read_set_.f90:589-602"
+        src = "src/input/read_set_.f90:174-189" if key == "NSET" else "src/input/read_set_.f90:645-658"
         if "GENERATE" in flags and "FIND" in flags:
             self.issue(
                 "NG-READ-MESH-036", "error", f"generate and find cannot be combined in one {what}", b, source=src
@@ -445,15 +435,18 @@ class _Reader:
             kind = "boundingbox" if "BOUNDINGBOX" in flags else "cylinder" if "CYLINDER" in flags else "find"
             values = [parse_real(t) for r in rows[:1] for t in r if t != ""]
             if len(rows) > 1:
-                self.issue("NG-READ-MESH-033", "warning", "only the first data line of a find set is read", b)
+                self.issue("NG-READ-MESH-033", "error", "a find set reads one data line; numgeo stops at the second", b)
         elif "GENERATE" in flags:
-            kind = "generate"
-            vals = [int(t) for r in rows[:1] for t in r if t != ""]
-            if len(vals) != 3:
-                self.issue("NG-READ-MESH-034", "error", "generate needs exactly first, last, increment", b)
+            lines = [[int(t) for t in r if t != ""] for r in rows]
+            if not lines or any(len(v) != 3 for v in lines):
+                self.issue("NG-READ-MESH-034", "error", "generate needs exactly first, last, increment per line", b)
                 return
-            values = [float(v) for v in vals]
-            members = list(range(vals[0], vals[1] + 1, vals[2])) if vals[2] > 0 else []
+            members = [i for a, z, inc in lines if inc > 0 for i in range(a, z + 1, inc)]
+            if len(lines) == 1:
+                kind = "generate"
+                values = [float(v) for v in lines[0]]
+            else:  # several lines give one list, numgeo uses a repeated member once
+                members = list(dict.fromkeys(members))
         else:
             for r in rows:
                 for t in r:
@@ -541,9 +534,9 @@ class _Reader:
     def surface(self, b: KeywordBlock) -> None:
         name, stype = None, "element"
         for o in b.options:
-            if "NAME" in o.key:
+            if o.key == "NAME":
                 name = o.value_cased
-            elif "TYPE" in o.key:
+            elif o.key == "TYPE":
                 stype = (o.value or "").lower()
                 if stype not in ("node", "element"):
                     self.issue(
@@ -552,7 +545,7 @@ class _Reader:
                         f"*Surface type must be node or element, got {o.value_cased!r}",
                         b,
                     )
-            elif "INSTANCE" in o.key:
+            elif o.key == "INSTANCE":
                 self.issue("NG-READ-MESH-041", "info", "*Surface instance= is ignored by numgeo", b)
             else:
                 self.issue("NG-READ-MESH-042", "error", f"unknown *Surface option {o.key_cased!r}", b)
@@ -642,6 +635,12 @@ class _Reader:
             self.offsets[sc.name.upper()] = (node_off, el_off)
             node_off += int(m.node_labels.max()) if n else 0
             el_off += int(m.element_labels.max()) if m.element_count else 0
+        for section, owner in self.scope_sections:
+            for sc in self.instances:
+                if sc is owner or (owner.kind == "part" and (sc.part or "").upper() == owner.name.upper()):
+                    section.elset = f"{sc.name}.{section.elset}"
+                    break
+        self.scope_sections = []
         for key, aset, inst in self.pending_assembly_sets:
             if inst is not None:
                 self.relabel_assembly_set(key, aset, inst)
@@ -736,9 +735,21 @@ class _Reader:
             return
         if b.data:
             self.issue("NG-READ-SEC-003", "error", "a material assignment has no data line (numgeo rejects it)", b)
-        self.deck.sections.append(
-            Section(elset=elset, material=material, keyword=b.keyword, amgcl_direct=amgcl, source=_loc(b))
-        )
+        self.add_section(Section(elset=elset, material=material, keyword=b.keyword, amgcl_direct=amgcl, source=_loc(b)))
+
+    # 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+    def add_section(self, s: Section) -> None:
+        """Add a section. numgeo stores the position of the element set, before the sets get the names of their
+        instances: in a part the last set defined with this name, in an instance the first one
+        (read_solid_section_.f90:171-178). The name ``<instance>.<set>`` is known at ``*End assembly``."""
+        self.deck.sections.append(s)
+        if self.scope is not None:
+            in_part = self.scope.kind == "part"
+            scopes = list(reversed(self.parts.values())) if in_part else self.instances
+            key = s.elset.upper().replace(" ", "")
+            owner = next((sc for sc in scopes if any(e.key == key for e in sc.mesh.elsets)), None)
+            if owner is not None:
+                self.scope_sections.append((s, owner))
 
     def section_from_file(self, b: KeywordBlock) -> None:
         elset = None
@@ -781,7 +792,7 @@ class _Reader:
             ok = False
         if not ok or elset is None:
             return
-        self.deck.sections.append(
+        self.add_section(
             Section(
                 elset=elset,
                 from_file=b.data[0].cased,
@@ -798,6 +809,8 @@ class _Reader:
     #
     # History
     # 12.12.2026, J. Machacek - Cite the current step name check when reading a step
+    # 23.12.2026, J. Machacek - Options compared by their names; nlgeom=no is off; unknown options and values are
+    #                           errors as in numgeo-src 38dbaf8 (with help of Claude Opus 5.6)
     #
     # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
     def step(self, b: KeywordBlock) -> None:
@@ -808,38 +821,53 @@ class _Reader:
                 "error",
                 "name= must be the first option of *Step",
                 b,
-                source="src/input/read_step_.f90:288-295",
+                source="src/input/read_step_.f90:296-303",
             )
         name = (opts[0].value_cased or "") if opts else ""
         st: dict[str, object] = {}
         extra = []
         for o in opts[1:]:
-            t = o.token
-            if "SCALEFACTOR=" in t:
-                st["scalefactor"] = parse_real(o.value or "0")
-                if o is not opts[1]:
-                    self.issue(
-                        "NG-READ-STEP-003",
-                        "error",
-                        "scalefactor= must be the second option of *Step",
-                        b,
-                        source="src/input/read_step_.f90:539-543",
-                    )
-            elif "MAXITER" in t:
-                st["maxiter"] = int(parse_real(o.value or "")) if o.value else None
-            elif "MINITER" in t:
-                st["miniter"] = int(parse_real(o.value or "")) if o.value else None
-            elif "NLGEOM" in t:
+            k, v = o.key, o.value or ""
+            if k == "SCALEFACTOR" and v != "" and is_number(v):
+                st["scalefactor"] = parse_real(v)
+            elif k == "MAXITER":
+                st["maxiter"] = int(parse_real(v)) if v else None
+            elif k == "MINITER":
+                st["miniter"] = int(parse_real(v)) if v else None
+            elif k == "NLGEOM" and v in ("", "YES", "ON", "TRUE"):
                 st["nlgeom"] = True
-                if o.value is not None:
-                    self.issue("NG-READ-STEP-004", "warning", f"nlgeom takes no value; {o.token} switches it ON", b)
-            elif "NOCUTBACK" in t:
+            elif k == "NLGEOM" and v in ("NO", "OFF", "FALSE"):
+                st["nlgeom"] = False
+            elif k == "NOCUTBACK":
                 st["nocutback"] = True
-            elif "INC" in t:
-                st["inc"] = int(parse_real(o.value)) if o.value else None
-            else:
-                extra.append((o.key, o.value_cased))
-                self.issue("NG-READ-STEP-005", "warning", f"*Step option {o.key_cased!r} is ignored by numgeo", b)
+            elif k == "INC":
+                st["inc"] = int(parse_real(v)) if v else None
+            elif k:
+                extra.append((k, o.value_cased))
+                if k == "NLGEOM":
+                    self.issue(
+                        "NG-READ-STEP-004",
+                        "error",
+                        f"unknown value {o.value_cased!r} of nlgeom; use nlgeom, nlgeom=yes or nlgeom=no",
+                        b,
+                        source="src/input/read_step_.f90:340-350",
+                    )
+                elif k == "SCALEFACTOR":
+                    self.issue(
+                        "NG-READ-STEP-007",
+                        "error",
+                        f"scalefactor= needs a number, got {o.value_cased!r}",
+                        b,
+                        source="src/input/read_step_.f90:361-366",
+                    )
+                else:
+                    self.issue(
+                        "NG-READ-STEP-005",
+                        "error",
+                        f"unknown *Step option {o.key_cased!r}",
+                        b,
+                        source="src/input/read_step_.f90:368-372",
+                    )
         kids = list(b.children)
         if kids and kids[-1].keyword == "*ENDSTEP":
             kids = kids[:-1]

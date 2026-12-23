@@ -14,8 +14,9 @@
 #
 # History
 # 27.10.2026, J. Machacek - Initial version
+# 23.12.2026, J. Machacek - Only material names are misread since numgeo-src 38dbaf8
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-"""Names numgeo would read as options: interactions are covered like sets and materials."""
+"""Names numgeo would read as options: only material names with ELSET or PHASES since numgeo-src 38dbaf8."""
 
 from __future__ import annotations
 
@@ -24,50 +25,52 @@ import pytest
 import pynumgeo as ng
 from pynumgeo.deck import Keyword
 from pynumgeo.deck.names import _SHORT, RISKY_WORDS, risky_words, safe_name
-from pynumgeo.validation.rules import behaviour
 
 
-def _with_contact(deck: ng.Deck, name: str) -> ng.Deck:
+def _rename_material(deck: ng.Deck, name: str) -> ng.Deck:
+    deck.materials[0].name = name
+    deck.sections[0].material = name
+    return deck
+
+
+@pytest.mark.parametrize("name", ["PhasesSand", "Sand-elset", "sand phases"])
+def test_writer_refuses_risky_material_names(deck, name):
+    with pytest.raises(ng.WriteError, match="material"):
+        ng.write_text(_rename_material(deck, name))
+    assert [i.id for i in ng.validate(deck) if i.id == "NG-NAME-002" and "reads as an option" in i.message]
+
+
+def test_safe_names_renames_materials_and_their_references(deck):
+    d = _rename_material(deck, "PhasesSand")
+    assert d.safe_names() == {"PhasesSand": "PhsSand"}
+    assert d.materials[0].name == d.sections[0].material == "PhsSand"
+    assert [i for i in ng.validate(d) if i.id == "NG-NAME-002"] == []
+    assert ng.parse_text(ng.write_text(d)).deck == d
+
+
+@pytest.mark.parametrize("name", ["UserPile", "LongPile", "General_contact", "Refined", "Normal"])
+def test_interaction_names_with_option_words_are_safe(deck, name):
     deck.mesh.add_surface("S1", [("Base",)], type="node")
     deck.mesh.add_surface("S2", [("Top",)], type="node")
-    deck.keywords.append(
-        Keyword.make(
-            "*Interaction", options=[("name", name)], children=[Keyword.make("*Normal", options=["mechanical=penalty"])]
-        )
-    )
+    normal = Keyword.make("*Normal", options=["mechanical=penalty"])
+    deck.keywords.append(Keyword.make("*Interaction", options=[("name", name)], children=[normal]))
     deck.keywords.append(
         Keyword.make("*Contact pair", options=[("interaction", name), ("discretisation", "ntn")], data=[["S1", "S2"]])
     )
     deck.keywords.append(Keyword.make("*Contact options", options=[("name", name), ("clearance", "1e-6")]))
-    return deck
+    assert deck.safe_names() == {}
+    found = [i for i in ng.validate(deck) if i.id.startswith(("NG-NAME", "NG-KW")) and i.severity == "error"]
+    assert found == []
+    assert ng.parse_text(ng.write_text(deck)).deck == deck
 
 
-@pytest.mark.parametrize("name", ["UserPile", "LongPile", "General_contact", "Refined", "soil normal"])
-def test_writer_refuses_risky_interaction_names(deck, name):
-    with pytest.raises(ng.WriteError, match="interaction"):
-        ng.write_text(_with_contact(deck, name))
-
-
-@pytest.mark.parametrize("name", ["UserPile", "LongPile", "General_contact"])
-def test_safe_names_renames_interactions_and_their_references(deck, name):
-    d = _with_contact(deck, name)
-    assert any(i.id in ("NG-CONT-107", "NG-CONT-108") for i in ng.validate(d))
-    mapping = d.safe_names()
-    new = mapping[name]
-    assert not risky_words("interaction", new)
-    assert d.keywords[0].option("NAME") == new
-    assert d.keywords[1].option("INTERACTION") == new
-    assert d.keywords[2].option("NAME") == new
-    assert not [i for i in ng.validate(d) if i.id in ("NG-CONT-107", "NG-CONT-108", "NG-CONT-109")]
-    assert ng.parse_text(ng.write_text(d)).deck == d
-
-
-def test_interaction_words_cover_the_validator():
-    words = set(RISKY_WORDS["interaction"])
-    pair = {w for w in behaviour._PAIR_WORDS if not w.endswith("=")}
-    assert set(behaviour._INTERACTION_WORDS) <= words
-    assert pair <= words
-    assert set(behaviour._OPTIONS_WORDS) <= words
+@pytest.mark.parametrize("name", ["FindFix", "Generated", "InternalNodes", "SoilInstance.All", "Cylinder"])
+def test_set_names_with_option_words_are_safe(deck, name):
+    deck.mesh.add_nset(name, [1, 2])
+    deck.mesh.add_elset("Material" + name, [1])
+    result = ng.parse_text(ng.write_text(deck))
+    assert result.issues == [] and result.deck == deck
+    assert result.deck.mesh.nset(name).kind == "list"
 
 
 def test_short_forms_are_safe_for_every_kind():
@@ -78,7 +81,7 @@ def test_short_forms_are_safe_for_every_kind():
 
 
 def test_safe_name_handles_blanks_and_case():
-    assert safe_name("interaction", "soil-water-filled gap") == "soil-water-gap"
-    assert safe_name("node set", "Find Fix") == "Fnd Fix"
-    assert safe_name("interaction", "LongPile") == "Lon_gpile"
-    assert safe_name("interaction", "USER") == "USR"
+    assert safe_name("material", "Sand pha ses") == "Sand phs"
+    assert safe_name("material", "ELSET") == "ELST"
+    assert safe_name("material", "sandPhases") == "sandPhs"
+    assert safe_name("node set", "Find Fix") == "Find Fix"

@@ -48,7 +48,7 @@ From the state variables of Sanisand, only the void ratio can be initialised ana
 The following additional output variables are available in the [*Output](../../output/index.md) command:
 
 * Void ratio: `void_ratio`
-* Back stress tensor: `alpha_11`, `alpha_22`, `alpha_33`, `alpha_12`, `alpha_23`, `alpha_13`.
+* Back stress tensor: `alpha_11`, `alpha_22`, `alpha_33`, `alpha_12`, `alpha_13`, `alpha_23`.
 * Stress projection: `proj`. Flag that indicates if the stress correction is active (see Theory Manual). `proj` takes the value of 0 if the stress projection is inactive.
 * Plastic strain: `eps_plas` 
 * Value of the yield surface:  `F_yield`. Should always be less than zero. For values close to zero, the model will most likely produce plastic strain. 

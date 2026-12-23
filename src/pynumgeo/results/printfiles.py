@@ -24,7 +24,7 @@ Everything below is taken from ``src/output/print_type.f90`` (cited as ``:line``
 
 **Files.** ``<SET>_node_<n>.dat``, ``<SET>_element_<n>.dat``, ``<SET>_ip_<n>.dat`` (:125, :172, :219).
 ``<SET>`` is the set name as stored by numgeo: upper case, ``INSTANCE.SET`` for sets of an instance
-(``src/input/read_part_.f90:246,263``). ``<n>`` is the set member (I0): the node label for node sets, the
+(``src/input/read_part_.f90:261,278``). ``<n>`` is the set member (I0): the node label for node sets, the
 element *position* in the order of definition for element sets (equal to the label for meshes numbered
 1..n, which pynumgeo writes). Each file is created once, with the header of the **first** step/card
 that defines it (:114-248); all later steps append rows built from their *own* variable list (:384).

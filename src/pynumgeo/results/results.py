@@ -21,7 +21,7 @@
 """The results of one numgeo run: :func:`open_results`, :class:`Results`, :class:`Frame`.
 
 File names follow the job name ``<job>`` (command-line ``out=``, else the input name without ``.inp``;
-``src/input/read_command_prompt_.f90:102,165``): ``<job>-all-results.pvd`` and ``<job>-out/`` (VTK),
+``src/input/read_command_prompt_.f90:108,163``): ``<job>-all-results.pvd`` and ``<job>-out/`` (VTK),
 ``<job>-print-out/`` (print output), ``<job>.sta``, ``<job>.msg``.
 
 Examples:

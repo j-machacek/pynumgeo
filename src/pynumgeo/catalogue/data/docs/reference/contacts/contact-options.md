@@ -4,7 +4,7 @@
 *Contact options, Name=<interaction name>, [clearance=<normal contact distance>], [ Check Disp = <Fraction of contact length>], [ Check Dist = <Fraction of contact length>], [ Reduction]
 ```
 
-This option defines additional and optional contact interaction definitions. It is not mandatory to use and does not have to be altered in almost all cases.
+This option defines additional and optional contact interaction definitions. It is not mandatory to use and does not have to be altered in almost all cases. It has to follow the definition of the interaction. Unknown options stop the analysis with an error message.
 
 - The `clearance` option defines an initial normal gap of the contact interaction, which enforces the contacts to remain open (or overlapped) with the defined normal distance. Positive values for `c` indicate an open contact, while negative values indicate overlapping.
 

@@ -37,6 +37,13 @@ of an element or element set. Use one of the following
     $\sigma_{xx,0}=K_{x,0}\,\sigma_0$ and $\sigma_{yy,0}=K_{y,0}\,\sigma_0$. In 2-D and axisymmetric models the
     first coefficient gives $\sigma_{xx,0}$ and the second the out-of-plane stress $\sigma_{zz,0}$.
 
+    The stress is linear between $h_1$ and $h_2$ and continued linearly beyond them. $h_1 = h_2$ is an error.
+    If this continuation gives a tensile vertical stress (e.g. in elements above a ground surface $h_1$ that lies below
+    the top of the element set), a warning is written: check the elevations.
+    If several lines are given for one element set, they define a piecewise linear distribution (e.g. layers of
+    different unit weight): each line holds between its $h_1$ and $h_2$, and beyond all of these intervals the line of
+    the nearest interval is used.
+
 -   `Full`
 
     use this option to prescribe each component of the initial
