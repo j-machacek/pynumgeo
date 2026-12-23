@@ -42520,7 +42520,7 @@
       "U2"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -42533,7 +42533,7 @@
      "ndim": 2,
      "ndof_element": 8,
      "ndof_per_node": 2,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 2,
      "nfaces": 4,
      "ngp": 4,
@@ -42569,7 +42569,7 @@
       "U2"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -42631,7 +42631,7 @@
       "U2"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -42644,7 +42644,7 @@
      "ndim": 2,
      "ndof_element": 16,
      "ndof_per_node": 2,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 4,
      "ngp": 9,
@@ -42680,7 +42680,7 @@
       "U2"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -42693,7 +42693,7 @@
      "ndim": 2,
      "ndof_element": 16,
      "ndof_per_node": 2,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 4,
      "ngp": 4,
@@ -42742,7 +42742,7 @@
       "U2"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -42755,7 +42755,7 @@
      "ndim": 2,
      "ndof_element": 16,
      "ndof_per_node": 2,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 4,
      "ngp": 9,
@@ -42791,7 +42791,7 @@
       "U2"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -42804,7 +42804,7 @@
      "ndim": 2,
      "ndof_element": 16,
      "ndof_per_node": 2,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 4,
      "ngp": 4,
@@ -42853,7 +42853,7 @@
       "U2"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -42866,7 +42866,7 @@
      "ndim": 2,
      "ndof_element": 12,
      "ndof_per_node": 2,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 3,
      "ngp": 3,
@@ -42915,7 +42915,7 @@
       "U2"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -42928,7 +42928,7 @@
      "ndim": 2,
      "ndof_element": 12,
      "ndof_per_node": 2,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 3,
      "ngp": 3,
@@ -42978,7 +42978,7 @@
       "U3"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -42991,7 +42991,7 @@
      "ndim": 3,
      "ndof_element": 24,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 4,
      "nfaces": 6,
      "ngp": 8,
@@ -43167,7 +43167,7 @@
       "U3"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -43180,7 +43180,7 @@
      "ndim": 3,
      "ndof_element": 30,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 6,
      "nfaces": 4,
      "ngp": 4,
@@ -43230,7 +43230,7 @@
       "U3"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -43243,7 +43243,7 @@
      "ndim": 3,
      "ndof_element": 60,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 8,
      "nfaces": 6,
      "ngp": 27,
@@ -43293,7 +43293,7 @@
       "U3"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -43306,7 +43306,7 @@
      "ndim": 3,
      "ndof_element": 60,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 8,
      "nfaces": 6,
      "ngp": 8,
@@ -43356,7 +43356,7 @@
       "U3"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -43369,7 +43369,7 @@
      "ndim": 3,
      "ndof_element": 81,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 9,
      "nfaces": 6,
      "ngp": 27,
@@ -43406,7 +43406,7 @@
       "U3"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "single-phase solid (u)",
      "formulation_routine": "element_Us",
@@ -43419,7 +43419,7 @@
      "ndim": 3,
      "ndof_element": 81,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 9,
      "nfaces": 6,
      "ngp": 15,
@@ -43776,7 +43776,7 @@
       "JJ"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "mixed u-J solid",
      "formulation_routine": "element_UJ_stab",
@@ -43789,7 +43789,7 @@
      "ndim": 2,
      "ndof_element": 24,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 4,
      "ngp": 9,
@@ -43826,7 +43826,7 @@
       "JJ"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "mixed u-J solid",
      "formulation_routine": "element_UJ_stab",
@@ -43839,7 +43839,7 @@
      "ndim": 2,
      "ndof_element": 24,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 4,
      "ngp": 9,
@@ -43876,7 +43876,7 @@
       "JJ"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "mixed u-J solid",
      "formulation_routine": "element_UJ_stab",
@@ -43889,7 +43889,7 @@
      "ndim": 2,
      "ndof_element": 18,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 3,
      "ngp": 6,
@@ -43926,7 +43926,7 @@
       "JJ"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "mixed u-J solid",
      "formulation_routine": "element_UJ_stab",
@@ -43939,7 +43939,7 @@
      "ndim": 2,
      "ndof_element": 18,
      "ndof_per_node": 3,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 3,
      "nfaces": 3,
      "ngp": 3,
@@ -44084,7 +44084,7 @@
       "JJ"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "mixed u-J solid",
      "formulation_routine": "element_UJ_stab",
@@ -44097,7 +44097,7 @@
      "ndim": 3,
      "ndof_element": 40,
      "ndof_per_node": 4,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 6,
      "nfaces": 4,
      "ngp": 4,
@@ -44191,7 +44191,7 @@
       "JJ"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "mixed u-J solid",
      "formulation_routine": "element_UJ_stab",
@@ -44204,7 +44204,7 @@
      "ndim": 3,
      "ndof_element": 80,
      "ndof_per_node": 4,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 8,
      "nfaces": 6,
      "ngp": 27,
@@ -44242,7 +44242,7 @@
       "JJ"
      ],
      "elvar_names": [
-      "EMPTY"
+      "WAVE_VEL"
      ],
      "family": "mixed u-J solid",
      "formulation_routine": "element_UJ_stab",
@@ -44255,7 +44255,7 @@
      "ndim": 3,
      "ndof_element": 108,
      "ndof_per_node": 4,
-     "nelvar": 0,
+     "nelvar": 1,
      "nface_nodes": 9,
      "nfaces": 6,
      "ngp": 27,
@@ -47633,7 +47633,8 @@
      "elvar_names": [
       "DARCY_W1",
       "DARCY_W2",
-      "PORE_PRESSURE"
+      "PORE_PRESSURE",
+      "WAVE_VEL"
      ],
      "family": "two-phase saturated u-U",
      "formulation_routine": "element_UU_saturated",
@@ -47646,7 +47647,7 @@
      "ndim": 2,
      "ndof_element": 16,
      "ndof_per_node": 4,
-     "nelvar": 3,
+     "nelvar": 4,
      "nface_nodes": 2,
      "nfaces": 4,
      "ngp": 4,
