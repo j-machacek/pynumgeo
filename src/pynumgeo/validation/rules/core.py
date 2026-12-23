@@ -213,9 +213,8 @@ def set_members(ctx: Context) -> Iterator[Finding]:
         if why:
             yield f"node set {s.name}: undefined nodes {undefined[:5]}; {why} (numgeo stops)"
     for s in m.nsets:
-        if s.kind in ("list", "generate"):
-            if not s.members.size:
-                yield f"node set {s.name} is empty (numgeo stops)"
+        if s.kind in ("list", "generate") and not s.members.size:
+            yield f"node set {s.name} is empty (numgeo stops)"
     for e in m.elsets:
         if e.kind in ("list", "generate"):
             missing = set(e.members.tolist()) - elems

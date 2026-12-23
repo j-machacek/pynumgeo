@@ -57,6 +57,8 @@
 #                           elevations (NG-IC-104, NG-IC-105), *Output, user (NG-OUT-106); NG-LOAD-112, NG-MAT-107
 #                           and NG-MAT-119 removed (numgeo was corrected); shell sections (NG-MAT-139),
 #                           nigp of edges up to 12 and 20 points (NG-CONT-136)
+# 23.12.2026, J. Machacek - Beam and shell surfaces in contact pairs (NG-CONT-140 to NG-CONT-145) and the residual
+#                           saturation of *Hydraulic (NG-MAT-140) (with help of Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -80,6 +82,7 @@ import re
 from collections.abc import Callable, Iterable, Iterator
 from itertools import pairwise
 from pathlib import Path
+from typing import Any, NamedTuple
 
 import numpy as np
 
@@ -1025,6 +1028,37 @@ def relative_permeability_table(ctx: Context) -> Iterator[Finding]:
             )
         if any(b < a for a, b in pairwise(krw)) or any(b > a for a, b in pairwise(kra)):
             yield f"{where}: k^w must not decrease and k^a must not increase with Se (columns: Se, k^w, k^a)", loc
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek
+# date: 23.12.2026
+#
+# History
+# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-140",
+    "error",
+    "the residual saturation Swr of *Hydraulic must satisfy 0 <= Swr < 1",
+    source="src/input/read_material_.f90:771-775 (read_material, numgeo-src 38dbaf8)",
+)
+def residual_saturation(ctx: Context) -> Iterator[Finding]:
+    for m in ctx.deck.materials:
+        for p in m.properties:
+            swr = p.option("SWR") if p.keyword == "*HYDRAULIC" else None
+            if swr is None:
+                continue
+            value = _num(swr)
+            # list-directed input also accepts inf and nan
+            infinite = re.fullmatch(r"[+-]?(inf|infinity|nan(\(\w*\))?)", str(swr).strip(), re.IGNORECASE) is not None
+            if infinite or (value is not None and not 0.0 <= value < 1.0):
+                yield (
+                    f"material {m.name}: the residual saturation Swr = {swr} of *Hydraulic must satisfy 0 <= Swr < 1",
+                    _loc(p, _mloc(m)),
+                )
 
 
 # Admissible SANISAND-MS parameters (check_sanisand_ms_props): position, test on the 18 values, requirement.
@@ -5908,6 +5942,449 @@ def merged_pairs_allocation(ctx: Context) -> Iterator[Finding]:
                 "largest radius before nearest)",
                 _loc(pair[0], "model *Contact pair"),
             )
+
+
+# ----------------------------------------------------------------------------- beams and shells in contact pairs
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek
+# date: 23.12.2026
+#
+# numgeo builds the contact in the first step and again after each removal or activation of elements (*Model change),
+# from the faces of the active elements (src/contacts/contact_.f90, numgeo-src 38dbaf8). The rules NG-CONT-140 to
+# NG-CONT-145 follow this for every such step.
+#
+# History
+# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+_PLANE_BEAMS = ("U2-BEAM", "U3-BEAM")
+# local nodes of the faces of beams (src/fem/fem_element_faces.f90:77-85): both ends, a mid node last
+_BEAM_FACES = {"F1": (0, 1, 2), "S1": (0, 1, 2), "F2": (1, 0, 2), "S2": (1, 0, 2)}
+# face 1 of tetrahedra with the normal outwards, as positions in the face table
+# (src/contacts/contact_ips_library_.f90:2771-2775, get_local_node_indices_of_contact_element_3D)
+_TETRAHEDRON_FACE_1 = {3: [1, 0, 2], 6: [1, 0, 2, 3, 5, 4]}
+
+_Array = np.ndarray[Any, np.dtype[np.float64]]
+
+
+class _ContactFace(NamedTuple):
+    """One face of an element-based surface; ``kind`` is ``beam`` (U2-BEAM, U3-BEAM), ``shell`` or empty."""
+
+    element: int
+    face: int
+    nodes: tuple[int, ...]
+    kind: str
+
+
+def _contact_faces(ctx: Context, name: str) -> list[_ContactFace] | None:
+    """Faces of an element-based surface in the order of its lines, ``None`` if they cannot be resolved from the deck
+    (node-based or unknown surface, set queries, faces the element does not have)."""
+    from pynumgeo.mesh.topology import face_connectivity, face_number
+
+    deck = ctx.deck
+    try:
+        s = deck.mesh.surface(name)
+    except KeyError:
+        return None
+    if s.type != "element":
+        return None
+    out: list[_ContactFace] = []
+    for r in s.rows:
+        members = _elset_members(deck, r[0]) if len(r) == 2 else None
+        if members is None:
+            return None
+        for b in deck.mesh.blocks:
+            mask = np.isin(b.labels, list(members))
+            if not mask.any():
+                continue
+            canonical = _canon(ctx, b.type)
+            kind = "beam" if canonical in _PLANE_BEAMS else "shell" if canonical.endswith("-SHELL") else ""
+            try:
+                if kind == "beam":
+                    nodes = b.connectivity[mask][:, list(_BEAM_FACES[_key(r[1])][: b.connectivity.shape[1]])]
+                else:
+                    nodes = face_connectivity(b.type, b.connectivity[mask], r[1])
+                number = face_number(r[1])
+                if number == 1 and ctx.catalogue.element_type(b.type).shape == "tetrahedral":
+                    nodes = nodes[:, _TETRAHEDRON_FACE_1[nodes.shape[1]]]
+            except (KeyError, ValueError):
+                return None
+            out += [
+                _ContactFace(int(e), number, tuple(n), kind)
+                for e, n in zip(b.labels[mask].tolist(), nodes.tolist(), strict=True)
+            ]
+    return out
+
+
+def _contact_states(deck: Deck) -> list[set[int]]:
+    """Elements that are removed when numgeo builds the contact: in the first step and in every step with *Model change,
+    remove or add. The list ends before a step whose element sets cannot be resolved from the deck."""
+    states: list[set[int]] = []
+    removed: set[int] = set()
+    for st in deck.steps:
+        changes = [kw for kw in st.items if model_change_branch(kw) == "ELEMENTS"]
+        for kw in changes:
+            for name in _flat(kw.data):
+                members = _elset_members(deck, str(name))
+                if members is None:
+                    return states
+                removed = removed | members if "REMOVE" in _opt_text(kw) else removed - members
+        if changes or not states:
+            states.append(removed)
+    return states
+
+
+class _ContactSurface:
+    """Active faces and nodes of a surface; numgeo adds the faces of merged pairs to them."""
+
+    def __init__(self, faces: Iterable[_ContactFace]) -> None:
+        self.faces = list(faces)
+        self.nodes = {n for f in self.faces for n in f.nodes}
+
+    def has(self, kind: str) -> bool:
+        """has_beam_faces, has_shell_faces (src/contacts/contact_.f90:1067-1110)."""
+        return any(f.kind == kind for f in self.faces)
+
+    def merge(self, other: _ContactSurface) -> None:
+        known = {(f.element, f.face) for f in self.faces}
+        self.faces += [f for f in other.faces if (f.element, f.face) not in known]
+        self.nodes |= other.nodes
+
+    def repeated(self) -> _ContactFace | None:
+        """A face of a beam or shell element that is in the surface more than once."""
+        seen: set[int] = set()
+        for f in self.faces:
+            if f.kind and f.element in seen:
+                return f
+            seen.add(f.element)
+        return None
+
+
+def _beam_side(slave: list[_ContactFace], master: list[_ContactFace], xyz: dict[int, _Array]) -> str:
+    """check_beam_master_side (src/contacts/contact_.f90:1117-1149): a slave edge and a beam face on one line that run
+    in the same direction."""
+    a = np.array([xyz[f.nodes[0]][:2] for f in slave])
+    b = np.array([xyz[f.nodes[1]][:2] for f in slave])
+    for f in master:
+        x = xyz[f.nodes[0]][:2]
+        t = xyz[f.nodes[1]][:2] - x
+        length = float(np.linalg.norm(t))
+        if length <= np.finfo(np.float64).tiny:
+            continue
+        t = t / length
+        da, db = a - x, b - x
+        tol = 1.0e-6 * np.maximum(length, np.linalg.norm(b - a, axis=1))
+        away = ((b - a) @ t > tol) & (db @ t > tol) & (da @ t < length - tol)
+        away &= np.abs(t[0] * da[:, 1] - t[1] * da[:, 0]) <= tol
+        away &= np.abs(t[0] * db[:, 1] - t[1] * db[:, 0]) <= tol
+        if away.any():
+            return (
+                f"the face F{f.face} of beam element {f.element} faces away from the slave surface (element "
+                f"{slave[int(np.argmax(away))].element}); use the other face (F1, F2) of this element"
+            )
+    return ""
+
+
+class _FacePlane:
+    """Corner nodes, centre, unit normal and radius of a face in 3D (face_plane, inside_face)."""
+
+    def __init__(self, face: _ContactFace, xyz: dict[int, _Array]) -> None:
+        self.corners = np.array([xyz[n] for n in face.nodes[: 3 if len(face.nodes) in (3, 6) else 4]])
+        c = self.corners
+        self.centre = c.mean(axis=0)
+        normal = np.cross(c[1] - c[0], c[2] - c[0]) if len(c) == 3 else np.cross(c[2] - c[0], c[3] - c[1])
+        length = float(np.linalg.norm(normal))
+        self.normal = normal / length if length > 0.0 else np.zeros(3)
+        self.radius = float(np.linalg.norm(c - self.centre, axis=1).max())
+
+    def contains(self, point: _Array) -> bool:
+        """The point projects into the face."""
+        edges = np.roll(self.corners, -1, axis=0) - self.corners
+        side = np.cross(edges, point - self.corners) @ self.normal
+        return bool(np.all(side >= -1.0e-6 * np.linalg.norm(edges, axis=1) * self.radius))
+
+
+def _shell_side(slave: list[_ContactFace], master: list[_ContactFace], xyz: dict[int, _Array]) -> str:
+    """check_shell_master_side (src/contacts/contact_.f90:1259-1437): slave faces behind the chosen shell faces."""
+    planes = [_FacePlane(f, xyz) for f in master]
+    centres = np.array([p.centre for p in planes])
+    normals = np.array([p.normal for p in planes])
+    radii = np.array([p.radius for p in planes])
+    behind = facing = 0
+    lost: list[tuple[_ContactFace, _ContactFace]] = []
+    for f in slave:
+        s = _FacePlane(f, xyz)
+        near = np.flatnonzero(np.linalg.norm(centres - s.centre, axis=1) <= s.radius + radii)
+        alignment = normals[near] @ s.normal
+        faced, rear = bool((alignment < -0.1).any()), bool((alignment > 0.1).any())
+        facing += faced
+        behind += rear and not faced
+        if not rear:
+            continue
+        first: _ContactFace | None = None
+        for point in (s.centre, *(0.5 * (s.centre + s.corners))):
+            hits = [
+                (int(im), float(al))
+                for im, al in zip(near, alignment, strict=True)
+                if abs(al) > 0.1 and planes[im].contains(point)
+            ]
+            if any(al < 0.0 for _, al in hits):
+                continue
+            for im, _ in hits:
+                depth = float((point - centres[im]) @ normals[im])
+                if master[im].kind == "shell" and depth <= 1.0e-3 * (s.radius + radii[im]):
+                    first = first or master[im]
+        if first is not None:
+            lost.append((f, first))
+    if not facing:
+        if not behind:
+            return ""
+        return (
+            f"the slave surface lies behind the chosen face of the shell elements ({behind} faces at the master, none "
+            "facing it) and never comes into contact; use the other face of the shell elements (F2 instead of F1 or "
+            "vice versa)"
+        )
+    if not lost:
+        return ""
+    return (
+        f"{len(lost)} of {len(slave)} slave faces lie behind the chosen face of a shell element and would pass through "
+        f"it (first: face of element {lost[0][0].element} behind shell element {lost[0][1].element}); the chosen faces "
+        "are not on the same side of the wall or the slave surface lies on both sides (a surface can take F1 of some "
+        "and F2 of other elements)"
+    )
+
+
+class _StructuralContact:
+    """Contact pairs with beam or shell surfaces as numgeo builds them: findings by rule id, each once."""
+
+    def __init__(self, ctx: Context) -> None:
+        self.found: dict[str, dict[tuple[str, str], None]] = {}
+        deck = ctx.deck
+        pairs = _surface_pairs(deck)
+        if not pairs or not any(self.structural(_canon(ctx, b.type)) for b in deck.mesh.blocks):
+            return
+        surfaces = {name: _contact_faces(ctx, name) for p in pairs for name in (p.slave, p.master)}
+        known = {name: faces for name, faces in surfaces.items() if faces is not None}
+        if not any(f.kind for faces in known.values() for f in faces):
+            return
+        wanted = {n for faces in known.values() for f in faces for n in f.nodes}
+        mask = np.isin(deck.mesh.node_labels, list(wanted))
+        coords = deck.mesh.coords
+        self.xyz: dict[int, _Array] = dict(zip(deck.mesh.node_labels[mask].tolist(), coords[mask], strict=True))
+        self.located = len(self.xyz) == len(wanted) and coords.shape[1] >= _ndim(ctx)
+        self.gaps = {_key(kw.option("NAME")) for kw in _interactions(deck) if _water_gap(kw) is not None}
+        for removed in _contact_states(deck):
+            active = {k: _ContactSurface(f for f in v if f.element not in removed) for k, v in known.items()}
+            # a pair without active faces on one side is deactivated (deactivate_empty_surface_pairs)
+            live = [p for p in pairs if all(n not in active or active[n].faces for n in (p.slave, p.master))]
+            # numgeo merges pairs that share nodes: without all surfaces the result is not known
+            if self.roles(live, active) and len(known) == len(surfaces):
+                self.build(live, active)
+
+    @staticmethod
+    def structural(canonical: str) -> bool:
+        return canonical in _PLANE_BEAMS or canonical.endswith("-SHELL")
+
+    def add(self, rule_id: str, message: str, pair: _SurfacePair) -> None:
+        self.found.setdefault(rule_id, {})[(message, _loc(pair.kw, "model *Contact pair"))] = None
+
+    def roles(self, pairs: list[_SurfacePair], surfaces: dict[str, _ContactSurface]) -> bool:
+        """check_structural_contact_surfaces (src/contacts/contact_.f90:1162-1236): True without an error."""
+        valid = True
+        for p in pairs:
+            for name, role in ((p.slave, "slave"), (p.master, "master")):
+                for kind in ("beam", "shell"):
+                    if name not in surfaces or not surfaces[name].has(kind):
+                        continue
+                    wrong = [
+                        text
+                        for text, applies in (
+                            (f"the {kind} surface is the slave surface", role == "slave"),
+                            ("the discretisation is not IPS", not p.ips),
+                            ("the pair uses doublepass", p.doublepass),
+                        )
+                        if applies
+                    ]
+                    if wrong:
+                        valid = False
+                        self.add(
+                            "NG-CONT-140",
+                            f"*Contact pair {p.text}: {' and '.join(wrong)}; a {kind} surface can only be the master "
+                            "of an IPS pair without doublepass (give the soil surface first, the face F1 or F2 of the "
+                            f"{kind} second)",
+                            p,
+                        )
+                    if kind == "shell" and _key(p.kw.option("INTERACTION")) in self.gaps:
+                        valid = False
+                        self.add(
+                            "NG-CONT-141",
+                            f"*Contact pair {p.text}: the interaction {p.kw.option('INTERACTION')} has the option "
+                            "water-filled gap, which needs continuum surfaces; shells have no pore water pressure",
+                            p,
+                        )
+        return valid
+
+    def build(self, pairs: list[_SurfacePair], surfaces: dict[str, _ContactSurface]) -> None:
+        """initialize_contact_pair (src/contacts/contact_.f90:3931-4490): merge the pairs that share nodes into the
+        first of them, then check the elements and the side of its beam and shell faces."""
+        rows: dict[int, list[_SurfacePair]] = {}
+        for p in pairs:
+            rows.setdefault(p.definition, []).append(p)
+        for n, own in rows.items():
+            for p in own:
+                for later in [k for k in rows if k > n]:
+                    for q in reversed(list(rows[later])):
+                        if self.taken_over(p, q, own, surfaces):
+                            rows[later].remove(q)
+                if p.ips:
+                    self.check(p, surfaces)
+
+    def taken_over(
+        self, p: _SurfacePair, q: _SurfacePair, own: list[_SurfacePair], surfaces: dict[str, _ContactSurface]
+    ) -> bool:
+        """check_overlapping_nodes (src/contacts/contact_.f90:2656-2913): True if the pair ``q`` of a later *Contact
+        pair is merged into ``p`` or refused."""
+        slave, master, slave_q, master_q = (surfaces[k] for k in (p.slave, p.master, q.slave, q.master))
+        common = len(slave.nodes & slave_q.nodes)
+        if master.has("beam") and master_q.has("beam"):
+            if p.master == q.master or p.slave == q.slave:
+                same = "beam master" if p.master == q.master else "slave"
+                self.add(
+                    "NG-CONT-143",
+                    f"the contact pairs {p.text} and {q.text} use the same {same} surface; define separate slave and "
+                    "beam master surfaces for each IPS pair (F1 for one side of the beam, F2 for the other)",
+                    q,
+                )
+                return True
+            if common <= 1:  # a common soil node, e.g. at the toe of the wall
+                return False
+        if p.ips and common and not master.nodes & master_q.nodes:
+            others = [o for o in own if o.master != p.master]
+            if any(
+                surfaces[o.master].nodes & master_q.nodes and surfaces[o.slave].nodes & slave_q.nodes for o in others
+            ):
+                return False  # another line of the pair continues both surfaces
+        if common:
+            slave.merge(slave_q)
+            master.merge(master_q)
+            return True
+        shells = all(f.kind == "shell" for s in (master, master_q) for f in s.faces)
+        if shells and p.master == q.master:
+            self.add(
+                "NG-CONT-143",
+                f"the contact pairs {p.text} and {q.text} use the same shell master surface with different slave "
+                "surfaces; define one master surface per contact pair (the surfaces may contain the same shell faces)",
+                q,
+            )
+            return True
+        return False
+
+    def check(self, p: _SurfacePair, surfaces: dict[str, _ContactSurface]) -> None:
+        slave, master = surfaces[p.slave], surfaces[p.master]
+        twice = slave.repeated() or master.repeated()
+        if twice is not None:
+            self.add(
+                "NG-CONT-144",
+                f"*Contact pair {p.text}: {twice.kind} element {twice.element} is more than once in one contact "
+                "surface (also through pairs that are merged because their slave surfaces share nodes); define "
+                "separate master surfaces for F1 and F2 and slave surfaces without common nodes on the two sides",
+                p,
+            )
+            return
+        if not self.located:
+            return
+        for kind, side in (("beam", _beam_side), ("shell", _shell_side)):
+            message = side(slave.faces, master.faces, self.xyz) if master.has(kind) else ""
+            if message:
+                self.add("NG-CONT-145", f"*Contact pair {p.text}: {message}", p)
+
+
+def _structural_contact(ctx: Context, rule_id: str) -> Iterator[Finding]:
+    if "structural_contact" not in ctx.memo:
+        ctx.memo["structural_contact"] = _StructuralContact(ctx)
+    yield from ctx.memo["structural_contact"].found.get(rule_id, ())
+
+
+@rule(
+    "NG-CONT-140",
+    "error",
+    "a beam or shell surface can only be the master of an IPS contact pair without doublepass",
+    source="src/contacts/contact_.f90:1186-1212 (check_structural_contact_surfaces, numgeo-src 38dbaf8)",
+)
+def structural_master(ctx: Context) -> Iterator[Finding]:
+    yield from _structural_contact(ctx, "NG-CONT-140")
+
+
+@rule(
+    "NG-CONT-141",
+    "error",
+    "the option water-filled gap is not available with shell surfaces",
+    source="src/contacts/contact_.f90:1218-1222 (check_structural_contact_surfaces, numgeo-src 38dbaf8)",
+)
+def structural_water_gap(ctx: Context) -> Iterator[Finding]:
+    yield from _structural_contact(ctx, "NG-CONT-141")
+
+
+@rule(
+    "NG-CONT-142",
+    "error",
+    "surfaces of a model with contact take only the faces F1 and F2 of plane beams from line elements",
+    source="src/contacts/contact_.f90:770-780 (construct_connected_surface_nodes, numgeo-src 38dbaf8)",
+)
+def line_element_faces(ctx: Context) -> Iterator[Finding]:
+    deck = ctx.deck
+    lines = [b for b in deck.mesh.blocks if (e := _etype(ctx, b.type)) is not None and e.shape == "beam"]
+    if not lines or not _model_kws(deck, "*CONTACTPAIR"):
+        return
+    states = _contact_states(deck)
+    plane = _ndim(ctx) == 2
+    for s in deck.mesh.surfaces:  # numgeo collects the faces of all surfaces, also of those that carry loads only
+        if s.type != "element":
+            continue
+        for r in s.rows:
+            members = _elset_members(deck, r[0]) if len(r) == 2 else None
+            for b in lines if members else ():
+                if plane and _canon(ctx, b.type) in _PLANE_BEAMS and _key(r[1]) in _BEAM_FACES:
+                    continue
+                hit = [e for e in b.labels.tolist() if e in (members or ()) and any(e not in x for x in states)]
+                if hit:
+                    yield (
+                        f"surface {s.name}: face {r[1]} of {b.type.lower()} element {hit[0]}; in a model with contact "
+                        "pairs numgeo accepts only the faces F1 and F2 of the plane beams u2-beam and u3-beam",
+                        f"surface {s.name}",
+                    )
+
+
+@rule(
+    "NG-CONT-143",
+    "error",
+    "each contact pair needs its own beam or shell master surface",
+    source="src/contacts/contact_.f90:2684-2693,2786-2796 (check_overlapping_nodes, numgeo-src 38dbaf8)",
+)
+def structural_master_shared(ctx: Context) -> Iterator[Finding]:
+    yield from _structural_contact(ctx, "NG-CONT-143")
+
+
+@rule(
+    "NG-CONT-144",
+    "error",
+    "a beam or shell element can be in a contact surface only once",
+    source="src/contacts/contact_.f90:4364-4377 (initialize_contact_pair, numgeo-src 38dbaf8)",
+)
+def structural_element_repeated(ctx: Context) -> Iterator[Finding]:
+    yield from _structural_contact(ctx, "NG-CONT-144")
+
+
+@rule(
+    "NG-CONT-145",
+    "error",
+    "the slave surface must lie in front of the chosen face of the beam or shell master",
+    source="src/contacts/contact_.f90:1125-1148,1295-1370 (check_beam_master_side, check_shell_master_side, "
+    "numgeo-src 38dbaf8)",
+)
+def structural_master_side(ctx: Context) -> Iterator[Finding]:
+    yield from _structural_contact(ctx, "NG-CONT-145")
 
 
 # ============================================================================= output

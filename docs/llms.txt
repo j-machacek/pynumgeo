@@ -58,7 +58,7 @@ IPS timings, compact matrix sizes and discarded intervals.
 
 ## Validator
 
-204 rules with stable ids `NG-<AREA>-<nnn>` (areas: AMPL, BC, CONT, IC, KW, LOAD, MAT, MESH, NAME, OUT, REF, STEP); reader issues are `NG-READ-*`. Each issue has `id`, `severity` (error/warning/info), `message`, `location`, `keyword` and `source` (numgeo source lines the rule mirrors); `Issue.as_dict()` gives JSON. `pynumgeo.validation.rules()` lists all rules with their titles.
+211 rules with stable ids `NG-<AREA>-<nnn>` (areas: AMPL, BC, CONT, IC, KW, LOAD, MAT, MESH, NAME, OUT, REF, STEP); reader issues are `NG-READ-*`. Each issue has `id`, `severity` (error/warning/info), `message`, `location`, `keyword` and `source` (numgeo source lines the rule mirrors); `Issue.as_dict()` gives JSON. `pynumgeo.validation.rules()` lists all rules with their titles.
 
 ## Command line (`--json` on every command; exit 0 fine, 1 errors/failed run, 2 usage error)
 
