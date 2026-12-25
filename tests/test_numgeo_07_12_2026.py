@@ -22,6 +22,8 @@
 # 22.12.2026, J. Machacek - numgeo stops at unknown options of *Damping; line numbers of read_material_.f90,
 #                           read_dload_.f90 and read_step_.f90
 # 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8
+# 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package (with help of
+#                           Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src 415c09f (07.12.2026): the features since numgeo-src 1f48283.
 
@@ -117,15 +119,15 @@ def test_new_messages_lead_to_their_rules():
         ("src/input/read_contact_pairing_.f90", 236): "NG-CONT-137",
         ("src/contacts/contact_.f90", 4219): "NG-CONT-138",
         ("src/input/read_input.f90", 885): "NG-OUT-105",
-        ("src/input/read_material_.f90", 1930): "NG-MAT-116",
-        ("src/input/read_material_.f90", 1974): "NG-MAT-133",
-        ("src/input/read_material_.f90", 887): "NG-MAT-134",
+        ("src/input/read_material_.f90", 1949): "NG-MAT-116",
+        ("src/input/read_material_.f90", 1993): "NG-MAT-133",
+        ("src/input/read_material_.f90", 906): "NG-MAT-134",
         ("src/input/read_dload_.f90", 1205): "NG-LOAD-116",
-        ("src/input/read_step_.f90", 633): "NG-STEP-138",
-        ("src/input/read_step_.f90", 3175): "NG-STEP-136",
-        ("src/input/read_step_.f90", 3224): "NG-STEP-137",
-        ("src/main.f90", 1453): "NG-IC-112",
-        ("src/main.f90", 1482): "NG-IC-113",
+        ("src/input/read_step_.f90", 640): "NG-STEP-138",
+        ("src/input/read_step_.f90", 3192): "NG-STEP-136",
+        ("src/input/read_step_.f90", 3241): "NG-STEP-137",
+        ("src/main.f90", 1492): "NG-IC-112",
+        ("src/main.f90", 1522): "NG-IC-113",
     }
     lines = {(m["file"], m["line"]) for m in cat.load().messages()}
     for (file, line), rule in cases.items():

@@ -20,6 +20,8 @@
 # 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
 # 22.12.2026, J. Machacek - Volumetric contraction of solid elements
 # 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8
+# 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package (with help of
+#                           Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """References to ``src/input/read_step_.f90``: one line numbering, that of the build of 22.12.2026.
 
@@ -100,7 +102,7 @@ def test_messages_lead_to_the_rules_of_their_routine():
     assert rules["read_reduction_options"] == {("NG-STEP-132",)}
     assert rules["read_nonlocal_options"] == {()}
     assert rules["read_direct_solver_options"] == {(), ("NG-STEP-140",)}
-    assert rules_for_source(FILE, 4366) == ("NG-STEP-140",)
+    assert rules_for_source(FILE, 4388) == ("NG-STEP-140",)
     assert rules["read_tendon_prestress"] == {("NG-LOAD-120",)}
     assert rules["read_submodel_options"] == {(), ("NG-STEP-115",)}
 
@@ -120,6 +122,6 @@ def test_references_match_the_source():
     """All entries of read_step_.f90 cite lines of the build of 22.12.2026: their anchors must match it."""
     source = (Path(os.environ["NUMGEO_SRC"]) / FILE).read_text(encoding="latin-1").splitlines()
     references, messages = _references(), _messages()
-    assert len(references) == 310 + 5
+    assert len(references) == 310 + 6
     for e in references + messages:
         assert hashlib.sha256(source[e["line"] - 1].strip().encode()).hexdigest()[:16] == e["anchor"], e

@@ -16,6 +16,8 @@
 # 26.10.2026, J. Machacek - Initial version
 # 15.11.2026, J. Machacek - Only a line starting with *Include is an include (numgeo-src aa15af6)
 # 22.12.2026, J. Machacek - Line numbers of the numgeo source with Maxwell damping
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
+#                           Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Start numgeo for a deck or an input file and judge the outcome.
 
@@ -82,7 +84,7 @@ POLL_INTERVAL = 0.05
 #: Seconds an executable with the native input check gets to stop by itself after the marker.
 NATIVE_GRACE = 5.0
 _REPORT_EXTENSIONS = (".log", ".sta", ".msg", ".conv", ".conv.fields", ".console.log")
-_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1144
+_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1161
 
 
 def run(

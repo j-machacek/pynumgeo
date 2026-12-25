@@ -22,6 +22,8 @@
 # 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
 # 22.12.2026, J. Machacek - Line numbers of read_step_.f90
 # 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8
+# 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package (with help of
+#                           Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Strength reduction with arc-length control (``*Reduction, arc-length``) and strength reduction of embedded
 interfaces (``*Embedded region, interaction, ..., reduction``), uncommitted numgeo-src of 13.11.2026: catalogue,
@@ -211,7 +213,7 @@ def test_options_without_arc_length_are_ignored():
     found = _found(_reduction_deck("plateau-increments=1"), *ARC_RULES)
     assert [(i.id, i.severity) for i in found] == [("NG-KW-011", "warning")]
     assert found[0].message == (
-        "step Load: option 'plateau-increments=1' of *Reduction is ignored by numgeo (src/input/read_step_.f90:407-409)"
+        "step Load: option 'plateau-increments=1' of *Reduction is ignored by numgeo (src/input/read_step_.f90:414-416)"
     )
     found = _found(_reduction_deck("arc-length=yes", "arc-increments=0"), *ARC_RULES)
     assert [i.id for i in found] == ["NG-KW-011", "NG-KW-011"]

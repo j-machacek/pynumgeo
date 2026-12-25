@@ -16,6 +16,7 @@ License: BSD-3-Clause, see LICENSE.
 History
 26.10.2026, J. Machacek - Initial version
 12.12.2026, J. Machacek - Document the solver and IPS timing fields
+25.12.2026, J. Machacek - Results of wells (with help of Claude Opus 5.6)
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -43,6 +44,19 @@ Parent phases include their subphases. Rows marked `thread_seconds` sum the work
 individual threads. The IPS contact row also gives `evaluations` and `seconds_per_evaluation`
 when numgeo reports them. The elapsed time of an explicit increment is in `StaRow.wall_time`.
 Files from older builds with a CPU time column use `StaRow.cpu_time`.
+
+## Wells
+
+numgeo writes the results of each `*Well` to `<job>-well-<NAME>.res`. `Results.well(name)` returns one
+`WellStep` per step with the arrays of the converged increments:
+
+```python
+for s in ng.open_results("job", "model").well("W1"):
+    print(s.step_name, s.level[-1], s.discharge[-1], s.volume[-1])   # end of the step
+    limited = [state == "L" for state in s.status]                    # water level at the limit
+```
+
+The discharge is positive for extraction. `node_flow` has one column per node of the screen (`nodes`).
 
 ## Reference
 

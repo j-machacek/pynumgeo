@@ -19,14 +19,16 @@
 # 20.11.2026, J. Machacek - Summary of numgeo-src e15b379 (18.11.2026): factor of safety undetermined without a
 #                           plateau, FoS correction, note on contact friction
 # 12.12.2026, J. Machacek - Read wall time, phase counts, discarded intervals and compact matrix sizes
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
+#                           Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for the status file ``<job>.sta`` and the step headers of ``<job>.msg``.
 
 Writers: ``src/report/report_statistics.f90`` (``report_step`` :49-192, ``report_increment`` :225-380),
-called from ``src/main.f90:363,381`` (step start/end) and ``src/main.f90:1140`` (every increment
+called from ``src/main.f90:368,386`` (step start/end) and ``src/main.f90:1174`` (every increment
 attempt). Each executed step starts with ``-> Step = <NAME>`` (upper case) and ``Type = <TYPE>``; one row
 is written per increment **attempt**, also for rejected attempts (cut-back retries keep the increment
-number, ``src/main.f90:725-730``):
+number, ``src/main.f90:745-750``):
 
 =====================  ===============================================================  ============
 step type              row (format)                                                     source
@@ -58,10 +60,10 @@ A strength reduction step with arc-length control (``*Reduction, arc-length``, n
 reads it as :class:`ArcLengthSummary`. The summaries of the numgeo-src of 13. and 14.11.2026 are read as well.
 
 ``<job>.msg`` starts every executed step with ``Step <n>: <NAME>`` (``src/report/report_convergence_.f90:68``,
-called once per step from ``src/main.f90:558``), the only place that gives the step *number* (restart
+called once per step from ``src/main.f90:574``), the only place that gives the step *number* (restart
 runs skip the first steps). :func:`read_msg_steps` reads these headers. The command-line options
 ``no-sta``/``no-msg`` suppress the rows/step headers (``src/report/report_start_end.f90:84-94``,
-``src/main.f90:558,1139``); the readers then return no rows/steps.
+``src/main.f90:574,1173``); the readers then return no rows/steps.
 
 Examples:
     >>> import pathlib, tempfile
@@ -534,16 +536,16 @@ def read_sta(path: str | Path, *, step_numbers: Sequence[int] | None = None) -> 
     Acceptance, :attr:`StaRow.accepted`:
 
     * a row followed by another row of its step: rejected if that row repeats the increment number (a
-      cut-back keeps the number, ``src/main.f90:725-730``), else accepted, whatever the rejection text
-      (under NOCUTBACK a non-converged attempt is accepted, ``src/main.f90:1229-1256``);
+      cut-back keeps the number, ``src/main.f90:745-750``), else accepted, whatever the rejection text
+      (under NOCUTBACK a non-converged attempt is accepted, ``src/main.f90:1264-1291``);
     * the last row of a step: accepted without rejection text, or with ``rejected (niter > maxiter)``
       when the step ended with ``Step sucessfully terminated`` (the text is also printed for attempts
       that converged in the last iteration); else ``None``. Not visible in the ``.sta``: a step that ran
-      out of increments ends after a rejected attempt number ``maxinc + 1`` (``src/main.f90:706``),
+      out of increments ends after a rejected attempt number ``maxinc + 1`` (``src/main.f90:722``),
       and is still reported as terminated; such a last row is then wrongly taken as accepted.
       :func:`pynumgeo.run` knows ``maxinc`` from the deck and decides this case correctly;
     * strength reduction rows: ``None``; the factor-of-safety logic decides
-      (``src/database/step_ty_.f90:330-440``);
+      (``src/database/step_ty_.f90:337-447``);
     * strength reduction rows with arc-length control (column ``Ctrl``; numgeo rejects every increment that
       does not converge, NOCUTBACK is not allowed, and repeats it with the same number; the step ends at a
       rejected increment with the number ``maxinc + 1``): a row followed by a row of its step with the same

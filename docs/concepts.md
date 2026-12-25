@@ -25,6 +25,7 @@ History
 07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f (with help of Claude Opus 5.5)
 12.12.2026, J. Machacek - Update the step reader lines in the validation example
 23.12.2026, J. Machacek - numgeo-src 38dbaf8 compares options by their names (with help of Claude Opus 5.6)
+25.12.2026, J. Machacek - Results of wells (with help of Claude Opus 5.6)
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -154,7 +155,7 @@ print(r.severity, "|", r.title, "|", r.source)
 ```
 
 ```text
-warning | a step should have a *Boundary | src/input/read_step_.f90:3392,3402; src/soe/soe_apply_boundary_conditions_.f90:92
+warning | a step should have a *Boundary | src/input/read_step_.f90:3424,3461; src/soe/soe_apply_boundary_conditions_.f90:92
 ```
 
 The validator targets a numgeo build. The default, `BuildProfile.full()`, is the current developer
@@ -181,7 +182,8 @@ the message inventory of the catalogue, so `RunResult.errors` names the source l
 ## Results
 
 `ng.open_results(workdir, job)` gives access to the VTK frames (`frames()`, with point and cell data as
-numpy arrays), the print files (`print_series()`, one time series per set member) and the `.sta` rows.
+numpy arrays), the print files (`print_series()`, one time series per set member), the wells (`well()`, water level and
+discharge per step) and the `.sta` rows.
 Column names of print files are built in numgeo's data order; where numgeo's header disagrees with the
 data, the reader says so in `issues`.
 

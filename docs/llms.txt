@@ -1,6 +1,6 @@
 # pynumgeo
 
-> Python API for the finite element code numgeo (pynumgeo 2026.2.0.dev15, numgeo build numgeo2026-v2, source 38dbaf83). Read, build, validate and write numgeo input decks, run the solver and read its results; headless, Windows and Linux.
+> Python API for the finite element code numgeo (pynumgeo 2026.2.0.dev15, numgeo build numgeo2026-v2, source 38dbaf83 and the groundwater work of 25.12.2026). Read, build, validate and write numgeo input decks, run the solver and read its results; headless, Windows and Linux.
 
 Rules for agents: take every numgeo keyword, option, parameter order and default from the catalogue (`pynumgeo.catalogue.describe(name)`, `keyword()`, `material_model()`, `element_type()`), never from memory. Validate before running (`validate`), fix every error. numgeo's exit status 0 does not prove success: use `RunResult.status`. Node labels must be 1..N in the order of definition. Write options with their exact names; numgeo stops at unknown options. Do not use `elset` or `phases` inside material names. Write input files in normal case, never all capitals. Units must be consistent; examples use m, kN, kPa, t, s.
 
@@ -26,6 +26,10 @@ MUMPS also supports `compact`. With displacement control active in an implicit s
 `ng.open_results(workdir, job).time_statistics()` reports wall time, direct solver phase counts,
 IPS timings, compact matrix sizes and discarded intervals.
 
+Wells: `step.add("*Well", options=[("name", "W1"), ("casing-area", 0.05)], data=[["SCREEN", 0.002, 5.0, 10.0]])`
+(node set, discharge, limit of the water level, unit weight of water); `ng.open_results(workdir, job).well("W1")` gives
+the water level, discharge and flow of the nodes per step.
+
 ## Material damping (`pynumgeo.damping`)
 
 - `rayleigh_coefficients(ratio, f1, f2)`: coefficients `(alpha_R, beta_R)` with the damping ratio (fraction) at two frequencies; `rayleigh_ratio(alpha, beta, f)`: damping ratio at the frequency `f`.
@@ -46,7 +50,7 @@ IPS timings, compact matrix sizes and discarded intervals.
 
 ## Catalogue (`ng.catalogue`)
 
-128 keywords, 212 element types, 50 constitutive models, 2309 solver message sites, generated from the numgeo source.
+131 keywords, 216 element types, 50 constitutive models, 2414 solver message sites, generated from the numgeo source.
 
 - `catalogue.describe(name: 'str', *, with_docs: 'bool' = True) -> 'str'`: Shortcut for ``load().describe(...)``.
 - `catalogue.keyword(name: 'str', context: 'str | None' = None) -> 'KeywordSpec'`: Shortcut for ``load().keyword(...)``.
@@ -58,7 +62,7 @@ IPS timings, compact matrix sizes and discarded intervals.
 
 ## Validator
 
-211 rules with stable ids `NG-<AREA>-<nnn>` (areas: AMPL, BC, CONT, IC, KW, LOAD, MAT, MESH, NAME, OUT, REF, STEP); reader issues are `NG-READ-*`. Each issue has `id`, `severity` (error/warning/info), `message`, `location`, `keyword` and `source` (numgeo source lines the rule mirrors); `Issue.as_dict()` gives JSON. `pynumgeo.validation.rules()` lists all rules with their titles.
+218 rules with stable ids `NG-<AREA>-<nnn>` (areas: AMPL, BC, CONT, IC, KW, LOAD, MAT, MESH, NAME, OUT, REF, STEP); reader issues are `NG-READ-*`. Each issue has `id`, `severity` (error/warning/info), `message`, `location`, `keyword` and `source` (numgeo source lines the rule mirrors); `Issue.as_dict()` gives JSON. `pynumgeo.validation.rules()` lists all rules with their titles.
 
 ## Command line (`--json` on every command; exit 0 fine, 1 errors/failed run, 2 usage error)
 

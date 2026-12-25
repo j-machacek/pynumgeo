@@ -14,6 +14,7 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
+# 25.12.2026, J. Machacek - *Hydraulic evaluation (with help of Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Keyword blocks: the internal lines grouped the way numgeo's readers consume them.
 
@@ -59,7 +60,8 @@ MATERIAL_CHILDREN = frozenset(
     {
         "*THERMALCONDUCTIVITY", "*SPECIFICHEAT", "*THERMALCAPACITY", "*THERMALSTABILISATION",
         "*MECHANICAL", "*USERPROPERTIES", "*OPTIONALMECHANICALPARAMETER", "*HYDRAULICITERATION",
-        "*HYDRAULIC", "*JACOBIAN", "*RELATIVEPERMEABILITY", "*RESIDUALAIRMASSTRANSFER", "*SWELLING",
+        "*HYDRAULICEVALUATION", "*HYDRAULIC", "*JACOBIAN", "*RELATIVEPERMEABILITY",
+        "*RESIDUALAIRMASSTRANSFER", "*SWELLING",
         "*BISHOPEFFECTIVESTRESS", "*DENSITY", "*PERMEABILITY", "*BULKMODULUS", "*SOLIDBULKMODULUS",
         "*CAVITATION", "*DYNAMICVISCOSITY", "*MECHANICALVISCOSITY", "*PHANTOMELASTICITY",
         "*MINPRESSURE", "*MINIMUMEPSAMPL", "*MAXIMUMEPSAMPL", "*IMPLICITHCASTEPS",

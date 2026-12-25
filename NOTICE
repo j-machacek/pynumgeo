@@ -8,10 +8,10 @@ numgeo, in src/pynumgeo/catalogue/data/:
   * docs/reference/  - the keyword reference pages of the numgeo documentation
                        (numgeo documentation base a689073e with the solver and controls updates of 12.12.2026
                        the element reference and figures from dacec2af, structural loads from c760d584,
-                       and the changes up to b2f90ddd);
+                       the changes up to b2f90ddd and the groundwater pages of 25.12.2026);
   * catalogue.json,
     messages.json    - keyword, option and message tables derived from the numgeo source code
-                       (numgeo source commit 38dbaf83).
+                       (numgeo source commit 38dbaf83 and its working tree of 25.12.2026, groundwater).
 
 These numgeo texts are
 

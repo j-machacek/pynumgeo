@@ -38,7 +38,7 @@ Material damping: [Maxwell damping](../material/damping.md#maxwell-damping) acts
 
 The integration scheme has no numerical damping. Oscillations of the highest modes of the mesh are damped by the bulk viscosity [`*Mechanical viscosity=bulk_rate`](../material/mechanical_viscosity.md), which has to be defined in the material and is included in $\Delta t_{crit}$.
 
-The following elements are supported in explicit analyses:
+The following elements are supported in explicit analyses. Axisymmetric elements and [shell elements](../element/elements-shell.md) stop the analysis with an error message; use [`*Dynamic`](./dynamic.md) or a 3D model.
 
 | **Element label**|Dim | **Shape** | **Nodes** | **Interpolation Order** | **nIP** | **Remarks**
 |------------------|----|-----------|-----------|-------------------------|---------|-------------

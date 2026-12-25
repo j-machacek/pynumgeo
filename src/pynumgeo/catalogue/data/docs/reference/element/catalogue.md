@@ -228,6 +228,10 @@ For a [surface](../surface.md), `F1`, `F2` and so on are local face labels. The 
 | <a href="./assets/numbering/flow-2d.svg">2D · Triangle · 6</a> | `p6` |
 | <a href="./assets/numbering/flow-2d.svg">2D · Quadrilateral · 4</a> | `p4` |
 | <a href="./assets/numbering/flow-2d.svg">2D · Quadrilateral · 8</a> | `p8` |
+| <a href="./assets/numbering/flow-3d.svg">3D · Tetrahedron · 4</a> | `p4-3d` |
+| <a href="./assets/numbering/flow-3d.svg">3D · Tetrahedron · 10</a> | `p10-3d` |
+| <a href="./assets/numbering/flow-3d.svg">3D · Hexahedron · 8</a> | `p8-3d` |
+| <a href="./assets/numbering/flow-3d.svg">3D · Hexahedron · 20</a> | `p20-3d` |
 
 ## Input aliases
 

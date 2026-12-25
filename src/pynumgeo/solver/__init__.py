@@ -15,6 +15,8 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 23.12.2026, J. Machacek - numgeo-src 38dbaf8: exit status 1 after an error, error if inc= is exhausted
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
+#                           Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Run numgeo and judge the outcome.
 
@@ -24,7 +26,7 @@ whether the run succeeded (:class:`RunStatus`): the exit status 0 does not prove
 ends with ``stop 1`` only since numgeo-src 38dbaf8, src/report/report_error_.f90:64), so
 pynumgeo reads the ``.log``, ``.sta``, ``.msg``, the console and the dump files, and checks that every
 step reached its end time (older executables end a step whose ``inc=``
-is exhausted without a message, src/main.f90:1317-1328).
+is exhausted without a message, src/main.f90:1353-1364).
 :func:`assess` judges a job folder that has already run.
 
 Example (needs numgeo; ``NUMGEO_EXE`` or ``numgeo`` on ``PATH``)::

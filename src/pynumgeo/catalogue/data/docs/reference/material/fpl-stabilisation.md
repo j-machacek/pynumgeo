@@ -9,7 +9,7 @@ alpha_fpl
 Use this command to control the stabilisation of the pore water pressure in
 
 - the stabilised u-p elements for [saturated soils](../element/elements-up-sat.md#stabilized-first-order-elements) and [partially saturated soils](../element/elements-up.md#stabilized-equal-order-elements), and
-- the pore water pressure elements `p3`, `p4`, `p6` and `p8`.
+- the [pore water pressure elements](../element/elements-p.md).
 
 `alpha_fpl` is the stabilisation factor $\alpha^{FPL}$. If the keyword is not defined, the stabilisation tensor described below is used with $\alpha^{FPL}=1$.
 

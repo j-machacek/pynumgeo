@@ -14,6 +14,8 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
+#                           Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Result types of :func:`pynumgeo.solver.run`: status, step reports and solver messages.
 
@@ -57,7 +59,7 @@ class RunStatus(enum.StrEnum):
     #: numgeo reported an error (or exited with a non-zero status, or stopped without its end marker).
     FAILED = "FAILED"
     #: numgeo ended normally but a step did not reach its end time (e.g. ``inc=`` exhausted in an
-    #: executable older than numgeo-src 38dbaf8, src/main.f90:1317-1328) or a step was not run.
+    #: executable older than numgeo-src 38dbaf8, src/main.f90:1353-1364) or a step was not run.
     INCOMPLETE = "INCOMPLETE"
     #: the time limit was reached and the process tree was killed.
     TIMEOUT = "TIMEOUT"
@@ -134,7 +136,7 @@ class StepReport:
             ``g11.4``, report_statistics.f90:248); ``None`` if not reported.
         increments: accepted increments.
         cutbacks: rejected attempts (a rejected attempt is followed by a line with the same increment
-            number, src/main.f90:725-730).
+            number, src/main.f90:745-750).
         started: the step block exists in the ``.sta`` (``-> Step = ...``, report_statistics.f90:76).
         terminated: the ``.sta`` has ``Step sucessfully terminated`` for it (report_statistics.f90:144);
             numgeo prints it also when ``inc=`` was exhausted before ``t_end``.

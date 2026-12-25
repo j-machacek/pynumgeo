@@ -17,12 +17,13 @@
 # 02.11.2026, J. Machacek - Frame.integration_points (dataset Integration points) (with help of Claude Opus 5.5)
 # 13.11.2026, J. Machacek - Results.arc_length_summaries (strength reduction with arc-length control)
 # 12.12.2026, J. Machacek - Read the time statistics of a job
+# 25.12.2026, J. Machacek - Results.well, Results.well_names (*Well) (with help of Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """The results of one numgeo run: :func:`open_results`, :class:`Results`, :class:`Frame`.
 
 File names follow the job name ``<job>`` (command-line ``out=``, else the input name without ``.inp``;
 ``src/input/read_command_prompt_.f90:108,163``): ``<job>-all-results.pvd`` and ``<job>-out/`` (VTK),
-``<job>-print-out/`` (print output), ``<job>.sta``, ``<job>.msg``.
+``<job>-print-out/`` (print output), ``<job>.sta``, ``<job>.msg``, ``<job>-well-<NAME>.res`` (``*Well``).
 
 Examples:
     >>> import pathlib, tempfile
@@ -66,6 +67,7 @@ from pynumgeo.results.sta import (
     read_time_statistics,
 )
 from pynumgeo.results.vtk import VtuData, cell_blocks, read_pvd, read_vtm, read_vtu
+from pynumgeo.results.wells import WellStep, read_well_file
 
 __all__ = ["IP_DATASET", "MODEL_BLOCK", "Frame", "Results", "open_results"]
 
@@ -380,6 +382,28 @@ class Results:
         if not chosen:
             raise FileNotFoundError(f"no {kind} file {index} for set {set_name!r}; indices: {[f.index for f in files]}")
         return read_print_file(chosen[0].path, kind=kind, columns=columns)
+
+    def well_names(self) -> list[str]:
+        """Names of the wells with results (upper case), from the files ``<job>-well-<NAME>.res``."""
+        prefix = f"{self.job}-well-"
+        found = (p.name for p in self.workdir.glob("*.res") if p.name.startswith(prefix))
+        return sorted(name[len(prefix) : -len(".res")] for name in found)
+
+    def well(self, name: str) -> list[WellStep]:
+        """Water level, discharge and flow of the nodes of a well, one entry per step (see
+        :func:`pynumgeo.results.read_well_file`).
+
+        Args:
+            name: name of the well (``*Well, name=``), compared case-insensitively.
+
+        Raises:
+            FileNotFoundError: no such file (the message lists the wells with results).
+        """
+        names = self.well_names()
+        for n in names:
+            if n.casefold() == name.strip().casefold():
+                return read_well_file(self.workdir / f"{self.job}-well-{n}.res")
+        raise FileNotFoundError(f"no results of the well {name!r} of {self.job!r} in {self.workdir}; wells: {names}")
 
 
 def _increment(rows: list[StaRow], step: int | None, time: float) -> int | None:

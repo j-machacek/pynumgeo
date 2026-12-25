@@ -21,6 +21,8 @@
 # 12.12.2026, J. Machacek - Read the total wall time of current numgeo runs and retain older log formats
 # 20.12.2026, J. Machacek - Read the pressure, set, limit and time of a PEX stop
 # 22.12.2026, J. Machacek - Line numbers of the numgeo source with Maxwell damping
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
+#                           Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Parsers for numgeo's report files (``.log``, ``.sta``, ``.msg``) and console output.
 
@@ -91,12 +93,12 @@ _PEX = re.compile(
 )
 _START = re.compile(r"^-> NUMGEO \*START\*\s*$")  # src/report/report_start_end.f90:56
 _END = re.compile(r"^-> NUMGEO \*END\*\s*$")  # src/report/report_start_end.f90:149, :223
-_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1144
-_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:42; src/database/database.f90:1473
-_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2577
+_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1161
+_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:42; src/database/database.f90:1763
+_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2867
 _ABNORMAL = re.compile(r"->\s*ERROR: Calculation stopped due to an error!")  # src/report/report_error_.f90:45,49,53,62
 _SEE_LOG = re.compile(r"^\s*See the \*\.log file for more information\.?\s*$")  # src/report/report_error_.f90:50,54,63
-_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:524-1986
+_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:531-2276
 _DIRECT_WARNING = re.compile(r"^\s*Warning:\s*(?P<text>\S.*)$")  # src/workload/workload_.f90:345-352
 _ANY_ERROR = re.compile(r"->\s*ERROR\b|^\s*ERROR:")  # runtime.json termination.recommended_success_test
 _VERSION = re.compile(r"^\s*\|\s+Version:\s+(?P<version>.+?)\s+\|\s*$")  # src/report/report_construct_.f90:68
@@ -157,7 +159,7 @@ _CRASH = re.compile(
 )
 _ERROR_DELIMITER = re.compile(
     r"^[-=*~# ]*(?:\*\*\s*)?(?:numgeo\s+)?ERROR\s*(?:\*\*)?[-=*~# ]*$"
-)  # src/solver/solver.f90:244-249
+)  # src/solver/solver.f90:245-250
 _CONSOLE_ERROR = re.compile(r"^(?:ERROR|Error)\b\s*(?:[:(=,]|in\b)")  # e.g. src/tools/lookup_table_1D_.f90:70
 _CONSOLE_WARNING = re.compile(r"^(?:WARNING|Warning)\b\s*[:(,]")
 #: Console messages kept per severity (the rest is counted in ``ConsoleInfo.suppressed``).
@@ -235,14 +237,14 @@ class StaStep:
         """The accepted attempts.
 
         An attempt is rejected when the next line repeats its increment number (iinc is only advanced
-        without a cutback, src/main.f90:740-745). For the last line: accepted if it carries no
+        without a cutback, src/main.f90:760-765). For the last line: accepted if it carries no
         ``rejected`` label; a ``rejected (niter > maxiter)`` label is also printed for increments
         accepted at the last iteration by numgeo before 18.11.2026 (since then ``rejected (iteration limit)`` only
         on a cutback, report_statistics.f90:270-271) - such a last line counts as
         accepted when the step terminated and either NOCUTBACK is set or its increment number does not
         exceed ``maxinc`` (a rejected attempt ends the increment loop only once ``iinc > maxinc``,
         main.f90:694). In a strength reduction step the FoS logic sets the counter to ``maxinc + 1``
-        to end the step (src/database/step_ty_.f90:347), so there only the label decides (also with
+        to end the step (src/database/step_ty_.f90:354), so there only the label decides (also with
         arc-length control, column ``Ctrl``).
         """
         if self.type == "REDUCTION":

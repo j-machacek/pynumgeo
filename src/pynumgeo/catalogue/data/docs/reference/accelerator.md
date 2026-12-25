@@ -58,7 +58,7 @@ If `default` is specified, $\lambda = 0.8$ is used.
 lambda_min, lambda_max
 ```
 
-This method estimates an optimal scaling factor $\lambda$ from a linear interpolation of the residual using information already available from the previous iteration. No additional residual assembly is required.
+This method estimates an optimal scaling factor $\lambda$ from a linear interpolation of the residual using information already available from the previous iteration: the residuals before and after the previous correction and the factor of the previous correction ([equation](../theory/solution-method/accelerator.md#back-looking-line-search)). No additional residual assembly is required. The first two corrections of an increment are applied with $\lambda = 1$. In dynamic steps the method has no effect.
 
 - `lambda_min`: Lower bound for the scaling factor  
 - `lambda_max`: Upper bound for the scaling factor
@@ -82,7 +82,7 @@ This method estimates an optimal scaling factor $\lambda$ by linearly interpolat
 If `default` is specified, no subsequent line is required and `lambda_min = 0.5` and `lambda_max = 1.0` are used.
 
 !!! note "Multi-field simulations"
-    `Linear` computes one factor from the complete residual and correction vectors and applies it to the complete correction. `Back-looking` instead has separate branches for displacement, water pressure and volumetric Jacobian $J$, but no dedicated air-pressure branch. Neither option implements repeated backtracking with a scaled residual-norm acceptance test. See [Nonlinear solution of unsaturated flow](../theory/solution-method/unsaturated-flow.md) for the implications in coupled hydraulic problems.
+    `Linear` computes one factor from the complete residual and correction vectors and applies it to the complete correction. In transient and dynamic steps the flow balances are weighted with the time increment, so that the factor does not depend on the unit of time ([details](../theory/solution-method/accelerator.md#linear-line-search)). `Back-looking` instead has separate branches for displacement, water pressure and volumetric Jacobian $J$, but no dedicated air-pressure branch. Neither option implements repeated backtracking with a scaled residual-norm acceptance test. See [Nonlinear solution of unsaturated flow](../theory/solution-method/unsaturated-flow.md) for the implications in coupled hydraulic problems.
 
 
 ---------

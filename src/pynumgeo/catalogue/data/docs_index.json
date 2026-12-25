@@ -15,6 +15,7 @@
  "reference/boundary-conditions/reaction_force.md": "Reaction forces",
  "reference/boundary-conditions/robin.md": "Robin",
  "reference/boundary-conditions/tendon-prestress.md": "Tendon prestress",
+ "reference/boundary-conditions/well.md": "Well",
  "reference/contacts/contact-options.md": "Contact options",
  "reference/contacts/contact-pair.md": "Contact pair",
  "reference/contacts/fluid_interaction.md": "Fluid interaction",

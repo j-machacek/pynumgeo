@@ -17,15 +17,17 @@
 # 13.11.2026, J. Machacek - ArcLengthSummary, read_arc_length_summaries (strength reduction with arc-length control)
 # 14.11.2026, J. Machacek - FosBasis
 # 12.12.2026, J. Machacek - Expose the timing report and compact matrix sizes
+# 25.12.2026, J. Machacek - Results of *Well: WellStep, read_well_file (with help of Claude Opus 5.6)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Readers for numgeo's result files (numpy and the standard library only).
 
 * :func:`open_results` -> :class:`Results` of one job: VTK frames (:meth:`Results.frames`), print output
   (:meth:`Results.print_files`, :meth:`Results.print_series`), the status file (:meth:`Results.sta`,
-  :meth:`Results.arc_length_summaries`, :meth:`Results.time_statistics`).
+  :meth:`Results.arc_length_summaries`, :meth:`Results.time_statistics`), the wells (:meth:`Results.well`).
 * Single files: :func:`read_vtu`, :func:`read_vtm`, :func:`read_pvd` (:mod:`~pynumgeo.results.vtk`),
   :func:`read_print_file`, :func:`read_print_blocks` (:mod:`~pynumgeo.results.printfiles`),
-  :func:`read_sta`, :func:`read_arc_length_summaries`, :func:`read_msg_steps` (:mod:`~pynumgeo.results.sta`).
+  :func:`read_sta`, :func:`read_arc_length_summaries`, :func:`read_msg_steps` (:mod:`~pynumgeo.results.sta`),
+  :func:`read_well_file` (:mod:`~pynumgeo.results.wells`).
 * :func:`voigt_to_tensor`: stresses/strains as tensors with explicit component order and shear.
 
 Values are returned as numgeo writes them: total time, Voigt components in the file's order, strains with
@@ -70,6 +72,7 @@ from pynumgeo.results.sta import (
 )
 from pynumgeo.results.tensors import voigt_to_tensor
 from pynumgeo.results.vtk import DataArray, PvdEntry, VtmEntry, VtuData, read_pvd, read_vtm, read_vtu
+from pynumgeo.results.wells import WellStep, read_well_file
 
 __all__ = [
     "ArcLengthSummary",
@@ -88,6 +91,7 @@ __all__ = [
     "Timing",
     "VtmEntry",
     "VtuData",
+    "WellStep",
     "list_print_files",
     "open_results",
     "parse_time_statistics",
@@ -101,5 +105,6 @@ __all__ = [
     "read_time_statistics",
     "read_vtm",
     "read_vtu",
+    "read_well_file",
     "voigt_to_tensor",
 ]

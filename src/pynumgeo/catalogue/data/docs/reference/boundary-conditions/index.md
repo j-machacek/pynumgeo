@@ -96,6 +96,12 @@ Boundary conditions specify the behavior of a problem’s solution on the bounda
 
     [:octicons-arrow-right-24: Prescribed value connected to the nodes through a penalty (spring)](./robin.md)
 
+- :material-water-pump:{ .lg .middle } __*Well__
+
+    ---
+
+    [:octicons-arrow-right-24: Pumping and infiltration wells with a common water level along the screen](./well.md)
+
 </div>
 
 ## Loads in a sequence of steps
