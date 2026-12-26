@@ -21,9 +21,8 @@
 # 10.12.2026, J. Machacek - NLGEOM is no longer an option of *Contact pair (numgeo-src 03d9a10); line numbers of
 #                           read_contact_pairing_.f90 of numgeo-src d4f4389
 # 23.12.2026, J. Machacek - numgeo-src 38dbaf8 compares the names of the options: only ELSET and PHASES in material
-#                           names are still misread (with help of Claude Opus 5.6)
-# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
-#                           Opus 5.6)
+#                           names are still misread
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Names that numgeo reads as options, and renaming them throughout a deck.
 

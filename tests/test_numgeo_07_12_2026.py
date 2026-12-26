@@ -13,7 +13,7 @@
 # License: BSD-3-Clause, see LICENSE.
 #
 # History
-# 07.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.5)
+# 07.12.2026, J. Machacek - Initial version
 # 10.12.2026, J. Machacek - *Contact integration and integration= removed from numgeo (tests in
 #                           test_numgeo_10_12_2026.py); nigp of *Contact pair with the numbers allowed for the faces;
 #                           allocation= instead of sliding distance and message lines of numgeo-src d4f4389
@@ -22,8 +22,7 @@
 # 22.12.2026, J. Machacek - numgeo stops at unknown options of *Damping; line numbers of read_material_.f90,
 #                           read_dload_.f90 and read_step_.f90
 # 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8
-# 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package (with help of
-#                           Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src 415c09f (07.12.2026): the features since numgeo-src 1f48283.
 

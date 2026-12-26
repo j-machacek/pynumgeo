@@ -21,8 +21,7 @@
 # 12.12.2026, J. Machacek - Read the total wall time of current numgeo runs and retain older log formats
 # 20.12.2026, J. Machacek - Read the pressure, set, limit and time of a PEX stop
 # 22.12.2026, J. Machacek - Line numbers of the numgeo source with Maxwell damping
-# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
-#                           Opus 5.6)
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Parsers for numgeo's report files (``.log``, ``.sta``, ``.msg``) and console output.
 

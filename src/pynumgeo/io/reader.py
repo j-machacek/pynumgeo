@@ -15,8 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 27.10.2026, J. Machacek - data_tokens, parse_fragment and include files given as texts (parse_text)
-# 03.11.2026, J. Machacek - *Assign material, from-file (NG-READ-SEC-004, NG-READ-SEC-005) (with help of
-#                           Claude Opus 5.5)
+# 03.11.2026, J. Machacek - *Assign material, from-file (NG-READ-SEC-004, NG-READ-SEC-005)
 # 15.11.2026, J. Machacek - Severity of the reader quirks (lines that are too long stop numgeo)
 # 20.11.2026, J. Machacek - Line numbers of read_step_.f90 of numgeo-src 1f48283
 # 10.12.2026, J. Machacek - *Contact integration removed from numgeo: reported with numgeo's message
@@ -25,9 +24,8 @@
 #                           rule); NG-READ-PART-010 and NG-READ-PART-011 for an axis that numgeo refuses
 # 23.12.2026, J. Machacek - Options of *Step, *Element, *Nset, *Elset, *Surface compared by their names, several *Node
 #                           and generate lines as numgeo-src 38dbaf8 reads them; sections in parts belong to the
-#                           set of the instance (with help of Claude Opus 5.6)
-# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
-#                           Opus 5.6)
+#                           set of the instance
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Read a numgeo input file into a :class:`~pynumgeo.deck.Deck`.
 
@@ -739,7 +737,7 @@ class _Reader:
             self.issue("NG-READ-SEC-003", "error", "a material assignment has no data line (numgeo rejects it)", b)
         self.add_section(Section(elset=elset, material=material, keyword=b.keyword, amgcl_direct=amgcl, source=_loc(b)))
 
-    # 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+    # 23.12.2026, J. Machacek - Initial version
     def add_section(self, s: Section) -> None:
         """Add a section. numgeo stores the position of the element set, before the sets get the names of their
         instances: in a part the last set defined with this name, in an instance the first one
@@ -812,7 +810,7 @@ class _Reader:
     # History
     # 12.12.2026, J. Machacek - Cite the current step name check when reading a step
     # 23.12.2026, J. Machacek - Options compared by their names; nlgeom=no is off; unknown options and values are
-    #                           errors as in numgeo-src 38dbaf8 (with help of Claude Opus 5.6)
+    #                           errors as in numgeo-src 38dbaf8
     #
     # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
     def step(self, b: KeywordBlock) -> None:

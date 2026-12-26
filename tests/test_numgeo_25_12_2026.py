@@ -13,7 +13,7 @@
 # License: BSD-3-Clause, see LICENSE.
 #
 # History
-# 25.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Initial version
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Groundwater of the numgeo-src working tree of 25.12.2026: ``*Well``, ``*Hydraulic evaluation``, flow elements in
 three dimensions and elements without explicit time integration."""

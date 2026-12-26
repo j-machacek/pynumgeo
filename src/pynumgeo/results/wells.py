@@ -13,7 +13,7 @@
 # License: BSD-3-Clause, see LICENSE.
 #
 # History
-# 25.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Initial version
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for the results of wells (``*Well``), ``<job>-well-<NAME>.res`` in the working directory of the job.
 

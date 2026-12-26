@@ -4,7 +4,7 @@
 #                                     Copyright (C) 2026 Jan Machacek
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
-# Author: Jan Machacek (with help of Claude Opus 5.5)
+# Author: Jan Machacek
 #
 # pynumgeo writes, checks and runs numgeo input files and reads numgeo results. It follows the
 # development of numgeo: new developments in the numgeo source code are taken over into the API, and a
@@ -13,7 +13,7 @@
 # License: BSD-3-Clause, see LICENSE.
 #
 # History
-# 03.11.2026, J. Machacek - Initial version (with help of Claude Opus 5.5)
+# 03.11.2026, J. Machacek - Initial version
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """*Assign material, elset=<set>, from-file (numgeo-src 60135dc): deck, writer, reader, catalogue, the point
 file, the assignment and the checks NG-MAT-130 to NG-MAT-132 (src/input/read_solid_section_.f90)."""

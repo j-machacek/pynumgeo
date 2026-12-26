@@ -16,7 +16,7 @@ License: BSD-3-Clause, see LICENSE.
 History
 26.10.2026, J. Machacek - Initial version
 12.12.2026, J. Machacek - Document the solver and IPS timing fields
-25.12.2026, J. Machacek - Results of wells (with help of Claude Opus 5.6)
+25.12.2026, J. Machacek - Results of wells
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 

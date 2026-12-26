@@ -15,7 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 30.10.2026, J. Machacek - Option FRICTION of *Model change
-# 02.11.2026, J. Machacek - *Integration point of the field output takes no options (with help of Claude Opus 5.5)
+# 02.11.2026, J. Machacek - *Integration point of the field output takes no options
 # 07.11.2026, J. Machacek - Line numbers of read_interaction_.f90 and read_model_change_.f90 (uncommitted
 #                           numgeo-src of 06.11.2026)
 # 13.11.2026, J. Machacek - *Reduction, arc-length: its options are checked by NG-STEP-132 (arc_length_reduction)
@@ -24,8 +24,7 @@
 #                           line numbers of numgeo-src 1f48283 for *Contact pair and *Model change
 # 20.11.2026, J. Machacek - Line numbers of read_step_.f90 of numgeo-src 1f48283 in all citations
 # 07.12.2026, J. Machacek - numgeo-src 415c09f: integration= and sliding distance of *Contact pair, type= of
-#                           *Dload/*Dsload cut out, options of *FPL-stabilisation and *Damping (with help of Claude
-#                           Opus 5.5)
+#                           *Dload/*Dsload cut out, options of *FPL-stabilisation and *Damping
 # 10.12.2026, J. Machacek - *Contact integration and integration= of *Contact pair removed from numgeo: both are
 #                           reported by NG-CONT-135 and NG-CONT-136 with numgeo's message; numgeo-src d4f4389:
 #                           allocation= of *Contact pair, nlgeom and sliding distance removed (NG-KW-010 says what
@@ -35,8 +34,8 @@
 # 22.12.2026, J. Machacek - Option type= of *Damping
 # 23.12.2026, J. Machacek - numgeo-src 38dbaf8: options of *Interaction, *Normal, *Friction, *Contact pair and
 #                           *Boundary-flexible compared by their names, values of *Contact pair (NG-KW-013), unused
-#                           numeric lines stop numgeo (NG-KW-021) (with help of Claude Opus 5.6)
-# 25.12.2026, J. Machacek - Options of *Well, line numbers of the sources (with help of Claude Opus 5.6)
+#                           numeric lines stop numgeo (NG-KW-021)
+# 25.12.2026, J. Machacek - Options of *Well, line numbers of the sources
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Catalogue-driven checks of every generic keyword of a deck.
 

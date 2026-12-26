@@ -21,7 +21,7 @@ History
 30.10.2026, J. Machacek - Version 2026.2.0.dev3 with *Model change, friction
 31.10.2026, J. Machacek - Version 2026.2.0.dev4 with the Concrete model
 03.11.2026, J. Machacek - Version 2026.2.0.dev5 with *Assign material, from-file, binary-zlib, SF and IP
-                          and *Integration point in the field output (with help of Claude Opus 5.5)
+                          and *Integration point in the field output
 07.11.2026, J. Machacek - Version 2026.2.0.dev6 with the softening of the Mohr-Coulomb friction
 13.11.2026, J. Machacek - *Reduction, arc-length and *Embedded region, interaction, reduction
 15.11.2026, J. Machacek - Version 2026.2.0.dev7 with the pressure HPi/HP, the water-filled gap with IPS, TANGENT
@@ -37,7 +37,7 @@ History
                           *Contact integration, integration= and sliding distance of *Contact pair, stiffness
                           of *PPP-stabilisation, *Relative permeability=tabular, SANISAND-MS, U10PP4 and
                           U20PP8, history= of *PFEM write, initial velocity and acceleration of *Dynamic;
-                          reference pages of the numgeo documentation 59daf8e1 (with help of Claude Opus 5.5)
+                          reference pages of the numgeo documentation 59daf8e1
 10.12.2026, J. Machacek - numgeo of 10.12.2026: numgeo chooses the integration of the IPS contact faces;
                           *Contact integration and integration= of *Contact pair removed, nigp in 2D and 3D
                           with the numbers allowed for the face types of both surfaces;
@@ -52,12 +52,12 @@ History
                           (*Damping, type=Maxwell), axisymmetric u-T solid elements, volumetric contraction of solid elements,
                           time dependency of the Concrete model and bulk viscosity of explicit steps
                           (*Mechanical viscosity=bulk_rate).
-22.12.2026, J. Machacek - Version 2026.2.0.dev14 with the Soft Soil Creep model.
+                        - Version 2026.2.0.dev14 with the Soft Soil Creep model.
 23.12.2026, J. Machacek - Version 2026.2.0.dev15 for numgeo-src 38dbaf8. Options are read by their exact
                           names, unknown options are errors; reference pages of the numgeo
-                          documentation b2f90ddd (with help of Claude Opus 5.6)
+                          documentation b2f90ddd
 25.12.2026, J. Machacek - Groundwater of the numgeo-src working tree of 25.12.2026: *Well, *Hydraulic evaluation,
-                          three-dimensional flow elements (with help of Claude Opus 5.6)
+                          three-dimensional flow elements
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 

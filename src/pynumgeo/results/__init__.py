@@ -17,7 +17,7 @@
 # 13.11.2026, J. Machacek - ArcLengthSummary, read_arc_length_summaries (strength reduction with arc-length control)
 # 14.11.2026, J. Machacek - FosBasis
 # 12.12.2026, J. Machacek - Expose the timing report and compact matrix sizes
-# 25.12.2026, J. Machacek - Results of *Well: WellStep, read_well_file (with help of Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Results of *Well: WellStep, read_well_file
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Readers for numgeo's result files (numpy and the standard library only).
 

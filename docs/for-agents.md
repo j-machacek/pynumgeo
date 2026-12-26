@@ -20,10 +20,10 @@ History
 15.11.2026, J. Machacek - Pressure HPi/HP and water-filled gap
 19.11.2026, J. Machacek - Small sliding of IPS contact pairs
 20.11.2026, J. Machacek - Arc-length control of numgeo of 18.11.2026: factor of safety undetermined, data line
-07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f (with help of Claude Opus 5.5)
+07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f
 12.12.2026, J. Machacek - Update the source of the material assignment check
-23.12.2026, J. Machacek - Exact option names of numgeo-src 38dbaf8 (with help of Claude Opus 5.6)
-25.12.2026, J. Machacek - Solver lines in the validation example (with help of Claude Opus 5.6)
+23.12.2026, J. Machacek - Exact option names of numgeo-src 38dbaf8
+25.12.2026, J. Machacek - Solver lines in the validation example
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 

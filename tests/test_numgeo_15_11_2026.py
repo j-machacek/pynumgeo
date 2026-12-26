@@ -19,7 +19,7 @@
 # 10.12.2026, J. Machacek - The messages of read_contact_pairing_.f90 cite numgeo-src d4f4389 (checked in
 #                           test_numgeo_19_11_2026.py)
 # 22.12.2026, J. Machacek - One more message of read_step_.f90 names *PFEM REMESHING
-# 22.12.2026, J. Machacek - Soft Soil Creep: ten parameters, nine state variables and their reference page
+#                         - Soft Soil Creep: ten parameters, nine state variables and their reference page
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src working tree of 15.11.2026 and features of earlier commits which the catalogue did not have yet:
 

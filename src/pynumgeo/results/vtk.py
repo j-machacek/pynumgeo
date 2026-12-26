@@ -14,9 +14,8 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
-# 02.11.2026, J. Machacek - Dataset Integration points in the module documentation (with help of Claude Opus 5.5)
-# 03.11.2026, J. Machacek - Appended data compressed with zlib (*Output, field, vtk, binary-zlib) (with help of
-#                           Claude Opus 5.5)
+# 02.11.2026, J. Machacek - Dataset Integration points in the module documentation
+# 03.11.2026, J. Machacek - Appended data compressed with zlib (*Output, field, vtk, binary-zlib)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Readers for numgeo's VTK field output (``*Output, field, vtk, ascii|binary|binary-zlib``), standard library only.
 

@@ -16,14 +16,13 @@ License: BSD-3-Clause, see LICENSE.
 History
 26.10.2026, J. Machacek - Initial version
 29.10.2026, J. Machacek - Pre-releases on PyPI
-03.11.2026, J. Machacek - 169 rules (*Assign material, from-file) (with help of Claude Opus 5.5)
+03.11.2026, J. Machacek - 169 rules (*Assign material, from-file)
 20.11.2026, J. Machacek - 183 rules
-07.12.2026, J. Machacek - 200 rules (with help of Claude Opus 5.5)
+07.12.2026, J. Machacek - 200 rules
 12.12.2026, J. Machacek - Update the validation rule count and results overview
 22.12.2026, J. Machacek - 207 rules
-23.12.2026, J. Machacek - 204 rules
-23.12.2026, J. Machacek - 211 rules (with help of Claude Opus 5.6)
-25.12.2026, J. Machacek - 218 rules, wells (with help of Claude Opus 5.6)
+23.12.2026, J. Machacek - 211 rules
+25.12.2026, J. Machacek - 218 rules, wells
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 

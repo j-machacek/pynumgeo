@@ -14,12 +14,12 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
-# 03.11.2026, J. Machacek - NG-REF-001 for *Assign material, from-file (with help of Claude Opus 5.5)
+# 03.11.2026, J. Machacek - NG-REF-001 for *Assign material, from-file
 # 20.11.2026, J. Machacek - Line numbers of read_step_.f90 of numgeo-src 1f48283
 # 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
 # 21.12.2026, J. Machacek - Refresh load and step reader source references
 # 22.12.2026, J. Machacek - Line numbers of the numgeo source with Maxwell damping
-# 25.12.2026, J. Machacek - Node set of *Well (NG-REF-002), line numbers of the sources (with help of Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Node set of *Well (NG-REF-002), line numbers of the sources
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Core rules: mesh, names, references, materials, steps.
 

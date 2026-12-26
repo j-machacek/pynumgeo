@@ -16,8 +16,7 @@
 # 26.10.2026, J. Machacek - Initial version
 # 27.10.2026, J. Machacek - Comments above amplitudes, materials, sections, steps and *End input; data tokens of
 #                           amplitudes read as numbers
-# 03.11.2026, J. Machacek - Section.from_file and Deck.assign_from_file (*Assign material, from-file) (with help of
-#                           Claude Opus 5.5)
+# 03.11.2026, J. Machacek - Section.from_file and Deck.assign_from_file (*Assign material, from-file)
 # 21.12.2026, J. Machacek - Add contraction and tendon helpers
 # 22.12.2026, J. Machacek - Volumetric contraction of solid elements
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~

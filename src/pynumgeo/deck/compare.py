@@ -14,7 +14,7 @@
 #
 # History
 # 27.10.2026, J. Machacek - Initial version
-# 03.11.2026, J. Machacek - Sections with *Assign material, from-file (with help of Claude Opus 5.5)
+# 03.11.2026, J. Machacek - Sections with *Assign material, from-file
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Differences between two decks as numgeo reads them, for people and tests.
 

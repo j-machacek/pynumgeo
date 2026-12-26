@@ -14,7 +14,7 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
-# 25.12.2026, J. Machacek - *Hydraulic evaluation (with help of Claude Opus 5.6)
+# 25.12.2026, J. Machacek - *Hydraulic evaluation
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Keyword blocks: the internal lines grouped the way numgeo's readers consume them.
 

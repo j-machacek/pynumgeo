@@ -14,10 +14,10 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
-# 02.11.2026, J. Machacek - Frame.integration_points (dataset Integration points) (with help of Claude Opus 5.5)
+# 02.11.2026, J. Machacek - Frame.integration_points (dataset Integration points)
 # 13.11.2026, J. Machacek - Results.arc_length_summaries (strength reduction with arc-length control)
 # 12.12.2026, J. Machacek - Read the time statistics of a job
-# 25.12.2026, J. Machacek - Results.well, Results.well_names (*Well) (with help of Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Results.well, Results.well_names (*Well)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """The results of one numgeo run: :func:`open_results`, :class:`Results`, :class:`Frame`.
 

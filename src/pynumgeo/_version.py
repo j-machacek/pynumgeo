@@ -18,23 +18,20 @@
 # 30.10.2026, J. Machacek - Version 2026.2.0.dev3
 # 31.10.2026, J. Machacek - Version 2026.2.0.dev4
 # 03.11.2026, J. Machacek - Version 2026.2.0.dev5; reference pages of the numgeo documentation f903d1a1
-#                           (with help of Claude Opus 5.5)
 # 07.11.2026, J. Machacek - Version 2026.2.0.dev6
 # 15.11.2026, J. Machacek - Version 2026.2.0.dev7
 # 20.11.2026, J. Machacek - Version 2026.2.0.dev8; reference pages of the numgeo documentation d6e7aa8a;
 #                           version 2026.2.0.dev9
 # 07.12.2026, J. Machacek - Version 2026.2.0.dev10; reference pages of the numgeo documentation 59daf8e1
-#                           (with help of Claude Opus 5.5)
 # 12.12.2026, J. Machacek - Version 2026.2.0.dev11 for numgeo-src db7d9c7
 # 20.12.2026, J. Machacek - Version 2026.2.0.dev12 for numgeo-src 783321b
 # 21.12.2026, J. Machacek - Version 2026.2.0.dev13 for numgeo-src 463db620 with U10P10-SAT-STAB and structural strains
 # 22.12.2026, J. Machacek - Version 2026.2.0.dev14 for numgeo-src eefd3b41: Maxwell damping, axisymmetric u-T elements
-# 22.12.2026, J. Machacek - Version 2026.2.0.dev14 with the Soft Soil Creep model
+#                         - Version 2026.2.0.dev14 with the Soft Soil Creep model
 # 23.12.2026, J. Machacek - Version 2026.2.0.dev15 for numgeo-src 38dbaf8: options read by their exact names, exit
 #                           status after errors; reference pages updated to numgeo documentation b2f90ddd
-#                           (with help of Claude Opus 5.6)
 # 25.12.2026, J. Machacek - Groundwater of the numgeo-src working tree of 25.12.2026 (*Well, *Hydraulic evaluation,
-#                           three-dimensional flow elements) (with help of Claude Opus 5.6)
+#                           three-dimensional flow elements)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Version of pynumgeo and of the numgeo source it was derived from.
 

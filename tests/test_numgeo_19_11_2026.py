@@ -15,7 +15,7 @@
 # History
 # 19.11.2026, J. Machacek - Initial version
 # 07.12.2026, J. Machacek - Source anchors of numgeo-src 415c09f (*Contact integration, integration=, nigp and
-#                           sliding distance of *Contact pair) (with help of Claude Opus 5.5)
+#                           sliding distance of *Contact pair)
 # 10.12.2026, J. Machacek - Source anchors of numgeo-src d4f4389 (allocation= instead of nlgeom and sliding distance
 #                           of *Contact pair, messages of the contact rules)
 # 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8

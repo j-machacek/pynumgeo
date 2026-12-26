@@ -15,8 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 23.12.2026, J. Machacek - numgeo-src 38dbaf8: exit status 1 after an error, error if inc= is exhausted
-# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
-#                           Opus 5.6)
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Run numgeo and judge the outcome.
 

@@ -14,8 +14,7 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
-# 03.11.2026, J. Machacek - validate: files the input refers to are looked up in its folder (with help of
-#                           Claude Opus 5.5)
+# 03.11.2026, J. Machacek - validate: files the input refers to are looked up in its folder
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Command line: ``pynumgeo validate|run|info|roundtrip|catalogue``.
 

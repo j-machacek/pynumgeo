@@ -19,8 +19,7 @@
 # 20.11.2026, J. Machacek - Summary of numgeo-src e15b379 (18.11.2026): factor of safety undetermined without a
 #                           plateau, FoS correction, note on contact friction
 # 12.12.2026, J. Machacek - Read wall time, phase counts, discarded intervals and compact matrix sizes
-# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package (with help of Claude
-#                           Opus 5.6)
+# 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for the status file ``<job>.sta`` and the step headers of ``<job>.msg``.
 

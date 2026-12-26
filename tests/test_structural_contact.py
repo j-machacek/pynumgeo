@@ -14,7 +14,7 @@
 # License: BSD-3-Clause, see LICENSE.
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Beam and shell surfaces in contact pairs (NG-CONT-140 to NG-CONT-145) and the residual saturation (NG-MAT-140)."""
 
@@ -41,7 +41,7 @@ NEW = {f"NG-CONT-{n}" for n in range(140, 146)}
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def found(deck: ng.Deck) -> set[str]:
@@ -55,7 +55,7 @@ def found(deck: ng.Deck) -> set[str]:
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def pair(deck: ng.Deck, slave: str, master: str, *options: str, discretisation: str = "IPS") -> None:
@@ -70,7 +70,7 @@ def pair(deck: ng.Deck, slave: str, master: str, *options: str, discretisation: 
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def wall(dim: int, *, reverse: bool = False, soil: str = "") -> ng.Deck:
@@ -129,7 +129,7 @@ def wall(dim: int, *, reverse: bool = False, soil: str = "") -> ng.Deck:
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(("dim", "soil"), [(2, ""), (3, ""), (3, "tet")])
@@ -147,7 +147,7 @@ def test_valid_walls(dim, soil):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize("dim", [2, 3])
@@ -173,7 +173,7 @@ def test_role_of_the_wall(dim, surfaces, options, discretisation, text):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(("dim", "expected"), [(2, set()), (3, {"NG-CONT-141"})])
@@ -191,7 +191,7 @@ def test_water_filled_gap(dim, expected):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -220,7 +220,7 @@ def test_faces_of_line_elements(element, face, contact, valid):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_beam_surfaces_of_two_pairs():
@@ -243,7 +243,7 @@ def test_beam_surfaces_of_two_pairs():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_shell_master_of_two_pairs():
@@ -268,7 +268,7 @@ def test_shell_master_of_two_pairs():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize("dim", [2, 3])
@@ -286,7 +286,7 @@ def test_both_faces_in_one_surface(dim):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -311,7 +311,7 @@ def test_merged_pairs(dim, common, expected):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize("dim", [2, 3])
@@ -328,7 +328,7 @@ def test_wrong_side(dim):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize("dim", [2, 3])
@@ -348,7 +348,7 @@ def test_reversed_wall_element(dim):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_slave_on_both_sides():
@@ -365,7 +365,7 @@ def test_slave_on_both_sides():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_removed_elements():
@@ -390,7 +390,7 @@ def test_removed_elements():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -410,7 +410,7 @@ def test_residual_saturation(swr, valid):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.skipif(not os.environ.get("NUMGEO_SRC"), reason="set NUMGEO_SRC")
@@ -445,7 +445,7 @@ def test_sources(rule, file, text):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize("name", ["index.md", "llms.txt"])

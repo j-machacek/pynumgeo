@@ -15,7 +15,7 @@ License: BSD-3-Clause, see LICENSE.
 
 History
 26.10.2026, J. Machacek - Initial version
-03.11.2026, J. Machacek - pynumgeo.io.material_points (with help of Claude Opus 5.5)
+03.11.2026, J. Machacek - pynumgeo.io.material_points
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 

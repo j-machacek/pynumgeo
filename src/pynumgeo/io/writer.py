@@ -15,7 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 27.10.2026, J. Machacek - Comments as ** lines, include files (write_texts), format_keyword and format_material
-# 03.11.2026, J. Machacek - *Assign material, from-file (with help of Claude Opus 5.5)
+# 03.11.2026, J. Machacek - *Assign material, from-file
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Write a :class:`~pynumgeo.deck.Deck` as a numgeo input file.
 

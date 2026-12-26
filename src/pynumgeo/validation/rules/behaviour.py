@@ -48,7 +48,7 @@
 # 21.12.2026, J. Machacek - Check structural strain and tendon input
 # 22.12.2026, J. Machacek - Maxwell damping (NG-MAT-105, NG-MAT-137), volumetric contraction (NG-LOAD-120),
 #                            bulk viscosity (NG-MAT-138), u4p4-ax-sw is axisymmetric (NG-MESH-107 removed)
-# 23.12.2026, J. Machacek - numgeo-src 38dbaf8 (with help of Claude Opus 5.6): options are compared by their names
+# 23.12.2026, J. Machacek - numgeo-src 38dbaf8: options are compared by their names
 #                           (NG-BC-103, NG-CONT-104, NG-CONT-112, NG-CONT-114, NG-STEP-101; NG-BC-104, NG-CONT-107 to
 #                           NG-CONT-109 removed), strategies of *Extrapolation (NG-STEP-141 instead of NG-STEP-105),
 #                           saved reaction forces of any earlier step (NG-LOAD-108; NG-LOAD-107 removed), compliant
@@ -57,11 +57,11 @@
 #                           elevations (NG-IC-104, NG-IC-105), *Output, user (NG-OUT-106); NG-LOAD-112, NG-MAT-107
 #                           and NG-MAT-119 removed (numgeo was corrected); shell sections (NG-MAT-139),
 #                           nigp of edges up to 12 and 20 points (NG-CONT-136)
-# 23.12.2026, J. Machacek - Beam and shell surfaces in contact pairs (NG-CONT-140 to NG-CONT-145) and the residual
-#                           saturation of *Hydraulic (NG-MAT-140) (with help of Claude Opus 5.6)
+#                         - Beam and shell surfaces in contact pairs (NG-CONT-140 to NG-CONT-145) and the residual
+#                           saturation of *Hydraulic (NG-MAT-140)
 # 25.12.2026, J. Machacek - numgeo-src working tree of 25.12.2026, groundwater: *Well (NG-LOAD-123 to NG-LOAD-127),
 #                           *Hydraulic evaluation (NG-MAT-141), elements without explicit time integration
-#                           (NG-STEP-142), line numbers of the sources (with help of Claude Opus 5.6)
+#                           (NG-STEP-142), line numbers of the sources
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -1054,7 +1054,7 @@ def relative_permeability_table(ctx: Context) -> Iterator[Finding]:
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
@@ -1079,7 +1079,7 @@ def residual_saturation(ctx: Context) -> Iterator[Finding]:
                 )
 
 
-# 25.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Initial version
 @rule(
     "NG-MAT-141",
     "error",
@@ -1469,7 +1469,7 @@ def neo_hooke_up(ctx: Context) -> Iterator[Finding]:
             )
 
 
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 @rule(
     "NG-MAT-139",
     "error",
@@ -1929,7 +1929,7 @@ def termination_options(ctx: Context) -> Iterator[Finding]:
 _EXTRAPOLATIONS = ("LINEAR", "QUADRATIC", "COUPLED", "CONSTANT", "NONE", "NONE-PW", "FOS-LINEAR", "FOS-HYPERBOLIC")
 
 
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 @rule(
     "NG-STEP-141",
     "error",
@@ -1951,7 +1951,7 @@ def extrapolation_strategy(ctx: Context) -> Iterator[Finding]:
             )
 
 
-# 25.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Initial version
 @rule(
     "NG-STEP-142",
     "error",
@@ -3229,7 +3229,7 @@ _BC_NAMES = {
 }
 
 
-# 23.12.2026, J. Machacek - Options compared by their names (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Options compared by their names
 def bc_type(text: str) -> int:
     """Boundary-condition type numgeo reads from the option text (src/input/read_step_.f90:1457-1501): the options
     are compared by their names, in any order; the last type is used.
@@ -3451,7 +3451,7 @@ def robin_fields(ctx: Context) -> Iterator[Finding]:
                 break
 
 
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 @rule(
     "NG-BC-111",
     "error",
@@ -3809,7 +3809,7 @@ def compliant_direction(ctx: Context) -> Iterator[Finding]:
             )
 
 
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 @rule(
     "NG-LOAD-121",
     "error",
@@ -3835,7 +3835,7 @@ def load_direction_plane(ctx: Context) -> Iterator[Finding]:
                 )
 
 
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 @rule(
     "NG-LOAD-122",
     "error",
@@ -4083,7 +4083,7 @@ def upp_3d_springs(ctx: Context) -> Iterator[Finding]:
 # radius of the mesh has to be larger than the radius of the well) and the permeability of the soil.
 #
 # History
-# 25.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 _WELL_AMPLITUDE = ("INSTANT", "RAMP", "AMPLITUDE")
@@ -6373,7 +6373,7 @@ def merged_pairs_allocation(ctx: Context) -> Iterator[Finding]:
 # NG-CONT-145 follow this for every such step.
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 _PLANE_BEAMS = ("U2-BEAM", "U3-BEAM")
@@ -6884,7 +6884,7 @@ _USER_VARIABLES = {
 }
 
 
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 @rule(
     "NG-OUT-106",
     "error",

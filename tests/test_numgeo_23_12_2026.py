@@ -14,7 +14,7 @@
 # License: BSD-3-Clause, see LICENSE.
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Input of numgeo-src 38dbaf8 (23.12.2026): exact option names, undefined nodes of sets, new and changed rules."""
 
@@ -37,7 +37,7 @@ MESH = "*Node\n1, 0., 0.\n2, 1., 0.\n3, 1., 1.\n4, 0., 1.\n*Element, type=u4-sol
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def ids(deck, severity=None):
@@ -51,7 +51,7 @@ def ids(deck, severity=None):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def read(text):
@@ -66,7 +66,7 @@ def read(text):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize("line", ["*Nset, nset=FindGenerate", "*Nset, internal, nset=FindGenerate"])
@@ -83,7 +83,7 @@ def test_option_words_inside_set_names(line):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -108,7 +108,7 @@ def test_set_errors(line, issue):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_several_generate_lines():
@@ -125,7 +125,7 @@ def test_several_generate_lines():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_several_node_blocks():
@@ -141,7 +141,7 @@ def test_several_node_blocks():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_element_options():
@@ -157,7 +157,7 @@ def test_element_options():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -186,7 +186,7 @@ def test_step_options(option, nlgeom, issue):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -215,7 +215,7 @@ def test_undefined_nodes(members, set_in_use, expected):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_undefined_nodes_in_an_instance():
@@ -234,7 +234,7 @@ def test_undefined_nodes_in_an_instance():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -253,7 +253,7 @@ def test_extrapolation(strategy, valid):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -278,7 +278,7 @@ def test_boundary_type(options, valid):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(("direction", "valid"), [(2, True), (3, False), (0, False)])
@@ -296,7 +296,7 @@ def test_flexible_boundary_direction(direction, valid):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_load_direction_in_plane_models():
@@ -313,7 +313,7 @@ def test_load_direction_in_plane_models():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_reaction_force_of_an_earlier_step():
@@ -336,7 +336,7 @@ def test_reaction_force_of_an_earlier_step():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -361,7 +361,7 @@ def test_compliant_base_amplitude(options, rules):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_ground_springs_without_user():
@@ -377,7 +377,7 @@ def test_ground_springs_without_user():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -405,7 +405,7 @@ def test_user_output(keyword, variable, valid):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(("option", "valid"), [("sliding=small", True), ("sliding=large", False)])
@@ -423,7 +423,7 @@ def test_contact_pair_values(option, valid):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(
@@ -458,7 +458,7 @@ def test_shell_properties(options, row, valid):
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_sections_in_parts():
@@ -478,7 +478,7 @@ def test_sections_in_parts():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_isa_update():
@@ -495,7 +495,7 @@ def test_isa_update():
 # date: 23.12.2026
 #
 # History
-# 23.12.2026, J. Machacek - Initial version (with help of Claude Opus 5.6)
+# 23.12.2026, J. Machacek - Initial version
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @pytest.mark.parametrize(

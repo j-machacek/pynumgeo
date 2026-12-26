@@ -22,10 +22,10 @@ History
 15.11.2026, J. Machacek - Include lines and lines that are too long as numgeo reads them since 31.10.2026
 20.11.2026, J. Machacek - Factor of safety undetermined without a plateau (numgeo of 18.11.2026); line
                           numbers of read_step_.f90 of numgeo-src 1f48283
-07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f (with help of Claude Opus 5.5)
+07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f
 12.12.2026, J. Machacek - Update the step reader lines in the validation example
-23.12.2026, J. Machacek - numgeo-src 38dbaf8 compares options by their names (with help of Claude Opus 5.6)
-25.12.2026, J. Machacek - Results of wells (with help of Claude Opus 5.6)
+23.12.2026, J. Machacek - numgeo-src 38dbaf8 compares options by their names
+25.12.2026, J. Machacek - Results of wells
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 

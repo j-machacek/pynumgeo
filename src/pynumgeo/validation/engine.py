@@ -14,7 +14,7 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
-# 03.11.2026, J. Machacek - Context.workdir and Context.memo (with help of Claude Opus 5.5)
+# 03.11.2026, J. Machacek - Context.workdir and Context.memo
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rule engine of the validator.
 

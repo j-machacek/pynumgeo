@@ -18,11 +18,11 @@ History
 27.10.2026, J. Machacek - Version 2026.2.0.dev2 in the example header
 30.10.2026, J. Machacek - Version 2026.2.0.dev3 in the example header
 31.10.2026, J. Machacek - Version 2026.2.0.dev4 in the example header
-03.11.2026, J. Machacek - Version 2026.2.0.dev5 in the example header (with help of Claude Opus 5.5)
+03.11.2026, J. Machacek - Version 2026.2.0.dev5 in the example header
 07.11.2026, J. Machacek - Version 2026.2.0.dev6 in the example header
 15.11.2026, J. Machacek - Version 2026.2.0.dev7 in the example header
 20.11.2026, J. Machacek - Versions 2026.2.0.dev8 and 2026.2.0.dev9 in the example header
-07.12.2026, J. Machacek - Version 2026.2.0.dev10 in the example header (with help of Claude Opus 5.5)
+07.12.2026, J. Machacek - Version 2026.2.0.dev10 in the example header
 12.12.2026, J. Machacek - Show the input file header of pynumgeo 2026.2.0.dev11
 22.12.2026, J. Machacek - Show the input file header of pynumgeo 2026.2.0.dev14
 23.12.2026, J. Machacek - Show the input file header of pynumgeo 2026.2.0.dev15; example of an unknown option

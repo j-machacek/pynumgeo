@@ -15,13 +15,12 @@
 # History
 # 20.11.2026, J. Machacek - Initial version
 # 07.12.2026, J. Machacek - Line numbers of numgeo-src 415c09f (*Dynamic, initial; history= and remeshing units of
-#                           *PFEM write) (with help of Claude Opus 5.5)
+#                           *PFEM write)
 # 12.12.2026, J. Machacek - Check source locations against numgeo-src db7d9c7
 # 21.12.2026, J. Machacek - Update checked source lines and structural load coverage
 # 22.12.2026, J. Machacek - Volumetric contraction of solid elements
 # 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8
-# 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package (with help of
-#                           Claude Opus 5.6)
+# 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """References to ``src/input/read_step_.f90``: one line numbering, that of the build of 22.12.2026.
 
