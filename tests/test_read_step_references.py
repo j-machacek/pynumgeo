@@ -77,7 +77,7 @@ def _references() -> list[dict]:
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_message_ids_are_distinct_and_ordered():
     messages = _messages()
-    assert len(messages) == 216
+    assert len(messages) == 218
     lines = [m["line"] for m in messages]
     assert lines == sorted(set(lines))
     assert all(m["id"] == f"{FILE}:{m['line']}" for m in messages)
@@ -90,6 +90,7 @@ def test_message_ids_are_distinct_and_ordered():
 #
 # History
 # 12.12.2026, J. Machacek - Include the error for compact storage with iterative reuse
+# 25.12.2026, J. Machacek - Values of the options of the direct solvers (NG-STEP-143)
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_messages_lead_to_the_rules_of_their_routine():
@@ -100,8 +101,8 @@ def test_messages_lead_to_the_rules_of_their_routine():
     assert rules["read_pfem_remeshing_options"] == rules["check_pfem_remeshing_definition"] == {("NG-STEP-134",)}
     assert rules["read_reduction_options"] == {("NG-STEP-132",)}
     assert rules["read_nonlocal_options"] == {()}
-    assert rules["read_direct_solver_options"] == {(), ("NG-STEP-140",)}
-    assert rules_for_source(FILE, 4388) == ("NG-STEP-140",)
+    assert rules["read_direct_solver_options"] == {(), ("NG-STEP-140",), ("NG-STEP-143",)}
+    assert rules_for_source(FILE, 4481) == ("NG-STEP-140",)
     assert rules["read_tendon_prestress"] == {("NG-LOAD-120",)}
     assert rules["read_submodel_options"] == {(), ("NG-STEP-115",)}
 

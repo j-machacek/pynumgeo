@@ -47,7 +47,7 @@ no cut back
 maxiter = <max iterations>
 ``` 
 
-    Optional keyword to set the maximum number of iterations before the iteration process breaks and a new try with adjusted time increment is started. The default value is 24, in `*Transient` steps with [partially saturated soils](../material/hydraulic/index.md#default-settings) which are evaluated at the nodes 16.
+    Optional keyword to set the maximum number of iterations before the iteration process breaks and a new try with adjusted time increment is started. The default value is 24, in `*Transient` steps with [partially saturated soils](../material/hydraulic/index.md#default-settings) which are calculated with the default `*Hydraulic evaluation` (`profile` or `nodes`) 16.
 
 -   
 ```numgeo 

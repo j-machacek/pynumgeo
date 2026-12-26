@@ -32,6 +32,7 @@
 #                           status after errors; reference pages updated to numgeo documentation b2f90ddd
 # 25.12.2026, J. Machacek - Groundwater of the numgeo-src working tree of 25.12.2026 (*Well, *Hydraulic evaluation,
 #                           three-dimensional flow elements)
+# 26.12.2026, J. Machacek - *Hydraulic evaluation = profile and the reference pages of this state
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Version of pynumgeo and of the numgeo source it was derived from.
 

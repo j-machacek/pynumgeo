@@ -58,6 +58,8 @@ History
                           documentation b2f90ddd
 25.12.2026, J. Machacek - Groundwater of the numgeo-src working tree of 25.12.2026: *Well, *Hydraulic evaluation,
                           three-dimensional flow elements
+                        - *Solver, Schwarz (domain decomposition)
+26.12.2026, J. Machacek - *Hydraulic evaluation = profile, default of 4-node quadrilaterals and 8-node hexahedra
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -102,7 +104,8 @@ from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt
 agents.
 
 pynumgeo `2026.2.0.dev15` is a pre-release for `numgeo2026-v2` (numgeo-src `38dbaf83` with the
-groundwater work of 25.12.2026: `*Well`, `*Hydraulic evaluation` and three-dimensional flow elements).
+groundwater work of 25.12.2026: `*Well`, `*Hydraulic evaluation` with `profile`, `nodes` and
+`integration-points`, and three-dimensional flow elements).
 The bundled reference pages extend the numgeo documentation at `a689073e` with updates for
 materials, contact, solvers and controls. The element catalogue and its node and face diagrams
 follow numgeo manual `dacec2af`. The structural load reference follows `c760d584`. The changes of the

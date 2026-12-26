@@ -17,6 +17,7 @@
 # 15.11.2026, J. Machacek - Only a line starting with *Include is an include (numgeo-src aa15af6)
 # 22.12.2026, J. Machacek - Line numbers of the numgeo source with Maxwell damping
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
+# 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Start numgeo for a deck or an input file and judge the outcome.
 
@@ -83,7 +84,7 @@ POLL_INTERVAL = 0.05
 #: Seconds an executable with the native input check gets to stop by itself after the marker.
 NATIVE_GRACE = 5.0
 _REPORT_EXTENSIONS = (".log", ".sta", ".msg", ".conv", ".conv.fields", ".console.log")
-_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1161
+_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1163
 
 
 def run(
@@ -113,7 +114,7 @@ def run(
         ncpus: number of threads (``ncpus=``; ``OMP_NUM_THREADS`` is set to the same value).
         timeout: seconds after which the process tree is killed (status ``TIMEOUT``); ``None``: no limit.
         check_only: only check the input: stop numgeo as soon as the ``.log`` shows
-            ``-> PREPROCESSING *END*`` (input read and model database built, database.f90:1136) and
+            ``-> PREPROCESSING *END*`` (input read and model database built, database.f90:1163) and
             report ``INPUT_ACCEPTED`` (or ``FAILED`` with the input errors). Errors of the remaining
             setup (constraints, embedded regions, output initialisation) are not reached.
         flags: further numgeo flags (:data:`~pynumgeo.solver.executable.KNOWN_FLAGS`, ``oldjob=<job>``,

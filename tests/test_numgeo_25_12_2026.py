@@ -14,12 +14,16 @@
 #
 # History
 # 25.12.2026, J. Machacek - Initial version
+#                         - Mesh around wells (NG-LOAD-128, NG-LOAD-129), values of *Permeability (NG-MAT-142), options
+#                           of *Solver (NG-STEP-143)
+#                         - *Solver, Schwarz
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Groundwater of the numgeo-src working tree of 25.12.2026: ``*Well``, ``*Hydraulic evaluation``, flow elements in
-three dimensions and elements without explicit time integration."""
+three dimensions and elements without explicit time integration; options of ``*Solver`` and ``*Permeability``."""
 
 from __future__ import annotations
 
+import math
 import os
 from pathlib import Path
 
@@ -30,6 +34,8 @@ import pynumgeo as ng
 from pynumgeo import catalogue as cat
 from pynumgeo.results import read_well_file
 from pynumgeo.solver.messages import rules_for_source
+from pynumgeo.validation.rules.behaviour import _mobility
+from pynumgeo.validation.rules.well_mesh import WellElements, well_mesh
 
 SOIL = """*Material, name=Soil, phases=2
 *Hydraulic = van Genuchten, Swr=0.1
@@ -136,6 +142,12 @@ def test_name_of_a_well():
     well(st, name="A/B")
     assert "part of a file name" in errors(deck)["NG-LOAD-123"]
     st.items.clear()
+    well(st, name="W" * 245)
+    assert "too long (245 characters)" in errors(deck)["NG-LOAD-123"]
+    st.items.clear()
+    well(st, name="W" * 244)
+    assert errors(deck) == {}
+    st.items.clear()
     well(st)
     well(st, name="w1", data=("SECOND", 0.002, 1.0, 10.0))
     assert "used twice" in errors(deck)["NG-LOAD-123"]
@@ -218,14 +230,213 @@ def test_limit_of_infiltration(limit, valid):
 
 
 @pytest.mark.parametrize(
-    ("nset", "text"), [("WELL", None), ("GAP", "lie on the axis of the screen"), ("BENT", "straight line")]
+    ("nset", "text"),
+    [
+        ("WELL", None),
+        ("GAP", "lie on the axis of the screen"),
+        ("BENT", "straight line"),
+        ("DIAGONAL", "lie on a diagonal of element"),
+    ],
 )
 def test_screen_with_radius(nset, text):
     deck = model("p8-3d")
+    deck.mesh.add_nset("DIAGONAL", [1 + 6 * i for i in range(5)])
     well(step(deck), ("radius", 0.05), data=(nset, 0.002, 1.0, 10.0))
     found = errors(deck)
     assert set(found) == ({"NG-LOAD-127"} if text else set())
     assert text is None or text in found["NG-LOAD-127"]
+
+
+# Equivalent radius of a regular mesh with square elements of the size 1: bilinear elements have the conductances 1/3
+# to the eight neighbours, right-angled triangles 1 to the four neighbours on the edges (finite differences, Peaceman
+# 1978).
+RE_SQUARE = 2**0.25 * math.exp(-0.75 * math.pi)  # 0.1127
+RE_TRIANGLE = math.exp(-0.5 * math.pi)  # 0.2079
+
+
+def test_equivalent_radius():
+    xyz = {3 * j + i + 1: (float(i), float(j)) for j in range(3) for i in range(3)}
+    square = [[1, 2, 5, 4], [2, 3, 6, 5], [4, 5, 8, 7], [5, 6, 9, 8]]
+    triangles = [t for a, b, c, d in square for t in ([a, b, c], [a, c, d])]
+    for cells, ngp, expected in ((square, 4, RE_SQUARE), (square, 9, RE_SQUARE), (triangles, 3, RE_TRIANGLE)):
+        group = WellElements(np.arange(len(cells)), np.array(cells), ngp, False, np.full((len(cells), 2), 1.0e-6))
+        mesh = well_mesh([5], [group], xyz, 0.05, False)
+        assert mesh.r_e == pytest.approx([expected], rel=1e-12)
+        double = {n: (2.0 * x, 2.0 * y) for n, (x, y) in xyz.items()}
+        assert well_mesh([5], [group], double, 0.05, False).r_e == pytest.approx([2.0 * expected], rel=1e-12)
+        assert well_mesh([5], [group], xyz, None, False).r_e is None
+
+
+@pytest.mark.parametrize(("kind", "nset"), [("p4", "P"), ("p8-3d", "WELL"), ("u8p4-sat", "P"), ("p8", "P")])
+@pytest.mark.parametrize(("radius", "valid"), [(0.112, True), (0.113, False)])
+def test_mesh_too_fine(kind, nset, radius, valid):
+    if kind in ("p8", "u8p4-sat"):
+        deck = ng.parse_text(SOIL.replace("*Hydraulic evaluation = nodes\n", "")).deck
+        xyz = np.array([(x, y) for y in range(5) for x in range(5) if x % 2 == 0 or y % 2 == 0], dtype=float) / 2.0
+        labels = deck.mesh.add_nodes(xyz)
+        at = {tuple(p): int(n) for p, n in zip(xyz.tolist(), labels, strict=True)}
+        steps = [(0, 0), (1, 0), (1, 1), (0, 1), (0.5, 0), (1, 0.5), (0.5, 1), (0, 0.5)]
+        cells = [[at[x + a, y + b] for a, b in steps] for x in (0, 1) for y in (0, 1)]
+        deck.mesh.add_elset("ALL", deck.mesh.add_elements(kind, cells))
+        deck.assign("ALL", "Soil")
+        deck.mesh.add_nset("P", [at[1.0, 1.0]])
+    else:
+        deck = model(kind)
+    well(step(deck), ("radius", radius), data=(nset, 0.002, 1.0, 10.0))
+    found = {k: v for k, v in errors(deck).items() if k.startswith("NG-LOAD")}
+    if kind == "p8":
+        assert "p8 interpolates it quadratically" in found["NG-LOAD-129"]
+    else:
+        assert set(found) == (set() if valid else {"NG-LOAD-129"})
+        assert valid or "equivalent radius 0.1127 at node" in found["NG-LOAD-129"]
+
+
+@pytest.mark.parametrize(
+    ("kind", "nset", "values", "valid"),
+    [
+        ("p8-3d", "WELL", [1e-12, 1e-12, 1e-13], True),
+        ("p8-3d", "WELL", [1e-12, 2e-12, 1e-12], False),
+        ("p4", "P", [1e-12, 2e-12, 1e-12], False),
+        ("p4", "P", [1e-12, 1e-12, 5e-12], True),
+    ],
+)
+def test_isotropic_plane(kind, nset, values, valid):
+    deck = model(kind)
+    p = deck.materials[0].property("*Permeability")
+    p.value, p.data = "anisotropic", [values]
+    well(step(deck), ("radius", 0.05), data=(nset, 0.002, 1.0, 10.0))
+    assert set(errors(deck)) == (set() if valid else {"NG-LOAD-129"})
+
+
+def test_neighbours_of_the_screen():
+    deck = model()
+    deck.mesh.add_nset("ALLNODES", range(1, 26))
+    well(step(deck), data=("ALLNODES", 0.002, 1.0, 10.0))
+    assert "no neighbouring node outside of the well" in errors(deck)["NG-LOAD-128"]
+    # triangles with an obtuse angle at the other node of the screen
+    deck = ng.parse_text(SOIL.replace("*Hydraulic evaluation = nodes\n", "")).deck
+    deck.mesh.add_nodes([(0.0, 0.0), (0.0, 1.0), (1.0, 1.5), (-1.0, 1.5)])
+    deck.mesh.add_elset("ALL", deck.mesh.add_elements("p3", [[1, 3, 2], [1, 2, 4]]))
+    deck.assign("ALL", "Soil")
+    deck.mesh.add_nset("WELL", [1, 2])
+    well(step(deck))
+    assert "to the nodes [1] of the well" in errors(deck)["NG-LOAD-128"]
+
+
+def test_permeability_at_the_screen():
+    """Laws of the void ratio: known in the first step and for elements without displacements."""
+    for kind in ("p4", "u4p4"):
+        deck = model(kind)
+        p = deck.materials[0].property("*Permeability")
+        p.value, p.data = "Kozeny-Carman", [[1.0, 1.0e-5]]
+        first, second = step(deck), step(deck, "Second")
+        well(second, ("radius", 0.2), data=("P", 0.002, 1.0, 10.0))
+        found = errors(deck)
+        assert ("is zero" in found.get("NG-LOAD-128", "")) is (kind == "p4")
+        initial = ng.Keyword.make("*Initial conditions", options=[("type", "void ratio")], data=[["ALL", 0.5]])
+        deck.keywords.append(initial)
+        assert ("NG-LOAD-129" in errors(deck)) is (kind == "p4")
+        well(first, ("radius", 0.2), data=("P", 0.002, 1.0, 10.0))
+        assert "step Flow" in errors(deck)["NG-LOAD-129"] or "step Second" in errors(deck)["NG-LOAD-129"]
+        assert "NG-LOAD-128" not in errors(deck)
+
+
+@pytest.mark.parametrize(
+    ("law", "data", "expected"),
+    [
+        ("isotropic", [[2e-12]], [2e-6] * 3),
+        ("anisotropic", [[1e-12, 2e-12, 3e-12]], [1e-6, 2e-6, 3e-6]),
+        ("Kozeny-Carman", [[2.0, 1e-5]], [0.5e-10 * 0.125 / 1.5 / 1e-6] * 3),
+        ("carrier", [[1e-5, 3.0]], [1e-5 * 0.125 / 1.5 / 10.0] * 3),
+        ("somogyi", [[1e-5, 3.0]], [1e-5 * 0.125 / 10.0] * 3),
+        ("tabular", [[0.4, 1e-6], [0.6, 1e-4]], [1e-5 / 10.0] * 3),
+        ("tabular", [[0.6, 1e-6, 2e-6, 3e-6], [0.8, 1e-4, 1e-4, 1e-4]], [1e-7, 2e-7, 3e-7]),
+        ("tabular", [[0.4, 1e-6], [0.4, 1e-4]], None),
+        ("isotropic", [["k"]], None),
+    ],
+)
+def test_mobility(law, data, expected):
+    soil = ng.Material(name="Soil", phases=2)
+    soil.add("*Dynamic viscosity", data=[[1e-6]])
+    soil.add("*Permeability", value=law, options=[("specific weight", 10.0)], data=data)
+    assert _mobility(soil, 0.5) == (None if expected is None else pytest.approx(expected, rel=1e-12))
+
+
+@pytest.mark.parametrize(
+    ("law", "weight", "data", "text"),
+    [
+        ("tabular", 10.0, [[0.4, 1e-6], [0.6, 1e-4]], None),
+        ("tabular", None, [[0.4, 1e-6], [0.6, 1e-4]], "needs the option specific weight="),
+        ("carrier", 0.0, [[1e-5, 3.0]], "needs the option specific weight="),
+        ("somogyi", 10.0, [[1e-5, 0.0]], "have to be positive"),
+        ("tabular", 10.0, [[0.6, 1e-6], [0.4, 1e-4]], "strictly increasing"),
+        ("tabular", 10.0, [[0.4, 1e-6], [0.6, 0.0]], "conductivities of the table have to be positive"),
+        ("Kozeny-Carman", None, [[1.0, 1e-5]], None),
+    ],
+)
+def test_values_of_permeability(law, weight, data, text):
+    deck = model()
+    p = deck.materials[0].property("*Permeability")
+    p.value, p.data = law, data
+    p.options = [] if weight is None else [("SPECIFICWEIGHT", str(weight))]
+    assert set(errors(deck)) == ({"NG-MAT-142"} if text else set())
+    assert text is None or text in errors(deck)["NG-MAT-142"]
+
+
+def test_viscosity_of_void_ratio_laws():
+    deck = ng.parse_text(SOIL.replace("isotropic\n1e-12", "carrier, specific weight=10\n1e-5, 3.0")).deck
+    assert "NG-MAT-142" not in errors(deck)
+    viscosity = deck.materials[0].property("*Dynamic viscosity")
+    viscosity.data = [[0.0]]
+    assert "positive dynamic viscosity" in errors(deck)["NG-MAT-142"]
+    deck.materials[0].properties.remove(viscosity)
+    assert "needs *Dynamic viscosity" in errors(deck)["NG-MAT-142"]
+
+
+@pytest.mark.parametrize(
+    ("line", "text"),
+    [
+        ("BiCGStab", None),
+        ("BiCGStab, max_iter=500, tol=1e-6, pc=ilu0, check_rel_solution", None),
+        ("BiCGStab, maxiter=500", "unknown option maxiter=500"),
+        ("BiCGStab, pc=milu", "pc=milu is not admissible"),
+        ("BiCGStab(2)", "bicgstab(l), l=2"),
+        ("BiCGStab(l), l=2", None),
+        ("BiCGStab(l), l=9", "an integer from 2 to 8"),
+        ("BiCGStab(l), check_solution", "unknown option check_solution"),
+        ("GMRES, droptol=0, fill=1, restart=50, fallback=no", None),
+        ("GMRES, droptol=1", "0 <= droptol < 1"),
+        ("GMRES, fallback=lis", "pardiso, mumps or no"),
+        ("AMGCL, device=gpu, tol=1e-9", None),
+        ("AMGCL, direct set=WALL", "amgcl=direct"),
+        ("Schwarz", None),
+        ("Schwarz, tol=1e-9, max_iter=200, restart=50, subdomain=8000, overlap=2, coarse=300, fallback=no", None),
+        ("Schwarz, overlap=0", None),
+        ("Schwarz, overlap=-1", "an integer >= 0"),
+        ("Schwarz, subdomain=50", "an integer >= 100"),
+        ("Schwarz, coarse=99", "an integer >= 100"),
+        ("Schwarz, tol=1", "0 < tol < 1"),
+        ("Schwarz, fallback=lis", "pardiso, mumps or no"),
+        ("Schwarz, device=gpu", "unknown option device=gpu"),
+        ("FGMRES, pc=ilut, tol=1e-9", None),
+        ("FGMRES, pc=none", "ilu0 or ilut"),
+        ("Pardiso, iterative, max_iter=0", "an integer >= 1"),
+        ("Pardiso, device=gpu", "an option of MUMPS only"),
+        ("Pardiso, something", None),  # ignored with a warning
+        ("MUMPS, device=gpu, iterative, tol=1e-9", None),
+        ("cuDSS, fallback=mumps", None),
+        ("cuDSS, tol=1", "0 < tol < 1"),
+        ("LIS=$-i gmres$", None),
+        ("external, exe=solve, mpi=2", None),
+    ],
+)
+def test_solver_options(line, text):
+    deck = model()
+    solver = ng.parse_text(f"*Step, name=a\n*Static\n1, 1, 1, 1\n*Solver, {line}\n*End step\n").deck.steps[0].items[0]
+    step(deck).items.append(solver)
+    found = errors(deck)
+    assert set(found) == ({"NG-STEP-143"} if text else set())
+    assert text is None or text in found["NG-STEP-143"]
 
 
 @pytest.mark.parametrize(
@@ -313,7 +524,7 @@ def test_results_of_a_well(tmp_path):
     with pytest.raises(FileNotFoundError, match="W1"):
         results.well("W2")
     (tmp_path / "bad.res").write_text(RESULT.replace("  3.5E-003", ""))
-    with pytest.raises(ValueError, match="bad.res:4"):
+    with pytest.raises(ValueError, match=r"bad\.res:4"):
         read_well_file(tmp_path / "bad.res")
 
 
@@ -327,6 +538,19 @@ def test_results_of_a_well(tmp_path):
         ("NG-LOAD-125", "src/fem/fem_global_assemble_wells_.f90", "contains no node with a pore water pressure"),
         ("NG-LOAD-126", "src/fem/fem_global_assemble_wells_.f90", "needs the option spacing"),
         ("NG-LOAD-127", "src/fem/fem_global_assemble_wells_.f90", "lies on the axis of the screen"),
+        ("NG-LOAD-127", "src/fem/fem_global_assemble_wells_.f90", "two successive nodes of the screen are no edge"),
+        ("NG-LOAD-128", "src/fem/fem_global_assemble_wells_.f90", "at the screen is zero"),
+        ("NG-LOAD-128", "src/fem/fem_global_assemble_wells_.f90", "has no neighbouring"),
+        ("NG-LOAD-129", "src/fem/fem_global_assemble_wells_.f90", "for a linear interpolation of the pore water"),
+        ("NG-LOAD-129", "src/fem/fem_global_assemble_wells_.f90", "is not larger than the radius of the well"),
+        ("NG-LOAD-129", "src/fem/fem_global_assemble_wells_.f90", "isotropic in the plane normal to the well"),
+        ("NG-MAT-142", "src/input/read_material_.f90", 'The option "specific weight=" with the'),
+        ("NG-STEP-143", "src/input/read_step_.f90", "specified in *Solver, BiCGStab, xxx is not supported"),
+        ("NG-STEP-143", "src/input/read_step_.f90", "The FGMRES solver command got a wrong input"),
+        ("NG-STEP-143", "src/input/read_step_.f90", "The AMGCL solver command got a wrong value"),
+        ("NG-STEP-143", "src/input/read_step_.f90", "specified in *Solver, Schwarz, xxx is not supported"),
+        ("NG-STEP-143", "src/input/read_step_.f90", "The Schwarz solver command got a wrong value"),
+        ("NG-STEP-143", "src/input/read_step_.f90", "The device option is supported only by MUMPS"),
         ("NG-MAT-141", "src/database/database.f90", "requires a retention law which depends"),
         ("NG-STEP-142", "src/fem/fem_global_assemble_elements_.f90", "axisymmetric elements ("),
     ],

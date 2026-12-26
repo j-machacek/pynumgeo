@@ -155,7 +155,7 @@ print(r.severity, "|", r.title, "|", r.source)
 ```
 
 ```text
-warning | a step should have a *Boundary | src/input/read_step_.f90:3424,3461; src/soe/soe_apply_boundary_conditions_.f90:92
+warning | a step should have a *Boundary | src/input/read_step_.f90:3517,3554; src/soe/soe_apply_boundary_conditions_.f90:92
 ```
 
 The validator targets a numgeo build. The default, `BuildProfile.full()`, is the current developer

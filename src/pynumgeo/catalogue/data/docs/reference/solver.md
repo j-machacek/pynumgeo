@@ -15,6 +15,7 @@ This command is used to specify the solver to be used to solve the system of equ
         * [Reuse of the factorization](#reuse-of-the-factorization) of the direct solvers (`*Solver, Pardiso, iterative`, `*Solver, MUMPS, iterative` and `*Solver, cuDSS, iterative`)
         * [GMRES](#gmres) with an incomplete factorization as preconditioner
         * [AMGCL](#amgcl): algebraic multigrid on the processor or on a graphics card, for large three-dimensional models
+        * [Schwarz](#schwarz): domain decomposition on the processor, for large three-dimensional models with contact, structures and pore water
         * [LIS library](#lis-solver-library): GMRES, FGMRES, BiCGStab, ...
     * [External solvers](#external-solver): Use this option to interface external solvers to numgeo.
 
@@ -30,6 +31,7 @@ The solver is the first argument of the command. An unknown solver name is repor
 
 <!-- 11.12.2026, J. Machacek - Exact zero removal for PARDISO and MUMPS and solver wall times -->
 <!-- 12.12.2026, J. Machacek - Correct the author of the direct solver documentation -->
+<!-- 25.12.2026, J. Machacek - Solver Schwarz -->
 
 ### Compact matrix for PARDISO and MUMPS
 
@@ -253,7 +255,7 @@ A simple implementation of a direct solver for strictly diagonal matrices such a
 
 !!! warning ""
 
-    Most numgeo calculations feature highly-nonlinear materials with only approximated Jacobians, frictional contacts with opening and closing contact surfaces, coupled two-phase or three-phase flow simulations. The arising linearised systems of equations are notoriously difficult to solve iteratively: no general-purpose preconditioner is reliable for all of them. The direct solvers remain the recommended choice. The options which can be used safely are the [reuse of the factorization](#reuse-of-the-factorization) of the direct solvers (faster, same memory), the solver [GMRES](#gmres) (less memory for large soil-dominated models) and the solver [AMGCL](#amgcl) (large three-dimensional models, also on a graphics card); all fall back to the direct solution of a system for which the iteration does not converge. Any help in providing reliable and efficient iterative solvers is welcome - please get in touch with us!
+    Most numgeo calculations feature highly-nonlinear materials with only approximated Jacobians, frictional contacts with opening and closing contact surfaces, coupled two-phase or three-phase flow simulations. The arising linearised systems of equations are notoriously difficult to solve iteratively: no general-purpose preconditioner is reliable for all of them. The direct solvers remain the recommended choice. The options which can be used safely are the [reuse of the factorization](#reuse-of-the-factorization) of the direct solvers (faster, same memory), the solver [GMRES](#gmres) (less memory for large soil-dominated models), the solver [AMGCL](#amgcl) (large three-dimensional models dominated by the soil, also on a graphics card) and the solver [Schwarz](#schwarz) (large three-dimensional models with contact, structures and pore water); all fall back to the direct solution of a system for which the iteration does not converge. Any help in providing reliable and efficient iterative solvers is welcome - please get in touch with us!
 
     An iterative solver which does not converge does not return its last iterate as solution: the increment is repeated with a smaller time increment (`rejected (linear solver)` in the statistics file).
 
@@ -381,6 +383,67 @@ Example:
 `*Solver, AMGCL` (processor, default settings)  
 `*Solver, AMGCL, device=gpu` (graphics card)  
 `*Solver, AMGCL, device=gpu, fallback=mumps` (graphics card; MUMPS for the systems which AMGCL does not solve)
+
+### Schwarz
+
+```numgeo
+*Solver, Schwarz [, tol=<tolerance>] [, max_iter=<iterations>] [, restart=<restart>] [, subdomain=<equations>] [, overlap=<layers>] [, coarse=<equations>] [, fallback=pardiso|mumps|no]
+```
+
+FGMRES (Saad 1993[@saad1993]) preconditioned with a two-level overlapping Schwarz method (domain decomposition). The solver is meant for large three-dimensional models with contact, structures and pore water, e.g. laterally loaded piles and excavations. The model is divided into subdomains whose complete equations are factorized; a small coarse problem connects the subdomains. The solver therefore needs no rules for the elements of the model: contact with friction, beams, shells, embedded elements, pore water and pore air pressures are part of the subdomains, and structures need not be named. See the [Theory Manual](../theory/solution-method/linear-solver.md#iterative-solution-with-domain-decomposition).
+
+- `tol = <tolerance>`: tolerance of the relative weighted residual, as for [GMRES](#gmres). Default: `tol = 1e-8`. If the tolerances of the Newton-Raphson iteration are reduced far below their default values with [`*Controls`](controls.md), reduce `tol` as well: two benchmarks with an absolute residual tolerance of 10$^{-14}$ converge with `tol = 1e-10`, but not with the default value.
+
+- `max_iter = <iterations>`: maximum number of FGMRES iterations per system. Default: `max_iter = 300`.
+
+- `restart = <restart>`: dimension of the Krylov subspace of FGMRES. Default: `restart = 80`.
+
+- `subdomain = <equations>`: number of equations per subdomain before it is extended. Default: `subdomain = 6000`. Larger subdomains need fewer iterations, but more memory and more time for their factorization. The subdomains are made smaller (down to 2500 equations) if the model would otherwise have fewer subdomains than threads. A model with one subdomain is in effect solved directly.
+
+- `overlap = <layers>`: layers of nodes by which every subdomain is extended. Default: `overlap = 1`. If a system needs more than 100 iterations, numgeo adds one layer for the rest of the step.
+
+- `coarse = <equations>`: number of equations per aggregate of the coarse problem. Default: `coarse = 500`. Do not use smaller values for undrained analyses with quadratic elements.
+
+- `fallback = pardiso | mumps | no`: the direct solver for a system for which the iteration does not converge. Default: PARDISO (MUMPS in a version of numgeo without PARDISO). With `no` such a system has no solution and the increment is repeated with a smaller time increment. Use `no` for models which are too large for a direct solver.
+
+The default values were used for all models of the table below.
+
+**Fallback.** If the iteration does not converge with the factors of the current matrix, it is repeated with larger subdomains, more overlap and larger aggregates. Only if this fails too, or if a factorization fails, the system is solved with the direct solver. As for [GMRES](#gmres), the following systems are then solved directly without a further attempt (1, 2, 4, ... up to 32 systems for consecutive failures). The direct solver is set up only when it is needed first. The first such system of a step is reported with a warning in the `.log` file.
+
+At the end of each step the statistics file reports the work of the solver:
+
+```
+Linear solver Schwarz: 36 systems of equations, 2 factorizations of the subdomains, 1006 FGMRES iterations (at most 30 per system), 0 systems solved with the direct solver (Pardiso)
+  time of the setups 4.54 s, of the iterations 33.54 s, factors 0.75 GB
+  at most 19 subdomains (largest with overlap: 10068 equations), 1386 equations of the coarse problem, 2 divisions into subdomains
+```
+
+If many systems are solved with the direct solver, use the direct solver for this step.
+
+**When to use it.** For three-dimensional models above about 100 000 equations, in particular with contact, structures or pore water pressures. Measured on a workstation with 16 cores (AMD Threadripper PRO 3955WX) with 8 threads for one system of each analysis, the same matrix for both solvers. PARDISO: analysis, factorization and solution; Schwarz: setup + iterations; memory: factors.
+
+| Model | Equations | Iterations | PARDISO | Schwarz |
+|-------|-----------|------------|---------|---------|
+| Laterally loaded monopile, [embedded shell](../tutorial/embedded-shells/monopile-lateral.md) | 22 983 | 25 | 0.38 s, 0.18 GB | 0.2 + 0.1 s, 0.14 GB |
+| Laterally loaded pile with contact, hypoplastic sand | 65 889 | 40 | 1.7 s, 0.86 GB | 0.7 + 0.5 s, 0.41 GB |
+| Layered ground with three [wells](boundary-conditions/well.md), u-p, 14 layers | 68 820 | 109 | 1.6 s, 0.88 GB | 0.7 + 1.4 s, 0.50 GB |
+| [Embedded pile next to a raft](../tutorial/staged-construction/pile-installation-3d.md) | 115 293 | 27 | 4.2 s, 1.7 GB | 1.2 + 0.5 s, 0.75 GB |
+| Excavation with contact at the wall, quadratic u-p elements | 132 871 | 50 | 15.6 s, 3.8 GB | 4.2 + 1.9 s, 1.7 GB |
+| the same, undrained | 132 871 | 73 | 14.5 s, 3.7 GB | 4.9 + 3.0 s, 1.7 GB |
+| Laterally loaded open tube with contact inside and outside | 160 362 | 58 | 10.2 s, 3.1 GB | 1.8 + 1.8 s, 1.1 GB |
+| Screw pile with contact | 293 070 | 49 | 18.9 s, 5.1 GB | 3.2 + 2.6 s, 2.0 GB |
+
+The setup is not repeated for every system: the factors are used for the following systems as long as this pays off. For the embedded pile next to a raft 91 systems needed 7 factorizations of the subdomains. The analyses take the same increments and Newton-Raphson iterations as with PARDISO (embedded pile 70, monopile 52, layered ground with wells 177 iterations), and the printed results agree within the tolerance of the Newton-Raphson iteration.
+
+Larger models: the laterally loaded tube with 741 846 equations needed at most 92 iterations per system and 5.6 GB for the factors, the excavation with 601 597 equations (quadratic u-p elements) at most 125 iterations and 8.7 GB; with contacts which open and close in every iteration one system took 32 s with 10 threads, including a new factorization of the subdomains.
+
+For plane models and small three-dimensional models the direct solvers are faster or equally fast. Flat models with thin layers need more iterations (layered ground: 109, with the extended overlap 42). The factors of the subdomains are factorized with PARDISO and the model is divided with METIS; a version of numgeo without them reports an error. The [arc-length control of the strength reduction](step/reduction.md) needs a direct solver.
+
+Example:
+
+`*Solver, Schwarz` (default settings)  
+`*Solver, Schwarz, overlap=2` (fewer iterations, more memory)  
+`*Solver, Schwarz, fallback=no` (model too large for a direct solver)
 
 ### LIS solver library
 

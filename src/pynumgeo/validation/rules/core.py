@@ -20,6 +20,7 @@
 # 21.12.2026, J. Machacek - Refresh load and step reader source references
 # 22.12.2026, J. Machacek - Line numbers of the numgeo source with Maxwell damping
 # 25.12.2026, J. Machacek - Node set of *Well (NG-REF-002), line numbers of the sources
+# 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Core rules: mesh, names, references, materials, steps.
 
@@ -99,7 +100,7 @@ def element_labels(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-003",
     "error",
     "connectivity must refer to defined nodes",
-    source="src/database/database.f90:2250-2267",
+    source="src/database/database.f90:2291-2308",
 )
 def connectivity(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -125,7 +126,7 @@ def connectivity(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-004",
     "error",
     "every node must be used by an element",
-    source="src/database/database.f90:2279-2289",
+    source="src/database/database.f90:2320-2330",
 )
 def unused_nodes(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -249,7 +250,7 @@ def undefined_nodes_ignored(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MESH-008 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:538-546")
+@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:539-547")
 def elements_without_material(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
     if not m.blocks:
@@ -395,7 +396,7 @@ def step_refs(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-001",
     "error",
     "*Mechanical needs a known model with exactly the library's number of parameters",
-    source="src/input/read_material_.f90:316-324,570-575",
+    source="src/input/read_material_.f90:318-326,572-577",
 )
 def mechanical(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -516,7 +517,7 @@ _PROCEDURE_DATA = {
     "NG-STEP-010",
     "error",
     "the procedure line needs its time data",
-    source="src/input/read_step_.f90:421-696",
+    source="src/input/read_step_.f90:423-698",
 )
 def procedure_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -544,7 +545,7 @@ def procedure_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-011",
     "error",
     "field output must name its format (vtk or gid)",
-    source="src/input/read_step_.f90:1833-1837",
+    source="src/input/read_step_.f90:1926-1930",
 )
 def field_output_format(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -586,7 +587,7 @@ def increments(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-013 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:311-318")
+@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:313-320")
 def step_names(ctx: Context) -> Iterator[Finding]:
     for i, st in enumerate(ctx.deck.steps):
         if not st.name:

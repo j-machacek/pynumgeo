@@ -821,7 +821,7 @@ class _Reader:
                 "error",
                 "name= must be the first option of *Step",
                 b,
-                source="src/input/read_step_.f90:302-309",
+                source="src/input/read_step_.f90:304-311",
             )
         name = (opts[0].value_cased or "") if opts else ""
         st: dict[str, object] = {}
@@ -850,7 +850,7 @@ class _Reader:
                         "error",
                         f"unknown value {o.value_cased!r} of nlgeom; use nlgeom, nlgeom=yes or nlgeom=no",
                         b,
-                        source="src/input/read_step_.f90:346-356",
+                        source="src/input/read_step_.f90:348-358",
                     )
                 elif k == "SCALEFACTOR":
                     self.issue(
@@ -858,7 +858,7 @@ class _Reader:
                         "error",
                         f"scalefactor= needs a number, got {o.value_cased!r}",
                         b,
-                        source="src/input/read_step_.f90:367-372",
+                        source="src/input/read_step_.f90:369-374",
                     )
                 else:
                     self.issue(
@@ -866,7 +866,7 @@ class _Reader:
                         "error",
                         f"unknown *Step option {o.key_cased!r}",
                         b,
-                        source="src/input/read_step_.f90:374-378",
+                        source="src/input/read_step_.f90:376-380",
                     )
         kids = list(b.children)
         if kids and kids[-1].keyword == "*ENDSTEP":
