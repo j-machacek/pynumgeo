@@ -140,7 +140,7 @@
      "doc": "docs/reference/accelerator.md",
      "match": "substring of the whole option text, tested in order BACK-LOOKING, LINEAR, RELAXATION, ANDERSON ('TYPE=' itself is not parsed)",
      "name": "TYPE (method)",
-     "notes": "No match -> error (2954-2958). u-T solid elements -> stop (src/database/database.f90:1763).",
+     "notes": "No match -> error (2954-2958). u-T solid elements -> stop (src/database/database.f90:1753).",
      "required": true,
      "source": {
       "anchor": "5317cecada1bfee5",
@@ -428,14 +428,14 @@
     "*SOLIDSECTION",
     "*SOLIDSECTION,"
    ],
-   "notes": "No data line, except the file name with FROM-FILE. An Abaqus-style data line ',' becomes an empty line after preprocessing and is then rejected as invalid statement (read_input.f90:516-526). A third option (e.g. Abaqus CONTROLS=) corrupts the parse. Counted by substring in scanning (scanning_for_numbers_.f90:115-116). Elements without material -> stop in complete_database (database.f90:531-539). FROM-FILE (numgeo-src 60135dc, 29.10.2026): the materials are assigned after the whole input file has been read, in the order of the assignments (read_input.f90:599-612; assign_material_from_file, read_solid_section_.f90:282-881); *Initial conditions, type=state variables and *Modify resolve the state variable per material of the elements (resolve_state_variable_indices). Line numbers of read_solid_section_.f90 and database.f90 refer to numgeo-src 7052b69, those of read_input.f90 to numgeo-src d4f4389.",
+   "notes": "No data line, except the file name with FROM-FILE. An Abaqus-style data line ',' becomes an empty line after preprocessing and is then rejected as invalid statement (read_input.f90:516-526). A third option (e.g. Abaqus CONTROLS=) corrupts the parse. Counted by substring in scanning (scanning_for_numbers_.f90:115-116). Elements without material -> stop in complete_database (database.f90:528-536). FROM-FILE (numgeo-src 60135dc, 29.10.2026): the materials are assigned after the whole input file has been read, in the order of the assignments (read_input.f90:599-612; assign_material_from_file, read_solid_section_.f90:282-881); *Initial conditions, type=state variables and *Modify resolve the state variable per material of the elements (resolve_state_variable_indices). Line numbers of read_solid_section_.f90 and database.f90 refer to numgeo-src 7052b69, those of read_input.f90 to numgeo-src d4f4389.",
    "options": [
     {
      "default": false,
      "default_source": {
       "anchor": "d9653b406f1719fa",
       "file": "src/database/database.f90",
-      "line": 198,
+      "line": 195,
       "routine": "section_ty"
      },
      "doc": "docs/reference/assign_material.md",
@@ -493,7 +493,7 @@
      "default_source": {
       "anchor": "ec8816ed5bd8cd06",
       "file": "src/database/database.f90",
-      "line": 199,
+      "line": 196,
       "routine": "section_ty"
      },
      "doc": "docs/reference/assign_material.md#materials-from-a-point-file",
@@ -1310,7 +1310,7 @@
     "*BOUNDARY",
     "*BOUNDARY,"
    ],
-   "notes": "Appended to cdb%step(istep)%bcs after model-level BCs of step 1 (l.1347-1355). Node set must exist (l.1583-1591). Values are total values (u = value*amp) except INCREMENT/VELOCITY/ACCELERATION (soe_apply_boundary_conditions_.f90:135-267). Active only in this step. TT: only type 0, value > 0, corner nodes (src/database/database.f90:1792-1809).",
+   "notes": "Appended to cdb%step(istep)%bcs after model-level BCs of step 1 (l.1347-1355). Node set must exist (l.1583-1591). Values are total values (u = value*amp) except INCREMENT/VELOCITY/ACCELERATION (soe_apply_boundary_conditions_.f90:135-267). Active only in this step. TT: only type 0, value > 0, corner nodes (src/database/database.f90:1782-1799).",
    "options": [
     {
      "default": 0,
@@ -1516,7 +1516,7 @@
     "*BOUNDARY-FLEXIBLE",
     "*BOUNDARY-FLEXIBLE,"
    ],
-   "notes": "Imposed after assembly by modifying matrix/solution (src/soe/soe_impose_flexible_boundary_conditions_.f90); type 1 releases nodes where the hydrostatic target < 0 (l.137). TT rejected (database.f90:1379-1384).",
+   "notes": "Imposed after assembly by modifying matrix/solution (src/soe/soe_impose_flexible_boundary_conditions_.f90); type 1 releases nodes where the hydrostatic target < 0 (l.137). TT rejected (database.f90:1396-1401).",
    "options": [
     {
      "default": 0,
@@ -1649,7 +1649,7 @@
       {
        "default": 0.0,
        "name": "cavitation_bulk_modulus",
-       "notes": "0 -> element uses 10 (element_UP_saturated_.f90:410-411)",
+       "notes": "0 -> element uses 10 (element_UP_saturated_.f90:409-410)",
        "required": false,
        "source": {
         "anchor": "06877ab6181e8378",
@@ -2085,7 +2085,7 @@
        "source": {
         "anchor": "1083cf0895b2e0b9",
         "file": "src/input/read_contact_pairing_.f90",
-        "line": 387,
+        "line": 386,
         "routine": "read_contact_pairing"
        },
        "type": "name",
@@ -2098,7 +2098,7 @@
        "source": {
         "anchor": "b74ba6de9e3441d7",
         "file": "src/input/read_contact_pairing_.f90",
-        "line": 389,
+        "line": 388,
         "routine": "read_contact_pairing"
        },
        "type": "name",
@@ -2109,7 +2109,7 @@
      "source": {
       "anchor": "ac0b52a2ae6ef999",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 363,
+      "line": 362,
       "routine": "read_contact_pairing"
      }
     }
@@ -2125,7 +2125,7 @@
    "handler": {
     "anchor": "5427f6c735a54a4e",
     "file": "src/input/read_contact_pairing_.f90",
-    "line": 73,
+    "line": 72,
     "routine": "read_contact_pairing"
    },
    "keyword": "*CONTACTPAIR",
@@ -2145,7 +2145,7 @@
      "source": {
       "anchor": "638cd115e8d1aa7d",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 296,
+      "line": 295,
       "routine": "read_contact_pairing"
      },
      "value_type": "name",
@@ -2162,7 +2162,7 @@
      "source": {
       "anchor": "d00eea15de55d2c8",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 121,
+      "line": 120,
       "routine": "read_contact_pairing"
      },
      "value_type": "enum",
@@ -2180,7 +2180,7 @@
      "default_source": {
       "anchor": "f826800177bfb0c5",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 97,
+      "line": 96,
       "routine": "read_contact_pairing"
      },
      "doc": null,
@@ -2191,7 +2191,7 @@
      "source": {
       "anchor": "fc0686bbd5e96128",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 138,
+      "line": 137,
       "routine": "read_contact_pairing"
      },
      "value_type": "flag",
@@ -2202,7 +2202,7 @@
      "default_source": {
       "anchor": "f51e0baf331816bf",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 96,
+      "line": 95,
       "routine": "read_contact_pairing"
      },
      "doc": null,
@@ -2213,7 +2213,7 @@
      "source": {
       "anchor": "f837110a19c63f17",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 142,
+      "line": 141,
       "routine": "read_contact_pairing"
      },
      "value_type": "flag",
@@ -2224,7 +2224,7 @@
      "default_source": {
       "anchor": "e49c5122622b7dd4",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 98,
+      "line": 97,
       "routine": "read_contact_pairing"
      },
      "doc": null,
@@ -2235,7 +2235,7 @@
      "source": {
       "anchor": "d510ceabd0637079",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 146,
+      "line": 145,
       "routine": "read_contact_pairing"
      },
      "value_type": "flag",
@@ -2246,7 +2246,7 @@
      "default_source": {
       "anchor": "01fe627edf20775f",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 99,
+      "line": 98,
       "routine": "read_contact_pairing"
      },
      "doc": null,
@@ -2257,7 +2257,7 @@
      "source": {
       "anchor": "82c36b5a20b68eb7",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 150,
+      "line": 149,
       "routine": "read_contact_pairing"
      },
      "value_type": "flag",
@@ -2279,7 +2279,7 @@
      "source": {
       "anchor": "8a168df0c6a536d4",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 154,
+      "line": 153,
       "routine": "read_contact_pairing"
      },
      "value_type": "int",
@@ -2296,12 +2296,12 @@
      "doc": null,
      "match": "name 'DOUBLEPASS'",
      "name": "DOUBLEPASS",
-     "notes": "IPS: second pass with the integration points of the master surface. Error together with the option water-filled gap of the interaction: each pass integrates the pore water pressure (src/input/read_contact_pairing_.f90:333-338; uncommitted numgeo-src of 15.11.2026). Error together with SLIDING=SMALL: the reference of small sliding is kept for the integration points of the slave surface only (250-254; numgeo-src 1f48283); such a pair can also not be changed with *Model change, contact pair (src/input/read_model_change_.f90:210-215).",
+     "notes": "IPS: second pass with the integration points of the master surface. Error together with the option water-filled gap of the interaction: each pass integrates the pore water pressure (src/input/read_contact_pairing_.f90:332-337; uncommitted numgeo-src of 15.11.2026). Error together with SLIDING=SMALL: the reference of small sliding is kept for the integration points of the slave surface only (250-254; numgeo-src 1f48283); such a pair can also not be changed with *Model change, contact pair (src/input/read_model_change_.f90:210-215).",
      "required": false,
      "source": {
       "anchor": "344c6c1d4f281e3b",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 164,
+      "line": 163,
       "routine": "read_contact_pairing"
      },
      "value_type": "flag",
@@ -2312,7 +2312,7 @@
      "default_source": {
       "anchor": "ebc9ee2302ed3ba7",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 100,
+      "line": 99,
       "routine": "read_contact_pairing"
      },
      "doc": "docs/reference/contacts/contact-pair.md",
@@ -2323,7 +2323,7 @@
      "source": {
       "anchor": "ea0afaf3ede77ac8",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 169,
+      "line": 168,
       "routine": "read_contact_pairing"
      },
      "value_type": "enum",
@@ -2348,7 +2348,7 @@
      "source": {
       "anchor": "ecd52f817749be3b",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 183,
+      "line": 182,
       "routine": "read_contact_pairing"
      },
      "value_type": "enum",
@@ -2362,7 +2362,7 @@
      "default_source": {
       "anchor": "1c69226b10c2a6a1",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 241,
+      "line": 240,
       "routine": "read_contact_pairing"
      },
      "doc": "docs/reference/contacts/contact-pair.md",
@@ -2373,7 +2373,7 @@
      "source": {
       "anchor": "c3066d3f8b7a9094",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 199,
+      "line": 198,
       "routine": "read_contact_pairing"
      },
      "value_type": "enum",
@@ -3581,7 +3581,7 @@
     "*ELEMENT",
     "*ELEMENT,"
    ],
-   "notes": "Element label > 0 (read_elements_.f90:167-170), unique within its part (187-192). Node references are labels; resolved later via mdb%node_topology (database.f90:652-681); undefined node label -> stop (database.f90:1888-1905). With parts: *ELEMENT outside *PART (meshed on part) or outside *INSTANCE (meshed on instance) -> error (read_input.f90:321-340). Two-line records are detected by the number of nodes of the element type (numgeo-src 38dbaf83). Each *ELEMENT block has exactly one TYPE; several blocks (also of different types) are allowed.",
+   "notes": "Element label > 0 (read_elements_.f90:167-170), unique within its part (187-192). Node references are labels; resolved later via mdb%node_topology (database.f90:649-678); undefined node label -> stop (database.f90:1888-1905). With parts: *ELEMENT outside *PART (meshed on part) or outside *INSTANCE (meshed on instance) -> error (read_input.f90:321-340). Two-line records are detected by the number of nodes of the element type (numgeo-src 38dbaf83). Each *ELEMENT block has exactly one TYPE; several blocks (also of different types) are allowed.",
    "options": [
     {
      "default": null,
@@ -3589,7 +3589,7 @@
      "doc": "docs/reference/element/index.md",
      "match": "name 'TYPE', any position; value = element type",
      "name": "TYPE",
-     "notes": "Exact match (after upper-casing) against lib%element_list (src/database/library_.f90:220-222) by get_label_from_name (database.f90:410-424); unknown -> error (read_elements_.f90:102-107, scanning_for_numbers_.f90:209-214). Abaqus aliases C3D20R/C3D20->U20-SOLID, C3D8R->U8-SOLID-3D-RED, C3D8->U8-SOLID-3D (read_elements_.f90:78-88). C3D20/C3D20R additionally switch on the bi-quadratic transformation (scanning:192-195).",
+     "notes": "Exact match (after upper-casing) against lib%element_list (src/database/library_.f90:220-222) by get_label_from_name (database.f90:407-421); unknown -> error (read_elements_.f90:102-107, scanning_for_numbers_.f90:209-214). Abaqus aliases C3D20R/C3D20->U20-SOLID, C3D8R->U8-SOLID-3D-RED, C3D8->U8-SOLID-3D (read_elements_.f90:78-88). C3D20/C3D20R additionally switch on the bi-quadratic transformation (scanning:192-195).",
      "required": true,
      "source": {
       "anchor": "cfd87a9f0cc314b7",
@@ -4688,7 +4688,7 @@
     "*EQUATION",
     "*EQUATION,"
    ],
-   "notes": "Equation arrays are pre-allocated by counting '*EQUATION' substrings per step in src/input/scanning_for_numbers_.f90:373-385. General type: sets are swapped so that set 1 is the smaller (l.236-244). TT rejected (database.f90:1366-1370).",
+   "notes": "Equation arrays are pre-allocated by counting '*EQUATION' substrings per step in src/input/scanning_for_numbers_.f90:373-385. General type: sets are swapped so that set 1 is the smaller (l.236-244). TT rejected (database.f90:1382-1387).",
    "options": [
     {
      "default": null,
@@ -5841,7 +5841,7 @@
      "default_source": {
       "anchor": "c547af904f09594d",
       "file": "src/database/database.f90",
-      "line": 1418,
+      "line": 1435,
       "routine": "set_hydraulic_defaults"
      },
      "doc": null,
@@ -6757,7 +6757,7 @@
      "doc": null,
      "match": "name 'WATER-FILLEDGAP' or 'WATERFILLEDGAP'",
      "name": "WATER-FILLEDGAP",
-     "notes": "Requires MECHANICAL=PENALTY (src/input/read_interaction_.f90:735). A contact pair with this interaction must use IPS, element mortar or NTN and frictionless contact or the friction models COULOMB, MOHR-COULOMB/MC; with IPS not together with DOUBLEPASS (src/input/read_contact_pairing_.f90:323-348; lines of numgeo-src d4f4389). Implicit dynamics: the volume rate of the gap is an outflow of the pore water, the gap water enters the mass balance of the pore water (numgeo-src d80e8c3, 05.12.2026).",
+     "notes": "Requires MECHANICAL=PENALTY (src/input/read_interaction_.f90:735). A contact pair with this interaction must use IPS, element mortar or NTN and frictionless contact or the friction models COULOMB, MOHR-COULOMB/MC; with IPS not together with DOUBLEPASS (src/input/read_contact_pairing_.f90:322-347; lines of numgeo-src d4f4389). Implicit dynamics: the volume rate of the gap is an outflow of the pore water, the gap water enters the mass balance of the pore water (numgeo-src d80e8c3, 05.12.2026).",
      "required": false,
      "source": {
       "anchor": "28b2a67774c0da2f",
@@ -7238,7 +7238,7 @@
      "default": null,
      "default_source": null,
      "doc": null,
-     "match": "text after '*MECHANICAL=' compared with trim() against lib%material%name (exact, upper case; get_label_from_name database.f90:401-415)",
+     "match": "text after '*MECHANICAL=' compared with trim() against lib%material%name (exact, upper case; get_label_from_name database.f90:398-412)",
      "name": "value (model name)",
      "notes": "Unknown name -> error (296-300). A second *MECHANICAL in the same material -> error (303-307, not detected for USER). Public build rejects models with public=.false. (510-515). Optional-parameter defaults copied from the library (553-561).",
      "required": true,
@@ -7354,7 +7354,7 @@
    "match_forms": [
     "*MECHANICALVISCOSITY="
    ],
-   "notes": "Sets phantom_viscosity active (1297). Not allowed with u-T elements (database.f90:1313-1315).",
+   "notes": "Sets phantom_viscosity active (1297). Not allowed with u-T elements (database.f90:1313-1314).",
    "options": [
     {
      "default": null,
@@ -7878,7 +7878,7 @@
     "*MODIFY",
     "*MODIFY,"
    ],
-   "notes": "Sets modify_is_active (3299); read_step backspaces after read_modify (3301). u-T -> stop (database.f90:1354). Undocumented.",
+   "notes": "Sets modify_is_active (3299); read_step backspaces after read_modify (3301). u-T -> stop (database.f90:1370). Undocumented.",
    "options": [
     {
      "default": null,
@@ -8731,7 +8731,7 @@
      "doc": null,
      "match": "name 'WATER-FILLEDGAP' or 'WATERFILLEDGAP'",
      "name": "WATER-FILLEDGAP",
-     "notes": "Requires MECHANICAL=PENALTY (src/input/read_interaction_.f90:735). A contact pair with this interaction must use IPS, element mortar or NTN and frictionless contact or the friction models COULOMB, MOHR-COULOMB/MC; with IPS not together with DOUBLEPASS (src/input/read_contact_pairing_.f90:323-348; IPS and the check of DOUBLEPASS: uncommitted numgeo-src of 15.11.2026). Implicit dynamics: the volume rate of the gap is an outflow of the pore water, the gap water enters the mass balance of the pore water (numgeo-src d80e8c3, 05.12.2026).",
+     "notes": "Requires MECHANICAL=PENALTY (src/input/read_interaction_.f90:735). A contact pair with this interaction must use IPS, element mortar or NTN and frictionless contact or the friction models COULOMB, MOHR-COULOMB/MC; with IPS not together with DOUBLEPASS (src/input/read_contact_pairing_.f90:322-347; IPS and the check of DOUBLEPASS: uncommitted numgeo-src of 15.11.2026). Implicit dynamics: the volume rate of the gap is an outflow of the pore water, the gap water enters the mass balance of the pore water (numgeo-src d80e8c3, 05.12.2026).",
      "required": false,
      "source": {
       "anchor": "28b2a67774c0da2f",
@@ -9180,7 +9180,7 @@
      "doc": "docs/reference/nset.md",
      "match": "name 'NSET' with a value after '='",
      "name": "NSET",
-     "notes": "'NAME=' is NOT accepted (unknown option error, read_set_.f90:154-158; missing NSET error 174-177). Empty name -> error (193-196). Name stored len 256 (database.f90:143).",
+     "notes": "'NAME=' is NOT accepted (unknown option error, read_set_.f90:154-158; missing NSET error 174-177). Empty name -> error (193-196). Name stored len 256 (database.f90:140).",
      "required": true,
      "source": {
       "anchor": "a8309080d08df2d6",
@@ -9655,7 +9655,7 @@
      "doc": "docs/reference/index.md",
      "match": "no key check: value = text after the first '=' of the option string (split at '='); any further text (e.g. ',X') stays in the name",
      "name": "NAME",
-     "notes": "Stored in mdb%part(ipart)%name (len 269, src/database/database.f90:164). Exact-match target of *INSTANCE PART=.",
+     "notes": "Stored in mdb%part(ipart)%name (len 269, src/database/database.f90:161). Exact-match target of *INSTANCE PART=.",
      "required": true,
      "source": {
       "anchor": "9aa3b35fe3cc0a83",
@@ -10015,7 +10015,7 @@
      "default_source": {
       "anchor": "9c69f21edae27a40",
       "file": "src/database/step_ty_.f90",
-      "line": 157,
+      "line": 158,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10037,7 +10037,7 @@
      "default_source": {
       "anchor": "12ead5fe6e438883",
       "file": "src/database/step_ty_.f90",
-      "line": 158,
+      "line": 159,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10066,7 +10066,7 @@
      "default_source": {
       "anchor": "e43d4d46f071a020",
       "file": "src/database/step_ty_.f90",
-      "line": 160,
+      "line": 161,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10095,7 +10095,7 @@
      "default_source": {
       "anchor": "41f753327a266220",
       "file": "src/database/step_ty_.f90",
-      "line": 162,
+      "line": 163,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10117,7 +10117,7 @@
      "default_source": {
       "anchor": "9ccb40cab86e3355",
       "file": "src/database/step_ty_.f90",
-      "line": 163,
+      "line": 164,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10143,7 +10143,7 @@
      "default_source": {
       "anchor": "eabb44bdb2380276",
       "file": "src/database/step_ty_.f90",
-      "line": 164,
+      "line": 165,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10165,7 +10165,7 @@
      "default_source": {
       "anchor": "0a2185143c9043b5",
       "file": "src/database/step_ty_.f90",
-      "line": 166,
+      "line": 167,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10187,7 +10187,7 @@
      "default_source": {
       "anchor": "b802df2a484e70fd",
       "file": "src/database/step_ty_.f90",
-      "line": 168,
+      "line": 169,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10209,7 +10209,7 @@
      "default_source": {
       "anchor": "d2b2c2a4e3e3d9b0",
       "file": "src/database/step_ty_.f90",
-      "line": 169,
+      "line": 170,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10231,7 +10231,7 @@
      "default_source": {
       "anchor": "ecb2ba31ba1bfbbe",
       "file": "src/database/step_ty_.f90",
-      "line": 170,
+      "line": 171,
       "routine": "pfem_remeshing_ty"
      },
      "doc": null,
@@ -10821,7 +10821,7 @@
      "default_source": {
       "anchor": "c5327bb5db891919",
       "file": "src/database/step_ty_.f90",
-      "line": 93,
+      "line": 94,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10843,7 +10843,7 @@
      "default_source": {
       "anchor": "0bf4278692b7fac5",
       "file": "src/database/step_ty_.f90",
-      "line": 102,
+      "line": 103,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10865,7 +10865,7 @@
      "default_source": {
       "anchor": "d344e0ca4d729cc7",
       "file": "src/database/step_ty_.f90",
-      "line": 99,
+      "line": 100,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10887,7 +10887,7 @@
      "default_source": {
       "anchor": "acd16c3c3e11e488",
       "file": "src/database/step_ty_.f90",
-      "line": 100,
+      "line": 101,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10909,7 +10909,7 @@
      "default_source": {
       "anchor": "ab14597d2761e5b6",
       "file": "src/database/step_ty_.f90",
-      "line": 101,
+      "line": 102,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -10931,7 +10931,7 @@
      "default_source": {
       "anchor": "ea0e3145c12c0b86",
       "file": "src/database/step_ty_.f90",
-      "line": 98,
+      "line": 99,
       "routine": "reduction_arc_length_ty"
      },
      "doc": "docs/reference/step/reduction.md",
@@ -11081,7 +11081,7 @@
     "*RESET",
     "*RESET,"
    ],
-   "notes": "Options after '*RESET,' ignored. Applied at step start and again after a restart read (src/main.f90:550, 657). u-T -> stop (database.f90:1354).",
+   "notes": "Options after '*RESET,' ignored. Applied at step start and again after a restart read (src/main.f90:550, 657). u-T -> stop (database.f90:1370).",
    "options": [],
    "parent": "*STEP",
    "public_version_restricted": false
@@ -11528,7 +11528,7 @@
     "*ROBIN",
     "*ROBIN,"
    ],
-   "notes": "Penalty constraint assembled in src/fem/fem_global_assemble_robin_.f90 (lhs += penalty, f_ext += (target-u)*penalty; type 1 skipped where target < 0; PW and PA with -penalty, sign of the assembled mass balance, except nodes of u-p-U elements: inflow penalty*(target-p)). TT rejected (database.f90:1372-1377).",
+   "notes": "Penalty constraint assembled in src/fem/fem_global_assemble_robin_.f90 (lhs += penalty, f_ext += (target-u)*penalty; type 1 skipped where target < 0; PW and PA with -penalty, sign of the assembled mass balance, except nodes of u-p-U elements: inflow penalty*(target-p)). TT rejected (database.f90:1389-1394).",
    "options": [
     {
      "default": 0,
@@ -12092,7 +12092,7 @@
    "match_forms": [
     "*SPECIFICHEAT"
    ],
-   "notes": "Finite and positive (database.f90:1299-1304). Required for u-T solid elements. Repeated definitions are rejected.",
+   "notes": "Finite and positive (database.f90:1298-1304). Required for u-T solid elements. Repeated definitions are rejected.",
    "options": [],
    "parent": "*MATERIAL",
    "public_version_restricted": false
@@ -12293,7 +12293,7 @@
      "doc": "docs/reference/step/index.md",
      "match": "name 'NLGEOM'; without value, YES, ON or TRUE: on; NO, OFF or FALSE: off; any other value -> error",
      "name": "NLGEOM",
-     "notes": "Versions before numgeo-src 38dbaf83 ignored the value, NLGEOM=NO activated the geometric nonlinearity. u-T solid elements: NLGEOM -> stop (src/database/database.f90:1754 check_thermal_elements).",
+     "notes": "Versions before numgeo-src 38dbaf83 ignored the value, NLGEOM=NO activated the geometric nonlinearity. u-T solid elements: NLGEOM -> stop (src/database/database.f90:1744 check_thermal_elements).",
      "required": false,
      "source": {
       "anchor": "87c8aace50923e5f",
@@ -12322,7 +12322,7 @@
      "doc": "docs/reference/step/index.md",
      "match": "name 'NOCUTBACK' (doc spelling 'no cut back'; blanks are deleted)",
      "name": "NOCUTBACK",
-     "notes": "Runtime: cutbacks still occur until dt <= dtmin, then the non-converged increment is accepted (src/soe/convergence_.f90:1555-1564, src/fem/fem_global_estimate_current_dt_.f90:122-126); in *REDUCTION accepted at maxIter directly (convergence_.f90:1547). Copied to safety%no_cutback for *REDUCTION (480).",
+     "notes": "Runtime: cutbacks still occur until dt <= dtmin, then the non-converged increment is accepted (src/soe/convergence_.f90:1565-1574, src/fem/fem_global_estimate_current_dt_.f90:122-126); in *REDUCTION accepted at maxIter directly (convergence_.f90:1557). Copied to safety%no_cutback for *REDUCTION (480).",
      "required": false,
      "source": {
       "anchor": "4fcbbe25b957ac22",
@@ -12453,7 +12453,7 @@
     "*SUBMODEL",
     "*SUBMODEL,"
    ],
-   "notes": "Sets submodel%use_submodel (3326). u-T -> stop (database.f90:1357).",
+   "notes": "Sets submodel%use_submodel (3326). u-T -> stop (database.f90:1373).",
    "options": [
     {
      "default": 0,
@@ -12986,7 +12986,7 @@
    "match_forms": [
     "*THERMALCONDUCTIVITY"
    ],
-   "notes": "Finite and non-negative (database.f90:1293-1298). Required for u-T solid elements. Repeated definitions are rejected.",
+   "notes": "Finite and non-negative (database.f90:1292-1297). Required for u-T solid elements. Repeated definitions are rejected.",
    "options": [],
    "parent": "*MATERIAL",
    "public_version_restricted": false
@@ -13461,7 +13461,7 @@
     "*UBOUNDARY",
     "*UBOUNDARY,"
    ],
-   "notes": "user=.true. (l.1359). On first use runs ./user_boundary_conditions.sh (chmod +x) or requires user_boundary_conditions.so (Windows: .bat/.dll) in the working directory, else error (l.1368-1399). The user routine receives bc_value=(u,v,a) current solution values and the result replaces u (type 0), v,a (type 1) or a (type 2); the data-line magnitude is NOT used (soe_apply_boundary_conditions_.f90:288-353). Types 3-6 are parsed but have no effect for user BCs. TT rejected (database.f90:1393).",
+   "notes": "user=.true. (l.1359). On first use runs ./user_boundary_conditions.sh (chmod +x) or requires user_boundary_conditions.so (Windows: .bat/.dll) in the working directory, else error (l.1368-1399). The user routine receives bc_value=(u,v,a) current solution values and the result replaces u (type 0), v,a (type 1) or a (type 2); the data-line magnitude is NOT used (soe_apply_boundary_conditions_.f90:288-353). Types 3-6 are parsed but have no effect for user BCs. TT rejected (database.f90:1410).",
    "options": [
     {
      "default": 0,
@@ -13554,7 +13554,7 @@
        "source": {
         "anchor": "fed57cf66553bca9",
         "file": "src/input/read_well_.f90",
-        "line": 134,
+        "line": 138,
         "routine": "read_well"
        },
        "type": "name",
@@ -13567,7 +13567,7 @@
        "source": {
         "anchor": "fed57cf66553bca9",
         "file": "src/input/read_well_.f90",
-        "line": 134,
+        "line": 138,
         "routine": "read_well"
        },
        "type": "real",
@@ -13580,7 +13580,7 @@
        "source": {
         "anchor": "fed57cf66553bca9",
         "file": "src/input/read_well_.f90",
-        "line": 134,
+        "line": 138,
         "routine": "read_well"
        },
        "type": "real",
@@ -13593,7 +13593,7 @@
        "source": {
         "anchor": "fed57cf66553bca9",
         "file": "src/input/read_well_.f90",
-        "line": 134,
+        "line": 138,
         "routine": "read_well"
        },
        "type": "real",
@@ -13604,7 +13604,7 @@
      "source": {
       "anchor": "b24f308ecfde7620",
       "file": "src/input/read_well_.f90",
-      "line": 129,
+      "line": 133,
       "routine": "read_well"
      }
     }
@@ -13620,7 +13620,7 @@
    "handler": {
     "anchor": "99685429dce4c9f8",
     "file": "src/input/read_well_.f90",
-    "line": 37,
+    "line": 38,
     "routine": "read_well"
    },
    "keyword": "*WELL",
@@ -13628,7 +13628,7 @@
     "*WELL",
     "*WELL,"
    ],
-   "notes": "numgeo-src working tree of 25.12.2026. One water level for all nodes of the set, additional unknown; the discharge is reduced if the limit of the level is reached. Belongs to the step (define it again in the next step). Error for: explicit dynamic steps, *PFEM remeshing, nodes with a prescribed pore water pressure, nodes of two wells, u-p-U elements and elements with pore air pressure or concentration (initialize_wells, src/fem/fem_global_assemble_wells_.f90). The keyword line and its options are one input line. Results: <job>-well-<NAME>.res.",
+   "notes": "numgeo-src working tree of 25.12.2026. One water level for all nodes of the set, additional unknown; the discharge is reduced if the limit of the level is reached. Belongs to the step (define it again in the next step). Error for: explicit dynamic steps, *PFEM remeshing, nodes with a prescribed pore water pressure, nodes of two wells, u-p-U elements and elements with pore air pressure or concentration (initialize_wells, src/fem/fem_global_wells_.f90). The keyword line and its options are one input line. Results: <job>-well-<NAME>.res.",
    "options": [
     {
      "default": null,
@@ -13641,7 +13641,7 @@
      "source": {
       "anchor": "eba684fa03b05221",
       "file": "src/input/read_well_.f90",
-      "line": 70,
+      "line": 73,
       "routine": "read_well"
      },
      "value_type": "name",
@@ -13663,7 +13663,7 @@
      "source": {
       "anchor": "ce19e2890d3abfa8",
       "file": "src/input/read_well_.f90",
-      "line": 76,
+      "line": 79,
       "routine": "read_well"
      },
      "value_type": "enum",
@@ -13688,7 +13688,7 @@
      "source": {
       "anchor": "7498d3ab02fe7850",
       "file": "src/input/read_well_.f90",
-      "line": 86,
+      "line": 89,
       "routine": "read_well"
      },
      "value_type": "real",
@@ -13710,7 +13710,7 @@
      "source": {
       "anchor": "9adc8d66945ad35e",
       "file": "src/input/read_well_.f90",
-      "line": 89,
+      "line": 92,
       "routine": "read_well"
      },
      "value_type": "real",
@@ -13732,7 +13732,7 @@
      "source": {
       "anchor": "4dc7c483e2f31a6b",
       "file": "src/input/read_well_.f90",
-      "line": 92,
+      "line": 95,
       "routine": "read_well"
      },
      "value_type": "real",
@@ -13749,7 +13749,7 @@
      "source": {
       "anchor": "8cff107b69921ad1",
       "file": "src/input/read_well_.f90",
-      "line": 95,
+      "line": 98,
       "routine": "read_well"
      },
      "value_type": "real",
@@ -13771,7 +13771,7 @@
      "source": {
       "anchor": "46c828c854104010",
       "file": "src/input/read_well_.f90",
-      "line": 100,
+      "line": 104,
       "routine": "read_well"
      },
      "value_type": "flag",
@@ -13788,7 +13788,7 @@
      "source": {
       "anchor": "b56e59a2a38372e8",
       "file": "src/input/read_well_.f90",
-      "line": 103,
+      "line": 107,
       "routine": "read_well"
      },
      "value_type": "flag",
@@ -13805,7 +13805,7 @@
      "source": {
       "anchor": "b5e932928644fa7e",
       "file": "src/input/read_well_.f90",
-      "line": 107,
+      "line": 111,
       "routine": "read_well"
      },
      "value_type": "name",
@@ -14190,7 +14190,7 @@
      "source": {
       "anchor": "62df9cc05534711e",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 123,
+      "line": 122,
       "routine": "read_contact_pairing"
      }
     },
@@ -14214,7 +14214,7 @@
      "source": {
       "anchor": "62df9cc05534711e",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 123,
+      "line": 122,
       "routine": "read_contact_pairing"
      }
     },
@@ -14238,7 +14238,7 @@
      "source": {
       "anchor": "7eba26b70aeb2fd0",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 129,
+      "line": 128,
       "routine": "read_contact_pairing"
      }
     },
@@ -14262,7 +14262,7 @@
      "source": {
       "anchor": "421f7966103127e7",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 127,
+      "line": 126,
       "routine": "read_contact_pairing"
      }
     },
@@ -14286,7 +14286,7 @@
      "source": {
       "anchor": "d72d16eee9fcc03b",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 125,
+      "line": 124,
       "routine": "read_contact_pairing"
      }
     },
@@ -14310,7 +14310,7 @@
      "source": {
       "anchor": "d72d16eee9fcc03b",
       "file": "src/input/read_contact_pairing_.f90",
-      "line": 125,
+      "line": 124,
       "routine": "read_contact_pairing"
      }
     }
@@ -16187,7 +16187,7 @@
      "keyword": "*BOUNDARY",
      "meaning": "du = value*amp(1) per increment relative to the last converged increment u0 (value 0 = hold current position)",
      "model_level": false,
-     "source": "src/input/read_step_.f90:1544-1549; src/soe/soe_apply_boundary_conditions_.f90:233-237; u0 update src/soe/soe_.f90:883 (soe_save_converged_state)",
+     "source": "src/input/read_step_.f90:1544-1549; src/soe/soe_apply_boundary_conditions_.f90:233-237; u0 update src/soe/soe_.f90:886 (soe_save_converged_state)",
      "step_level": true,
      "type": "INCREMENT",
      "user": "no effect"
@@ -16261,77 +16261,77 @@
     {
      "meaning": "displacement x1",
      "name": "U1",
-     "source": "src/database/library_elements_u_truss_.txt:50; src/database/database.f90:853"
+     "source": "src/database/library_elements_u_truss_.txt:50; src/database/database.f90:850"
     },
     {
      "meaning": "displacement x2",
      "name": "U2",
-     "source": "src/database/library_elements_u_truss_.txt:50; src/database/database.f90:858"
+     "source": "src/database/library_elements_u_truss_.txt:50; src/database/database.f90:855"
     },
     {
      "meaning": "displacement x3",
      "name": "U3",
-     "source": "src/database/library_elements_beam_.txt:99; src/database/database.f90:862"
+     "source": "src/database/library_elements_beam_.txt:99; src/database/database.f90:859"
     },
     {
      "meaning": "rotation about x1 (3D beams, shells)",
      "name": "R1",
-     "source": "src/database/library_elements_beam_.txt:99; src/database/library_elements_shell_.txt:32; src/database/database.f90:898"
+     "source": "src/database/library_elements_beam_.txt:99; src/database/library_elements_shell_.txt:32; src/database/database.f90:895"
     },
     {
      "meaning": "rotation about x2 (3D beams, shells)",
      "name": "R2",
-     "source": "src/database/library_elements_beam_.txt:99; src/database/database.f90:903"
+     "source": "src/database/library_elements_beam_.txt:99; src/database/database.f90:900"
     },
     {
      "meaning": "rotation about x3 (2D and 3D beams, shells)",
      "name": "R3",
-     "source": "src/database/library_elements_beam_.txt:50; src/database/database.f90:907"
+     "source": "src/database/library_elements_beam_.txt:50; src/database/database.f90:904"
     },
     {
      "meaning": "pore water pressure (u-p, u-p-U, p elements)",
      "name": "PW",
-     "source": "src/database/library_elements_p_.txt:58; src/database/database.f90:866"
+     "source": "src/database/library_elements_p_.txt:58; src/database/database.f90:863"
     },
     {
      "meaning": "pore air pressure (u-p-p elements)",
      "name": "PA",
-     "source": "src/database/library_elements_upp_.txt:54; src/database/database.f90:871"
+     "source": "src/database/library_elements_upp_.txt:54; src/database/database.f90:868"
     },
     {
      "meaning": "absolute temperature (u-T solid elements)",
      "name": "TT",
-     "source": "src/database/library_elements_ut_solid_.txt:37; src/database/database.f90:916"
+     "source": "src/database/library_elements_ut_solid_.txt:37; src/database/database.f90:913"
     },
     {
      "meaning": "relative fluid (water) displacement x1 (u-U, u-p-U elements)",
      "name": "W1",
-     "source": "src/database/library_elements_uU_sat_.txt:55; src/database/database.f90:884"
+     "source": "src/database/library_elements_uU_sat_.txt:55; src/database/database.f90:881"
     },
     {
      "meaning": "relative fluid (water) displacement x2",
      "name": "W2",
-     "source": "src/database/library_elements_uU_sat_.txt:55; src/database/database.f90:880"
+     "source": "src/database/library_elements_uU_sat_.txt:55; src/database/database.f90:877"
     },
     {
      "meaning": "relative fluid (water) displacement x3",
      "name": "W3",
-     "source": "src/database/library_elements_uU_sat_.txt:255; src/database/database.f90:884"
+     "source": "src/database/library_elements_uU_sat_.txt:255; src/database/database.f90:881"
     },
     {
      "meaning": "J = current volume per reference volume (u-J solid elements)",
      "name": "JJ",
-     "source": "src/database/library_elements_u_J_solid_.txt:52; src/database/database.f90:888"
+     "source": "src/database/library_elements_u_J_solid_.txt:52; src/database/database.f90:885"
     },
     {
      "meaning": "mean stress pmean (u-pmean solid elements)",
      "name": "PM",
-     "source": "src/database/library_elements_u_pmean_solid_.txt:52; src/database/database.f90:893"
+     "source": "src/database/library_elements_u_pmean_solid_.txt:52; src/database/database.f90:890"
     },
     {
      "meaning": "(bio)chemical concentration (u-p-c sat stab elements)",
      "name": "CC",
-     "source": "src/database/library_elements_upc_sat_stab_.txt:56; src/database/database.f90:911"
+     "source": "src/database/library_elements_upc_sat_stab_.txt:56; src/database/database.f90:908"
     }
    ],
    "load_types": [
@@ -17038,8 +17038,8 @@
      "per-step counters reset at the start of read_step: src/input/read_step_.f90:225-236; activity flags reset: 211-229",
      "the only copy from the previous step in read_step is the field output: src/input/read_step_.f90:3505",
      "BCs applied from cdb%step(istep)%bcs only: src/soe/soe_initialize_boundary_conditions_.f90:106; src/soe/soe_apply_boundary_conditions_.f90:92",
-     "f_ext zeroed every iteration and rebuilt from the current step's loads: src/soe/soe_.f90:838; src/load/load_library.f90 get_load_at_time",
-     "database.f90:1010-1095 compares BC sets of consecutive steps only to decide whether the sparsity pattern must be rebuilt"
+     "f_ext zeroed every iteration and rebuilt from the current step's loads: src/soe/soe_.f90:841; src/load/load_library.f90 get_load_at_time",
+     "database.f90:1007-1092 compares BC sets of consecutive steps only to decide whether the sparsity pattern must be rebuilt"
     ],
     "exceptions": [
      "model-level *BOUNDARY is stored in step 1 and acts in step 1 only (src/input/read_input.f90:471)",
@@ -17047,7 +17047,7 @@
      "*REACTIONFORCE uses the force saved by *SAVEREACTIONFORCE in the last earlier step for the same node set and direction (src/soe/soe_reaction_force_.f90:119-143)",
      "*MODELCHANGE element flags and material assignments persist (global element data)",
      "the solution state (u, stresses) of course carries over; BC INCREMENT with value 0 holds the current position",
-     "*WELL: a well with the same name starts with the water level of the previous step (src/fem/fem_global_assemble_wells_.f90, initialize_wells)"
+     "*WELL: a well with the same name starts with the water level of the previous step (src/fem/fem_global_wells_.f90, initialize_wells)"
     ],
     "rule": "Boundary conditions, loads and constraints are stored per step (cdb%step(istep)%bcs, %dload, %cload, %bodyF, %reaction_force, %mass_point, %penalty_factor, %equation, %connector_element, %robin, %well, %bcs_flexible, %dynforce) and are NOT copied from step istep-1; every step acts only with what it defines (replace semantics, nothing accumulates).",
     "values": "BC type 0 and loads are total values: u = value*amp(t_step); RAMP = 0 at step start (load_library get_load_at_time case(1)); BC without AMPLITUDE = full value from the first increment"
@@ -17175,7 +17175,7 @@
      "source": {
       "anchor": "4b8552fb1fce5d10",
       "file": "src/database/database.f90",
-      "line": 1683,
+      "line": 1673,
       "routine": "check_thermal_elements"
      },
      "when": "after input (complete_database)"
@@ -17255,7 +17255,7 @@
      "source": {
       "anchor": "78faf8366c9dbffc",
       "file": "src/elements/element_UP_saturated_.f90",
-      "line": 451,
+      "line": 450,
       "routine": "element_UP_saturated"
      },
      "when": "runtime"
@@ -17265,7 +17265,7 @@
      "source": {
       "anchor": "328ae61b538fb5b2",
       "file": "src/elements/element_UP_stab_.f90",
-      "line": 380
+      "line": 378
      },
      "when": "runtime"
     },
@@ -17280,7 +17280,7 @@
      "when": "input (warning)"
     },
     {
-     "rule": "No check that the element formulation's number of phases matches material PHASES (nphases referenced only in read_material_, database.f90:1284 and 2416-2428)",
+     "rule": "No check that the element formulation's number of phases matches material PHASES (nphases referenced only in read_material_, database.f90:1285 and 2416-2428)",
      "source": {
       "anchor": "a2d13d3d18c2dad1",
       "file": "src/database/database.f90",
@@ -17314,7 +17314,7 @@
      "source": {
       "anchor": "e98f1143e25a723b",
       "file": "src/database/database.f90",
-      "line": 1255,
+      "line": 1252,
       "routine": "check_maxwell_damping"
      },
      "when": "input"
@@ -17491,9 +17491,9 @@
      "option": "*Hydraulic evaluation = profile",
      "requirement": "an element of the material belongs to these types (error), unless a step uses explicit dynamics or the material replaces one whose retention law has state variables",
      "source": {
-      "anchor": "b8eb0019d8f0439e",
+      "anchor": "a2fa5040a35ebb00",
       "file": "src/materials/saturation_profile_.f90",
-      "line": 115,
+      "line": 144,
       "routine": "saturation_profile_element"
      }
     },
@@ -17505,8 +17505,8 @@
     ],
     "source": {
      "anchor": "f374c0a7ef614dc7",
-     "file": "src/database/database.f90",
-     "line": 1546,
+     "file": "src/materials/saturation_profile_.f90",
+     "line": 116,
      "routine": "nodal_evaluation_element"
     }
    },
@@ -17530,7 +17530,7 @@
      "library": {
       "anchor": "cc659d0b4118dd1d",
       "file": "src/materials/soil_water_retention_curve_.f90",
-      "line": 106,
+      "line": 108,
       "routine": "build_lib_soil_water_retention_curves"
      },
      "name": "VANGENUCHTEN",
@@ -17549,7 +17549,7 @@
        "source": {
         "anchor": "d2b6a0f0754e1a2c",
         "file": "src/materials/soil_water_retention_curve_.f90",
-        "line": 437
+        "line": 439
        },
        "symbol": "alpha",
        "unit": "1/(F/A)"
@@ -17566,7 +17566,7 @@
        "source": {
         "anchor": "22f008486e92a2a8",
         "file": "src/materials/soil_water_retention_curve_.f90",
-        "line": 438
+        "line": 440
        },
        "symbol": "n",
        "unit": "-"
@@ -17592,7 +17592,7 @@
      "library": {
       "anchor": "ba1dffecacf6c0ba",
       "file": "src/materials/soil_water_retention_curve_.f90",
-      "line": 111
+      "line": 113
      },
      "name": "BROOKS-COREY",
      "nprops": 2,
@@ -17610,7 +17610,7 @@
        "source": {
         "anchor": "aa689107f60862e2",
         "file": "src/materials/soil_water_retention_curve_.f90",
-        "line": 517
+        "line": 519
        },
        "symbol": "lambda",
        "unit": "-"
@@ -17627,7 +17627,7 @@
        "source": {
         "anchor": "08d7efe48cc507eb",
         "file": "src/materials/soil_water_retention_curve_.f90",
-        "line": 518
+        "line": 520
        },
        "symbol": "p^b",
        "unit": "F/A"
@@ -17653,7 +17653,7 @@
      "library": {
       "anchor": "6e2d0bb204c587bc",
       "file": "src/materials/soil_water_retention_curve_.f90",
-      "line": 116
+      "line": 118
      },
      "name": "KARLSRUHE-MODEL",
      "nprops": 9,
@@ -17833,7 +17833,7 @@
      "library": {
       "anchor": "29099eb945c20cd3",
       "file": "src/materials/soil_water_retention_curve_.f90",
-      "line": 121
+      "line": 123
      },
      "name": "FREDLUND-XING",
      "notes": "Sw formula does not use Swr (line 687); Swr only bounds the result (335-336).",
@@ -17852,7 +17852,7 @@
        "source": {
         "anchor": "56eb3a957f9ff41e",
         "file": "src/materials/soil_water_retention_curve_.f90",
-        "line": 679
+        "line": 681
        },
        "symbol": "h_r",
        "unit": "F/A"
@@ -17869,7 +17869,7 @@
        "source": {
         "anchor": "0b9657d51b5fab26",
         "file": "src/materials/soil_water_retention_curve_.f90",
-        "line": 680
+        "line": 682
        },
        "symbol": "a_f",
        "unit": "F/A"
@@ -17886,7 +17886,7 @@
        "source": {
         "anchor": "90a703f0dc334c0e",
         "file": "src/materials/soil_water_retention_curve_.f90",
-        "line": 681
+        "line": 683
        },
        "symbol": "n_f",
        "unit": "-"
@@ -17903,7 +17903,7 @@
        "source": {
         "anchor": "cc6251f82c72e4b1",
         "file": "src/materials/soil_water_retention_curve_.f90",
-        "line": 682
+        "line": 684
        },
        "symbol": "m_f",
        "unit": "-"
@@ -17929,7 +17929,7 @@
      "library": {
       "anchor": "bcf4eada4ea2c188",
       "file": "src/materials/soil_water_retention_curve_.f90",
-      "line": 126
+      "line": 128
      },
      "name": "EXPONENTIAL",
      "nprops": 1,
@@ -17947,7 +17947,7 @@
        "source": {
         "anchor": "2c58b3bad9868f0d",
         "file": "src/materials/soil_water_retention_curve_.f90",
-        "line": 598
+        "line": 600
        },
        "symbol": "zeta",
        "unit": "1/(F/A)"
@@ -17973,7 +17973,7 @@
      "library": {
       "anchor": "5d2a0745f28d884b",
       "file": "src/materials/soil_water_retention_curve_.f90",
-      "line": 131
+      "line": 133
      },
      "name": "GALLIPOLI",
      "nprops": 4,
@@ -25225,7 +25225,7 @@
      },
      "n_opt_props_library": "8",
      "name": "SANISAND-MS",
-     "notes": "alias Sanisand-MS: doc spelling, upper-cased by preprocessor. SANISAND with a memory surface (Liu et al. 2019; numgeo-src e22a029, 27.11.2026). The void ratio must be initialised (*Initial conditions, type=state variables). The admissibility checks check_sanisand_ms_props and check_sanisand_ms_options (material_sanisand_ms_.f90:1824-1916) are public but not called when the input file is read (numgeo-src 415c09f), although the documentation says so.",
+     "notes": "alias Sanisand-MS: doc spelling, upper-cased by preprocessor. SANISAND with a memory surface (Liu et al. 2019; numgeo-src e22a029, 27.11.2026). The void ratio must be initialised (*Initial conditions, type=state variables). The admissibility checks check_sanisand_ms_props and check_sanisand_ms_options (material_sanisand_ms_.f90:1832-1944) are public but not called when the input file is read (numgeo-src 415c09f), although the documentation says so.",
      "nprops": {
       "exact": 18,
       "library_source": {
@@ -25355,7 +25355,7 @@
      },
      "parameters": [
       {
-       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1835; not called by numgeo-src 415c09f)",
+       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1843; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "p_atm",
        "index": 1,
@@ -25366,14 +25366,14 @@
        "source": {
         "anchor": "3b2f27d9d490fe19",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1756,
+        "line": 1764,
         "routine": "collect_properties"
        },
        "symbol": "p_atm",
        "unit": "F/A"
       },
       {
-       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1836; not called by numgeo-src 415c09f)",
+       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1844; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "e_c0",
        "index": 2,
@@ -25384,14 +25384,14 @@
        "source": {
         "anchor": "dfe2857a4ea8fa3a",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1757,
+        "line": 1765,
         "routine": "collect_properties"
        },
        "symbol": "e_c0",
        "unit": "-"
       },
       {
-       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1837; not called by numgeo-src 415c09f)",
+       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1845; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "lambda_c",
        "index": 3,
@@ -25402,14 +25402,14 @@
        "source": {
         "anchor": "e08a3fbcf9a06ef4",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1758,
+        "line": 1766,
         "routine": "collect_properties"
        },
        "symbol": "lambda_c",
        "unit": "-"
       },
       {
-       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1838; not called by numgeo-src 415c09f)",
+       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1846; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "xi",
        "index": 4,
@@ -25420,14 +25420,14 @@
        "source": {
         "anchor": "512ddfa4a5f9f15f",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1759,
+        "line": 1767,
         "routine": "collect_properties"
        },
        "symbol": "xi",
        "unit": "-"
       },
       {
-       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1839; not called by numgeo-src 415c09f)",
+       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1847; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "M_c",
        "index": 5,
@@ -25438,14 +25438,14 @@
        "source": {
         "anchor": "e31c0524acaafdd7",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1760,
+        "line": 1768,
         "routine": "collect_properties"
        },
        "symbol": "M_c",
        "unit": "-"
       },
       {
-       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1840; not called by numgeo-src 415c09f)",
+       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1848; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "M_e",
        "index": 6,
@@ -25456,14 +25456,14 @@
        "source": {
         "anchor": "b525618cebae59c9",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1761,
+        "line": 1769,
         "routine": "collect_properties"
        },
        "symbol": "M_e",
        "unit": "-"
       },
       {
-       "constraint": "0 < m < min(M_c, M_e) (check_sanisand_ms_props, material_sanisand_ms_.f90:1841; not called by numgeo-src 415c09f)",
+       "constraint": "0 < m < min(M_c, M_e) (check_sanisand_ms_props, material_sanisand_ms_.f90:1849; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "m",
        "index": 7,
@@ -25474,14 +25474,14 @@
        "source": {
         "anchor": "832fdf0e1ae68742",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1762,
+        "line": 1770,
         "routine": "collect_properties"
        },
        "symbol": "m",
        "unit": "-"
       },
       {
-       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1843; not called by numgeo-src 415c09f)",
+       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1851; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "G_0",
        "index": 8,
@@ -25492,14 +25492,14 @@
        "source": {
         "anchor": "b2ca2fc8ad98e635",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1763,
+        "line": 1771,
         "routine": "collect_properties"
        },
        "symbol": "G_0",
        "unit": "-"
       },
       {
-       "constraint": "0 <= nu < 0.5 (check_sanisand_ms_props, material_sanisand_ms_.f90:1844; not called by numgeo-src 415c09f)",
+       "constraint": "0 <= nu < 0.5 (check_sanisand_ms_props, material_sanisand_ms_.f90:1852; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "nu",
        "index": 9,
@@ -25510,14 +25510,14 @@
        "source": {
         "anchor": "27b93362431f8199",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1764,
+        "line": 1772,
         "routine": "collect_properties"
        },
        "symbol": "nu",
        "unit": "-"
       },
       {
-       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1845; not called by numgeo-src 415c09f)",
+       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1853; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "h_0",
        "index": 10,
@@ -25528,14 +25528,14 @@
        "source": {
         "anchor": "0b502bbe45d51d3d",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1765,
+        "line": 1773,
         "routine": "collect_properties"
        },
        "symbol": "h_0",
        "unit": "-"
       },
       {
-       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1846; not called by numgeo-src 415c09f)",
+       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1854; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "c_h",
        "index": 11,
@@ -25546,14 +25546,14 @@
        "source": {
         "anchor": "4efc682f65197f75",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1766,
+        "line": 1774,
         "routine": "collect_properties"
        },
        "symbol": "c_h",
        "unit": "-"
       },
       {
-       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1847; not called by numgeo-src 415c09f)",
+       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1855; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "n_b",
        "index": 12,
@@ -25564,14 +25564,14 @@
        "source": {
         "anchor": "8b28b1709493f509",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1767,
+        "line": 1775,
         "routine": "collect_properties"
        },
        "symbol": "n_b",
        "unit": "-"
       },
       {
-       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1848; not called by numgeo-src 415c09f)",
+       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1856; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "A_0",
        "index": 13,
@@ -25582,14 +25582,14 @@
        "source": {
         "anchor": "d4a8f3b80e76702f",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1768,
+        "line": 1776,
         "routine": "collect_properties"
        },
        "symbol": "A_0",
        "unit": "-"
       },
       {
-       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1849; not called by numgeo-src 415c09f)",
+       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1857; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "n_d",
        "index": 14,
@@ -25600,14 +25600,14 @@
        "source": {
         "anchor": "01f1776818328b4b",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1769,
+        "line": 1777,
         "routine": "collect_properties"
        },
        "symbol": "n_d",
        "unit": "-"
       },
       {
-       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1850; not called by numgeo-src 415c09f)",
+       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1858; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "mu_0",
        "index": 15,
@@ -25618,14 +25618,14 @@
        "source": {
         "anchor": "800460788cfd5313",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1770,
+        "line": 1778,
         "routine": "collect_properties"
        },
        "symbol": "mu_0",
        "unit": "-"
       },
       {
-       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1851; not called by numgeo-src 415c09f)",
+       "constraint": "> 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1859; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "zeta",
        "index": 16,
@@ -25636,14 +25636,14 @@
        "source": {
         "anchor": "a83edb4dd7c7bee7",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1771,
+        "line": 1779,
         "routine": "collect_properties"
        },
        "symbol": "zeta",
        "unit": "-"
       },
       {
-       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1852; not called by numgeo-src 415c09f)",
+       "constraint": ">= 0 (check_sanisand_ms_props, material_sanisand_ms_.f90:1860; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "beta",
        "index": 17,
@@ -25654,14 +25654,14 @@
        "source": {
         "anchor": "553f649fc17a9a97",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1772,
+        "line": 1780,
         "routine": "collect_properties"
        },
        "symbol": "beta",
        "unit": "-"
       },
       {
-       "constraint": ">= M_c (check_sanisand_ms_props, material_sanisand_ms_.f90:1853; not called by numgeo-src 415c09f)",
+       "constraint": ">= M_c (check_sanisand_ms_props, material_sanisand_ms_.f90:1861; not called by numgeo-src 415c09f)",
        "default": null,
        "doc_name": "M^b_c,max",
        "index": 18,
@@ -25672,7 +25672,7 @@
        "source": {
         "anchor": "f43778758bef4f08",
         "file": "src/materials/models/material_sanisand_ms_.f90",
-        "line": 1773,
+        "line": 1781,
         "routine": "collect_properties"
        },
        "symbol": "M^b_c,max",
@@ -38766,7 +38766,7 @@
        "unit": "1/K"
       },
       {
-       "constraint": "> 0 checked only for materials of u-T elements (database.f90:1316-1320)",
+       "constraint": "> 0 checked only for materials of u-T elements (database.f90:1315-1337)",
        "default": null,
        "doc_name": "T_ref",
        "index": 4,
@@ -41612,7 +41612,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -41680,7 +41680,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -41748,7 +41748,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -41817,7 +41817,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -41886,7 +41886,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -41954,7 +41954,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -42022,7 +42022,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -42095,7 +42095,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -42169,7 +42169,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -42244,7 +42244,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -42319,7 +42319,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -42394,7 +42394,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -42469,7 +42469,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -42531,7 +42531,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -42580,7 +42580,7 @@
      "accepted_as": "TYPE=U4-AX-RED (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -42642,7 +42642,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -42704,7 +42704,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -42753,7 +42753,7 @@
      "accepted_as": "TYPE=U8-AX-RED (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -42815,7 +42815,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -42877,7 +42877,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -42926,7 +42926,7 @@
      "accepted_as": "TYPE=U3-SOLID (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -42988,7 +42988,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43050,7 +43050,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43099,7 +43099,7 @@
      "accepted_as": "TYPE=U3-SOLID-AX (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43161,7 +43161,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43210,7 +43210,7 @@
      "accepted_as": "TYPE=U4-SOLID-AX-RED (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43272,7 +43272,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43321,7 +43321,7 @@
      "accepted_as": "TYPE=U8-SOLID-RED (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43383,7 +43383,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43432,7 +43432,7 @@
      "accepted_as": "TYPE=U8-SOLID-AX-RED (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43494,7 +43494,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43556,7 +43556,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2"
@@ -43618,7 +43618,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -43681,7 +43681,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -43744,7 +43744,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -43807,7 +43807,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -43870,7 +43870,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -43933,7 +43933,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -43996,7 +43996,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44046,7 +44046,7 @@
      "accepted_as": "TYPE=U27-SOLID-RED (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44096,7 +44096,7 @@
      "accepted_as": "TYPE=U3J3-SOLID (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44151,7 +44151,7 @@
      "accepted_as": "TYPE=U3J3-SOLID-MINI (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44201,7 +44201,7 @@
      "accepted_as": "TYPE=U4J4-SOLID (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44256,7 +44256,7 @@
      "accepted_as": "TYPE=U3J3-SOLID-AX (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44311,7 +44311,7 @@
      "accepted_as": "TYPE=U3J3-SOLID-MINI-AX (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44361,7 +44361,7 @@
      "accepted_as": "TYPE=U4J4-SOLID-AX (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44616,7 +44616,7 @@
      "accepted_as": "TYPE=U4J4-SOLID-3D (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44672,7 +44672,7 @@
      "accepted_as": "TYPE=U4J4-SOLID-MINI-3D (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44723,7 +44723,7 @@
      "accepted_as": "TYPE=U10J4-SOLID-3D (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44774,7 +44774,7 @@
      "accepted_as": "TYPE=U8J8-SOLID-3D (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44830,7 +44830,7 @@
      "accepted_as": "TYPE=U20J8-SOLID-3D (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44881,7 +44881,7 @@
      "accepted_as": "TYPE=U27J8-SOLID-3D (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44932,7 +44932,7 @@
      "accepted_as": "TYPE=U3PMEAN3-SOLID (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -44982,7 +44982,7 @@
      "accepted_as": "TYPE=U3PMEAN3-SOLID-MINI (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45032,7 +45032,7 @@
      "accepted_as": "TYPE=U3PMEAN3-HYPER-SOLID (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45082,7 +45082,7 @@
      "accepted_as": "TYPE=U4PMEAN4-SOLID (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45126,7 +45126,7 @@
      "accepted_as": "TYPE=U3PMEAN3-SOLID-AX (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45176,7 +45176,7 @@
      "accepted_as": "TYPE=U3PMEAN3-SOLID-MINI-AX (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45226,7 +45226,7 @@
      "accepted_as": "TYPE=U3PMEAN3-HYPER-SOLID-AX (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45276,7 +45276,7 @@
      "accepted_as": "TYPE=U4PMEAN4-SOLID-AX (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45333,7 +45333,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 3 nodes, independent only at the first 2 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 3 nodes, independent only at the first 2 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45398,7 +45398,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45463,7 +45463,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45528,7 +45528,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45593,7 +45593,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45658,7 +45658,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45725,7 +45725,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45792,7 +45792,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45857,7 +45857,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45922,7 +45922,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -45987,7 +45987,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46052,7 +46052,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46117,7 +46117,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46182,7 +46182,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46247,7 +46247,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46312,7 +46312,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46377,7 +46377,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46442,7 +46442,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46509,7 +46509,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 10 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 10 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46576,7 +46576,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46643,7 +46643,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 20 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 20 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46710,7 +46710,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 20 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 20 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46777,7 +46777,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 27 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 27 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46831,7 +46831,7 @@
      "accepted_as": "TYPE=U27P8-SAT-RED (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 27 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 27 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46898,7 +46898,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -46964,7 +46964,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47030,7 +47030,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47096,7 +47096,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47162,7 +47162,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47228,7 +47228,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47294,7 +47294,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47360,7 +47360,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47426,7 +47426,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47492,7 +47492,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47560,7 +47560,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47625,7 +47625,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47689,7 +47689,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47753,7 +47753,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47817,7 +47817,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47881,7 +47881,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -47945,7 +47945,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48009,7 +48009,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48073,7 +48073,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48137,7 +48137,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48201,7 +48201,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48270,7 +48270,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48337,7 +48337,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48404,7 +48404,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48471,7 +48471,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48538,7 +48538,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48605,7 +48605,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48672,7 +48672,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48739,7 +48739,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48806,7 +48806,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48876,7 +48876,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -48946,7 +48946,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49016,7 +49016,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49083,7 +49083,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49150,7 +49150,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49217,7 +49217,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49281,7 +49281,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49345,7 +49345,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49409,7 +49409,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49473,7 +49473,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49540,7 +49540,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 20 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 20 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49610,7 +49610,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 27 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 27 nodes, independent only at the first 8 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49680,7 +49680,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49752,7 +49752,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49824,7 +49824,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49896,7 +49896,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -49968,7 +49968,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50027,7 +50027,7 @@
      "accepted_as": "TYPE=U8P4-RED (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50099,7 +50099,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50171,7 +50171,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50243,7 +50243,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50315,7 +50315,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50387,7 +50387,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50446,7 +50446,7 @@
      "accepted_as": "TYPE=U8P4-AX-RED (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50518,7 +50518,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50590,7 +50590,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50662,7 +50662,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50735,7 +50735,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50808,7 +50808,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50881,7 +50881,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -50954,7 +50954,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51027,7 +51027,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51100,7 +51100,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51173,7 +51173,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51246,7 +51246,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51319,7 +51319,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51392,7 +51392,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51467,7 +51467,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51542,7 +51542,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51617,7 +51617,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51692,7 +51692,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51767,7 +51767,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51837,7 +51837,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51907,7 +51907,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -51977,7 +51977,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52047,7 +52047,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 10 nodes, independent only at the first 4 (corner) nodes; the values of the mid-nodes are the mean of the corner nodes of their edge (modify_dofs_Taylor_Hood, src/elements/element_UPP_.f90:1334-1352)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 10 nodes, independent only at the first 4 (corner) nodes; the values of the mid-nodes are the mean of the corner nodes of their edge (modify_dofs_Taylor_Hood, src/elements/element_UPP_.f90:1332-1350)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52120,7 +52120,7 @@
        ]
       }
      ],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 20 nodes, independent only at the first 8 (corner) nodes; the values of the mid-nodes are the mean of the corner nodes of their edge (modify_dofs_Taylor_Hood, src/elements/element_UPP_.f90:1334-1352)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 20 nodes, independent only at the first 8 (corner) nodes; the values of the mid-nodes are the mean of the corner nodes of their edge (modify_dofs_Taylor_Hood, src/elements/element_UPP_.f90:1332-1350)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52180,7 +52180,7 @@
      "accepted_as": "TYPE=U6P3-EXT (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52242,7 +52242,7 @@
      "accepted_as": "TYPE=U6P3-AX-EXT (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 6 nodes, independent only at the first 3 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52304,7 +52304,7 @@
      "accepted_as": "TYPE=U8P4-EXT (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52366,7 +52366,7 @@
      "accepted_as": "TYPE=U8P4-RED-EXT (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52428,7 +52428,7 @@
      "accepted_as": "TYPE=U8P4-AX-EXT (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52490,7 +52490,7 @@
      "accepted_as": "TYPE=U4P4-SW (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52560,7 +52560,7 @@
      "accepted_as": "TYPE=U4P4-AX-SW (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52630,7 +52630,7 @@
      "accepted_as": "TYPE=U4P4-RED-SW (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52700,7 +52700,7 @@
      "accepted_as": "TYPE=U4P4-AX-RED-SW (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52770,7 +52770,7 @@
      "accepted_as": "TYPE=U4P4-STAB-SW (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52840,7 +52840,7 @@
      "accepted_as": "TYPE=U4P4-STAB-RED-SW (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52910,7 +52910,7 @@
      "accepted_as": "TYPE=U4P4-STAB-AX-RED-SW (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -52980,7 +52980,7 @@
      "accepted_as": "TYPE=U4P4-STAB-AX-SW (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53050,7 +53050,7 @@
      "accepted_as": "TYPE=U8P8-STAB-SW (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53120,7 +53120,7 @@
      "accepted_as": "TYPE=U8P8-STAB-AX-SW (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53190,7 +53190,7 @@
      "accepted_as": "TYPE=U8P8-STAB-RED-SW (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53260,7 +53260,7 @@
      "accepted_as": "TYPE=U8P8-STAB-AX-RED-SW (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53330,7 +53330,7 @@
      "accepted_as": "TYPE=U3P3-STAB-SW (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53400,7 +53400,7 @@
      "accepted_as": "TYPE=U8P4-SW (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53470,7 +53470,7 @@
      "accepted_as": "TYPE=U8P4-RED-SW (case-insensitive input)",
      "axisymmetric": false,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53540,7 +53540,7 @@
      "accepted_as": "TYPE=U8P4-AX-SW (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53610,7 +53610,7 @@
      "accepted_as": "TYPE=U8P4-AX-RED-SW (case-insensitive input)",
      "axisymmetric": true,
      "doc": [],
-     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:994-1042)",
+     "dof_note": "Taylor-Hood: pressure dof(s) exist at all 8 nodes, independent only at the first 4 (corner) nodes; mid-node values are slaved to the mean of the adjacent corner nodes inside the element (e.g. src/elements/element_UP_saturated_.f90:993-1041)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -53691,7 +53691,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "PW"
      ],
@@ -53756,7 +53756,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "PW"
      ],
@@ -53821,7 +53821,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "PW"
      ],
@@ -53886,7 +53886,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "PW"
      ],
@@ -53951,7 +53951,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "PW"
      ],
@@ -54017,7 +54017,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "PW"
      ],
@@ -54083,7 +54083,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "PW"
      ],
@@ -54149,7 +54149,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "PW"
      ],
@@ -54215,7 +54215,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -54280,7 +54280,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -54345,7 +54345,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -54410,7 +54410,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -54673,7 +54673,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -54739,7 +54739,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -54805,7 +54805,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -54871,7 +54871,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -55138,7 +55138,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -55203,7 +55203,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -55268,7 +55268,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -55333,7 +55333,7 @@
        ]
       }
      ],
-     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:702-724)",
+     "dof_note": "all nodes carry the same dof list (nodes%no%dofs from the connected element with the longest list, database.f90:699-721)",
      "dofs_per_node": [
       "U1",
       "U2",
@@ -55712,8 +55712,8 @@
    "mesh_handoff": {
     "coordinates": "2D: label,x,y (a third coordinate is accepted with one warning and ignored, read_nodes_.f90:115-121); 3D: exactly label,x,y,z",
     "element_lines": "<=256 characters per line; otherwise split into exactly two lines whose field counts differ",
-    "labels": "positive int32, unique (per part), and every node label must equal its position in input order (1..N, ascending, no gaps): node-set members are stored as labels (src/input/read_set_.f90:429-457) and labels from node sets and element connectivities are used directly as positions in nodes%no (e.g. src/soe/soe_apply_boundary_conditions_.f90:119-120, src/fem/fem_global_assemble_loads_.f90:676-681, src/fem/fem_global_gather_and_scatter_.f90:77, src/database/element_ty_.f90:331 with src/main.f90:292, src/output/VTK_write_cells_.f90:100); node_topology (database.f90:652-681) is used only in some places; only embedded plates check the rule (database_build_embedded_plates_.f90:171-185). Corrected: session 1 wrongly said labels need not be sorted or contiguous.",
-    "mixing_types": "several *ELEMENT blocks of different types allowed; at a shared node the dof list of every element must be a leading part of the longest one (database.f90:702-742), e.g. U1,U2 + U1,U2,PW or U1,U2 + U1,U2,R3 ok; PW-only P elements cannot share nodes with u-p elements",
+    "labels": "positive int32, unique (per part), and every node label must equal its position in input order (1..N, ascending, no gaps): node-set members are stored as labels (src/input/read_set_.f90:429-457) and labels from node sets and element connectivities are used directly as positions in nodes%no (e.g. src/soe/soe_apply_boundary_conditions_.f90:119-120, src/fem/fem_global_assemble_loads_.f90:676-681, src/fem/fem_global_gather_and_scatter_.f90:77, src/database/element_ty_.f90:331 with src/main.f90:292, src/output/VTK_write_cells_.f90:100); node_topology (database.f90:649-678) is used only in some places; only embedded plates check the rule (database_build_embedded_plates_.f90:171-185). Corrected: session 1 wrongly said labels need not be sorted or contiguous.",
+    "mixing_types": "several *ELEMENT blocks of different types allowed; at a shared node the dof list of every element must be a leading part of the longest one (database.f90:699-739), e.g. U1,U2 + U1,U2,PW or U1,U2 + U1,U2,R3 ok; PW-only P elements cannot share nodes with u-p elements",
     "ndim": "global: 3 as soon as one element type has ndim 3 (scanning_for_numbers_.f90:217); no per-element check of mixed 2D/3D types",
     "orphan_nodes": "every defined node must belong to at least one element, otherwise stop (database.f90:1917-1927)",
     "parts": "if used: same order of *PART and *INSTANCE, one *NODE per part, nodes of every part numbered from 1 in input order (relabel_parts then makes labels equal positions, read_part_.f90:276-282), names prefixed '<instance>.', labels of parts >= 2 renumbered (see model.md)",
@@ -55751,7 +55751,7 @@
      "source": {
       "anchor": "954168e3dc96c8b4",
       "file": "src/database/database.f90",
-      "line": 153,
+      "line": 150,
       "routine": "set_ty"
      }
     },
@@ -55761,7 +55761,7 @@
      "source": {
       "anchor": "2bede08d109d10f7",
       "file": "src/database/database.f90",
-      "line": 156,
+      "line": 153,
       "routine": "set_ty"
      }
     },
@@ -55771,7 +55771,7 @@
      "source": {
       "anchor": "95e2ea1ce25f4261",
       "file": "src/database/database.f90",
-      "line": 164,
+      "line": 161,
       "routine": "part_ty"
      }
     },
@@ -55781,7 +55781,7 @@
      "source": {
       "anchor": "c1f82073c83e5b01",
       "file": "src/database/database.f90",
-      "line": 175,
+      "line": 172,
       "routine": "part_ty"
      }
     },
@@ -55791,7 +55791,7 @@
      "source": {
       "anchor": "db087b8ee302e50e",
       "file": "src/database/database.f90",
-      "line": 183,
+      "line": 180,
       "routine": "instance_ty"
      }
     },
@@ -55801,7 +55801,7 @@
      "source": {
       "anchor": "2799a2a12bf26b81",
       "file": "src/database/database.f90",
-      "line": 195,
+      "line": 192,
       "routine": "section_ty"
      }
     },
@@ -55920,7 +55920,7 @@
     {
      "item": "node/element labels",
      "length": "integer(i4): 1 .. 2147483647",
-     "notes": "labels <= 0 rejected (read_nodes_.f90:137, read_elements_.f90:167); node_topology array sized by the maximum node label (database.f90:664)",
+     "notes": "labels <= 0 rejected (read_nodes_.f90:137, read_elements_.f90:167); node_topology array sized by the maximum node label (database.f90:661)",
      "source": {
       "anchor": "673f3e6c74ca41ff",
       "file": "src/tools/precision_.f90",
@@ -57895,7 +57895,7 @@
      "writer": {
       "anchor": "6f28b8cbba9cfe33",
       "file": "src/database/step_ty_.f90",
-      "line": 665,
+      "line": 688,
       "routine": "reduction_save_history_to_file"
      },
      "writer_arc_length": {
@@ -58006,8 +58006,8 @@
      "reader_needed": true,
      "writer": {
       "anchor": "0b7dd3677df01623",
-      "file": "src/fem/fem_global_assemble_wells_.f90",
-      "line": 1961,
+      "file": "src/fem/fem_global_wells_.f90",
+      "line": 2188,
       "routine": "save_converged_wells"
      }
     }
@@ -58019,7 +58019,7 @@
     "source": {
      "anchor": "6d7604fbf395cc9a",
      "file": "src/database/database.f90",
-     "line": 294,
+     "line": 291,
      "routine": "channel"
     },
     "units": {
@@ -58039,7 +58039,7 @@
       "INP=<name>"
      ],
      "default": null,
-     "default_source": "none: settings%filename_inp is an unallocated deferred-length character (src/database/database.f90:367); in one-line mode there is no check that inp= was given (see questions)",
+     "default_source": "none: settings%filename_inp is an unallocated deferred-length character (src/database/database.f90:364); in one-line mode there is no check that inp= was given (see questions)",
      "doc": "docs/tutorial/running-numgeo.md",
      "literal": "inp=<name>",
      "match": "name 'inp', upper or lower case, also with a preceding '-' or '--'",
@@ -58108,7 +58108,7 @@
       "< 0: console 'Invalid number of assembly partitions requested: <n>' + plain STOP (:231-235)"
      ],
      "default": "0 -> replaced by ncpus",
-     "default_source": "src/database/database.f90:376 (=0); src/input/read_command_prompt_.f90:234 (0 -> ncpus)",
+     "default_source": "src/database/database.f90:373 (=0); src/input/read_command_prompt_.f90:234 (0 -> ncpus)",
      "doc": "docs/tutorial/running-numgeo.md",
      "literal": "assembly-partitions=<integer>",
      "match": "name 'assembly-partitions', upper or lower case, also with a preceding '-' or '--'",
@@ -58132,7 +58132,7 @@
       "OLDJOB=<name>"
      ],
      "default": null,
-     "default_source": "none (unallocated, src/database/database.f90:377); only read when a restart is performed",
+     "default_source": "none (unallocated, src/database/database.f90:374); only read when a restart is performed",
      "doc": "docs/tutorial/running-numgeo.md; docs/reference/restart.md:64",
      "literal": "oldjob=<name>",
      "match": "name 'oldjob', upper or lower case, also with a preceding '-' or '--'",
@@ -58154,7 +58154,7 @@
       "CHECK-SETS"
      ],
      "default": false,
-     "default_source": "src/database/database.f90:371",
+     "default_source": "src/database/database.f90:368",
      "doc": "docs/tutorial/running-numgeo.md",
      "literal": "check-sets",
      "match": "name 'check-sets', upper or lower case, also with a preceding '-' or '--'",
@@ -58176,7 +58176,7 @@
       "CHECK-MATERIAL"
      ],
      "default": false,
-     "default_source": "src/database/database.f90:372",
+     "default_source": "src/database/database.f90:369",
      "doc": "docs/tutorial/running-numgeo.md",
      "literal": "check-material",
      "match": "name 'check-material', upper or lower case, also with a preceding '-' or '--'",
@@ -58197,7 +58197,7 @@
       "CHECK-MEMORY"
      ],
      "default": false,
-     "default_source": "src/database/database.f90:373",
+     "default_source": "src/database/database.f90:370",
      "doc": "docs/tutorial/running-numgeo.md",
      "literal": "check-memory",
      "match": "name 'check-memory', upper or lower case, also with a preceding '-' or '--'",
@@ -58217,7 +58217,7 @@
       "NO-MSG"
      ],
      "default": false,
-     "default_source": "src/database/database.f90:374",
+     "default_source": "src/database/database.f90:371",
      "doc": "docs/tutorial/running-numgeo.md",
      "literal": "no-msg",
      "match": "name 'no-msg', upper or lower case, also with a preceding '-' or '--'",
@@ -58242,7 +58242,7 @@
       "NO-STA"
      ],
      "default": false,
-     "default_source": "src/database/database.f90:373",
+     "default_source": "src/database/database.f90:370",
      "doc": "docs/tutorial/running-numgeo.md",
      "literal": "no-sta",
      "match": "name 'no-sta', upper or lower case, also with a preceding '-' or '--'",
@@ -58268,7 +58268,7 @@
       "DIAGNOSTICS"
      ],
      "default": false,
-     "default_source": "src/database/database.f90:374",
+     "default_source": "src/database/database.f90:371",
      "doc": "docs/tutorial/running-numgeo.md",
      "literal": "diagnostics",
      "match": "name 'diagnostics', upper or lower case, also with a preceding '-' or '--'",
@@ -58368,7 +58368,7 @@
     "environment_variables": 12,
     "files": 40,
     "log_patterns": 38,
-    "messages": 2419
+    "messages": 2420
    },
    "environment": {
     "child_processes": [
@@ -59016,7 +59016,7 @@
      "source": {
       "anchor": "6f28b8cbba9cfe33",
       "file": "src/database/step_ty_.f90",
-      "line": 665
+      "line": 688
      },
      "unit": "newunit"
     },
@@ -59024,7 +59024,7 @@
      "condition": "element error dump (dV<0 in element_UPU_saturated_/element_P_, otherwise only with debug); all 15 routines end with plain STOP (exit 0) without .log entry",
      "direction": "write",
      "form": "formatted",
-     "notes": "15 element modules, e.g. element_UPU_saturated_.f90:430 (dV<0), element_P_.f90:293 and 657 (dVf<0); others only if (debug)",
+     "notes": "15 element modules, e.g. element_UPU_saturated_.f90:428 (dV<0), element_P_.f90:293 and 657 (dVf<0); others only if (debug)",
      "pattern": "ERROR_Element_elem_<ielem>.sta (in cwd)",
      "phase": "solution",
      "source": {
@@ -59168,8 +59168,8 @@
      "phase": "output",
      "source": {
       "anchor": "0b7dd3677df01623",
-      "file": "src/fem/fem_global_assemble_wells_.f90",
-      "line": 1961
+      "file": "src/fem/fem_global_wells_.f90",
+      "line": 2188
      },
      "unit": "newunit"
     }
@@ -59305,7 +59305,7 @@
       "source": {
        "anchor": "8fd66b0d7d23b2c0",
        "file": "src/database/database.f90",
-       "line": 1155,
+       "line": 1152,
        "routine": "complete_database"
       }
      },
@@ -59316,7 +59316,7 @@
       "source": {
        "anchor": "b7631671a9c070b4",
        "file": "src/database/database.f90",
-       "line": 1163,
+       "line": 1160,
        "routine": "complete_database"
       }
      },
@@ -59479,7 +59479,7 @@
      {
       "file": ".msg",
       "name": "solver_note",
-      "notes": "carries convergence%message: cutback reasons, e.g. src/soe/convergence_.f90:1256-1268, 1285-1294, 1560-1563, 1594-1605",
+      "notes": "carries convergence%message: cutback reasons, e.g. src/soe/convergence_.f90:1266-1278, 1295-1304, 1570-1573, 1604-1615",
       "regex": "^\\s{3}Solver note: (?P<note>.*)$",
       "source": {
        "anchor": "f8664536d65e7d2b",
@@ -59496,7 +59496,7 @@
       "source": {
        "anchor": "9fab91d06e4f7a6b",
        "file": "src/soe/convergence_.f90",
-       "line": 1662,
+       "line": 1672,
        "routine": "check"
       }
      },
@@ -59566,7 +59566,7 @@
       "source": {
        "anchor": "43252287138556e2",
        "file": "src/database/database.f90",
-       "line": 535,
+       "line": 532,
        "routine": "complete_database"
       }
      },
@@ -59950,7 +59950,7 @@
      "nonzero_paths": [
       "report%error: STOP 1 (src/report/report_error_.f90:64), errors of the command line and of the input file name: STOP 1",
       "ERROR STOP (180 statements; e.g. report file cannot be opened src/report/report_construct_.f90:136, external solver failure src/solver/solver_external_.f90:168-175, workload/METIS consistency checks)",
-      "STOP 1 in src/database/step_ty_.f90:616 (strength-reduction CSV cannot be opened)",
+      "STOP 1 in src/database/step_ty_.f90:639 (strength-reduction CSV cannot be opened)",
       "Fortran runtime errors (e.g. non-integer ncpus=, read EOF in guided mode with closed stdin, out-of-bounds with checks, segmentation fault, forrtl severe) -> non-zero",
       "killed by signal / timeout"
      ],
@@ -59973,8 +59973,8 @@
     "log_markers": {
      "error_markers": [
       "-> ERROR: Calculation stopped due to an error! :-( (.log/.sta/.msg/console; report_error_.f90:43,47,51,60)",
-      "'-> ERROR:' line (report_error_.f90:40; database.f90:1422)",
-      "'  ERROR:' lines from complete_database (database.f90:520-678) - stop without end marker"
+      "'-> ERROR:' line (report_error_.f90:40; database.f90:1439)",
+      "'  ERROR:' lines from complete_database (database.f90:517-675) - stop without end marker"
      ],
      "files": [
       "ERROR_Element_elem_<n>.sta in cwd: written then plain STOP (exit 0, no .log message); ERROR_Material_elem_<n>.sta: STOP only for <private>/AVHP, otherwise a cutback continues the run; stale files from earlier runs are not removed"
@@ -60006,7 +60006,7 @@
       "source": {
        "anchor": "00853b3d42eb2c07",
        "file": "src/soe/convergence_.f90",
-       "line": 1788,
+       "line": 1798,
        "routine": "check"
       }
      },
@@ -60016,7 +60016,7 @@
       "source": {
        "anchor": "3a3ff94281249abb",
        "file": "src/soe/convergence_.f90",
-       "line": 1776
+       "line": 1786
       }
      },
      {
@@ -60307,7 +60307,7 @@
       "max_inc [pressure unit]",
       "max_scaling [-]"
      ],
-     "notes": "Runtime: dt scaling = max_inc/max|dpw|, capped by max_scaling (src/soe/convergence_.f90:1643-1658; src/fem/fem_global_estimate_current_dt_.f90:157-167).",
+     "notes": "Runtime: dt scaling = max_inc/max|dpw|, capped by max_scaling (src/soe/convergence_.f90:1653-1668; src/fem/fem_global_estimate_current_dt_.f90:157-167).",
      "source": {
       "anchor": "93a660cf8a68c7e4",
       "file": "src/input/read_step_.f90",
@@ -61145,7 +61145,7 @@
     {
      "behaviour": "per-step components with type defaults (.false./unallocated)",
      "setting": "*TERMINATION, *RESET, *NON-LOCAL, *MODIFY",
-     "source": "src/database/step_ty_.f90:178,192; src/database/calculation_ty_.f90:66,85"
+     "source": "src/database/step_ty_.f90:179,193; src/database/calculation_ty_.f90:66,85"
     },
     {
      "behaviour": "per step from the procedure; no carry-over",
@@ -61180,7 +61180,7 @@
     {
      "behaviour": "out of scope (agent loads); database compares bcs/equations/connectors/mass points with istep-1 only to set update_sparsity_pattern, which main overrides to .true.",
      "setting": "BCs / loads / contacts",
-     "source": "src/database/database.f90:1023-1108; src/main.f90:605"
+     "source": "src/database/database.f90:1020-1105; src/main.f90:605"
     }
    ],
    "step_procedures": [
@@ -61415,10 +61415,10 @@
    "id": "U3",
    "literal": "15e6_rk",
    "note": "Grain compressibility is fixed in these elements regardless of the material.",
-   "overridable": "no (*Solid bulk modulus is used only by element_UP_stab_.f90:380 and element_UP_stab_swelling_.f90:432)",
+   "overridable": "no (*Solid bulk modulus is used only by element_UP_stab_.f90:378 and element_UP_stab_swelling_.f90:430)",
    "presupposes": "kPa (15 GPa)",
    "quantity": "bulk modulus of the solid grains K_s (storage term (1-n0)/K_s)",
-   "where": "src/elements/element_UP_saturated_.f90:329 (element_UP_saturated); src/elements/element_UP_sat_stab_.f90:236 (element_UP_sat_stab); src/elements/element_UPC_sat_stab_.f90:287 (element_UPC_sat_stab)"
+   "where": "src/elements/element_UP_saturated_.f90:328 (element_UP_saturated); src/elements/element_UP_sat_stab_.f90:234 (element_UP_sat_stab); src/elements/element_UPC_sat_stab_.f90:285 (element_UPC_sat_stab)"
   },
   {
    "affects": "swelling u-p elements with *Swelling",
@@ -61429,7 +61429,7 @@
    "overridable": "no (the free water uses *Bulk modulus)",
    "presupposes": "kPa (2.2 GPa)",
    "quantity": "bulk modulus of the swelling (bound) water",
-   "where": "src/elements/element_UP_stab_swelling_.f90:1819, :1807 (Term_28_stabilisation)"
+   "where": "src/elements/element_UP_stab_swelling_.f90:1817, :1807 (Term_28_stabilisation)"
   },
   {
    "affects": "*Cavitation in element_UP_saturated",
@@ -61440,7 +61440,7 @@
    "overridable": "yes: second value of *Cavitation (cavitation bulk modulus, :404)",
    "presupposes": "kPa",
    "quantity": "gas-like bulk modulus of the pore water below the vapour pressure",
-   "where": "src/elements/element_UP_saturated_.f90:420 (element_UP_saturated)"
+   "where": "src/elements/element_UP_saturated_.f90:419 (element_UP_saturated)"
   },
   {
    "affects": "every material with phases > 1 and no *Dynamic viscosity (warning in the log)",
@@ -61473,7 +61473,7 @@
    "overridable": "no",
    "presupposes": "kPa (10^6 kPa)",
    "quantity": "suction at zero water content (correction factor C(psi))",
-   "where": "src/materials/soil_water_retention_curve_.f90:684, :704, :707, :715, :719, :721, :728 (swrc_fredlund_xing)"
+   "where": "src/materials/soil_water_retention_curve_.f90:686, :704, :707, :715, :719, :721, :728 (swrc_fredlund_xing)"
   },
   {
    "affects": "*Relative permeability=fredlund-xing",
@@ -61495,7 +61495,7 @@
    "overridable": "no",
    "presupposes": "m^2/s",
    "quantity": "scalar diffusivity of the transported concentration",
-   "where": "src/elements/element_UPC_sat_stab_.f90:213 (element_UPC_sat_stab), used at :256"
+   "where": "src/elements/element_UPC_sat_stab_.f90:211 (element_UPC_sat_stab), used at :256"
   },
   {
    "affects": "HCA sand models (HCA_HYPOPLASTICITY, HCA-HYPO-ISA, HCA-HYPO-IGS, HCA_SANISAND, HCA-SANISAND-2, HCA_LINEAR_ELASTICITY; f_p called at material_hca_.f90:888)",
@@ -61605,7 +61605,7 @@
    "overridable": "no",
    "presupposes": "kelvin (Celsius input below 0 C stops or cuts back)",
    "quantity": "absolute temperature",
-   "where": "src/database/database.f90:1720-1723 (check_thermal_elements); src/materials/models/material_thermal_elasticity_.f90:65-73 (thermal_elasticity)"
+   "where": "src/database/database.f90:1710-1713 (check_thermal_elements); src/materials/models/material_thermal_elasticity_.f90:65-73 (thermal_elasticity)"
   },
   {
    "affects": "*Mechanical=avisa with K^w > 0",

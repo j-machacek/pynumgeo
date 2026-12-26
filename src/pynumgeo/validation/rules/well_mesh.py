@@ -16,7 +16,7 @@
 # 25.12.2026, J. Machacek - Initial version
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Mesh around the screen of a ``*Well`` as numgeo evaluates it in ``update_well_conductance``
-(``src/fem/fem_global_assemble_wells_.f90``).
+(``src/fem/fem_global_wells_.f90``).
 
 The pressure in the vicinity of a well varies with ln(r). A mesh which does not resolve the well returns at a node of
 the screen the pressure of a well with the *equivalent radius* r_e, which follows from the conductances

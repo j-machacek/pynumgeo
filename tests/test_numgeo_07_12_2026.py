@@ -116,7 +116,7 @@ def test_catalogue_sanisand_ms_and_element_types():
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_new_messages_lead_to_their_rules():
     cases = {
-        ("src/input/read_contact_pairing_.f90", 236): "NG-CONT-137",
+        ("src/input/read_contact_pairing_.f90", 235): "NG-CONT-137",
         ("src/contacts/contact_.f90", 4219): "NG-CONT-138",
         ("src/input/read_input.f90", 885): "NG-OUT-105",
         ("src/input/read_material_.f90", 1957): "NG-MAT-116",

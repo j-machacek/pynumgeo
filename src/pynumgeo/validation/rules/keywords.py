@@ -650,7 +650,7 @@ _NORMAL_WORDS = (
     "WATER-FILLEDGAP",
     "WATERFILLEDGAP",
 )
-# Options of read_contact_pairing, compared by their names (src/input/read_contact_pairing_.f90:110-226). INTEGRATION=
+# Options of read_contact_pairing, compared by their names (src/input/read_contact_pairing_.f90:109-225). INTEGRATION=
 # is only recognised to stop the analysis (removed with *Contact integration, numgeo-src d4f4389; NG-CONT-136). NLGEOM
 # and SLIDING DISTANCE are not read any more (numgeo-src 03d9a10): numgeo stops at them as unknown options
 # (_REMOVED_OPTIONS).
@@ -724,7 +724,7 @@ _OPTION_POLICY: dict[tuple[str, str], _Policy] = {
     # every option is option=value, compared exactly; unknown options stop numgeo
     ("step", "*PFEMREMESHING"): _Policy("exact", "error", "src/input/read_step_.f90:3780-3901"),
     ("step", "*ROBIN"): _Policy("substring", "warning", "src/input/read_robin_.f90:60-80"),
-    ("step", "*WELL"): _Policy("exact", "error", "src/input/read_well_.f90:62-123"),
+    ("step", "*WELL"): _Policy("exact", "error", "src/input/read_well_.f90:65-127"),
     ("step", "*BOUNDARY-FLEXIBLE"): _Policy(
         "exact",
         "error",
@@ -739,7 +739,7 @@ _OPTION_POLICY: dict[tuple[str, str], _Policy] = {
         "exact", "error", "src/input/read_interaction_.f90:604-713", names=_NORMAL_WORDS
     ),
     ("model", "*CONTACTPAIR"): _Policy(
-        "exact", "error", "src/input/read_contact_pairing_.f90:110-326", names=_PAIR_WORDS
+        "exact", "error", "src/input/read_contact_pairing_.f90:109-325", names=_PAIR_WORDS
     ),
     ("interaction", "*NORMAL"): _Policy(
         "exact", "error", "src/input/read_interaction_.f90:604-713", names=_NORMAL_WORDS

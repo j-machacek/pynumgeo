@@ -235,7 +235,7 @@ MESSAGES = [
     ("src/input/read_material_.f90", "read_material", "error",
      'Unknown value "ELEMENT" of "*Hydraulic evaluation" in material SAND. Valid values: profile, nodes, '
      "integration-points."),
-    ("src/fem/water_table_check_.f90", "report_material", "warning",
+    ("src/fem/fem_global_water_table_check_.f90", "report_material", "warning",
      "Step DAY60, material SAND: the water table moves by about 2.13E-01, less than the height 5.25E-01 of the "
      "elements (element 432). Such a movement is not resolved by the mesh. It can be wrong by one half of the element "
      "height, and the settlement caused by it accordingly. If the position of the water table is important, use lower "
@@ -257,19 +257,23 @@ def test_sources():
     root = Path(os.environ["NUMGEO_SRC"])
     at_nodes = cat.load().data["sections"]["materials"]["evaluation_at_nodes"]
     for file, routine, expected in (
-        ("src/materials/saturation_profile_.f90", "saturation_profile_element", at_nodes["profile"]["element_types"]),
-        ("src/database/database.f90", "nodal_evaluation_element", at_nodes["element_types"]),
-        ("src/database/database.f90", "nodal_evaluation_law", at_nodes["retention_laws"]),
+        ("src/materials/saturation_profile_.f90", "nodal_evaluation_element", at_nodes["element_types"]),
+        ("src/materials/soil_water_retention_curve_.f90", "nodal_evaluation_law", at_nodes["retention_laws"]),
     ):
         source = (root / file).read_text(encoding="latin-1")
         body = source.split(f"pure function {routine}(")[1].split(f"end function {routine}")[0]
         cases = body.split("select case")[1].split("available")[0]
         assert re.findall(r"'([^']+)'", cases) == expected
+    # the profile: elements of the list with one node per corner, 4-node quadrilaterals and 8-node hexahedra
+    corners = {"P4", "P8-3D"}
+    assert at_nodes["profile"]["element_types"] == [
+        e for e in at_nodes["element_types"] if e in corners or e.startswith(("U4P4", "U8P8-3D"))
+    ]
     for file, text in (
         ("src/database/database.f90", "requires a retention law which depends"),
-        ("src/database/database.f90", "write(*,'(A)') ' ERROR: *Hydraulic evaluation = profile of the material"),
+        ("src/database/database.f90", "'requires 4-node quadrilaterals or 8-node hexahedra, element type"),
         ("src/fem/fem_global_model_change_material_.f90", "'requires that the retention law of both materials depends"),
-        ("src/materials/saturation_profile_.f90", "case ('P4', 'P8-3D',"),
+        ("src/materials/saturation_profile_.f90", "eltype%nnodes == 2**eltype%ndim"),
     ):
         lines = (root / file).read_text(encoding="latin-1").splitlines()
         cited = [n for n, line in enumerate(lines, 1) if text in line and not line.lstrip().startswith("!")]

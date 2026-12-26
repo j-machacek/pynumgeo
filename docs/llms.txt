@@ -50,7 +50,7 @@ the water level, discharge and flow of the nodes per step.
 
 ## Catalogue (`ng.catalogue`)
 
-131 keywords, 216 element types, 50 constitutive models, 2419 solver message sites, generated from the numgeo source.
+131 keywords, 216 element types, 50 constitutive models, 2420 solver message sites, generated from the numgeo source.
 
 - `catalogue.describe(name: 'str', *, with_docs: 'bool' = True) -> 'str'`: Shortcut for ``load().describe(...)``.
 - `catalogue.keyword(name: 'str', context: 'str | None' = None) -> 'KeywordSpec'`: Shortcut for ``load().keyword(...)``.

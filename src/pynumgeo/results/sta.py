@@ -544,7 +544,7 @@ def read_sta(path: str | Path, *, step_numbers: Sequence[int] | None = None) -> 
       and is still reported as terminated; such a last row is then wrongly taken as accepted.
       :func:`pynumgeo.run` knows ``maxinc`` from the deck and decides this case correctly;
     * strength reduction rows: ``None``; the factor-of-safety logic decides
-      (``src/database/step_ty_.f90:337-447``);
+      (``src/database/step_ty_.f90:339-470``);
     * strength reduction rows with arc-length control (column ``Ctrl``; numgeo rejects every increment that
       does not converge, NOCUTBACK is not allowed, and repeats it with the same number; the step ends at a
       rejected increment with the number ``maxinc + 1``): a row followed by a row of its step with the same

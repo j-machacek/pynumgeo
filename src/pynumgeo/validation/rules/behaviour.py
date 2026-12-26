@@ -739,7 +739,7 @@ def damping_count(ctx: Context) -> Iterator[Finding]:
     "error",
     "Maxwell damping: one *Damping per material, no stiffness option, solid elements only",
     source="src/input/read_material_.f90:1716-1744,2326-2330; "
-    "src/database/database.f90:1236-1265 (check_maxwell_damping)",
+    "src/database/database.f90:1233-1262 (check_maxwell_damping)",
 )
 def maxwell_damping(ctx: Context) -> Iterator[Finding]:
     types = _material_types(ctx)
@@ -1143,9 +1143,10 @@ def residual_saturation(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-141",
     "error",
     "*Hydraulic evaluation = profile and nodes need suitable element types, retention laws and steps",
-    source="src/database/database.f90:1131-1136,1283-1333,1365-1443 (check_hydraulic_evaluation, "
+    source="src/database/database.f90:1128-1133,1280-1313,1381-1456 (check_hydraulic_evaluation, "
     "set_hydraulic_defaults); src/fem/fem_global_model_change_material_.f90:80-92 (model_change_material); "
-    "src/materials/saturation_profile_.f90:110-122 (saturation_profile_element)",
+    "src/materials/saturation_profile_.f90:111-125,139-145 (nodal_evaluation_element, saturation_profile_element); "
+    "src/materials/soil_water_retention_curve_.f90:749-759 (nodal_evaluation_law)",
 )
 def evaluation_at_nodes(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -1298,7 +1299,7 @@ _SANISAND_MS: tuple[tuple[int, Callable[[list[float]], bool], str], ...] = (
     "NG-MAT-135",
     "warning",
     "SANISAND-MS parameters outside their admissible ranges",
-    source="src/materials/models/material_sanisand_ms_.f90:1835-1853 (check_sanisand_ms_props, not called by "
+    source="src/materials/models/material_sanisand_ms_.f90:1843-1861 (check_sanisand_ms_props, not called by "
     "numgeo-src 783321b)",
 )
 def sanisand_ms_parameters(ctx: Context) -> Iterator[Finding]:
@@ -1723,7 +1724,7 @@ _THERMAL = "solid with temperature"
     "NG-MAT-123",
     "error",
     "thermal_elasticity needs T_ref > 0",
-    source="src/materials/models/material_thermal_elasticity_.f90:65-68; src/database/database.f90:1719-1725",
+    source="src/materials/models/material_thermal_elasticity_.f90:65-68; src/database/database.f90:1709-1715",
 )
 def thermal_tref(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1749,7 +1750,7 @@ def thermal_tref(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-136",
     "error",
     "u-T solid elements require valid thermal properties and density",
-    source="src/database/database.f90:1687-1718; src/input/read_material_.f90:230-273,294-313",
+    source="src/database/database.f90:1677-1708; src/input/read_material_.f90:230-273,294-313",
 )
 def thermal_properties(ctx: Context) -> Iterator[Finding]:
     """Check heat capacity and conductivity for the actual element types assigned to each material."""
@@ -1796,7 +1797,7 @@ def thermal_properties(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-124",
     "warning",
     "thermal_elasticity acts as linear elasticity on elements without temperature",
-    source="src/database/database.f90:1719-1723 (check_thermal_elements)",
+    source="src/database/database.f90:1709-1713 (check_thermal_elements)",
 )
 def thermal_elements(ctx: Context) -> Iterator[Finding]:
     types = _material_types(ctx)
@@ -1894,8 +1895,8 @@ _FIXED_KS = frozenset({"element_UP_saturated", "element_UP_sat_stab", "element_U
     "NG-MAT-127",
     "warning",
     "saturated u-p elements ignore *Solid bulk modulus",
-    source="src/elements/element_UP_saturated_.f90:329; src/elements/element_UP_sat_stab_.f90:236; "
-    "src/elements/element_UPC_sat_stab_.f90:287",
+    source="src/elements/element_UP_saturated_.f90:328; src/elements/element_UP_sat_stab_.f90:234; "
+    "src/elements/element_UPC_sat_stab_.f90:285",
 )
 def solid_bulk_ignored(ctx: Context) -> Iterator[Finding]:
     types = _material_types(ctx)
@@ -2453,7 +2454,7 @@ def time_integration(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-111",
     "warning",
     "*Read stress without *Read state",
-    source="src/database/step_ty_.f90:160; src/input/read_step_.f90:3421",
+    source="src/database/step_ty_.f90:161; src/input/read_step_.f90:3421",
 )
 def read_stress_alone(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -3766,7 +3767,7 @@ def penalty_amplitude(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-102",
     "error",
     "*Contact penalty, stiffness needs instant or ramp",
-    source="src/input/read_penalty_factor_.f90:86,114-116; src/load/load_library.f90:501-528",
+    source="src/input/read_penalty_factor_.f90:86,114-116; src/load/load_library.f90:511-538",
 )
 def penalty_stiffness(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -3904,7 +3905,7 @@ def reaction_saved(ctx: Context) -> Iterator[Finding]:
     "error",
     "Axial, volumetric and shell contraction and force-controlled tendons",
     source="src/input/read_dload_.f90:1098-1151,1283-1343; src/input/read_step_.f90:3539,3545-3550,3596-3668; "
-    "src/load/load_library.f90:433,441,595-622",
+    "src/load/load_library.f90:443,451,605-632",
 )
 def structural_strain(ctx: Context) -> Iterator[Finding]:
     """Catch incompatible controls on the same labels, including overlapping named element sets."""
@@ -4159,7 +4160,7 @@ def penalty_value(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-119",
     "error",
     "a film condition needs a non-negative coefficient and a positive absolute ambient temperature",
-    source="src/input/read_dload_.f90:380-396; src/load/load_library.f90:417-423",
+    source="src/input/read_dload_.f90:380-396; src/load/load_library.f90:427-433",
 )
 def film_condition(ctx: Context) -> Iterator[Finding]:
     """Check the two film data values before numgeo scales the coefficient by its amplitude."""
@@ -4333,7 +4334,7 @@ def _well_name(kw: Keyword) -> str:
     "NG-LOAD-123",
     "error",
     "options and data line of *Well",
-    source="src/input/read_well_.f90:68-153 (read_well); src/fem/fem_global_assemble_wells_.f90:1957-1968 "
+    source="src/input/read_well_.f90:71-154 (read_well); src/fem/fem_global_wells_.f90:2184-2195 "
     "(save_converged_wells)",
 )
 def well_input(ctx: Context) -> Iterator[Finding]:
@@ -4379,7 +4380,7 @@ def well_input(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-124",
     "error",
     "*Well is not available in *Explicit dynamic steps and with *PFEM remeshing",
-    source="src/fem/fem_global_assemble_wells_.f90:75-85 (initialize_wells)",
+    source="src/fem/fem_global_wells_.f90:76-86 (initialize_wells)",
 )
 def well_step(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -4431,7 +4432,7 @@ class _Well(NamedTuple):
 
 def _pressure_nodes(element_type: str) -> int:
     """Nodes which interpolate the pore water pressure: the number behind the first P of the element type, 0 if there is
-    none (src/fem/fem_global_assemble_wells_.f90, number_of_pressure_nodes).
+    none (src/fem/fem_global_wells_.f90, number_of_pressure_nodes).
 
     >>> [_pressure_nodes(t) for t in ("U8P4-SAT", "P20-3D", "U10PP4")]
     [4, 20, 0]
@@ -4513,7 +4514,7 @@ def _find_wells(ctx: Context) -> Iterator[list[_Well]]:
     "NG-LOAD-125",
     "error",
     "the nodes of a *Well need a pore water pressure which is not prescribed and belongs to one well only",
-    source="src/fem/fem_global_assemble_wells_.f90:95-161,813-835 (initialize_wells, number_of_pressure_nodes)",
+    source="src/fem/fem_global_wells_.f90:96-162,888-910 (initialize_wells, number_of_pressure_nodes)",
 )
 def well_nodes(ctx: Context) -> Iterator[Finding]:
     for wells in _wells(ctx):
@@ -4548,7 +4549,7 @@ def well_nodes(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-126",
     "error",
     "the options of *Well must fit to the model",
-    source="src/fem/fem_global_assemble_wells_.f90:180-227 (initialize_wells)",
+    source="src/fem/fem_global_wells_.f90:181-228 (initialize_wells)",
 )
 def well_options(ctx: Context) -> Iterator[Finding]:
     nd = _ndim(ctx)
@@ -4655,7 +4656,7 @@ def _screen_faults(w: _Well, xyz: dict[int, _Array]) -> Iterator[str]:
     "NG-LOAD-127",
     "error",
     "a *Well with radius needs a straight screen along edges of the elements",
-    source="src/fem/fem_global_assemble_wells_.f90:492-534,616-622,657-702,711-746 (update_well_conductance)",
+    source="src/fem/fem_global_wells_.f90:513-555,637-643,687-732,749-793 (update_well_conductance)",
 )
 def well_screen(ctx: Context) -> Iterator[Finding]:
     for w in (w for wells in _wells(ctx) for w in wells):
@@ -4784,7 +4785,7 @@ def _well_mesh(w: _Well, mobility: dict[int, list[float]], xyz: dict[int, _Array
     "NG-LOAD-128",
     "error",
     "the nodes of a *Well need permeable elements with nodes outside of the well",
-    source="src/fem/fem_global_assemble_wells_.f90:485-490,602-604 (update_well_conductance)",
+    source="src/fem/fem_global_wells_.f90:506-511,623-625 (update_well_conductance)",
 )
 def well_neighbours(ctx: Context) -> Iterator[Finding]:
     void = _void_ratios(ctx.deck)
@@ -4829,7 +4830,7 @@ def well_neighbours(ctx: Context) -> Iterator[Finding]:
     "error",
     "a *Well with radius needs a mesh which is not too fine, a linear interpolation of the pore water pressure and a "
     "permeability which is isotropic normal to the well",
-    source="src/fem/fem_global_assemble_wells_.f90:553-555,628-637,766-797 (update_well_conductance)",
+    source="src/fem/fem_global_wells_.f90:574-576,649-658,827-872 (update_well_conductance)",
 )
 def well_radius(ctx: Context) -> Iterator[Finding]:
     void = _void_ratios(ctx.deck)
@@ -5729,7 +5730,7 @@ def fluid_unknown_options(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-113",
     "error",
     "the general option needs a single contact pair",
-    source="src/input/read_contact_pairing_.f90:99,289-293 (read_contact_pairing)",
+    source="src/input/read_contact_pairing_.f90:98,288-292 (read_contact_pairing)",
 )
 def contact_general(ctx: Context) -> Iterator[Finding]:
     pairs = _model_kws(ctx.deck, "*CONTACTPAIR")
@@ -6228,7 +6229,7 @@ def water_gap_penalty(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-129",
     "error",
     "water-filled gap: IPS (without doublepass), element mortar or NTN; frictionless, Coulomb or Mohr-Coulomb friction",
-    source="src/input/read_contact_pairing_.f90:323-348 (read_contact_pairing, uncommitted numgeo-src of 15.11.2026: "
+    source="src/input/read_contact_pairing_.f90:322-347 (read_contact_pairing, uncommitted numgeo-src of 15.11.2026: "
     "IPS, doublepass; lines of numgeo-src d4f4389)",
 )
 def water_gap_pair(ctx: Context) -> Iterator[Finding]:
@@ -6266,7 +6267,7 @@ def water_gap_pair(ctx: Context) -> Iterator[Finding]:
 
 
 # ----------------------------------------------------------------------------- small sliding of IPS contact pairs
-# Discretisations as read_contact_pairing stores them (src/input/read_contact_pairing_.f90:120-136): the last option
+# Discretisations as read_contact_pairing stores them (src/input/read_contact_pairing_.f90:119-135): the last option
 # is used.
 _DISCRETISATIONS = {
     "DISCRETISATION=ELEMENTMORTAR": "NTS",
@@ -6287,7 +6288,7 @@ def _pair_discretisation(kw: Keyword) -> str:
 
 
 def _pair_small_sliding(kw: Keyword) -> bool:
-    """True if a ``*Contact pair`` asks for small sliding (src/input/read_contact_pairing_.f90:168-181)."""
+    """True if a ``*Contact pair`` asks for small sliding (src/input/read_contact_pairing_.f90:167-180)."""
     small = False
     for token in _opt_text(kw).split(","):
         if token == "SLIDING=SMALL":
@@ -6301,7 +6302,7 @@ def _pair_small_sliding(kw: Keyword) -> bool:
     "NG-CONT-130",
     "error",
     "sliding=small of *Contact pair: IPS (without doublepass and general) or element mortar",
-    source="src/input/read_contact_pairing_.f90:254-275 (read_contact_pairing, numgeo-src 1f48283: IPS; lines of "
+    source="src/input/read_contact_pairing_.f90:253-274 (read_contact_pairing, numgeo-src 1f48283: IPS; lines of "
     "numgeo-src d4f4389)",
 )
 def small_sliding_pair(ctx: Context) -> Iterator[Finding]:
@@ -6710,7 +6711,7 @@ def _pair_tokens(kw: Keyword) -> list[str]:
 
 
 def _pair_ngp(kw: Keyword) -> str | None:
-    """Value text of the option nigp (ngp) of a *Contact pair, ``None`` without it (read_contact_pairing_.f90:149)."""
+    """Value text of the option nigp (ngp) of a *Contact pair, ``None`` without it (read_contact_pairing_.f90:148)."""
     found = None
     for t in _pair_tokens(kw):
         name, _, value = t.partition("=")
@@ -6730,7 +6731,7 @@ _NGP_OF_DIMENSION = {
     "NG-CONT-136",
     "error",
     "*Contact pair: integration= removed; nigp: IPS, a number allowed for the faces of both surfaces (2D and 3D)",
-    source="src/input/read_contact_pairing_.f90:110-116,154-162,277-286 (read_contact_pairing: INTEGRATION=, NIGP); "
+    source="src/input/read_contact_pairing_.f90:109-115,153-161,276-285 (read_contact_pairing: INTEGRATION=, NIGP); "
     "src/contacts/contact_.f90:4313-4333 (initialize_contact_pair); src/contacts/contact_ips_library_.f90:509-667 "
     "(contact_face_type, contact_face_allowed_ngp, contact_face_ngp_message); numgeo-src d4f4389",
 )
@@ -6788,7 +6789,7 @@ def _pair_allocation(kw: Keyword) -> list[str]:
     "NG-CONT-137",
     "error",
     "*Contact pair, allocation=nearest|all|<radius>: IPS only, the radius a number >= 0",
-    source="src/input/read_contact_pairing_.f90:196-225,234-238 (read_contact_pairing; numgeo-src 03d9a10, lines of "
+    source="src/input/read_contact_pairing_.f90:195-224,233-237 (read_contact_pairing; numgeo-src 03d9a10, lines of "
     "numgeo-src d4f4389)",
 )
 def pair_allocation(ctx: Context) -> Iterator[Finding]:

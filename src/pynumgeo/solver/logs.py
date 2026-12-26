@@ -30,15 +30,15 @@ Only what decides the outcome of a run is parsed; the formats are those of the s
 
 ``.log``
     banner with ``Version: ...`` (report_construct_.f90:68), ``-> NUMGEO *START*``
-    (report_start_end.f90:56), ``-> PREPROCESSING *END*`` (database.f90:1136, flushed :1127),
+    (report_start_end.f90:56), ``-> PREPROCESSING *END*`` (database.f90:1133, flushed :1127),
     ``-> NUMGEO *END*`` (report_start_end.f90:149; also written right before the dt < dtmin error,
     fem_global_estimate_current_dt_.f90:121-124), error blocks ``-> ERROR:`` / message / blank /
     ``-> ERROR: Calculation stopped due to an error! :-(`` (report_error_.f90:39-43), warning blocks
     ``-> WARNING:`` / message / blank (report_warning_.f90:39-42); messages are written in chunks of
     70 characters indented by 3 blanks, every chunk but the last ending with an inserted ``-``
     (report_.f90:205-238). Errors of ``complete_database`` are written directly as ``  ERROR: ...``
-    without the closing line (database.f90:519-1914), ``thermal_error`` writes its own ``-> ERROR:``
-    block (database.f90:1400-1406), the workload report writes ``Warning: ...`` lines
+    without the closing line (database.f90:516-1914), ``thermal_error`` writes its own ``-> ERROR:``
+    block (database.f90:1417-1423), the workload report writes ``Warning: ...`` lines
     (src/workload/workload_.f90:345-352).
 
 ``.sta``
@@ -93,12 +93,12 @@ _PEX = re.compile(
 )
 _START = re.compile(r"^-> NUMGEO \*START\*\s*$")  # src/report/report_start_end.f90:56
 _END = re.compile(r"^-> NUMGEO \*END\*\s*$")  # src/report/report_start_end.f90:149, :223
-_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1163
+_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1160
 _ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:42; src/database/database.f90:1825
 _WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2931
 _ABNORMAL = re.compile(r"->\s*ERROR: Calculation stopped due to an error!")  # src/report/report_error_.f90:45,49,53,62
 _SEE_LOG = re.compile(r"^\s*See the \*\.log file for more information\.?\s*$")  # src/report/report_error_.f90:50,54,63
-_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:532-2317
+_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:529-2317
 _DIRECT_WARNING = re.compile(r"^\s*Warning:\s*(?P<text>\S.*)$")  # src/workload/workload_.f90:345-352
 _ANY_ERROR = re.compile(r"->\s*ERROR\b|^\s*ERROR:")  # runtime.json termination.recommended_success_test
 _VERSION = re.compile(r"^\s*\|\s+Version:\s+(?P<version>.+?)\s+\|\s*$")  # src/report/report_construct_.f90:68
@@ -244,7 +244,7 @@ class StaStep:
         accepted when the step terminated and either NOCUTBACK is set or its increment number does not
         exceed ``maxinc`` (a rejected attempt ends the increment loop only once ``iinc > maxinc``,
         main.f90:694). In a strength reduction step the FoS logic sets the counter to ``maxinc + 1``
-        to end the step (src/database/step_ty_.f90:354), so there only the label decides (also with
+        to end the step (src/database/step_ty_.f90:356), so there only the label decides (also with
         arc-length control, column ``Ctrl``).
         """
         if self.type == "REDUCTION":

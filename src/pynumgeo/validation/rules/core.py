@@ -250,7 +250,7 @@ def undefined_nodes_ignored(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MESH-008 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:539-547")
+@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:536-544")
 def elements_without_material(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
     if not m.blocks:

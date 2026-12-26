@@ -17,7 +17,7 @@
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for the results of wells (``*Well``), ``<job>-well-<NAME>.res`` in the working directory of the job.
 
-Writer: ``src/fem/fem_global_assemble_wells_.f90`` (``save_converged_wells``, numgeo-src working tree of
+Writer: ``src/fem/fem_global_wells_.f90`` (``save_converged_wells``, numgeo-src working tree of
 25.12.2026).
 Each step with the well starts with three ``**`` lines (name of the well and of the step, meaning of the status, columns
 with the node labels), followed by one row per converged increment: step, increment, total time, step time, status, water

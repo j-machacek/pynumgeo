@@ -36,7 +36,7 @@ error, src/main.f90:1353-1364). The decision, in this order:
 
 1. ``TIMEOUT`` if the runner killed the process at the time limit.
 2. With ``check_only``: ``INPUT_ACCEPTED`` if the ``.log`` reached ``-> PREPROCESSING *END*``
-   (database.f90:1137) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
+   (database.f90:1134) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
 3. ``FAILED`` if numgeo reported an error: an error block or ``ERROR:`` line in the ``.log``, the
    ``Calculation stopped`` line in ``.log``/``.sta``/``.msg``/console, an error on the console, an
    unknown command-line argument or a new ``ERROR_Element_elem_<n>.sta`` (element routine failure,
@@ -341,7 +341,7 @@ def _decide(
             )
             why = (
                 "numgeo read the input and built the model database (-> PREPROCESSING *END*, "
-                f"src/database/database.f90:1163); {how}"
+                f"src/database/database.f90:1160); {how}"
             )
             late = [m for m in errors if m.phase == "analysis"]
             if late:
