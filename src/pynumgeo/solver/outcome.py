@@ -23,7 +23,8 @@
 # 22.12.2026, J. Machacek - Line numbers of the numgeo source with Maxwell damping
 # 23.12.2026, J. Machacek - numgeo-src 38dbaf8: exit status 1 after an error, error if inc= is exhausted
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
-# 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
+# 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile and *Solver,
+#                           Schwarz, local=
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Judge the outcome of a numgeo run from its files.
 
@@ -32,11 +33,11 @@ The exit status 0 does not prove success: ``report%error`` ends with ``stop 1`` 
 with a plain ``stop``; ``-> NUMGEO *END*`` is also written right before the dt < dtmin error
 (fem_global_estimate_current_dt_.f90:121-124); executables older than
 numgeo-src 38dbaf8 end a step whose ``inc=`` is exhausted without a message and start the next step (now an
-error, src/main.f90:1353-1364). The decision, in this order:
+error, src/main.f90:1364-1375). The decision, in this order:
 
 1. ``TIMEOUT`` if the runner killed the process at the time limit.
 2. With ``check_only``: ``INPUT_ACCEPTED`` if the ``.log`` reached ``-> PREPROCESSING *END*``
-   (database.f90:1134) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
+   (database.f90:1162) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
 3. ``FAILED`` if numgeo reported an error: an error block or ``ERROR:`` line in the ``.log``, the
    ``Calculation stopped`` line in ``.log``/``.sta``/``.msg``/console, an error on the console, an
    unknown command-line argument or a new ``ERROR_Element_elem_<n>.sta`` (element routine failure,
@@ -80,7 +81,7 @@ from pynumgeo.solver.result import MessageSeverity, Phase, RunResult, RunStatus,
 
 __all__ = ["DeckStep", "RunFacts", "assess", "deck_steps", "judge", "restart_step_of"]
 
-#: Default of ``*Step, inc=`` (src/input/read_step_.f90:388).
+#: Default of ``*Step, inc=`` (src/input/read_step_.f90:394).
 DEFAULT_MAXINC = 1_000_000
 _ELEMENT_DUMP = "ERROR_Element_elem_"
 _MATERIAL_DUMP = "ERROR_Material_elem_"
@@ -124,7 +125,7 @@ def _num(v: object) -> float | None:
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def deck_steps(deck: Deck) -> list[DeckStep]:
-    """End time and increment limit of every step (src/input/read_step_.f90:412-694).
+    """End time and increment limit of every step (src/input/read_step_.f90:418-700).
 
     ``t_end`` is the second value of the procedure's data line (``*Static``, ``*Transient``,
     ``*Transient-critical``, ``*Dynamic``, ``*Explicit dynamic``), 1.0 for ``*Geostatic`` (:369-372) and
@@ -143,7 +144,7 @@ def deck_steps(deck: Deck) -> list[DeckStep]:
             t_end = _num(row[1]) if len(row) >= 2 else None
         maxinc = int(s.inc) if s.inc is not None else DEFAULT_MAXINC
         if proc.startswith("EXPLICITDYNAMIC"):
-            maxinc = max(maxinc, DEFAULT_MAXINC)  # read_step_.f90:538-541
+            maxinc = max(maxinc, DEFAULT_MAXINC)  # read_step_.f90:583-586
         out.append(DeckStep(s.name, proc, t_end, maxinc, bool(s.nocutback)))
     return out
 
@@ -341,7 +342,7 @@ def _decide(
             )
             why = (
                 "numgeo read the input and built the model database (-> PREPROCESSING *END*, "
-                f"src/database/database.f90:1160); {how}"
+                f"src/database/database.f90:1162); {how}"
             )
             late = [m for m in errors if m.phase == "analysis"]
             if late:
@@ -588,7 +589,7 @@ def _not_run(index: int, ds: DeckStep | None, note: str | None, skipped: bool | 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def restart_step_of(deck: Deck) -> int | None:
     """``N`` of ``*Restart read, step=N`` / ``*Pfem read, step=N``: steps 1..N are not run
-    (src/input/scanning_for_numbers_.f90:325-337, src/main.f90:368); 0 if the keyword has no number."""
+    (src/input/scanning_for_numbers_.f90:325-337, src/main.f90:369); 0 if the keyword has no number."""
     for kw in deck.keywords:
         if kw.keyword in ("*RESTARTREAD", "*PFEMREAD"):
             v = kw.option("STEP")
@@ -668,7 +669,7 @@ def _step_report(index: int, b: logs.StaStep, ds: DeckStep | None, no_sta: bool)
             if ds is not None and increments is not None and increments >= ds.maxinc:
                 note += (
                     f": the maximum number of increments (inc={ds.maxinc}) was exhausted; numgeo stops with "
-                    "an error, older executables continue without a message (src/main.f90:1353-1364)"
+                    "an error, older executables continue without a message (src/main.f90:1364-1375)"
                 )
     return StepReport(
         index=index,

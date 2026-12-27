@@ -26,6 +26,7 @@
 #                           and generate lines as numgeo-src 38dbaf8 reads them; sections in parts belong to the
 #                           set of the instance
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
+# 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Solver, Schwarz, local=
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Read a numgeo input file into a :class:`~pynumgeo.deck.Deck`.
 
@@ -821,7 +822,7 @@ class _Reader:
                 "error",
                 "name= must be the first option of *Step",
                 b,
-                source="src/input/read_step_.f90:304-311",
+                source="src/input/read_step_.f90:310-317",
             )
         name = (opts[0].value_cased or "") if opts else ""
         st: dict[str, object] = {}
@@ -850,7 +851,7 @@ class _Reader:
                         "error",
                         f"unknown value {o.value_cased!r} of nlgeom; use nlgeom, nlgeom=yes or nlgeom=no",
                         b,
-                        source="src/input/read_step_.f90:348-358",
+                        source="src/input/read_step_.f90:354-364",
                     )
                 elif k == "SCALEFACTOR":
                     self.issue(
@@ -858,7 +859,7 @@ class _Reader:
                         "error",
                         f"scalefactor= needs a number, got {o.value_cased!r}",
                         b,
-                        source="src/input/read_step_.f90:369-374",
+                        source="src/input/read_step_.f90:375-380",
                     )
                 else:
                     self.issue(
@@ -866,7 +867,7 @@ class _Reader:
                         "error",
                         f"unknown *Step option {o.key_cased!r}",
                         b,
-                        source="src/input/read_step_.f90:376-380",
+                        source="src/input/read_step_.f90:382-386",
                     )
         kids = list(b.children)
         if kids and kids[-1].keyword == "*ENDSTEP":

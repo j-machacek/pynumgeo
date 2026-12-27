@@ -17,6 +17,7 @@
 #                         - Mesh around wells (NG-LOAD-128, NG-LOAD-129), values of *Permeability (NG-MAT-142), options
 #                           of *Solver (NG-STEP-143)
 #                         - *Solver, Schwarz
+# 26.12.2026, J. Machacek - *Solver, Schwarz, local= and the solvers of a build
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Groundwater of the numgeo-src working tree of 25.12.2026: ``*Well``, ``*Hydraulic evaluation``, flow elements in
 three dimensions and elements without explicit time integration; options of ``*Solver`` and ``*Permeability``."""
@@ -34,6 +35,7 @@ import pynumgeo as ng
 from pynumgeo import catalogue as cat
 from pynumgeo.results import read_well_file
 from pynumgeo.solver.messages import rules_for_source
+from pynumgeo.validation import BuildProfile
 from pynumgeo.validation.rules.behaviour import _mobility
 from pynumgeo.validation.rules.well_mesh import WellElements, well_mesh
 
@@ -417,6 +419,9 @@ def test_viscosity_of_void_ratio_laws():
         ("Schwarz, coarse=99", "an integer >= 100"),
         ("Schwarz, tol=1", "0 < tol < 1"),
         ("Schwarz, fallback=lis", "pardiso, mumps or no"),
+        ("Schwarz, local=pardiso", None),
+        ("Schwarz, local=mumps, fallback=pardiso", None),
+        ("Schwarz, local=lis", "pardiso or mumps"),
         ("Schwarz, device=gpu", "unknown option device=gpu"),
         ("FGMRES, pc=ilut, tol=1e-9", None),
         ("FGMRES, pc=none", "ilu0 or ilut"),
@@ -437,6 +442,28 @@ def test_solver_options(line, text):
     found = errors(deck)
     assert set(found) == ({"NG-STEP-143"} if text else set())
     assert text is None or text in found["NG-STEP-143"]
+
+
+@pytest.mark.parametrize(
+    ("line", "solvers", "text"),
+    [
+        ("Schwarz", {"PARDISO"}, None),
+        ("Schwarz", {"MUMPS"}, None),
+        ("Schwarz", {"LIS"}, "*Solver, schwarz is not available"),
+        ("Schwarz, local=mumps", {"MUMPS"}, None),
+        ("Schwarz, local=mumps", {"PARDISO"}, "*Solver, schwarz, local=mumps is not available"),
+        ("Schwarz, local=pardiso", {"MUMPS"}, "*Solver, schwarz, local=pardiso is not available"),
+        ("MUMPS", {"PARDISO"}, "*Solver, mumps is not available"),
+    ],
+)
+def test_solver_of_the_build(line, solvers, text):
+    deck = model()
+    solver = ng.parse_text(f"*Step, name=a\n*Static\n1, 1, 1, 1\n*Solver, {line}\n*End step\n").deck.steps[0].items[0]
+    step(deck).items.append(solver)
+    profile = BuildProfile("build", solvers=frozenset(solvers))
+    found = [i.message for i in ng.validate(deck, profile=profile) if i.id == "NG-STEP-123"]
+    assert len(found) == (1 if text else 0)
+    assert text is None or text in found[0]
 
 
 @pytest.mark.parametrize(

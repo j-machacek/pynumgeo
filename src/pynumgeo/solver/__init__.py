@@ -25,7 +25,7 @@ whether the run succeeded (:class:`RunStatus`): the exit status 0 does not prove
 ends with ``stop 1`` only since numgeo-src 38dbaf8, src/report/report_error_.f90:64), so
 pynumgeo reads the ``.log``, ``.sta``, ``.msg``, the console and the dump files, and checks that every
 step reached its end time (older executables end a step whose ``inc=``
-is exhausted without a message, src/main.f90:1353-1364).
+is exhausted without a message, src/main.f90:1364-1375).
 :func:`assess` judges a job folder that has already run.
 
 Example (needs numgeo; ``NUMGEO_EXE`` or ``numgeo`` on ``PATH``)::

@@ -20,7 +20,7 @@ The field output of all steps is written in the format of the first step with fi
 
 Thermal nodal fields are available in both VTK and GiD. VTK ASCII writes these fields with 16 fractional digits; binary VTK uses double precision. Element-variable ASCII output uses six significant digits and GiD text output nine. Use binary VTK for comparisons of small differences in element temperatures, heat fluxes or stresses.
 
-Use the `*Frequency` keyword to set the output frequency `<output interval>` in increments (integer required). Output is written for converged increments at the selected frequency and at the end of the step. A regular analysis does not automatically write a frame at time zero. Use the following sub-keywords to define output fields of variables stored at the nodes and the integration points of the elements:
+Use the `*Frequency` keyword to set the output frequency `<output interval>` in increments (integer required). Output is written for converged increments at the selected frequency and at the end of the step; `*Frequency = <output interval>, first increment` also writes the first increment of the step ([output interval](index.md#output-interval)). A regular analysis does not automatically write a frame at time zero. Use the following sub-keywords to define output fields of variables stored at the nodes and the integration points of the elements:
 
 ## Node output
 

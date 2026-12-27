@@ -2,7 +2,7 @@
 
 ```numgeo 
 *Output, <type>, <format 1>, <format 2>
-*Frequency = <output interval>
+*Frequency = <output interval> [, first increment]
 *Node, nset = <set name>
 <variable 1>, ..., <variable n>
 *Element, Elset = < set name>
@@ -14,6 +14,21 @@
 This option defines the output for the current step. `<type>` can be `field`, where the specified variables are written to the output file for visualization; `print`, where the variables are written to a text file; or `user`, where the specified variables are written to (initial) user files explained [here](../user/index.md).
 
 The available variables are listed under [Field output](field.md) and [Print output](print.md). For u-T solids, nodal temperature (`TEMP`) is distinct from temperature interpolated to the integration points (`TEMP_IP`); the requested output location determines whether the latter is averaged or written individually.
+
+## Output interval
+
+```numgeo
+*Output, field, vtk, binary
+*Frequency = 20, first increment
+```
+
+`*Frequency` sets the output interval `<output interval>` in increments (integer). The results are written for every increment whose number in the step is a multiple of the interval, and at the end of the step.
+
+With the optional argument `first increment` the first increment of the step is written as well. In a step with 100 increments the example above writes the increments 1, 20, 40, 60, 80 and 100; without the argument the first output is increment 20. Use it if the response at the beginning of the step is of interest but the results of all increments would take too much disk space, e.g. in transient or dynamic steps with many increments.
+
+The argument applies only to the `*Output` request in which it is given (`field`, `print` or `user`) and makes no difference for an interval of 1. In steps with [`*Explicit dynamic`](../step/explicit-dynamic.md) an interval of 1 is replaced by 500 (a warning is written); the argument applies there as well. A step without `*Output, field` continues the field output of the previous step including this argument: its first increment is written, too. Unknown arguments of `*Frequency` stop the analysis with an error message.
+
+## Output location
 
 Output quantities can be requested for different locations in the model:
 

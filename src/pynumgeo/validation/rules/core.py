@@ -100,7 +100,7 @@ def element_labels(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-003",
     "error",
     "connectivity must refer to defined nodes",
-    source="src/database/database.f90:2291-2308",
+    source="src/database/database.f90:2325-2342",
 )
 def connectivity(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -126,7 +126,7 @@ def connectivity(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-004",
     "error",
     "every node must be used by an element",
-    source="src/database/database.f90:2320-2330",
+    source="src/database/database.f90:2354-2364",
 )
 def unused_nodes(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -250,7 +250,7 @@ def undefined_nodes_ignored(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MESH-008 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:536-544")
+@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:538-546")
 def elements_without_material(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
     if not m.blocks:
@@ -517,7 +517,7 @@ _PROCEDURE_DATA = {
     "NG-STEP-010",
     "error",
     "the procedure line needs its time data",
-    source="src/input/read_step_.f90:423-698",
+    source="src/input/read_step_.f90:429-704",
 )
 def procedure_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -545,7 +545,7 @@ def procedure_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-011",
     "error",
     "field output must name its format (vtk or gid)",
-    source="src/input/read_step_.f90:1926-1930",
+    source="src/input/read_step_.f90:1943-1947",
 )
 def field_output_format(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -587,7 +587,7 @@ def increments(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-013 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:313-320")
+@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:319-326")
 def step_names(ctx: Context) -> Iterator[Finding]:
     for i, st in enumerate(ctx.deck.steps):
         if not st.name:

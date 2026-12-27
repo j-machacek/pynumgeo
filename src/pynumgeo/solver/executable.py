@@ -62,8 +62,8 @@ KNOWN_FLAGS: dict[str, str] = {
     "check-sets": "check members of node and element sets (read_set_.f90:446)",
     "check-material": "error for the first element without a material (read_input.f90:609-643)",
     "check-memory": "accepted, no effect",
-    "no-msg": "no convergence report in the .msg, no .conv records (main.f90:541,1029,1039)",
-    "no-sta": "no increment lines in the .sta (main.f90:1117); step end times cannot be verified",
+    "no-msg": "no convergence report in the .msg, no .conv records (main.f90:542,1038,1048)",
+    "no-sta": "no increment lines in the .sta (main.f90:1126); step end times cannot be verified",
     "diagnostics": "<out>-embedded-*.res diagnostic files",
     "debug": "developer trace, consistency checks, element dump + stop instead of a cutback",
 }
@@ -153,7 +153,7 @@ def check_job_name(job: str) -> str:
 def check_flags(flags: Iterable[str]) -> list[str]:
     """Validate extra command-line flags and return them as a list.
 
-    Known flags: :data:`KNOWN_FLAGS`, ``oldjob=<job name>`` (restart, main.f90:575-579) and
+    Known flags: :data:`KNOWN_FLAGS`, ``oldjob=<job name>`` (restart, main.f90:576-580) and
     ``assembly-partitions=<integer >= 0>``. ``inp=``, ``out=`` and ``ncpus=`` are set by
     :func:`pynumgeo.solver.run`; ``check-input`` is requested with ``check_only=True, native_check=True``.
 

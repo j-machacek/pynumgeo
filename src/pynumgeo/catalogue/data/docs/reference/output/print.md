@@ -1,6 +1,6 @@
 # Output, print
 
-This option is used to write variables to the print output files. It must be used as a sub-keyword of the `*Output` keyword. Set `<set name>` equal to the set name for which the output should be defined. In the subsequent line, the output variables are defined.
+This option is used to write variables to the print output files. It must be used as a sub-keyword of the `*Output` keyword. Set `<set name>` equal to the set name for which the output should be defined. In the subsequent line, the output variables are defined. The interval of the output is set with [`*Frequency`](index.md#output-interval).
 
 !!! warning "Restriction"
     The print output is intended to write detailed information for **some selected** nodes, elements or integration points of the model to files. To reduce access times, the print output files are kept open during the simulation. 
@@ -30,7 +30,7 @@ Variables of the integration points (e.g. `S`, `E`, `void` or state variables) a
 
 The reaction forces `RF` and moments `RM` are the forces and moments transmitted to the supports (opposite sign of the reactions acting on the model), see [*Output, field](./field.md#node-output). For temperature, `RFL` is the heat rate supplied to the solid by prescribed-temperature conditions and is positive into the solid.
 
-For the pore fluids, `RPW` and `RPA` are the volume flow rates of pore water and pore air supplied to the model at nodes with prescribed pore water or pore air pressure (length³/time; in 2D per unit out-of-plane thickness, in axisymmetric models for the full circumference). They are positive into the model and negative for an outflow, e.g. at a drained boundary, and include volume sources [`*Cload, pw` or `pa`](../boundary-conditions/cload.md) at the same node. In a steady state the sum of all `RPW` and of all volume sources of the model is zero; in a transient analysis it equals the rate of change of the stored water volume. For u-p-U elements (`u8p4u8-sat`, ...) the flux across the boundary is the relative fluid displacement `w`, and `RPW` is not the outflow of the boundary. Request the outflow at a drained base with:
+For the pore fluids, `RPW` and `RPA` are the volume flow rates of pore water and pore air supplied to the model at nodes with prescribed pore water or pore air pressure (length³/time; in 2D per unit out-of-plane thickness, in axisymmetric models for the full circumference). They are positive into the model and negative for an outflow, e.g. at a drained boundary, and include volume sources [`*Cload, pw` or `pa`](../boundary-conditions/cload.md) at the same node. In a steady state the sum of all `RPW` and of all volume sources of the model is zero; in a transient analysis it equals the rate of change of the stored water volume. The error of this balance is limited in every increment (1 % of the water turned over by default, see [Water balance control](../controls.md#water-balance-control)); the volumes of the whole step are listed in the `.log` file. For u-p-U elements (`u8p4u8-sat`, ...) the flux across the boundary is the relative fluid displacement `w`, and `RPW` is not the outflow of the boundary. Request the outflow at a drained base with:
 
 ```numgeo
 *Output, print

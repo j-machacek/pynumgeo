@@ -68,6 +68,11 @@
 #                           (NG-STEP-143)
 #                         - *Solver, Schwarz (NG-STEP-122, NG-STEP-123, NG-STEP-143), line numbers of read_step_.f90
 # 26.12.2026, J. Machacek - *Hydraulic evaluation = profile (NG-MAT-141), line numbers of the sources
+#                         - *Frequency = <n>, first increment (NG-OUT-102)
+#                         - *Solver, Schwarz, local= (NG-STEP-123, NG-STEP-143)
+#                         - *Controls, pw, balance (NG-STEP-107, NG-STEP-144)
+# 27.12.2026, J. Machacek - *Hydraulic evaluation: profile of all element shapes, contact pairs, embedded regions and
+#                           explicit dynamics (NG-MAT-141), line numbers of the sources
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -316,7 +321,7 @@ def _has_option(kw: Keyword, name: str) -> bool:
     "NG-MESH-101",
     "error",
     "bi-quadratic is not available for u4p4-sat-3d-mini",
-    source="src/database/database.f90:2585-2586 (add_nodes); src/input/scanning_for_numbers_.f90:250-258",
+    source="src/database/database.f90:2619-2620 (add_nodes); src/input/scanning_for_numbers_.f90:250-258",
 )
 def biquadratic_mini(ctx: Context) -> Iterator[Finding]:
     blocks = ctx.deck.mesh.blocks
@@ -739,7 +744,7 @@ def damping_count(ctx: Context) -> Iterator[Finding]:
     "error",
     "Maxwell damping: one *Damping per material, no stiffness option, solid elements only",
     source="src/input/read_material_.f90:1716-1744,2326-2330; "
-    "src/database/database.f90:1233-1262 (check_maxwell_damping)",
+    "src/database/database.f90:1235-1264 (check_maxwell_damping)",
 )
 def maxwell_damping(ctx: Context) -> Iterator[Finding]:
     types = _material_types(ctx)
@@ -918,7 +923,7 @@ def bulk_rate_coefficients(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-110",
     "warning",
     "multi-phase materials should give *Dynamic viscosity explicitly",
-    source="src/database/database.f90:2936-2940 (check_mat_definition)",
+    source="src/database/database.f90:2970-2974 (check_mat_definition)",
 )
 def dynamic_viscosity(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1139,19 +1144,26 @@ def residual_saturation(ctx: Context) -> Iterator[Finding]:
 
 # 25.12.2026, J. Machacek - Initial version
 # 26.12.2026, J. Machacek - *Hydraulic evaluation = profile; materials assigned by *Model change, removed elements
+# 27.12.2026, J. Machacek - Profile of all element shapes, in models with contact pairs or embedded regions of 4-node
+#                           quadrilaterals and 8-node hexahedra only; error in models with explicit dynamics
 @rule(
     "NG-MAT-141",
     "error",
     "*Hydraulic evaluation = profile and nodes need suitable element types, retention laws and steps",
-    source="src/database/database.f90:1128-1133,1280-1313,1381-1456 (check_hydraulic_evaluation, "
+    source="src/database/database.f90:1130-1135,1282-1315,1389-1476 (check_hydraulic_evaluation, "
     "set_hydraulic_defaults); src/fem/fem_global_model_change_material_.f90:80-92 (model_change_material); "
-    "src/materials/saturation_profile_.f90:111-125,139-145 (nodal_evaluation_element, saturation_profile_element); "
+    "src/materials/saturation_profile_.f90:161-179,194-200 (nodal_evaluation_element, saturation_profile_element); "
     "src/materials/soil_water_retention_curve_.f90:749-759 (nodal_evaluation_law)",
 )
 def evaluation_at_nodes(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
     at_nodes = ctx.catalogue.data["sections"]["materials"]["evaluation_at_nodes"]
     laws = set(at_nodes["retention_laws"])
+    # with contact pairs or embedded regions, numgeo has the profile for 4-node quadrilaterals and 8-node hexahedra only
+    restricted = bool(_model_kws(deck, "*CONTACTPAIR") or _model_kws(deck, "*EMBEDDEDREGION"))
+    in_model = " in a model with contact pairs or embedded regions" if restricted else ""
+    corners_only = "element_types_with_contact_or_embedded_regions"
+    with_profile = set(at_nodes["profile"][corners_only if restricted else "element_types"])
     law: dict[str, str] = {}
     given: dict[str, tuple[Material, str]] = {}
     for m in deck.materials:
@@ -1217,20 +1229,24 @@ def evaluation_at_nodes(ctx: Context) -> Iterator[Finding]:
             for name in in_step | current:
                 critical.setdefault(name, st.name)
 
-    # with these steps, numgeo uses the evaluation at the nodes for profile in materials without a suitable element
-    other = any(st.procedure.keyword in ("*TRANSIENT-CRITICAL", *_EXPLICIT) for st in deck.steps)
-    with_profile = set(at_nodes["profile"]["element_types"])
+    explicit = next((st.name for st in deck.steps if st.procedure.keyword in _EXPLICIT), None)
+    # with *Transient-critical, numgeo evaluates profile at the nodes in materials without a suitable element
+    other = explicit is not None or any(st.procedure.keyword == "*TRANSIENT-CRITICAL" for st in deck.steps)
     for name, (m, value) in given.items():
         if name not in used:
             continue
         where = f"material {m.name}: *Hydraulic evaluation = {value}"
-        wrong = sorted(t.lower() for t in used[name] - set(at_nodes["element_types"]))
+        available = set(at_nodes["element_types"]) | (with_profile if value == "profile" else set())
+        wrong = sorted(t.lower() for t in used[name] - available)
         if wrong:
+            linear = " with linear interpolation of the pore water pressure" if value == "nodes" or restricted else ""
             yield (
                 f"{where} is not available for the element types {', '.join(wrong)}; it needs elements for partially "
-                "saturated soils with linear interpolation of the pore water pressure",
+                f"saturated soils{linear}{in_model if value == 'profile' else ''}",
                 _mloc(m),
             )
+        if explicit is not None and name in law:
+            yield f"{where} is not available in a model with explicit dynamics (step {explicit})", _mloc(m)
         if law.get(name) not in laws:
             yield f"{where} needs a retention law which depends on the suction alone ({_LAWS_AT_NODES})", _mloc(m)
         if name in critical:
@@ -1239,7 +1255,7 @@ def evaluation_at_nodes(ctx: Context) -> Iterator[Finding]:
             continue
         if not (wrong or other or name in replacing) and law.get(name) in laws:
             yield (
-                f"{where} needs 4-node quadrilaterals or 8-node hexahedra; the elements of the material are "
+                f"{where} needs 4-node quadrilaterals or 8-node hexahedra{in_model}; the elements of the material are "
                 f"{', '.join(sorted(used[name])).lower()} (use nodes)",
                 _mloc(m),
             )
@@ -1696,7 +1712,7 @@ def barodesy_clay(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-122",
     "warning",
     "hca-hypo-isa/igs need *Maximum eps ampl",
-    source="src/database/database.f90:2969,3133,3183 (check_mat_definition)",
+    source="src/database/database.f90:3003,3167,3217 (check_mat_definition)",
 )
 def hca_epsampl(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1724,7 +1740,7 @@ _THERMAL = "solid with temperature"
     "NG-MAT-123",
     "error",
     "thermal_elasticity needs T_ref > 0",
-    source="src/materials/models/material_thermal_elasticity_.f90:65-68; src/database/database.f90:1709-1715",
+    source="src/materials/models/material_thermal_elasticity_.f90:65-68; src/database/database.f90:1743-1749",
 )
 def thermal_tref(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1750,7 +1766,7 @@ def thermal_tref(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-136",
     "error",
     "u-T solid elements require valid thermal properties and density",
-    source="src/database/database.f90:1677-1708; src/input/read_material_.f90:230-273,294-313",
+    source="src/database/database.f90:1711-1742; src/input/read_material_.f90:230-273,294-313",
 )
 def thermal_properties(ctx: Context) -> Iterator[Finding]:
     """Check heat capacity and conductivity for the actual element types assigned to each material."""
@@ -1797,7 +1813,7 @@ def thermal_properties(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-124",
     "warning",
     "thermal_elasticity acts as linear elasticity on elements without temperature",
-    source="src/database/database.f90:1709-1713 (check_thermal_elements)",
+    source="src/database/database.f90:1743-1747 (check_thermal_elements)",
 )
 def thermal_elements(ctx: Context) -> Iterator[Finding]:
     types = _material_types(ctx)
@@ -1851,7 +1867,7 @@ def _min_pressure(m: Material) -> tuple[Keyword, float] | None:
     "NG-MAT-125",
     "error",
     "*Min pressure must be negative",
-    source="src/database/database.f90:3039-3047,3155-3163,3196-3204 (check_mat_definition)",
+    source="src/database/database.f90:3073-3081,3189-3197,3230-3238 (check_mat_definition)",
 )
 def min_pressure_sign(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1876,7 +1892,7 @@ def min_pressure_sign(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-126",
     "warning",
     "*Min pressure between -1e-8 and 0 is replaced by -1e-8",
-    source="src/database/database.f90:3039-3047,3155-3163,3196-3204 (check_mat_definition)",
+    source="src/database/database.f90:3073-3081,3189-3197,3230-3238 (check_mat_definition)",
 )
 def min_pressure_small(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1930,7 +1946,7 @@ def solid_bulk_ignored(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-101",
     "error",
     "*Step options must be known",
-    source="src/input/read_step_.f90:337-381 (read_step)",
+    source="src/input/read_step_.f90:343-387 (read_step)",
 )
 def step_options(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -1960,7 +1976,7 @@ def _values_numeric(kw: Keyword) -> bool:
     "NG-STEP-102",
     "error",
     "*Hilber-Hughes-Taylor needs alpha (or alpha, beta, gamma)",
-    source="src/input/read_step_.f90:665-675; src/tools/strings_.f90:471",
+    source="src/input/read_step_.f90:671-681; src/tools/strings_.f90:471",
 )
 def hht_values(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -1979,7 +1995,7 @@ def hht_values(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-138",
     "error",
     "*Dynamic, initial is not supported",
-    source="src/input/read_step_.f90:639-648 (read_step, numgeo-src bf1f20c)",
+    source="src/input/read_step_.f90:645-654 (read_step, numgeo-src bf1f20c)",
 )
 def dynamic_initial(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -1997,7 +2013,7 @@ def dynamic_initial(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-103",
     "error",
     "*Mass scaling needs one factor",
-    source="src/input/read_step_.f90:617-630 (read_step)",
+    source="src/input/read_step_.f90:623-636 (read_step)",
 )
 def mass_scaling(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -2014,7 +2030,7 @@ def mass_scaling(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-104",
     "error",
     "*Termination takes no options",
-    source="src/input/read_step_.f90:2561 (read_step)",
+    source="src/input/read_step_.f90:2578 (read_step)",
 )
 def termination_options(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2043,7 +2059,7 @@ _EXTRAPOLATIONS = ("LINEAR", "QUADRATIC", "COUPLED", "CONSTANT", "NONE", "NONE-P
     "NG-STEP-141",
     "error",
     "*Extrapolation needs a strategy numgeo knows",
-    source="src/input/read_step_.f90:720-737 (read_step)",
+    source="src/input/read_step_.f90:726-743 (read_step)",
 )
 def extrapolation_strategy(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2085,7 +2101,7 @@ def explicit_elements(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-106",
     "info",
     "*Controls, global has no effect",
-    source="src/input/read_step_.f90:2637-2675; src/database/controls_ty_.f90:66-72",
+    source="src/input/read_step_.f90:2660-2698; src/database/controls_ty_.f90:74-80",
 )
 def controls_global(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2103,12 +2119,15 @@ _CONTROL_FIELDS = ("GLOBAL", "U", "PW", "TT", "PA", "MAX-DPW", "W", "R")
 #
 # History
 # 12.12.2026, J. Machacek - Distinguish local displacement control from global control modes
+# 26.12.2026, J. Machacek - Water balance of the pore water pressure
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def _control_mode(kw: Keyword) -> str | None:
     t = _key(kw.options[1][0]) if len(kw.options) > 1 else ""
     if t == "LOCAL" and _key(kw.options[0][0]) == "U":
         return "LOCAL"
+    if t == "BALANCE" and _key(kw.options[0][0]) == "PW":
+        return "BALANCE"
     for mode in ("MODIFY", "DEACTIVATE", "ACTIVATE"):
         if mode in t:
             return mode
@@ -2122,28 +2141,36 @@ def _control_mode(kw: Keyword) -> str | None:
 #
 # History
 # 12.12.2026, J. Machacek - Accept the optional replace flag only for nodal force control
+# 26.12.2026, J. Machacek - Water balance of the pore water pressure, optional flag deactivate
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-STEP-107",
     "error",
     "*Controls needs a known field and mode",
-    source="src/input/read_step_.f90:2615-3056 (read_step)",
+    source="src/input/read_step_.f90:2632-3123 (read_step)",
 )
 def controls_mode(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
         if kw.keyword != "*CONTROLS":
             continue
-        if _control_mode(kw) == "LOCAL":
+        flags = {"LOCAL": ("u, local", "REPLACE"), "BALANCE": ("pw, balance", "DEACTIVATE")}
+        special = flags.get(_control_mode(kw) or "")
+        if special is not None:
+            form, flag = special
             if (
                 len(kw.options) not in (2, 3)
                 or any(v is not None for _, v in kw.options)
-                or (len(kw.options) == 3 and _key(kw.options[2][0]) != "REPLACE")
+                or (len(kw.options) == 3 and _key(kw.options[2][0]) != flag)
             ):
-                yield f"step {st.name}: expected *Controls, u, local [, replace]", _sloc(st, kw)
+                yield f"step {st.name}: expected *Controls, {form} [, {flag.lower()}]", _sloc(st, kw)
             continue
         if len(kw.options) != 2:
-            yield f"step {st.name}: expected *Controls, <field>, <mode> or *Controls, u, local, replace", _sloc(st, kw)
+            yield (
+                f"step {st.name}: expected *Controls, <field>, <mode>, *Controls, u, local, replace or "
+                "*Controls, pw, balance, deactivate",
+                _sloc(st, kw),
+            )
             continue
         field = _key(kw.options[0][0])
         if field not in _CONTROL_FIELDS:
@@ -2155,7 +2182,7 @@ def controls_mode(ctx: Context) -> Iterator[Finding]:
         elif _control_mode(kw) is None:
             yield (
                 f"step {st.name}: *Controls, {field.lower()}: mode {kw.options[1][0]!r} is not modify, "
-                "deactivate, activate or local (u only)"
+                "deactivate, activate, local (u only) or balance (pw only)"
                 + (" (numgeo silently ignores it for global)" if field == "GLOBAL" else ""),
                 _sloc(st, kw),
             )
@@ -2174,7 +2201,7 @@ def controls_mode(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-139",
     "error",
     "nodal force control requires active displacement control and a tolerance strictly between zero and one",
-    source="src/input/read_step_.f90:2627-2633,2681-2719; src/main.f90:595-600",
+    source="src/input/read_step_.f90:2646-2656,2704-2742; src/main.f90:596-609",
 )
 def nodal_force_control(ctx: Context) -> Iterator[Finding]:
     """Check the optional nodal criterion independently of the global displacement tolerances."""
@@ -2205,6 +2232,54 @@ def nodal_force_control(ctx: Context) -> Iterator[Finding]:
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
 # author: J. Machacek
+# date: 26.12.2026
+#
+# History
+# 26.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-STEP-144",
+    "error",
+    "water balance control requires active pore water pressure control and a tolerance strictly between zero and one",
+    source="src/input/read_step_.f90:2798-2837; src/main.f90:602-609",
+)
+def water_balance_control(ctx: Context) -> Iterator[Finding]:
+    """Check the tolerance of the water balance and the steps and elements for which it is available."""
+    dofs = [e.dofs for block in ctx.deck.mesh.blocks if (e := _etype(ctx, block.type)) is not None and e.dofs]
+    known = bool(dofs) and len(dofs) == len(ctx.deck.mesh.blocks)
+    unavailable = known and (all("PW" not in d for d in dofs) or any("W1" in d for d in dofs))
+    for st in ctx.deck.steps:
+        controls = [kw for kw in st.items if kw.keyword == "*CONTROLS" and kw.options]
+        inactive = any(_key(kw.options[0][0]) == "PW" and _control_mode(kw) == "DEACTIVATE" for kw in controls)
+        seen = False
+        for kw in controls:
+            if _control_mode(kw) != "BALANCE":
+                continue
+            where, loc = f"step {st.name}: *Controls, pw, balance", _sloc(st, kw)
+            if seen:
+                yield f"{where} is defined more than once", loc
+            seen = True
+            if len(kw.options) == 3 and _key(kw.options[2][0]) == "DEACTIVATE":
+                if kw.data:
+                    yield f"{where}, deactivate takes no data line", loc
+                continue
+            if st.procedure.keyword in (*_EXPLICIT, "*REDUCTION"):
+                yield f"{where} is unavailable for *Reduction and *Explicit dynamic", loc
+            if inactive or unavailable:
+                yield (
+                    f"{where} requires active pore water pressure control and elements with pore water pressure "
+                    "(not u-p-U)",
+                    loc,
+                )
+            tol = _num(kw.data[0][0]) if len(kw.data) == 1 and len(kw.data[0]) == 1 else None
+            if tol is None or not 0.0 < tol < 1.0:
+                yield f"{where} requires one finite tolerance strictly between 0 and 1", loc
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
 # date: 12.12.2026
 #
 # History
@@ -2215,7 +2290,7 @@ def nodal_force_control(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-108",
     "error",
     "*Controls, max-dpw, deactivate activates the control",
-    source="src/input/read_step_.f90:2929 (read_step)",
+    source="src/input/read_step_.f90:2996 (read_step)",
 )
 def controls_maxdpw(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2248,14 +2323,14 @@ _CONTROL_DATA = {"MODIFY": (5, 6), "GLOBAL-MODIFY": (3,), "MAX-DPW-ACTIVATE": (2
     "NG-STEP-131",
     "error",
     "*Controls data line must match field and mode",
-    source="src/input/read_step_.f90:2637-3056 (read_step)",
+    source="src/input/read_step_.f90:2660-3123 (read_step)",
 )
 def controls_data(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
         if kw.keyword != "*CONTROLS" or len(kw.options) != 2:
             continue
         field, mode = _key(kw.options[0][0]), _control_mode(kw)
-        if field not in _CONTROL_FIELDS or mode is None or mode == "LOCAL":
+        if field not in _CONTROL_FIELDS or mode is None or mode in ("LOCAL", "BALANCE"):
             continue
         if field == "MAX-DPW" and mode != "ACTIVATE":
             continue  # NG-STEP-108
@@ -2295,7 +2370,7 @@ def controls_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-109",
     "error",
     "*Pfem write: at most one per job and not with a complete *Restart write",
-    source="src/input/read_step_.f90:3233,3249-3263; src/output/restart_.f90:282",
+    source="src/input/read_step_.f90:3300,3316-3330; src/output/restart_.f90:282",
 )
 def pfem_write(ctx: Context) -> Iterator[Finding]:
     pfem = [(st, kw) for _, st, _, kw in _step_items(ctx.deck) if kw.keyword == "*PFEMWRITE"]
@@ -2326,7 +2401,7 @@ def pfem_write(ctx: Context) -> Iterator[Finding]:
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def _pfem_history(kw: Keyword) -> str | None:
-    """Value of history= of a *Pfem write (upper case, no blanks), ``None`` without it (read_step_.f90:3165-3167)."""
+    """Value of history= of a *Pfem write (upper case, no blanks), ``None`` without it (read_step_.f90:3217-3219)."""
     text = _opt_text(kw)
     i = text.find("HISTORY=")
     return None if i < 0 else text[i + len("HISTORY=") :].split(",")[0]
@@ -2345,7 +2420,7 @@ def _pfem_history(kw: Keyword) -> str | None:
     "NG-STEP-136",
     "error",
     "*Pfem write: the same history= in all, remeshing units 'elset' (material= is ignored)",
-    source="src/input/read_step_.f90:3283-3288,3298-3300,3339-3351 (read_step)",
+    source="src/input/read_step_.f90:3350-3355,3365-3367,3406-3418 (read_step)",
 )
 def pfem_write_units(ctx: Context) -> Iterator[Finding]:
     first: tuple[str, str] | None = None
@@ -2392,7 +2467,7 @@ def pfem_write_units(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-137",
     "warning",
     "*Pfem write: material= of a remeshing unit is ignored",
-    source="src/input/read_step_.f90:3329-3338 (read_step)",
+    source="src/input/read_step_.f90:3396-3405 (read_step)",
 )
 def pfem_write_material(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2423,7 +2498,7 @@ _EXPLICIT = ("*EXPLICITDYNAMIC", "*EXPLICITDYNAMICS")
     "NG-STEP-110",
     "error",
     "*Time integration only in explicit steps and with instance=",
-    source="src/input/read_step_.f90:3374-3414 (read_step)",
+    source="src/input/read_step_.f90:3441-3481 (read_step)",
 )
 def time_integration(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2454,7 +2529,7 @@ def time_integration(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-111",
     "warning",
     "*Read stress without *Read state",
-    source="src/database/step_ty_.f90:161; src/input/read_step_.f90:3421",
+    source="src/database/step_ty_.f90:161; src/input/read_step_.f90:3488",
 )
 def read_stress_alone(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -2544,7 +2619,7 @@ def restart_line(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-115",
     "error",
     "*Submodel needs a variable option (statev, stress or disp)",
-    source="src/input/read_step_.f90:4141-4146 (read_submodel_options)",
+    source="src/input/read_step_.f90:4208-4213 (read_submodel_options)",
 )
 def submodel_variables(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2565,7 +2640,7 @@ def submodel_variables(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-116",
     "error",
     "*Submodel takes no numgeo= or inp=",
-    source="src/input/read_step_.f90:4061-4093 (read_submodel_options)",
+    source="src/input/read_step_.f90:4128-4160 (read_submodel_options)",
 )
 def submodel_names(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2592,7 +2667,7 @@ _NONLOCAL_WORDS = ("STATEV", "FREQUENCY", "LOCAL-LEN", "TIME", "ELSET")
     "NG-STEP-117",
     "error",
     "*Non-local element set names must not contain option words",
-    source="src/input/read_step_.f90:4181-4187 (read_nonlocal_options)",
+    source="src/input/read_step_.f90:4248-4254 (read_nonlocal_options)",
 )
 def nonlocal_names(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -2610,7 +2685,7 @@ def nonlocal_names(ctx: Context) -> Iterator[Finding]:
 
 
 def _solver_key(kw: Keyword) -> str:
-    """numgeo's solver key: first option up to '=' (src/input/read_step_.f90:748-752)."""
+    """numgeo's solver key: first option up to '=' (src/input/read_step_.f90:754-758)."""
     return _key(kw.options[0][0]) if kw.options else ""
 
 
@@ -2622,7 +2697,7 @@ def _external(kw: Keyword) -> bool:
     "NG-STEP-118",
     "error",
     "external solver exe= and arg= must not contain 'external'",
-    source="src/input/read_step_.f90:833 (read_step)",
+    source="src/input/read_step_.f90:839 (read_step)",
 )
 def external_word(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -2644,7 +2719,7 @@ _EXTERNAL_OPTIONS = ("EXE", "ARG", "MPI", "OMP", "ONEAPI")
     "NG-STEP-119",
     "warning",
     "unknown external-solver options are ignored",
-    source="src/input/read_step_.f90:843-895 (read_step)",
+    source="src/input/read_step_.f90:849-901 (read_step)",
 )
 def external_options(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2663,7 +2738,7 @@ def external_options(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-120",
     "error",
     "external solver mpi= must be at least 2",
-    source="src/input/read_step_.f90:865-875 (read_step)",
+    source="src/input/read_step_.f90:871-881 (read_step)",
 )
 def external_mpi(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2686,7 +2761,7 @@ def _has_upper(text: str) -> bool:
     "NG-STEP-121",
     "error",
     "solver options and commands passed to the shell must be lower case",
-    source="src/input/read_step_.f90:854,863,917; src/tools/execute_command_.f90:46-58",
+    source="src/input/read_step_.f90:860,869,923; src/tools/execute_command_.f90:46-58",
 )
 def lower_case_commands(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2722,7 +2797,7 @@ def lower_case_commands(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-140",
     "error",
     "compact storage requires direct Pardiso or MUMPS",
-    source="src/input/read_step_.f90:4426-4428,4480-4483 (read_direct_solver_options)",
+    source="src/input/read_step_.f90:4493-4495,4547-4550 (read_direct_solver_options)",
 )
 def compact_solver(ctx: Context) -> Iterator[Finding]:
     """Check the compact flag against the selected backend and the final factorization strategy."""
@@ -2762,7 +2837,7 @@ _SOLVERS = (
     "NG-STEP-122",
     "error",
     "solver names must be exact",
-    source="src/input/read_step_.f90:748-1466 (read_step)",
+    source="src/input/read_step_.f90:754-1483 (read_step)",
 )
 def solver_names(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -2847,6 +2922,7 @@ _SOLVER_OPTIONS: dict[str, tuple[dict[str, tuple[Callable[[str], bool], str]], t
             "SUBDOMAIN": (_at_least(100), "an integer >= 100"),
             "OVERLAP": (_at_least(0), "an integer >= 0"),
             "COARSE": (_at_least(100), "an integer >= 100"),
+            "LOCAL": (_one_of("PARDISO", "MUMPS"), "pardiso or mumps"),
             "FALLBACK": _FALLBACK,
         },
         (),
@@ -2868,7 +2944,7 @@ _SOLVER_OPTIONS: dict[str, tuple[dict[str, tuple[Callable[[str], bool], str]], t
     "NG-STEP-143",
     "error",
     "options of *Solver must be known to the solver and have admissible values",
-    source="src/input/read_step_.f90:944-1020,1049-1111,1142-1195,1227-1288,1309-1383,1408-1454,4434-4469 "
+    source="src/input/read_step_.f90:950-1026,1055-1117,1148-1201,1233-1294,1315-1400,1425-1471,4501-4536 "
     "(read_step, read_direct_solver_options)",
 )
 def solver_options(ctx: Context) -> Iterator[Finding]:
@@ -2907,7 +2983,6 @@ _DIRECT = {
     "CUDSS": "CUDSS",
     "LIS": "LIS",
     "AMGCL": "AMGCL",
-    "SCHWARZ": "PARDISO",  # factorizes the subdomains
     "FGMRES": "FGMRES",
 }
 
@@ -2919,13 +2994,14 @@ _DIRECT = {
 #
 # History
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-123 to db7d9c7
+# 26.12.2026, J. Machacek - *Solver, Schwarz: library of the subdomains (local=)
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-STEP-123",
     "error",
     "solvers must be compiled into the target build",
-    source="src/database/solver_ty_.f90:101; src/solver/solver.f90:788-919,991-1015",
+    source="src/database/solver_ty_.f90:102; src/solver/solver.f90:790-923,1003-1027",
 )
 def solver_profile(ctx: Context) -> Iterator[Finding]:
     avail = ctx.profile.solvers
@@ -2945,10 +3021,16 @@ def solver_profile(ctx: Context) -> Iterator[Finding]:
                 )
             continue
         key = _solver_key(sv[-1])
-        need = _DIRECT.get(key)
+        need, name = _DIRECT.get(key), key.lower()
+        if key == "SCHWARZ":  # library of the subdomains: option local, default Pardiso, MUMPS in a build without it
+            local = [_key(str(v)) for k, v in sv[-1].options[1:] if _key(k) == "LOCAL" and v is not None]
+            need = local[-1] if local else "MUMPS" if "MUMPS" in have else "PARDISO"
+            name += f", local={need.lower()}" if local else ""
+            if need not in ("PARDISO", "MUMPS") or (not local and "PARDISO" in have):
+                continue  # not admissible (NG-STEP-143) or available
         if need is not None and need not in have:
             yield (
-                f"step {st.name}: *Solver, {key.lower()} is not available in build profile {ctx.profile.name!r}",
+                f"step {st.name}: *Solver, {name} is not available in build profile {ctx.profile.name!r}",
                 _sloc(st, sv[-1]),
             )
 
@@ -2969,7 +3051,7 @@ _ACCEL = {"BACK-LOOKING": 2, "LINEAR": 2, "RELAXATION": 1, "ANDERSON": 2}
     "NG-STEP-124",
     "error",
     "*Accelerator needs one of the four methods and its data line",
-    source="src/input/read_step_.f90:3060-3176 (read_step)",
+    source="src/input/read_step_.f90:3127-3243 (read_step)",
 )
 def accelerator(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -3007,7 +3089,7 @@ _TERMINATION_QUANTITIES = ("E11", "E22", "E33", "E12", "E13", "E23", "S11", "S22
     "NG-STEP-125",
     "error",
     "*Termination requires e11..e23, s11..s23 or a nonnegative PEX limit in a transient step",
-    source="src/input/read_step_.f90:2579-2602; src/fem/fem_global_early_termination_.f90:329-393",
+    source="src/input/read_step_.f90:2596-2619; src/fem/fem_global_early_termination_.f90:329-393",
 )
 def termination_quantity(ctx: Context) -> Iterator[Finding]:
     for _, st, _, kw in _step_items(ctx.deck):
@@ -3049,7 +3131,7 @@ def termination_quantity(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-126",
     "error",
     "reduction steps need inc=",
-    source="src/input/read_step_.f90:492-495 (read_step)",
+    source="src/input/read_step_.f90:498-501 (read_step)",
 )
 def reduction_inc(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -3095,7 +3177,7 @@ def _finite_positive(value: Token) -> bool:
     "error",
     "*Reduction, arc-length takes max-displacement=, plateau-tolerance=, plateau-increments=, arc-increments= and "
     "perturbation= with valid values",
-    source="src/input/read_step_.f90:4267-4361 (read_reduction_options, numgeo-src e15b379; lines of numgeo-src "
+    source="src/input/read_step_.f90:4334-4428 (read_reduction_options, numgeo-src e15b379; lines of numgeo-src "
     "783321b)",
 )
 def reduction_arc_length_options(ctx: Context) -> Iterator[Finding]:
@@ -3145,7 +3227,7 @@ def reduction_arc_length_options(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-135",
     "error",
     "*Reduction needs four numbers; with arc-length finite positive values with dFoS_min <= dFoS_0 <= dFoS_max",
-    source="src/input/read_step_.f90:472-485 (read_step, numgeo-src e15b379; lines of numgeo-src 783321b)",
+    source="src/input/read_step_.f90:478-491 (read_step, numgeo-src e15b379; lines of numgeo-src 783321b)",
 )
 def reduction_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -3188,8 +3270,8 @@ def reduction_data(ctx: Context) -> Iterator[Finding]:
 def _arc_length_solver(kw: Keyword | None, nelems: int) -> tuple[str, bool]:
     """Solver name and iterative strategy (reuse of the factorization) of a step as numgeo sets them: Pardiso without
     *Solver, matching by substring in numgeo's order, an unknown name keeps Pardiso, SIMPLE becomes Pardiso for more
-    than 10 elements (src/input/read_step_.f90:748-1467, read_direct_solver_options :4184-4190; numgeo-src
-    e15b379, lines of numgeo-src 783321b)."""
+    than 10 elements (src/input/read_step_.f90:754-1484, read_direct_solver_options :4489-4491;
+    numgeo-src e15b379)."""
     if kw is None:
         return "PARDISO", False
     key = _solver_key(kw)
@@ -3267,7 +3349,7 @@ def reduction_arc_length_setup(ctx: Context) -> Iterator[Finding]:
                 "at the start of the step",
                 _sloc(st),
             )
-        # a reduction step without maxiter= iterates up to 100 times (src/input/read_step_.f90:522), miniter is 1
+        # a reduction step without maxiter= iterates up to 100 times (src/input/read_step_.f90:528), miniter is 1
         maxiter = 100 if st.maxiter is None else st.maxiter
         miniter = 1 if st.miniter is None else st.miniter
         if maxiter < max(1, miniter):
@@ -3300,7 +3382,7 @@ def _pfem_int(v: str | None) -> int | None:
     "error",
     "*PFEM remeshing needs a criterion, valid values, *PFEM write and a static, dynamic or transient step after the "
     "first",
-    source="src/input/read_step_.f90:3780-3901,3939-4025 (read_pfem_remeshing_options, "
+    source="src/input/read_step_.f90:3847-3968,4006-4092 (read_pfem_remeshing_options, "
     "check_pfem_remeshing_definition; numgeo-src ab1f76b, lines of numgeo-src 783321b)",
 )
 def pfem_remeshing(ctx: Context) -> Iterator[Finding]:
@@ -3393,7 +3475,7 @@ def pfem_remeshing(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-127",
     "error",
     "one *Solver, one *Extrapolation and one *Controls block per field in a step",
-    source="src/input/read_step_.f90:720,743,2615 (read_step)",
+    source="src/input/read_step_.f90:726,749,2632 (read_step)",
 )
 def repeated_step_keywords(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -3402,8 +3484,8 @@ def repeated_step_keywords(ctx: Context) -> Iterator[Finding]:
             if kw.keyword in ("*SOLVER", "*EXTRAPOLATION"):
                 k = kw.keyword
             elif kw.keyword == "*CONTROLS" and kw.options:
-                if _control_mode(kw) == "LOCAL":
-                    continue  # NG-STEP-139 counts local controls independently of *Controls, u, modify.
+                if _control_mode(kw) in ("LOCAL", "BALANCE"):
+                    continue  # NG-STEP-139 and NG-STEP-144 count them independently of *Controls, <field>, modify.
                 k = "*CONTROLS," + _key(kw.options[0][0])
             else:
                 continue
@@ -3429,7 +3511,7 @@ def repeated_step_keywords(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-128",
     "warning",
     "a step should have a *Boundary",
-    source="src/input/read_step_.f90:3517,3554; src/soe/soe_apply_boundary_conditions_.f90:92",
+    source="src/input/read_step_.f90:3584,3621; src/soe/soe_apply_boundary_conditions_.f90:92",
 )
 def step_without_bc(ctx: Context) -> Iterator[Finding]:
     # TODO: drop when numgeo is fixed.
@@ -3467,7 +3549,7 @@ _BC_NAMES = {
 
 # 23.12.2026, J. Machacek - Options compared by their names
 def bc_type(text: str) -> int:
-    """Boundary-condition type numgeo reads from the option text (src/input/read_step_.f90:1550-1594): the options
+    """Boundary-condition type numgeo reads from the option text (src/input/read_step_.f90:1567-1611): the options
     are compared by their names, in any order; the last type is used.
 
     >>> bc_type("TYPE=HYDROSTATIC,AMPLITUDE=A"), bc_type("AMPLITUDE=A,TYPE=HYDROSTATIC")
@@ -3542,7 +3624,7 @@ def hydrostatic_zero(ctx: Context) -> Iterator[Finding]:
     "NG-BC-103",
     "error",
     "the type of a boundary condition must be one numgeo knows",
-    source="src/input/read_step_.f90:1559-1578,1608-1612 (read_step)",
+    source="src/input/read_step_.f90:1576-1595,1625-1629 (read_step)",
 )
 def bc_type_read(ctx: Context) -> Iterator[Finding]:
     known = ("DISPLACEMENT", *_BC_TYPES)
@@ -3576,7 +3658,7 @@ def _bc_rows(deck: Deck) -> Iterator[tuple[Step | None, Keyword, list[Token]]]:
     "NG-BC-105",
     "error",
     "boundary-condition dofs must be numgeo dof names",
-    source="src/input/read_boundary_condition_.f90:118; src/input/read_step_.f90:1688; src/input/read_robin_.f90:98",
+    source="src/input/read_boundary_condition_.f90:118; src/input/read_step_.f90:1705; src/input/read_robin_.f90:98",
 )
 def bc_dof_names(ctx: Context) -> Iterator[Finding]:
     known = _dof_names(ctx)
@@ -3713,7 +3795,7 @@ def flexible_direction(ctx: Context) -> Iterator[Finding]:
     "NG-BC-110",
     "error",
     "*Boundary data lines must match the type numgeo reads",
-    source="src/input/read_step_.f90:1620-1643 (read_step); src/input/read_boundary_condition_.f90:92",
+    source="src/input/read_step_.f90:1637-1660 (read_step); src/input/read_boundary_condition_.f90:92",
 )
 def bc_fields(ctx: Context) -> Iterator[Finding]:
     for st, kw in _bcs(ctx.deck):
@@ -3904,7 +3986,7 @@ def reaction_saved(ctx: Context) -> Iterator[Finding]:
     "NG-LOAD-120",
     "error",
     "Axial, volumetric and shell contraction and force-controlled tendons",
-    source="src/input/read_dload_.f90:1098-1151,1283-1343; src/input/read_step_.f90:3539,3545-3550,3596-3668; "
+    source="src/input/read_dload_.f90:1098-1151,1283-1343; src/input/read_step_.f90:3606,3612-3617,3663-3735; "
     "src/load/load_library.f90:443,451,605-632",
 )
 def structural_strain(ctx: Context) -> Iterator[Finding]:
@@ -5277,7 +5359,7 @@ def _hht_alpha(st: Step) -> float | None:
     for c in st.procedure.children:
         if c.keyword in ("*HILBER-HUGHES-TAYLOR", "*HHT"):
             if _value_count(c) == 0:
-                return -0.05  # numgeo's default (src/input/read_step_.f90:667-671)
+                return -0.05  # numgeo's default (src/input/read_step_.f90:673-677)
             return _num(c.value)
         if c.keyword in ("*BACKWARDEULER", "*BWE"):
             return 0.0
@@ -5307,7 +5389,7 @@ def _first_dynamic(deck: Deck) -> tuple[int, Step] | None:
     "NG-IC-111",
     "error",
     "initial velocity and acceleration need an implicit *Dynamic step, no explicit step before it",
-    source="src/main.f90:682-691 (initial kinematics); src/initial/initial_state.f90:128",
+    source="src/main.f90:691-700 (initial kinematics); src/initial/initial_state.f90:128",
 )
 def ic_kinematics_explicit(ctx: Context) -> Iterator[Finding]:
     kinds = _initial_kinematics(ctx.deck)
@@ -5337,7 +5419,7 @@ def ic_kinematics_explicit(ctx: Context) -> Iterator[Finding]:
     "NG-IC-112",
     "error",
     "initial acceleration with HHT alpha /= 0: no *Modify, no J elements in step 1, no lab amplitudes",
-    source="src/main.f90:693-698,1479-1513 (initial_hht_history)",
+    source="src/main.f90:702-707,1493-1527 (initial_hht_history)",
 )
 def ic_acceleration_hht(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -5380,7 +5462,7 @@ def ic_acceleration_hht(ctx: Context) -> Iterator[Finding]:
     "NG-IC-113",
     "warning",
     "initial acceleration with HHT alpha /= 0: no forces of contact, embedded regions and Robin conditions at t = 0",
-    source="src/main.f90:1515-1526 (initial_hht_history)",
+    source="src/main.f90:1529-1540 (initial_hht_history)",
 )
 def ic_acceleration_interactions(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -7318,26 +7400,33 @@ def print_pa(ctx: Context) -> Iterator[Finding]:
 @rule(
     "NG-OUT-102",
     "error",
-    "*Frequency needs a positive integer",
-    source="src/input/read_step_.f90:1990-2001,2146-2155,2411-2420 (read_step)",
+    "*Frequency: a positive integer and the option first increment",
+    source="src/input/read_step_.f90:2007-2018,2163-2172,2428-2437,4801-4845 (read_step, read_output_frequency)",
 )
 def output_frequency(ctx: Context) -> Iterator[Finding]:
     for st, kw in _outputs(ctx.deck):
         for c in kw.children:
-            if c.keyword == "*FREQUENCY" and (
-                c.options or c.value is None or not is_int_token(c.value) or int(c.value) < 1
-            ):
+            if c.keyword != "*FREQUENCY":
+                continue
+            if c.value is None or not is_int_token(c.value) or int(c.value) < 1:
                 yield (
                     f"step {st.name}: *Frequency needs =<positive integer>, got {line_text(c).lower()!r}",
                     _sloc(st, c),
                 )
+            for name, value in c.options:
+                if _key(name) != "FIRSTINCREMENT" or value is not None:
+                    yield (
+                        f"step {st.name}: unknown option of *Frequency in {line_text(c).lower()!r}; "
+                        "the only option is first increment, numgeo stops at others",
+                        _sloc(st, c),
+                    )
 
 
 @rule(
     "NG-OUT-103",
     "error",
     "*Output, field, vtk, hdf5 is not supported",
-    source="src/input/read_step_.f90:1950-1954 (read_step)",
+    source="src/input/read_step_.f90:1967-1971 (read_step)",
 )
 def vtk_hdf5(ctx: Context) -> Iterator[Finding]:
     for st, kw in _outputs(ctx.deck):

@@ -11,7 +11,7 @@ numgeo, in src/pynumgeo/catalogue/data/:
                        the changes up to b2f90ddd and the groundwater pages of 25.12.2026);
   * catalogue.json,
     messages.json    - keyword, option and message tables derived from the numgeo source code
-                       (numgeo source commit 38dbaf83 and its working tree of 25.12.2026, groundwater).
+                       (numgeo source commit 2169cec6).
 
 These numgeo texts are
 

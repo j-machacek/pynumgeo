@@ -58,7 +58,7 @@ class RunStatus(enum.StrEnum):
     #: numgeo reported an error (or exited with a non-zero status, or stopped without its end marker).
     FAILED = "FAILED"
     #: numgeo ended normally but a step did not reach its end time (e.g. ``inc=`` exhausted in an
-    #: executable older than numgeo-src 38dbaf8, src/main.f90:1353-1364) or a step was not run.
+    #: executable older than numgeo-src 38dbaf8, src/main.f90:1364-1375) or a step was not run.
     INCOMPLETE = "INCOMPLETE"
     #: the time limit was reached and the process tree was killed.
     TIMEOUT = "TIMEOUT"
@@ -74,7 +74,7 @@ class SolverMessage:
 
     Attributes:
         severity: ``error``, ``warning`` or ``info``.
-        text: the message text (70-character chunks of the ``.log`` joined again, report_.f90:205-238).
+        text: the message text (70-character chunks of the ``.log`` joined again, report_.f90:216-249).
         origin: where it was found, ``<file>:<line>`` (``console:<line>`` for the console).
         file: numgeo source file of the matching message template (``src/...f90``), if matched.
         line: line of that source file.
@@ -135,7 +135,7 @@ class StepReport:
             ``g11.4``, report_statistics.f90:248); ``None`` if not reported.
         increments: accepted increments.
         cutbacks: rejected attempts (a rejected attempt is followed by a line with the same increment
-            number, src/main.f90:745-750).
+            number, src/main.f90:754-759).
         started: the step block exists in the ``.sta`` (``-> Step = ...``, report_statistics.f90:76).
         terminated: the ``.sta`` has ``Step sucessfully terminated`` for it (report_statistics.f90:144);
             numgeo prints it also when ``inc=`` was exhausted before ``t_end``.

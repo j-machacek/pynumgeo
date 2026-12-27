@@ -60,6 +60,11 @@ History
                           three-dimensional flow elements
                         - *Solver, Schwarz (domain decomposition)
 26.12.2026, J. Machacek - *Hydraulic evaluation = profile, default of 4-node quadrilaterals and 8-node hexahedra
+                        - *Solver, Schwarz, local=pardiso|mumps: library which factorizes the subdomains
+                        - *Frequency = <n>, first increment: output of the first increment of a step
+                        - *Controls, pw, balance [, deactivate]: water balance of the increment
+27.12.2026, J. Machacek - numgeo-src 2169cec6: *Hydraulic evaluation = profile of all element shapes, error with
+                          explicit dynamics
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -103,9 +108,9 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev15` is a pre-release for `numgeo2026-v2` (numgeo-src `38dbaf83` with the
-groundwater work of 25.12.2026: `*Well`, `*Hydraulic evaluation` with `profile`, `nodes` and
-`integration-points`, and three-dimensional flow elements).
+pynumgeo `2026.2.0.dev15` is a pre-release for `numgeo2026-v2` (numgeo-src `2169cec6`:
+`*Well`, `*Hydraulic evaluation` with `profile` for all element shapes,
+`nodes` and `integration-points`, and three-dimensional flow elements).
 The bundled reference pages extend the numgeo documentation at `a689073e` with updates for
 materials, contact, solvers and controls. The element catalogue and its node and face diagrams
 follow numgeo manual `dacec2af`. The structural load reference follows `c760d584`. The changes of the

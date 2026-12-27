@@ -7,7 +7,7 @@
 
 The nonlinear convergence controls are evaluated separately for every active physical field. Global convergence controls are no longer supported. Overall convergence is obtained only when all active fields with free equations have converged and any additional contact-iteration requirements are fulfilled.
 
-The convergence evaluation requires residual equilibrium together with a secondary correction or energy criterion. For numerically stagnant fields, residual equilibrium may alternatively be established by a scale-aware absolute residual safeguard. The safeguard is generated internally from machine precision and the current force scale; it is not prescribed through `*Controls`.
+The convergence evaluation requires residual equilibrium together with a secondary correction or energy criterion. For numerically stagnant fields, residual equilibrium may alternatively be established by a scale-aware absolute residual safeguard. The safeguard is generated internally from machine precision and the current force scale; it is not prescribed through `*Controls`. For the pore-water pressure, the water balance of the increment is required in addition, see [Water balance control](#water-balance-control).
 
 Details of the mathematical formulation and acceptance logic are provided in Section [Convergence criteria](../theory/solution-method/convergence-criteria.md) of the [Theory Manual](../theory/index.md).
 
@@ -40,7 +40,7 @@ Set `mode` to one of the following values:
 * `modify`: replace the default tolerances for the selected field. A subsequent parameter line is required;
 * `deactivate`: suppress the convergence evaluation for the selected field. No subsequent parameter line is read.
 
-For the solid displacement, the force equilibrium of the single nodes can be checked with `*Controls, u, local`, see [Nodal force control](#nodal-force-control).
+For the solid displacement, the force equilibrium of the single nodes can be checked with `*Controls, u, local`, see [Nodal force control](#nodal-force-control). For the pore-water pressure, `*Controls, pw, balance` sets the tolerance of the water balance, see [Water balance control](#water-balance-control).
 
 A field can participate in convergence evaluation only if its degree of freedom exists in the model. A field whose equations are all constrained is automatically excluded from the equilibrium check and is reported with status `2` in `<jobname>.conv.fields`.
 
@@ -209,6 +209,81 @@ Nodal force control instead of the relative residual criterion of the displaceme
 ```numgeo
 *Controls, u, local, replace
 0.05
+```
+
+## Water balance control
+
+```numgeo
+*Controls, pw, balance
+epsilon^{b}
+```
+
+```numgeo
+*Controls, pw, balance, deactivate
+```
+
+In models with pore-water pressure, an increment is accepted only if the water balance is fulfilled:
+
+$$
+\sum_i\left|r_i\right|\leq\epsilon^{b}\,Q_{turn},
+$$
+
+where $r_i$ is the residual of the pore-water pressure at node $i$, a volume of water per time that is created or lost at this node, and $Q_{turn}$ is the water turned over in the increment: the larger of inflow plus release from the storage and outflow plus increase of the storage. This requirement is active by default with $\epsilon^{b}=0.01$ and is checked in addition to the criteria of the field `pw`. The keyword is only needed to change the tolerance or to switch the requirement off.
+
+The [relative residual criterion](../theory/solution-method/convergence-criteria.md#relative-residual-criterion) compares the residual with the flow that gravity causes in the saturated soil. In a permeable soil this flow is large even if the water is almost at rest. With a large time increment, a residual within the tolerance can then exceed the water that has moved during the increment. The pore-water pressures are hardly affected, but the volume flow `RPW` at the nodes with prescribed pore-water pressure contains the error in full. See [Water balance criterion](../theory/solution-method/convergence-criteria.md#water-balance-criterion) for the definition and an example.
+
+### Parameter
+
+* $\epsilon^{b}$: tolerated ratio of the residual to the water turned over in the increment, $0<\epsilon^{b}<1$.
+
+### Modes
+
+* `*Controls, pw, balance`: replace the default tolerance. One line with $\epsilon^{b}$ is required;
+* `*Controls, pw, balance, deactivate`: the water balance is not required for convergence. No parameter line is read. The balance is still calculated and written to the `.msg` and `.log` files.
+
+### Notes
+
+* The keyword applies to the step in which it is given and can be given once per step. It can be combined with `*Controls, pw, modify`.
+* The tolerance is not relaxed in late iterations.
+* It is not required if no water can enter or leave the model (no prescribed pore-water pressure and no external flow in the step), and if the residual consists of round-off only, e.g. in hydrostatic equilibrium.
+* The water balance is not formed for u-p-U elements (`u8p4u8-sat`, ...), whose flow across the boundary follows from the water displacement, and not in `*Reduction` and `*Explicit dynamic` steps. `*Controls, pw, balance` with a tolerance stops the analysis with an error message in these cases, in a model without pore-water pressure and together with `*Controls, pw, deactivate`.
+
+### Output
+
+The `.msg` file lists the balance as an additional row of the pore-water pressure. "Measure" is the residual, "Reference" the water turned over (both volume/time):
+
+```text
+Pore-water pressure
+   Relative criterion                Measure      Reference    Ratio        Limit (<=)    Result  Role
+   Force residual (L2)                5.2333E-08   2.5275E-05   2.0706E-03   1.0000E-02     PASS  required
+   Water balance                      1.3604E-07   5.4769E-06   2.4838E-02   1.0000E-02     FAIL  required
+   Solution correction                6.2528E-02   4.6590E+00   1.3421E-02   1.0000E-02     FAIL  secondary
+   Unbalance energy                   2.5539E-09   2.4086E-05   1.0603E-04   1.0000E-02     INFO  diagnostic
+   Field status: NOT CONVERGED - force passed but the water balance of the increment failed
+```
+
+The files `<jobname>.conv` and `<jobname>.conv.fields` do not contain the balance. The `status` of the field `PW` in `<jobname>.conv.fields` includes its decision.
+
+At the end of every step, the `.log` file lists the volumes of the step:
+
+```text
+Water balance of step WT (step time  0.00000E+00 to  4.00000E+07)
+  Inflow (length^3):              9.970345E-01
+  Outflow (length^3):             9.969186E-01
+  Increase of storage (length^3)  7.765947E-06
+  Error (length^3):              -1.081117E-04  (0.0054 % of the water turned over)
+  Largest error of an increment: 0.6895 % (increment 6)
+```
+
+Inflow and outflow comprise all nodes with prescribed pore-water pressure (`*Boundary`, `*Boundary-Flexible`) and all external flows (`*Cload, pw`, `*Dsload` with `flow-w` and `drainage-w`, `*Robin`, `*Well`, water-filled gaps of contact pairs). A volume is the sum of rate times time increment, in 2D per unit out-of-plane thickness and in axisymmetric models for the full circumference. In a `*Static` step the time is the step time. If a step is interrupted for a PFEM remeshing, the balance starts anew; the first line gives the step times covered.
+
+### Example
+
+Tighter water balance, e.g. to evaluate small seepage volumes:
+
+```numgeo
+*Controls, pw, balance
+1e-3
 ```
 
 ## Failure handling and diagnostics

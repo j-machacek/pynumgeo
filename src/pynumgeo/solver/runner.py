@@ -84,7 +84,7 @@ POLL_INTERVAL = 0.05
 #: Seconds an executable with the native input check gets to stop by itself after the marker.
 NATIVE_GRACE = 5.0
 _REPORT_EXTENSIONS = (".log", ".sta", ".msg", ".conv", ".conv.fields", ".console.log")
-_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1160
+_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1162
 
 
 def run(
@@ -114,7 +114,7 @@ def run(
         ncpus: number of threads (``ncpus=``; ``OMP_NUM_THREADS`` is set to the same value).
         timeout: seconds after which the process tree is killed (status ``TIMEOUT``); ``None``: no limit.
         check_only: only check the input: stop numgeo as soon as the ``.log`` shows
-            ``-> PREPROCESSING *END*`` (input read and model database built, database.f90:1160) and
+            ``-> PREPROCESSING *END*`` (input read and model database built, database.f90:1162) and
             report ``INPUT_ACCEPTED`` (or ``FAILED`` with the input errors). Errors of the remaining
             setup (constraints, embedded regions, output initialisation) are not reached.
         flags: further numgeo flags (:data:`~pynumgeo.solver.executable.KNOWN_FLAGS`, ``oldjob=<job>``,
@@ -142,7 +142,7 @@ def run(
     flag_list = _exe.check_flags(flags)
     if any(f.lower() == f"oldjob={job}".lower() for f in flag_list):
         # <out>_restart is deleted when the new job initialises its restart output (restart_.f90:128-136,
-        # main.f90:286-288) before <oldjob>_restart is read (main.f90:569-579)
+        # main.f90:287-289) before <oldjob>_restart is read (main.f90:570-580)
         raise ValueError(f"oldjob= must name another job than job={job!r}")
     if not isinstance(ncpus, int) or isinstance(ncpus, bool) or ncpus < 1:
         raise ValueError(f"ncpus must be an integer >= 1, got {ncpus!r}")

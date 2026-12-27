@@ -21,6 +21,7 @@
 # 22.12.2026, J. Machacek - Volumetric contraction of solid elements
 # 23.12.2026, J. Machacek - Lines and numbers of messages of numgeo-src 38dbaf8
 # 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package
+# 26.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with *Solver, Schwarz, local=
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """References to ``src/input/read_step_.f90``: one line numbering, that of the build of 22.12.2026.
 
@@ -77,7 +78,7 @@ def _references() -> list[dict]:
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_message_ids_are_distinct_and_ordered():
     messages = _messages()
-    assert len(messages) == 218
+    assert len(messages) == 225
     lines = [m["line"] for m in messages]
     assert lines == sorted(set(lines))
     assert all(m["id"] == f"{FILE}:{m['line']}" for m in messages)
@@ -102,7 +103,7 @@ def test_messages_lead_to_the_rules_of_their_routine():
     assert rules["read_reduction_options"] == {("NG-STEP-132",)}
     assert rules["read_nonlocal_options"] == {()}
     assert rules["read_direct_solver_options"] == {(), ("NG-STEP-140",), ("NG-STEP-143",)}
-    assert rules_for_source(FILE, 4481) == ("NG-STEP-140",)
+    assert rules_for_source(FILE, 4548) == ("NG-STEP-140",)
     assert rules["read_tendon_prestress"] == {("NG-LOAD-120",)}
     assert rules["read_submodel_options"] == {(), ("NG-STEP-115",)}
 
@@ -122,6 +123,6 @@ def test_references_match_the_source():
     """All entries of read_step_.f90 cite lines of the build of 22.12.2026: their anchors must match it."""
     source = (Path(os.environ["NUMGEO_SRC"]) / FILE).read_text(encoding="latin-1").splitlines()
     references, messages = _references(), _messages()
-    assert len(references) == 310 + 6
+    assert len(references) == 310 + 10
     for e in references + messages:
         assert hashlib.sha256(source[e["line"] - 1].strip().encode()).hexdigest()[:16] == e["anchor"], e

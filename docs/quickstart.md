@@ -131,7 +131,7 @@ print("\n".join(text.splitlines()[:5]))
 ** =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 **                                            numgeo input file
 **             Created with pynumgeo 2026.2.0.dev15, the Python API for numgeo by Jan Machacek
-**                           Written for numgeo2026-v2 (numgeo source 38dbaf83)
+**                           Written for numgeo2026-v2 (numgeo source 2169cec6)
 ** =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 ```
 
