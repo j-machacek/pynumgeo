@@ -25,6 +25,7 @@
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile and *Solver,
 #                           Schwarz, local=
+# 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Judge the outcome of a numgeo run from its files.
 
@@ -37,7 +38,7 @@ error, src/main.f90:1364-1375). The decision, in this order:
 
 1. ``TIMEOUT`` if the runner killed the process at the time limit.
 2. With ``check_only``: ``INPUT_ACCEPTED`` if the ``.log`` reached ``-> PREPROCESSING *END*``
-   (database.f90:1162) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
+   (database.f90:1169) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
 3. ``FAILED`` if numgeo reported an error: an error block or ``ERROR:`` line in the ``.log``, the
    ``Calculation stopped`` line in ``.log``/``.sta``/``.msg``/console, an error on the console, an
    unknown command-line argument or a new ``ERROR_Element_elem_<n>.sta`` (element routine failure,
@@ -81,7 +82,7 @@ from pynumgeo.solver.result import MessageSeverity, Phase, RunResult, RunStatus,
 
 __all__ = ["DeckStep", "RunFacts", "assess", "deck_steps", "judge", "restart_step_of"]
 
-#: Default of ``*Step, inc=`` (src/input/read_step_.f90:394).
+#: Default of ``*Step, inc=`` (src/input/read_step_.f90:398).
 DEFAULT_MAXINC = 1_000_000
 _ELEMENT_DUMP = "ERROR_Element_elem_"
 _MATERIAL_DUMP = "ERROR_Material_elem_"
@@ -125,7 +126,7 @@ def _num(v: object) -> float | None:
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def deck_steps(deck: Deck) -> list[DeckStep]:
-    """End time and increment limit of every step (src/input/read_step_.f90:418-700).
+    """End time and increment limit of every step (src/input/read_step_.f90:422-704).
 
     ``t_end`` is the second value of the procedure's data line (``*Static``, ``*Transient``,
     ``*Transient-critical``, ``*Dynamic``, ``*Explicit dynamic``), 1.0 for ``*Geostatic`` (:369-372) and
@@ -144,7 +145,7 @@ def deck_steps(deck: Deck) -> list[DeckStep]:
             t_end = _num(row[1]) if len(row) >= 2 else None
         maxinc = int(s.inc) if s.inc is not None else DEFAULT_MAXINC
         if proc.startswith("EXPLICITDYNAMIC"):
-            maxinc = max(maxinc, DEFAULT_MAXINC)  # read_step_.f90:583-586
+            maxinc = max(maxinc, DEFAULT_MAXINC)  # read_step_.f90:587-590
         out.append(DeckStep(s.name, proc, t_end, maxinc, bool(s.nocutback)))
     return out
 
@@ -342,7 +343,7 @@ def _decide(
             )
             why = (
                 "numgeo read the input and built the model database (-> PREPROCESSING *END*, "
-                f"src/database/database.f90:1162); {how}"
+                f"src/database/database.f90:1169); {how}"
             )
             late = [m for m in errors if m.phase == "analysis"]
             if late:

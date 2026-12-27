@@ -14,11 +14,12 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
+# 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Executable, command line and environment of a numgeo run.
 
 numgeo reads its arguments with a substring search for fixed lower- or upper-case literals in a fixed
-order, first match wins (src/input/read_command_prompt_.f90:104-153); unknown arguments only print a help
+order, first match wins (src/input/read_command_prompt_.f90:108-157); unknown arguments only print a help
 text and the run continues (:135-148). pynumgeo therefore passes only literals it knows, one per
 argument: ``inp=<job> out=<job> ncpus=<n>`` plus the flags below.
 
@@ -56,7 +57,7 @@ __all__ = [
 #: Environment variable naming the numgeo executable.
 ENV_VARIABLE = "NUMGEO_EXE"
 
-#: Flags numgeo understands (src/input/read_command_prompt_.f90:108-139), with what they do.
+#: Flags numgeo understands (src/input/read_command_prompt_.f90:112-143), with what they do.
 #: ``check-memory`` is accepted by numgeo but has no effect.
 KNOWN_FLAGS: dict[str, str] = {
     "check-sets": "check members of node and element sets (read_set_.f90:446)",
@@ -131,7 +132,7 @@ def check_job_name(job: str) -> str:
     """Return ``job`` if numgeo can use it as ``inp=``/``out=`` name, else raise :class:`ValueError`.
 
     Allowed: letters, digits, ``_`` and ``-``, not starting with ``-``, not a Windows device name.
-    A ``.`` makes numgeo cut the name (``.INP`` test, read_command_prompt_.f90:155-161), a path
+    numgeo before 06.12.2026 cuts the name at a ``.`` (now only the ending ``.inp``), a path
     breaks the VTK output, blanks and shell characters break the unquoted ``rm -rf <out>-out``
     (VTK_type.f90:1041-1048); a leading ``-`` would be read as an option of ``rm``.
 
@@ -215,7 +216,7 @@ def build_environment(
     3. The inherited environment (``base``, default ``os.environ``).
 
     ``OMP_NUM_THREADS`` from ``env`` is kept even if it differs from ``ncpus`` (numgeo's own threads
-    follow ``ncpus=``, read_command_prompt_.f90:240-241); an inherited value that differs is replaced.
+    follow ``ncpus=``, read_command_prompt_.f90:240-243); an inherited value that differs is replaced.
     Both cases are reported in ``notes``.
     """
     variables = dict(os.environ if base is None else base)
@@ -235,6 +236,6 @@ def build_environment(
     if given is not None and str(given) != n:
         notes.append(
             f"OMP_NUM_THREADS={given} from env differs from ncpus={n}; numgeo uses ncpus= for its own "
-            "threads (read_command_prompt_.f90:240-241)"
+            "threads (read_command_prompt_.f90:240-243)"
         )
     return RunEnvironment(variables, notes)

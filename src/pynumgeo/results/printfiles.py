@@ -17,6 +17,7 @@
 # 22.12.2026, J. Machacek - Header of numgeo since 22.12.2026: FDYN after the contact and connector columns, strain
 #                           components 12, 13, 23, names of the integration point columns of element files, no limit of
 #                           the length
+# 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for numgeo's print output (``*Output, print``), ``<job>-print-out/<SET>_<kind>_<n>.dat``.
 
@@ -126,8 +127,8 @@ FloatArray = npt.NDArray[np.float64]
 
 _SRC = "src/output/print_type.f90"
 _FILE_RE = re.compile(r"^(?P<set>.+)_(?P<kind>node|element|ip)_(?P<index>\d+)\.dat$")
-_HEADER_LENGTH = 500  # length of the header line of files written before 22.12.2026, print_type.f90:1524
-_IP_FIELD = 15  # (A15,*(A15)), print_type.f90:1845-1846
+_HEADER_LENGTH = 500  # length of the header line of files written before 22.12.2026
+_IP_FIELD = 15  # (A15,*(A15)), print_type.f90:1888-1889
 
 
 class PrintFormatError(ValueError):

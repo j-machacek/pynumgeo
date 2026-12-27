@@ -24,6 +24,7 @@
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile and *Solver,
 #                           Schwarz, local=
+# 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Parsers for numgeo's report files (``.log``, ``.sta``, ``.msg``) and console output.
 
@@ -31,15 +32,15 @@ Only what decides the outcome of a run is parsed; the formats are those of the s
 
 ``.log``
     banner with ``Version: ...`` (report_construct_.f90:68), ``-> NUMGEO *START*``
-    (report_start_end.f90:56), ``-> PREPROCESSING *END*`` (database.f90:1162, flushed :1165),
+    (report_start_end.f90:56), ``-> PREPROCESSING *END*`` (database.f90:1169, flushed :1172),
     ``-> NUMGEO *END*`` (report_start_end.f90:149; also written right before the dt < dtmin error,
     fem_global_estimate_current_dt_.f90:121-124), error blocks ``-> ERROR:`` / message / blank /
     ``-> ERROR: Calculation stopped due to an error! :-(`` (report_error_.f90:39-43), warning blocks
     ``-> WARNING:`` / message / blank (report_warning_.f90:39-42); messages are written in chunks of
     70 characters indented by 3 blanks, every chunk but the last ending with an inserted ``-``
     (report_.f90:216-249). Errors of ``complete_database`` are written directly as ``  ERROR: ...``
-    without the closing line (database.f90:532-743), ``thermal_error`` writes its own ``-> ERROR:``
-    block (database.f90:1854-1865), the workload report writes ``Warning: ...`` lines
+    without the closing line (database.f90:539-750), ``thermal_error`` writes its own ``-> ERROR:``
+    block (database.f90:1861-1872), the workload report writes ``Warning: ...`` lines
     (src/workload/workload_.f90:345-352).
 
 ``.sta``
@@ -94,12 +95,12 @@ _PEX = re.compile(
 )
 _START = re.compile(r"^-> NUMGEO \*START\*\s*$")  # src/report/report_start_end.f90:56
 _END = re.compile(r"^-> NUMGEO \*END\*\s*$")  # src/report/report_start_end.f90:149, :223
-_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1162
-_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:42; src/database/database.f90:1859
-_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2965
+_PRE_END = re.compile(r"^-> PREPROCESSING \*END\*\s*$")  # src/database/database.f90:1169
+_ERROR_BLOCK = re.compile(r"^-> ERROR:\s*$")  # src/report/report_error_.f90:42; src/database/database.f90:1866
+_WARNING_BLOCK = re.compile(r"^-> WARNING:\s*$")  # src/report/report_warning_.f90:40; src/database/database.f90:2972
 _ABNORMAL = re.compile(r"->\s*ERROR: Calculation stopped due to an error!")  # src/report/report_error_.f90:45,49,53,62
 _SEE_LOG = re.compile(r"^\s*See the \*\.log file for more information\.?\s*$")  # src/report/report_error_.f90:50,54,63
-_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:531-2351
+_DIRECT_ERROR = re.compile(r"^(?P<indent>\s*)ERROR:\s?(?P<text>.*)$")  # src/database/database.f90:538-2358
 _DIRECT_WARNING = re.compile(r"^\s*Warning:\s*(?P<text>\S.*)$")  # src/workload/workload_.f90:345-352
 _ANY_ERROR = re.compile(r"->\s*ERROR\b|^\s*ERROR:")  # runtime.json termination.recommended_success_test
 _VERSION = re.compile(r"^\s*\|\s+Version:\s+(?P<version>.+?)\s+\|\s*$")  # src/report/report_construct_.f90:68
@@ -136,20 +137,20 @@ _INC_EXPLICIT = re.compile(
 
 # console only (no .log): source lines of the messages, severity
 _CONSOLE_PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (
-    (re.compile(r"^Data file not found: "), "error", "src/input/read_command_prompt_.f90:247"),
+    (re.compile(r"^Data file not found: "), "error", "src/input/read_command_prompt_.f90:251"),
     (re.compile(r"^INCLUDE file not found: "), "error", "src/input/input_create_internal_input_.f90:94"),
-    (re.compile(r"^Invalid number of CPUs requested: "), "error", "src/input/read_command_prompt_.f90:217"),
+    (re.compile(r"^Invalid number of CPUs requested: "), "error", "src/input/read_command_prompt_.f90:221"),
     (
         re.compile(r"^Invalid number of assembly partitions requested: "),
         "error",
-        "src/input/read_command_prompt_.f90:230",
+        "src/input/read_command_prompt_.f90:234",
     ),
     (
         re.compile(r"^Requested \d+ OpenMP threads, but the runtime limit is "),
         "warning",
-        "src/input/read_command_prompt_.f90:224",
+        "src/input/read_command_prompt_.f90:228",
     ),
-    (re.compile(r"^Unknown input parameter: "), "error", "src/input/read_command_prompt_.f90:141"),
+    (re.compile(r"^Unknown input parameter: "), "error", "src/input/read_command_prompt_.f90:145"),
     (re.compile(r"^Unable to open report file: "), "error", "src/report/report_construct_.f90:135"),
 )
 _CRASH = re.compile(
@@ -160,7 +161,7 @@ _CRASH = re.compile(
 )
 _ERROR_DELIMITER = re.compile(
     r"^[-=*~# ]*(?:\*\*\s*)?(?:numgeo\s+)?ERROR\s*(?:\*\*)?[-=*~# ]*$"
-)  # src/solver/solver.f90:247-252
+)  # src/solver/solver.f90:252-257
 _CONSOLE_ERROR = re.compile(r"^(?:ERROR|Error)\b\s*(?:[:(=,]|in\b)")  # e.g. src/tools/lookup_table_1D_.f90:70
 _CONSOLE_WARNING = re.compile(r"^(?:WARNING|Warning)\b\s*[:(,]")
 #: Console messages kept per severity (the rest is counted in ``ConsoleInfo.suppressed``).
@@ -515,7 +516,7 @@ def parse_console(lines: Iterable[str], name: str = "console") -> ConsoleInfo:
     skipped. Recognised: the banner version, the closing line of ``report%error`` (report_error_.f90:60-61), the
     console-only messages of the start-up (:data:`_CONSOLE_PATTERNS`), Fortran runtime and OS crash
     messages, ``STOP``/``ERROR STOP`` codes with text, error blocks between delimiter lines
-    (``-------- ERROR --------``, ``** numgeo ERROR **``, e.g. solver.f90:244-249), and lines starting
+    (``-------- ERROR --------``, ``** numgeo ERROR **``, e.g. solver.f90:267-272), and lines starting
     with ``ERROR``/``Error`` (errors written directly, e.g. ``ERROR: transform_traction, ...``,
     load_library.f90) or ``WARNING``/``Warning``. At most :data:`MAX_CONSOLE_MESSAGES` messages per
     severity are kept (material routines can print one per integration point); the rest are counted.
@@ -554,7 +555,7 @@ def parse_console(lines: Iterable[str], name: str = "console") -> ConsoleInfo:
         elif (hit := next(((sev, src) for rx, sev, src in _CONSOLE_PATTERNS if rx.match(s)), None)) is not None:
             if s.startswith("Unknown input parameter: "):
                 info.unknown_parameters.append(s.split(":", 1)[1].strip())
-                # skip the help text that follows (read_command_prompt_.f90:137-147)
+                # skip the help text that follows (read_command_prompt_.f90:145-156)
                 while j < n and buf[j].strip() and buf[j].strip().startswith(("Use ", "Or ", "...")):
                     j += 1
                 text = s

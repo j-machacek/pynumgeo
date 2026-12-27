@@ -75,6 +75,7 @@
  "reference/material/mechanical/bathytropic-elasticity.md": "Bathytropic elasticity:",
  "reference/material/mechanical/bc-hypo-igs-sf.md": "Bio-Cemented Hypoplasticity + Intergranular Strain + Semi-Fluidized State and Fabric Change Effects (BC-HYPO-IGS-SF):",
  "reference/material/mechanical/bingham.md": "Bingham",
+ "reference/material/mechanical/cam_s.md": "CAM-S",
  "reference/material/mechanical/concrete.md": "Concrete",
  "reference/material/mechanical/hardening_soil_MC.md": "Hardening-Soil (MC)",
  "reference/material/mechanical/hardening_soil_MC_bricks.md": "Hardening-Soil (MC, Bricks)",

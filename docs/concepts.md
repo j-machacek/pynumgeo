@@ -26,6 +26,7 @@ History
 12.12.2026, J. Machacek - Update the step reader lines in the validation example
 23.12.2026, J. Machacek - numgeo-src 38dbaf8 compares options by their names
 25.12.2026, J. Machacek - Results of wells
+27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -155,7 +156,7 @@ print(r.severity, "|", r.title, "|", r.source)
 ```
 
 ```text
-warning | a step should have a *Boundary | src/input/read_step_.f90:3584,3621; src/soe/soe_apply_boundary_conditions_.f90:92
+warning | a step should have a *Boundary | src/input/read_step_.f90:3588,3620; src/soe/soe_apply_boundary_conditions_.f90:92
 ```
 
 The validator targets a numgeo build. The default, `BuildProfile.full()`, is the current developer

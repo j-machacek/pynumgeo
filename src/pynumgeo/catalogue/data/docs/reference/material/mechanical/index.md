@@ -24,6 +24,7 @@ Set this parameter equal to the mechanical model to be used for the calculation 
 [AVHP](./avhp.md) | Anisotropic Visco-Hypoplasticity (AVHP) as proposed by Niemunis & Grandas (2009)[@NiemunisGrandas09]
 [AVISA](./avisa.md) | Anisotropic Viscous ISA model after Tafili & Triantafyllidis (2020)[@Tafili20b]
 [BC-HYPO-IGS-SF](./bc-hypo-igs-sf.md) | Bio-Cemented Hypoplasticity + Intergranular Strain + Semi-Fluidized State and Fabric Change Effects
+[CAM-S](./cam_s.md) | Constitutive anamnesis model for sand: hypoplasticity with historiotropic yield surface, strain memory and semi-fluidized state, from preshearing to liquefaction (Tafili et al.)[@tafili2026cams]
 [Hardening soil (MN)](./hardening_soil_MN.md) | Hardening soil model with Matsuoka–Nakai (MN) failure surface
 [Hardening soil (MN) Bricks](./hardening_soil_MN_bricks.md) | Hardening soil model with Matsuoka–Nakai (MN) failure surface and small strain (Bricks) extension
 [Soft Soil](./soft-soil.md) | Primary compression, unloading and shear failure of compressible soil

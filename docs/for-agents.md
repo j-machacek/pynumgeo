@@ -25,6 +25,7 @@ History
 23.12.2026, J. Machacek - Exact option names of numgeo-src 38dbaf8
 25.12.2026, J. Machacek - Solver lines in the validation example
 26.12.2026, J. Machacek - Line numbers in the example of a finding
+27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -73,7 +74,7 @@ print(issues[0].as_dict())
 ```
 
 ```text
-{'id': 'NG-MESH-008', 'severity': 'error', 'message': '1 element(s) have no material (*Solid section), e.g. [1]', 'location': None, 'keyword': None, 'source': 'src/database/database.f90:536-544'}
+{'id': 'NG-MESH-008', 'severity': 'error', 'message': '1 element(s) have no material (*Solid section), e.g. [1]', 'location': None, 'keyword': None, 'source': 'src/database/database.f90:545-553'}
 ```
 
 `source` names the numgeo source lines the check mirrors.

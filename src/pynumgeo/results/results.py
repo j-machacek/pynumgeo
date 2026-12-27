@@ -18,11 +18,12 @@
 # 13.11.2026, J. Machacek - Results.arc_length_summaries (strength reduction with arc-length control)
 # 12.12.2026, J. Machacek - Read the time statistics of a job
 # 25.12.2026, J. Machacek - Results.well, Results.well_names (*Well)
+# 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """The results of one numgeo run: :func:`open_results`, :class:`Results`, :class:`Frame`.
 
 File names follow the job name ``<job>`` (command-line ``out=``, else the input name without ``.inp``;
-``src/input/read_command_prompt_.f90:108,163``): ``<job>-all-results.pvd`` and ``<job>-out/`` (VTK),
+``src/input/read_command_prompt_.f90:112,167``): ``<job>-all-results.pvd`` and ``<job>-out/`` (VTK),
 ``<job>-print-out/`` (print output), ``<job>.sta``, ``<job>.msg``, ``<job>-well-<NAME>.res`` (``*Well``).
 
 Examples:
@@ -259,7 +260,7 @@ class Results:
 
     @property
     def print_dir(self) -> Path:
-        """``<job>-print-out`` (print_type.f90:93)."""
+        """``<job>-print-out`` (print_type.f90:114)."""
         return self.workdir / f"{self.job}-print-out"
 
     @property
