@@ -14,6 +14,7 @@
 #
 # History
 # 27.12.2026, J. Machacek - Initial version
+# 28.12.2026, J. Machacek - CAM-S: bulk_water of a material without phases=
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """CAM-S, ``*Contact penalty`` and the host elements of ``*Embedded region`` of numgeo-src 91ee2e9:
 catalogue, parameters (NG-MAT-143), initial void ratio (NG-MAT-144), forms of ``*Contact penalty`` (NG-LOAD-130),
@@ -178,6 +179,14 @@ def test_cam_s_bulk_modulus_of_the_water_in_coupled_elements():
     found = errors(cam_s(phases=2, optional="bulk_water, 2e6"), "NG-MAT-143")
     assert len(found) == 1 and "requires phases=1 (phases=2)" in found[0]
     assert errors(cam_s(phases=2, optional="bulk_water, 0"), "NG-MAT-143") == []
+
+
+def test_cam_s_bulk_modulus_of_the_water_without_phases():
+    """numgeo reads a material without phases= as phases=1."""
+    text = ng.write_text(cam_s(optional="bulk_water, 2e6"))
+    assert text.count(", phases=1") == 1
+    deck = ng.parse_text(text.replace(", phases=1", "")).deck
+    assert deck.materials[0].phases is None and errors(deck) == []
 
 
 NO_VOID_RATIO = {

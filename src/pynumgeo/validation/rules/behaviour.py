@@ -77,6 +77,7 @@
 #                           (NG-CONT-146), *Contact penalty (NG-LOAD-130 instead of NG-LOAD-101 and NG-LOAD-102:
 #                           numgeo was corrected)
 # 28.12.2026, J. Machacek - Maxwell damping of truss, beam and shell elements (NG-MAT-137), line numbers of the sources
+#                         - CAM-S: bulk_water of a material without phases= (NG-MAT-143)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -945,15 +946,17 @@ def cam_s_parameters(ctx: Context) -> Iterator[Finding]:
                 if not ok(props):
                     yield f"material {m.name}: CAM-S p{pos} = {props[pos - 1]:g}: {text}", _loc(p, _mloc(m))
         o = m.property("*Optional mechanical parameter")
+        if o is None:
+            continue
         # a repeated parameter keeps the last value
-        given = {_key(str(r[0])): _num(r[1]) for r in o.data if len(r) > 1} if o is not None else {}
+        given = {_key(str(r[0])): _num(r[1]) for r in o.data if len(r) > 1}
         for name, value in given.items():
             if value is None or name not in _CAM_S_OPTIONS:
                 continue
             valid, text = _CAM_S_OPTIONS[name]
             if not valid(value):
                 yield f"material {m.name}: CAM-S {name.lower()} = {value:g} {text}", _loc(o, _mloc(m))
-            elif name == "BULK_WATER" and value > 0.0 and m.phases > 1:
+            elif name == "BULK_WATER" and value > 0.0 and (m.phases or 1) > 1:
                 yield (
                     f"material {m.name}: CAM-S bulk_water requires phases=1 (phases={m.phases}); in coupled elements "
                     "the pore water pressure is a nodal variable",
@@ -6146,7 +6149,9 @@ def embedded_host(ctx: Context) -> Iterator[Finding]:
     for kw in _model_kws(deck, "*EMBEDDEDREGION"):
         method = _embedded_method(kw)
         column = {"ABSORBED": 2, "INTERACTION": 1}.get(method)
-        for r in kw.data if column is not None else ():
+        if column is None:
+            continue
+        for r in kw.data:
             members = _elset_members(deck, str(r[column])) if len(r) > column else None
             hosts = {e for e in members or () if e in types}
             specs = {n: _etype(ctx, n) for n in {types[e] for e in hosts}}
