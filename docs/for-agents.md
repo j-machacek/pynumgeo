@@ -26,7 +26,7 @@ History
 25.12.2026, J. Machacek - Solver lines in the validation example
 26.12.2026, J. Machacek - Line numbers in the example of a finding
 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
-28.12.2026, J. Machacek - Line numbers of numgeo-src b02b416 with the Maxwell damping of truss, beam and shell elements
+28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2 with the Maxwell damping of truss, beam and shell elements
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 

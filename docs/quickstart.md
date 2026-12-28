@@ -27,7 +27,7 @@ History
 22.12.2026, J. Machacek - Show the input file header of pynumgeo 2026.2.0.dev14
 23.12.2026, J. Machacek - Show the input file header of pynumgeo 2026.2.0.dev15; example of an unknown option
 27.12.2026, J. Machacek - Show the input file header for numgeo-src 91ee2e9
-28.12.2026, J. Machacek - Show the input file header for numgeo-src b02b416
+28.12.2026, J. Machacek - Show the input file header for numgeo-src c2541c2
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -133,7 +133,7 @@ print("\n".join(text.splitlines()[:5]))
 ** =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 **                                            numgeo input file
 **             Created with pynumgeo 2026.2.0.dev15, the Python API for numgeo by Jan Machacek
-**                           Written for numgeo2026-v2 (numgeo source b02b4163)
+**                           Written for numgeo2026-v2 (numgeo source c2541c29)
 ** =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 ```
 

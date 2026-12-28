@@ -28,6 +28,7 @@
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Solver, Schwarz, local=
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Read a numgeo input file into a :class:`~pynumgeo.deck.Deck`.
 
@@ -823,7 +824,7 @@ class _Reader:
                 "error",
                 "name= must be the first option of *Step",
                 b,
-                source="src/input/read_step_.f90:314-321",
+                source="src/input/read_step_.f90:316-323",
             )
         name = (opts[0].value_cased or "") if opts else ""
         st: dict[str, object] = {}
@@ -852,7 +853,7 @@ class _Reader:
                         "error",
                         f"unknown value {o.value_cased!r} of nlgeom; use nlgeom, nlgeom=yes or nlgeom=no",
                         b,
-                        source="src/input/read_step_.f90:358-368",
+                        source="src/input/read_step_.f90:360-370",
                     )
                 elif k == "SCALEFACTOR":
                     self.issue(
@@ -860,7 +861,7 @@ class _Reader:
                         "error",
                         f"scalefactor= needs a number, got {o.value_cased!r}",
                         b,
-                        source="src/input/read_step_.f90:379-384",
+                        source="src/input/read_step_.f90:381-386",
                     )
                 else:
                     self.issue(
@@ -868,7 +869,7 @@ class _Reader:
                         "error",
                         f"unknown *Step option {o.key_cased!r}",
                         b,
-                        source="src/input/read_step_.f90:386-390",
+                        source="src/input/read_step_.f90:388-392",
                     )
         kids = list(b.children)
         if kids and kids[-1].keyword == "*ENDSTEP":

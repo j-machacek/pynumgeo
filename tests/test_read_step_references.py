@@ -23,6 +23,7 @@
 # 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package
 # 26.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with *Solver, Schwarz, local=
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """References to ``src/input/read_step_.f90``: one line numbering, that of the build of 22.12.2026.
 
@@ -104,7 +105,7 @@ def test_messages_lead_to_the_rules_of_their_routine():
     assert rules["read_reduction_options"] == {("NG-STEP-132",)}
     assert rules["read_nonlocal_options"] == {()}
     assert rules["read_direct_solver_options"] == {(), ("NG-STEP-140",), ("NG-STEP-143",)}
-    assert rules_for_source(FILE, 4555) == ("NG-STEP-140",)
+    assert rules_for_source(FILE, 4595) == ("NG-STEP-140",)
     assert rules["read_tendon_prestress"] == {("NG-LOAD-120",)}
     assert rules["read_submodel_options"] == {(), ("NG-STEP-115",)}
 

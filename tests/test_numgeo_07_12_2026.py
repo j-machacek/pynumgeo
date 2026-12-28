@@ -25,6 +25,7 @@
 # 25.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with the groundwater package
 # 26.12.2026, J. Machacek - Line numbers of read_material_.f90 and read_step_.f90
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src 415c09f (07.12.2026): the features since numgeo-src 1f48283.
 
@@ -120,15 +121,15 @@ def test_new_messages_lead_to_their_rules():
         ("src/input/read_contact_pairing_.f90", 235): "NG-CONT-137",
         ("src/contacts/contact_.f90", 4219): "NG-CONT-138",
         ("src/input/read_input.f90", 885): "NG-OUT-105",
-        ("src/input/read_material_.f90", 1967): "NG-MAT-116",
-        ("src/input/read_material_.f90", 2011): "NG-MAT-133",
-        ("src/input/read_material_.f90", 924): "NG-MAT-134",
+        ("src/input/read_material_.f90", 1996): "NG-MAT-116",
+        ("src/input/read_material_.f90", 2040): "NG-MAT-133",
+        ("src/input/read_material_.f90", 951): "NG-MAT-134",
         ("src/input/read_dload_.f90", 1205): "NG-LOAD-116",
-        ("src/input/read_step_.f90", 652): "NG-STEP-138",
-        ("src/input/read_step_.f90", 3356): "NG-STEP-136",
-        ("src/input/read_step_.f90", 3405): "NG-STEP-137",
-        ("src/main.f90", 1506): "NG-IC-112",
-        ("src/main.f90", 1536): "NG-IC-113",
+        ("src/input/read_step_.f90", 654): "NG-STEP-138",
+        ("src/input/read_step_.f90", 3358): "NG-STEP-136",
+        ("src/input/read_step_.f90", 3407): "NG-STEP-137",
+        ("src/main.f90", 1603): "NG-IC-112",
+        ("src/main.f90", 1633): "NG-IC-113",
     }
     lines = {(m["file"], m["line"]) for m in cat.load().messages()}
     for (file, line), rule in cases.items():

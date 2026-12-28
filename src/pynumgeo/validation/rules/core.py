@@ -22,7 +22,7 @@
 # 25.12.2026, J. Machacek - Node set of *Well (NG-REF-002), line numbers of the sources
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
 # 27.12.2026, J. Machacek - Surface of *Contact penalty (NG-REF-002), line numbers of the sources
-# 28.12.2026, J. Machacek - Line numbers of numgeo-src with the Maxwell damping of truss, beam and shell elements
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Core rules: mesh, names, references, materials, steps.
 
@@ -399,7 +399,7 @@ def step_refs(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-001",
     "error",
     "*Mechanical needs a known model with exactly the library's number of parameters",
-    source="src/input/read_material_.f90:323-331,577-582",
+    source="src/input/read_material_.f90:331-342,588-593",
 )
 def mechanical(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -520,7 +520,7 @@ _PROCEDURE_DATA = {
     "NG-STEP-010",
     "error",
     "the procedure line needs its time data",
-    source="src/input/read_step_.f90:433-708",
+    source="src/input/read_step_.f90:435-710",
 )
 def procedure_data(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -548,7 +548,7 @@ def procedure_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-011",
     "error",
     "field output must name its format (vtk or gid)",
-    source="src/input/read_step_.f90:1947-1951",
+    source="src/input/read_step_.f90:1949-1953",
 )
 def field_output_format(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
@@ -590,7 +590,7 @@ def increments(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-013 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:323-330")
+@rule("NG-STEP-013", "error", "step names must be given", source="src/input/read_step_.f90:325-332")
 def step_names(ctx: Context) -> Iterator[Finding]:
     for i, st in enumerate(ctx.deck.steps):
         if not st.name:

@@ -25,6 +25,7 @@
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Names that numgeo reads as options, and renaming them throughout a deck.
 
@@ -32,7 +33,7 @@ Since numgeo-src 38dbaf8, numgeo compares the names of the options of a keyword 
 ``FindFix``. Two words are still searched in the whole text of a line and must not stand in a material name:
 
 * ``ELSET``: ``*Solid section, material=<name>, elset=<set>`` (``src/input/read_solid_section_.f90:166``);
-* ``PHASES``: ``*Material, name=<name>, phases=<n>`` (``src/input/read_material_.f90:185-187``).
+* ``PHASES``: ``*Material, name=<name>, phases=<n>`` (``src/input/read_material_.f90:193-195``).
 
 :data:`RISKY_WORDS` lists the words per kind of name; :func:`safe_names` renames all such names (and every
 reference to them) and returns the mapping. Executables older than numgeo-src 38dbaf8 misread more names (option

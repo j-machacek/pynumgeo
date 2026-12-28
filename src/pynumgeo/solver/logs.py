@@ -25,7 +25,7 @@
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile and *Solver,
 #                           Schwarz, local=
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
-# 28.12.2026, J. Machacek - Line numbers of numgeo-src with the Maxwell damping of truss, beam and shell elements
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Parsers for numgeo's report files (``.log``, ``.sta``, ``.msg``) and console output.
 
@@ -54,7 +54,7 @@ Only what decides the outcome of a run is parsed; the formats are those of the s
     (:147); line numbers of numgeo-src 783321b. A strength reduction step with arc-length control
     (``*Reduction, arc-length``, numgeo-src of 13.11.2026) adds the column ``Ctrl`` (``F`` or ``A``) before
     the rejection text (format6, :252, :337) and writes a summary after the last increment that starts with
-    ``Strength reduction with arc-length control`` (src/fem/arc_length_.f90:1158-1225).
+    ``Strength reduction with arc-length control`` (src/fem/arc_length_.f90:1231-1298).
 
 Examples:
     >>> log = parse_log(["-> NUMGEO *START*", " ", "-> ERROR:", "   The following material was not defin-",
@@ -131,7 +131,7 @@ _INC = re.compile(
 )  # src/report/report_statistics.f90:248 (format2), :251 (format5), :252 (format6, arc-length control)
 _ARC_SUMMARY = re.compile(
     r"^\s{3}Strength reduction with arc-length control\s*$"
-)  # src/fem/arc_length_.f90:1159 (numgeo-src e15b379)
+)  # src/fem/arc_length_.f90:1232 (numgeo-src e15b379)
 _INC_EXPLICIT = re.compile(
     r"^\s*(?P<inc>\d+|\*+)\s+(?P<cpu>\S+)\s+(?P<total>\S+)\s+(?P<step>\S+)\s+(?P<dt>\S+)\s*$"
 )  # src/report/report_statistics.f90:249 (format3)
@@ -240,14 +240,14 @@ class StaStep:
         """The accepted attempts.
 
         An attempt is rejected when the next line repeats its increment number (iinc is only advanced
-        without a cutback, src/main.f90:769-774). For the last line: accepted if it carries no
+        without a cutback, src/main.f90:826-831). For the last line: accepted if it carries no
         ``rejected`` label; a ``rejected (niter > maxiter)`` label is also printed for increments
         accepted at the last iteration by numgeo before 18.11.2026 (since then ``rejected (iteration limit)`` only
         on a cutback, report_statistics.f90:270-271) - such a last line counts as
         accepted when the step terminated and either NOCUTBACK is set or its increment number does not
         exceed ``maxinc`` (a rejected attempt ends the increment loop only once ``iinc > maxinc``,
         main.f90:703). In a strength reduction step the FoS logic sets the counter to ``maxinc + 1``
-        to end the step (src/database/step_ty_.f90:356), so there only the label decides (also with
+        to end the step (src/database/step_ty_.f90:369), so there only the label decides (also with
         arc-length control, column ``Ctrl``).
         """
         if self.type == "REDUCTION":

@@ -12,7 +12,7 @@ numgeo, in src/pynumgeo/catalogue/data/:
                        from the branch feature/cam-s);
   * catalogue.json,
     messages.json    - keyword, option and message tables derived from the numgeo source code
-                       (numgeo source commit b02b416).
+                       (numgeo source commit c2541c2).
 
 These numgeo texts are
 

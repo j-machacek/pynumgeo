@@ -67,7 +67,7 @@ History
                           explicit dynamics
                         - numgeo-src 91ee2e9: constitutive model CAM-S, host elements of *Embedded region need
                           displacements, amplitude= and stiffness of *Contact penalty, options of *Boundary
-28.12.2026, J. Machacek - numgeo-src b02b416: *Damping, type=Maxwell of truss, beam and shell
+28.12.2026, J. Machacek - numgeo-src c2541c2: *Damping, type=Maxwell of truss, beam and shell
                           elements
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
@@ -112,7 +112,7 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev15` is a pre-release for `numgeo2026-v2` (numgeo-src `b02b4163`:
+pynumgeo `2026.2.0.dev15` is a pre-release for `numgeo2026-v2` (numgeo-src `c2541c29`:
 `*Well`, `*Hydraulic evaluation` with `profile` for all element shapes,
 `nodes` and `integration-points`, three-dimensional flow elements, the constitutive model `CAM-S`,
 and Maxwell damping of truss, beam and shell elements).
