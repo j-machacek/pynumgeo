@@ -14630,7 +14630,7 @@
        "unit": "L"
       },
       {
-       "meaning": "props of continuum model MOHR-COULOMB-2 (material_mohr_coulomb_2_.f90:712-733; angles in degrees)",
+       "meaning": "props of continuum model MOHR-COULOMB-2 (material_mohr_coulomb_2_.f90:746-767; angles in degrees)",
        "name": "E, nu, c, phi, psi, tcut",
        "pos": "2..7",
        "unit": "F/L^2, -, F/L^2, deg, deg, F/L^2"
@@ -19074,7 +19074,7 @@
        "source": {
         "anchor": "2bcc42e286bc4a7b",
         "file": "src/materials/models/material_mohr_coulomb_2_.f90",
-        "line": 744,
+        "line": 746,
         "routine": "material_read_props"
        },
        "symbol": "E",
@@ -19092,7 +19092,7 @@
        "source": {
         "anchor": "6ee5b0d28d7e8fe9",
         "file": "src/materials/models/material_mohr_coulomb_2_.f90",
-        "line": 745,
+        "line": 747,
         "routine": "material_read_props"
        },
        "symbol": "nu",
@@ -19110,7 +19110,7 @@
        "source": {
         "anchor": "31fb0a28da7e2d59",
         "file": "src/materials/models/material_mohr_coulomb_2_.f90",
-        "line": 750,
+        "line": 752,
         "routine": "material_read_props"
        },
        "symbol": "c",
@@ -19128,7 +19128,7 @@
        "source": {
         "anchor": "c6950127963ae01e",
         "file": "src/materials/models/material_mohr_coulomb_2_.f90",
-        "line": 756,
+        "line": 758,
         "routine": "material_read_props"
        },
        "symbol": "phi_c",
@@ -19146,7 +19146,7 @@
        "source": {
         "anchor": "dc3b17dcc162b3bb",
         "file": "src/materials/models/material_mohr_coulomb_2_.f90",
-        "line": 762,
+        "line": 764,
         "routine": "material_read_props"
        },
        "symbol": "psi",
@@ -19164,7 +19164,7 @@
        "source": {
         "anchor": "f76fe839fac98561",
         "file": "src/materials/models/material_mohr_coulomb_2_.f90",
-        "line": 765,
+        "line": 767,
         "routine": "material_read_props"
        },
        "symbol": "p_t",
@@ -62111,7 +62111,7 @@
    ]
   }
  },
- "source_commit": "c2541c29bd6cc85da4064b991d0755770ff3cf70",
+ "source_commit": "ff1b15105ebccc278362713244c72c06fb5148e5",
  "units": [
   {
    "affects": "*Mechanical=bathytropic-elasticity",
