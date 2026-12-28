@@ -112,8 +112,13 @@ Vertical sheet pile wall with the strong direction along global Z, in kN and m (
 
 <!-- author: Jan Machacek, jan-machacek@outlook.com -->
 <!-- 21.12.2026, J. Machacek - Signed structural strain and tendon verification -->
+<!-- 28.12.2026, J. Machacek - Damping -->
 
 ## Prescribed free strain
 
 The section determines stiffness. Define shortening or expansion in the step with
 [CONTRACTION](../boundary-conditions/dload.md#shell-contraction). The fraction is dimensionless.
+
+## Damping
+
+[`*Damping`](./damping.md) adds Rayleigh or Maxwell damping for dynamic analyses, see [truss, beam and shell elements](./damping.md#truss-beam-and-shell-elements).

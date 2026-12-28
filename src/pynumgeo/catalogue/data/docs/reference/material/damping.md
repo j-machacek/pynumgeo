@@ -1,3 +1,7 @@
+<!-- author: Jan Machacek, jan-machacek@outlook.com -->
+<!-- 22.12.2026, J. Machacek - Maxwell damping; committed and tangent stiffness of the Rayleigh damping -->
+<!-- 28.12.2026, J. Machacek - Damping of coupled elements; Maxwell damping of truss, beam and shell elements -->
+
 # Damping
 
 The sub-keyword `*Damping` adds material damping for dynamic analyses. Two types are available:
@@ -72,7 +76,7 @@ In a nonlinear analysis the element stiffness $\boldsymbol K$ changes. The optio
 
 With `committed` the damping matrix belongs to the converged state at the start of the increment, as the committed stiffness (`betaKcomm`) of OpenSees. The damping force $\beta_R\boldsymbol K\dot{\boldsymbol u}$ and its contribution to the system matrix then do not change with the tangent of the material from one iteration to the next. With `tangent` they change with every change of the tangent, for example when a plasticity model switches between loading and unloading within an increment, which can prevent convergence; Hall[@hall2006] and Jehel et al.[@jehel2014] discuss the choice of the stiffness for Rayleigh damping in nonlinear analyses.
 
-For a linear material without geometric nonlinearity both options give the same damping. Until an element has completed its first converged increment, `committed` uses the stiffness of the current iteration: at the start of the analysis, in the first increment after a [restart](../restart.md) (the committed stiffness is not part of the restart files) and for elements created by a remeshing. Each element with `committed` damping stores two matrices of its damped degrees of freedom.
+For a linear material without geometric nonlinearity both options give the same damping. Until an element has completed its first converged increment, `committed` uses the stiffness of the current iteration: at the start of the analysis, in the first increment after a [restart](../restart.md) (the committed stiffness is not part of the restart files) and for elements created by a remeshing. In coupled elements the solid skeleton is damped. Each element with `committed` damping stores two matrices of its damped degrees of freedom.
 
 The stiffness of a [mechanical viscosity](./mechanical_viscosity.md) is not part of $\boldsymbol K$. Rayleigh damping has no effect in steps with [explicit time integration](../step/explicit-dynamic.md); use [Maxwell damping](#maxwell-damping) there.
 
@@ -139,10 +143,40 @@ The components increase the stiffness of the material during vibration, see the 
 - The components act in steps with `*Dynamic` and `*Explicit Dynamic`. In all other steps their stresses are zero.
 - The damping stress is part of the output variable `S`. It is available separately with the variable [`Phantom-viscosity`](../output/print.md) (sum of all components and of a [mechanical viscosity](./mechanical_viscosity.md)).
 - The components can be combined with every constitutive model and with a mechanical viscosity. In coupled elements they act on the effective stress.
-- Truss, beam and shell elements and the hyperelastic mixed elements are not supported. numgeo stops with an error message.
+- The components are available for solid, [truss, beam and shell elements](#truss-beam-and-shell-elements). The hyperelastic mixed elements are not supported: numgeo stops with an error message.
 - In explicit steps the critical time increment decreases with the stiffness of the components, by 8 % for a damping ratio of 2 % and by 19 % for 5 % (table above).
-- The stresses of the components are part of the [restart](../restart.md) files. They start from zero after a [change of the material](../model-change/material.md) and after a remeshing (PFEM).
-- Each component stores one stress vector per integration point.
+- The stresses of the components are part of the [restart](../restart.md) files. They start from zero after a [change of the material](../model-change/material.md) and after a remeshing (PFEM). In a restarted analysis a material can receive Maxwell damping which it did not have before; the number of its components must otherwise stay the same.
+- Each component stores one stress vector per integration point; in beam and shell elements one vector of the degrees of freedom per element.
+
+### Truss, beam and shell elements
+
+`*Damping` is entered in the material of the section, together with [`*Truss properties`](./truss-properties.md), [`*Beam properties`](./beam-properties.md) or [`*Shell properties`](./shell-properties.md). The example gives a steel beam a damping ratio of 2 % between 0.5 Hz and 25 Hz:
+
+```numgeo
+*Material, name=Steel_beam, phases=1
+*Density
+7.85
+*Beam properties
+0.0239, 2.1e8, 8.08e7, 1.07e-3, 1.07e-3, 2.14e-3, 0.5, 0.5
+*Damping, type=Maxwell
+0.0160,  0.5
+0.0120,  3.5
+0.0180, 25.0
+```
+
+| Element | Damped quantities |
+|---|---|
+| [Truss](../element/elements-u-truss.md) | axial stress |
+| [Beam](../element/elements-beam.md) | axial force, shear forces, bending moments and torsional moment |
+| [Shell](../element/elements-shell.md) | membrane forces, bending and twisting moments, transverse shear forces |
+
+All of these quantities have the same damping ratio ([theory](../../theory/solution-method/material-damping.md#truss-beam-and-shell-elements)).
+
+- The forces, moments and stresses in the output contain the damping part, the strains do not. [`Phantom-viscosity`](../output/print.md) contains the damping part of the stresses: the axial stress of a truss, the mean axial and shear stresses in the cross-section of a beam, the mean stresses over the thickness of a shell.
+- A truss with `tension-only` carries no compressive force with damping either: the sum of the axial stress and of the damping stress is limited to tension.
+- The tensile strength `f_t` of a truss limits the stress without damping. During loading the damping stress is added to it, so that the axial force can exceed $A\,f_t$ for a short time. It decays while the truss yields.
+- Truss elements have no mass. Define the vibrating mass with [mass points](../boundary-conditions/mass_point.md) or with the adjacent elements.
+- Shell elements are not available in explicit steps, with or without damping.
 
 The [benchmark](../../benchmark/dynamics/maxwell-damping.md) compares both types of damping with exact solutions; the [tutorial](../../tutorial/dynamics/material-damping.md) shows their use for a sand column under earthquake loading.
 

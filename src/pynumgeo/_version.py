@@ -35,6 +35,7 @@
 # 26.12.2026, J. Machacek - *Hydraulic evaluation = profile and the reference pages of this state
 # 27.12.2026, J. Machacek - numgeo-src 2169cec6 (saturation profile of all element shapes)
 # 27.12.2026, J. Machacek - numgeo-src 91ee2e9 (CAM-S, host elements of *Embedded region, *Contact penalty)
+# 28.12.2026, J. Machacek - numgeo-src b02b416 (Maxwell damping of truss, beam and shell elements)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Version of pynumgeo and of the numgeo source it was derived from.
 
@@ -47,6 +48,6 @@ __version__ = "2026.2.0.dev15"
 #: numgeo version string this pynumgeo was derived from (console banner of the solver).
 NUMGEO_VERSION = "numgeo2026-v2"
 #: numgeo-src commit the catalogue was generated from.
-NUMGEO_SOURCE_COMMIT = "91ee2e9d7487132e91f3179235ad77a40f6e2f71"
+NUMGEO_SOURCE_COMMIT = "b02b4163d2f761ca073fa13ed579a169365f3ed5"
 #: Base documentation commit, with additional material, contact, solver, controls, element and structural load pages.
 NUMGEO_DOCS_COMMIT = "a689073e407760d24be18aa3f4e2eee07c9eb6f3"

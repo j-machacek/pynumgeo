@@ -26,6 +26,7 @@
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile and *Solver,
 #                           Schwarz, local=
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src with the Maxwell damping of truss, beam and shell elements
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Judge the outcome of a numgeo run from its files.
 
@@ -343,7 +344,7 @@ def _decide(
             )
             why = (
                 "numgeo read the input and built the model database (-> PREPROCESSING *END*, "
-                f"src/database/database.f90:1169); {how}"
+                f"src/database/database.f90:1176); {how}"
             )
             late = [m for m in errors if m.phase == "analysis"]
             if late:

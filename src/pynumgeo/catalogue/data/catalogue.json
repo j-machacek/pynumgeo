@@ -435,7 +435,7 @@
      "default_source": {
       "anchor": "d9653b406f1719fa",
       "file": "src/database/database.f90",
-      "line": 198,
+      "line": 199,
       "routine": "section_ty"
      },
      "doc": "docs/reference/assign_material.md",
@@ -493,7 +493,7 @@
      "default_source": {
       "anchor": "ec8816ed5bd8cd06",
       "file": "src/database/database.f90",
-      "line": 199,
+      "line": 200,
       "routine": "section_ty"
      },
      "doc": "docs/reference/assign_material.md#materials-from-a-point-file",
@@ -2837,7 +2837,7 @@
     "*DAMPING",
     "*DAMPING,"
    ],
-   "notes": "Material damping of the elements of the material: Rayleigh damping C = alpha_R*M + beta_R*K (type=Rayleigh, default) or Maxwell components in parallel with the constitutive model (type=Maxwell). A material can have only one of the two. Not available for beam, truss, shell and hyperelastic mixed elements with type=Maxwell. Rayleigh damping has no effect in explicit dynamic steps.",
+   "notes": "Material damping of the elements of the material: Rayleigh damping C = alpha_R*M + beta_R*K (type=Rayleigh, default) or Maxwell components in parallel with the constitutive model (type=Maxwell). A material can have only one of the two. type=Maxwell is not available for hyperelastic mixed elements. Rayleigh damping has no effect in explicit dynamic steps.",
    "options": [
     {
      "default": "COMMITTED",
@@ -5904,7 +5904,7 @@
      "default_source": {
       "anchor": "c547af904f09594d",
       "file": "src/database/database.f90",
-      "line": 1462,
+      "line": 1470,
       "routine": "set_hydraulic_defaults"
      },
      "doc": null,
@@ -17264,7 +17264,7 @@
      "source": {
       "anchor": "4b8552fb1fce5d10",
       "file": "src/database/database.f90",
-      "line": 1714,
+      "line": 1722,
       "routine": "check_thermal_elements"
      },
      "when": "after input (complete_database)"
@@ -17294,7 +17294,7 @@
      "source": {
       "anchor": "a2d13d3d18c2dad1",
       "file": "src/database/database.f90",
-      "line": 2969,
+      "line": 2977,
       "routine": "check_mat_definition"
      },
      "when": "after input"
@@ -17373,7 +17373,7 @@
      "source": {
       "anchor": "a2d13d3d18c2dad1",
       "file": "src/database/database.f90",
-      "line": 2969,
+      "line": 2977,
       "routine": "check_mat_definition"
      },
      "when": "none"
@@ -17399,11 +17399,11 @@
      "when": "input"
     },
     {
-     "rule": "*Damping, type=Maxwell: not with beam, truss, shell and hyperelastic mixed elements (names with -BEAM, -TRUSS, -SHELL, -HYPER-)",
+     "rule": "*Damping, type=Maxwell: not with hyperelastic mixed elements (names with -HYPER-)",
      "source": {
       "anchor": "e98f1143e25a723b",
       "file": "src/database/database.f90",
-      "line": 1261,
+      "line": 1269,
       "routine": "check_maxwell_damping"
      },
      "when": "input"
@@ -56464,7 +56464,7 @@
      "source": {
       "anchor": "954168e3dc96c8b4",
       "file": "src/database/database.f90",
-      "line": 153,
+      "line": 154,
       "routine": "set_ty"
      }
     },
@@ -56474,7 +56474,7 @@
      "source": {
       "anchor": "2bede08d109d10f7",
       "file": "src/database/database.f90",
-      "line": 156,
+      "line": 157,
       "routine": "set_ty"
      }
     },
@@ -56484,7 +56484,7 @@
      "source": {
       "anchor": "95e2ea1ce25f4261",
       "file": "src/database/database.f90",
-      "line": 164,
+      "line": 165,
       "routine": "part_ty"
      }
     },
@@ -56494,7 +56494,7 @@
      "source": {
       "anchor": "c1f82073c83e5b01",
       "file": "src/database/database.f90",
-      "line": 175,
+      "line": 176,
       "routine": "part_ty"
      }
     },
@@ -56504,7 +56504,7 @@
      "source": {
       "anchor": "db087b8ee302e50e",
       "file": "src/database/database.f90",
-      "line": 183,
+      "line": 184,
       "routine": "instance_ty"
      }
     },
@@ -56514,7 +56514,7 @@
      "source": {
       "anchor": "2799a2a12bf26b81",
       "file": "src/database/database.f90",
-      "line": 195,
+      "line": 196,
       "routine": "section_ty"
      }
     },
@@ -58629,7 +58629,7 @@
      "writer": {
       "anchor": "cca3db736ed883f1",
       "file": "src/output/restart_.f90",
-      "line": 233,
+      "line": 234,
       "routine": "restart_write_results"
      }
     },
@@ -58641,7 +58641,7 @@
      "writer": {
       "anchor": "0f18e3b708737a03",
       "file": "src/output/restart_.f90",
-      "line": 3024,
+      "line": 3107,
       "routine": "restart_write_stress"
      }
     },
@@ -58735,7 +58735,7 @@
     "source": {
      "anchor": "6d7604fbf395cc9a",
      "file": "src/database/database.f90",
-     "line": 294,
+     "line": 295,
      "routine": "channel"
     },
     "units": {
@@ -59084,7 +59084,7 @@
     "environment_variables": 12,
     "files": 40,
     "log_patterns": 38,
-    "messages": 2459
+    "messages": 2462
    },
    "environment": {
     "child_processes": [
@@ -59433,7 +59433,7 @@
      "source": {
       "anchor": "5fd70f3755c4f98b",
       "file": "src/output/restart_.f90",
-      "line": 3316
+      "line": 3399
      },
      "unit": "newunit"
     },
@@ -59664,7 +59664,7 @@
      "source": {
       "anchor": "9f9966de1e296430",
       "file": "src/output/restart_.f90",
-      "line": 196,
+      "line": 197,
       "routine": "restart_initialize"
      },
      "unit": "-"
@@ -59679,7 +59679,7 @@
      "source": {
       "anchor": "80746efff1fb66d0",
       "file": "src/output/restart_.f90",
-      "line": 384
+      "line": 385
      },
      "unit": "chan%prnt = 106 or newunit"
     },
@@ -60021,7 +60021,7 @@
       "source": {
        "anchor": "8fd66b0d7d23b2c0",
        "file": "src/database/database.f90",
-       "line": 1161,
+       "line": 1168,
        "routine": "complete_database"
       }
      },
@@ -60032,7 +60032,7 @@
       "source": {
        "anchor": "b7631671a9c070b4",
        "file": "src/database/database.f90",
-       "line": 1169,
+       "line": 1176,
        "routine": "complete_database"
       }
      },
@@ -60282,7 +60282,7 @@
       "source": {
        "anchor": "43252287138556e2",
        "file": "src/database/database.f90",
-       "line": 541,
+       "line": 543,
        "routine": "complete_database"
       }
      },
@@ -62111,7 +62111,7 @@
    ]
   }
  },
- "source_commit": "91ee2e9d7487132e91f3179235ad77a40f6e2f71",
+ "source_commit": "b02b4163d2f761ca073fa13ed579a169365f3ed5",
  "units": [
   {
    "affects": "*Mechanical=bathytropic-elasticity",

@@ -15,6 +15,7 @@
 #
 # History
 # 22.12.2026, J. Machacek - Initial version
+# 28.12.2026, J. Machacek - Truss, beam and shell elements, messages of the restart
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """``*Damping, type=Maxwell``: components of ``pynumgeo.damping``, round trip, rules, catalogue and messages."""
 
@@ -142,11 +143,17 @@ def test_rules(cards, expected):
     assert _found(_deck(*cards)) == expected
 
 
-@pytest.mark.parametrize("word", ["-TRUSS", "-BEAM", "-SHELL", "-HYPER-"])
-def test_not_for_structural_and_hyperelastic_elements(word):
-    deck = _deck((["type=Maxwell"], [[0.02, 1.0]]))
-    deck.mesh.blocks[0].type = next(t.name for t in cat.load().element_types if word in t.name.upper())
-    assert "NG-MAT-137" in _found(deck)
+@pytest.mark.parametrize(
+    ("word", "refused"), [("-TRUSS", False), ("-BEAM", False), ("-SHELL", False), ("-HYPER-", True)]
+)
+def test_element_types(word, refused):
+    """Truss, beam and shell elements evaluate the Maxwell damping, the hyperelastic mixed elements do not."""
+    names = [t.name for t in cat.load().element_types if word in t.name.upper()]
+    assert names
+    for name in names:
+        deck = _deck((["type=Maxwell"], [[0.02, 1.0]]))
+        deck.mesh.blocks[0].type = name
+        assert ("NG-MAT-137" in _found(deck)) is refused, name
 
 
 # ----------------------------------------------------------------------------------- catalogue and messages
@@ -170,6 +177,21 @@ def test_catalogue():
 def test_messages(text):
     m = classify(text)
     assert m is not None and m.message_id.startswith("src/input/read_material_.f90:")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The restart files hold no reference values for the Maxwell damping of the beam and shell elements with the "
+        "material Steel (restart files of an earlier numgeo version). Write the restart files again with this version.",
+        "The record of the Maxwell damping of a beam or shell element with the material Steel in the restart files is "
+        "not valid.",
+        "The restart files hold a different number of Maxwell damping components than the material Steel.",
+    ],
+)
+def test_messages_of_the_restart(text):
+    m = classify(text)
+    assert m is not None and m.message_id.startswith("src/output/restart_.f90:")
 
 
 @pytest.mark.skipif("NUMGEO_SRC" not in os.environ, reason="numgeo-src checkout not given")

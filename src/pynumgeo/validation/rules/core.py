@@ -22,6 +22,7 @@
 # 25.12.2026, J. Machacek - Node set of *Well (NG-REF-002), line numbers of the sources
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
 # 27.12.2026, J. Machacek - Surface of *Contact penalty (NG-REF-002), line numbers of the sources
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src with the Maxwell damping of truss, beam and shell elements
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Core rules: mesh, names, references, materials, steps.
 
@@ -101,7 +102,7 @@ def element_labels(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-003",
     "error",
     "connectivity must refer to defined nodes",
-    source="src/database/database.f90:2332-2349",
+    source="src/database/database.f90:2340-2357",
 )
 def connectivity(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -127,7 +128,7 @@ def connectivity(ctx: Context) -> Iterator[Finding]:
     "NG-MESH-004",
     "error",
     "every node must be used by an element",
-    source="src/database/database.f90:2361-2371",
+    source="src/database/database.f90:2369-2379",
 )
 def unused_nodes(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
@@ -251,7 +252,7 @@ def undefined_nodes_ignored(ctx: Context) -> Iterator[Finding]:
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MESH-008 to db7d9c7
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
-@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:545-553")
+@rule("NG-MESH-008", "error", "every element needs a material", source="src/database/database.f90:547-555")
 def elements_without_material(ctx: Context) -> Iterator[Finding]:
     m = ctx.deck.mesh
     if not m.blocks:

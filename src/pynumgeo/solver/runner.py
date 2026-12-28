@@ -19,6 +19,7 @@
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src with the Maxwell damping of truss, beam and shell elements
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Start numgeo for a deck or an input file and judge the outcome.
 
@@ -85,7 +86,7 @@ POLL_INTERVAL = 0.05
 #: Seconds an executable with the native input check gets to stop by itself after the marker.
 NATIVE_GRACE = 5.0
 _REPORT_EXTENSIONS = (".log", ".sta", ".msg", ".conv", ".conv.fields", ".console.log")
-_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1169
+_PRE_END = "-> PREPROCESSING *END*"  # src/database/database.f90:1176
 
 
 def run(

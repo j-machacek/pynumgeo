@@ -14,6 +14,7 @@
 #
 # History
 # 26.10.2026, J. Machacek - Initial version
+# 28.12.2026, J. Machacek - Line numbers of numgeo-src with the Maxwell damping of truss, beam and shell elements
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Element topologies of numgeo: node layout, reference coordinates, shape functions and faces.
 
@@ -22,7 +23,7 @@ Every numgeo element type (catalogue ``element_types``) has a *shape* (``beam``,
 which is the same for all formulations. The layout is read from numgeo's shape functions
 (``src/fem/fem_shape_functions.f90``, routine ``shape_function``, lines 52-384): node *i* sits where
 ``N(i) = 1`` and all other ``N(j) = 0``. Shell elements use the same numbering
-(``src/elements/element_shell_.f90:542-596``, ``shell_shape_functions``).
+(``src/elements/element_shell_.f90:565-619``, ``shell_shape_functions``).
 
 =========  ===========  =====  ==================================================================
 topology   shape        nodes  numgeo node order (reference coordinates, see :attr:`Topology.reference`)

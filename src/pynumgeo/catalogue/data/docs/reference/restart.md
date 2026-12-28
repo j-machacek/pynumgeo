@@ -71,6 +71,10 @@ The restart analysis has to be specified in the command line using `oldjob=<old 
 
     Restart files written before `_solution_step_<n>.dat` was introduced hold no rotations, fluid displacements, volume ratio, mean pressure and concentration. Models with such degrees of freedom other than rotations and models with relative ground springs which continue in the next step are refused with an error message. For models with beams or shells a warning is written: the rotations start from zero, and the section forces of beams and shells that are activated or reset after the restart are wrong. Write the restart files again with the current version. The elements `U3P3-SAT-MINI-AX` and `U3PMEAN3-SOLID-MINI-AX` have six integration points since then; their earlier restart files cannot be used.
 
+!!! note "Maxwell damping"
+
+    The stresses of the [Maxwell components](material/damping.md#maxwell-damping) are part of the element records. A material that receives Maxwell damping only in the restarted analysis starts without damping stresses. For beam and shell elements this requires restart files of this version: files of earlier versions do not hold the reference values, and numgeo stops with an error message.
+
 !!! note "Temperature and material history"
 
     The temperature `TT` of [u-T solid elements](element/elements-ut.md) is part of the node records of the restart files, and the material temperature is part of the state variables of the integration points. No separate thermal restart file is written. Keep the mesh, the element types and the material models unchanged; the time increment may change.

@@ -76,6 +76,7 @@
 #                         - numgeo-src 91ee2e9: CAM-S (NG-MAT-143, NG-MAT-144), host elements of *Embedded region
 #                           (NG-CONT-146), *Contact penalty (NG-LOAD-130 instead of NG-LOAD-101 and NG-LOAD-102:
 #                           numgeo was corrected)
+# 28.12.2026, J. Machacek - Maxwell damping of truss, beam and shell elements (NG-MAT-137), line numbers of the sources
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -324,7 +325,7 @@ def _has_option(kw: Keyword, name: str) -> bool:
     "NG-MESH-101",
     "error",
     "bi-quadratic is not available for u4p4-sat-3d-mini",
-    source="src/database/database.f90:2626-2627 (add_nodes); src/input/scanning_for_numbers_.f90:250-258",
+    source="src/database/database.f90:2634-2635 (add_nodes); src/input/scanning_for_numbers_.f90:250-258",
 )
 def biquadratic_mini(ctx: Context) -> Iterator[Finding]:
     blocks = ctx.deck.mesh.blocks
@@ -740,14 +741,15 @@ def damping_count(ctx: Context) -> Iterator[Finding]:
 #
 # History
 # 22.12.2026, J. Machacek - Initial version
+# 28.12.2026, J. Machacek - Truss, beam and shell elements are supported
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-MAT-137",
     "error",
-    "Maxwell damping: one *Damping per material, no stiffness option, solid elements only",
+    "Maxwell damping: one *Damping per material, no stiffness option, not for hyperelastic mixed elements",
     source="src/input/read_material_.f90:1726-1754,2344-2348; "
-    "src/database/database.f90:1242-1271 (check_maxwell_damping)",
+    "src/database/database.f90:1251-1279 (check_maxwell_damping)",
 )
 def maxwell_damping(ctx: Context) -> Iterator[Finding]:
     types = _material_types(ctx)
@@ -766,7 +768,7 @@ def maxwell_damping(ctx: Context) -> Iterator[Finding]:
         if any(p.has_option("STIFFNESS") for p in maxwell):
             yield f"material {m.name}: the option stiffness of *Damping belongs to Rayleigh damping", loc
         used = {_canon(ctx, t) for t in types.get(_key(m.name), set())}
-        wrong = sorted(t for t in used if any(s in t for s in ("-BEAM", "-TRUSS", "-SHELL", "-HYPER-")))
+        wrong = sorted(t for t in used if "-HYPER-" in t)
         if wrong:
             yield (
                 f"material {m.name}: *Damping, type=maxwell is not available for "
@@ -1053,7 +1055,7 @@ def bulk_rate_coefficients(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-110",
     "warning",
     "multi-phase materials should give *Dynamic viscosity explicitly",
-    source="src/database/database.f90:2977-2981 (check_mat_definition)",
+    source="src/database/database.f90:2985-2989 (check_mat_definition)",
 )
 def dynamic_viscosity(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1280,8 +1282,8 @@ def residual_saturation(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-141",
     "error",
     "*Hydraulic evaluation = profile and nodes need suitable element types, retention laws and steps",
-    source="src/database/database.f90:1137-1142,1289-1322,1396-1483 (check_hydraulic_evaluation, "
-    "set_hydraulic_defaults); src/fem/fem_global_model_change_material_.f90:80-92 (model_change_material); "
+    source="src/database/database.f90:1144-1149,1297-1330,1404-1491 (check_hydraulic_evaluation, "
+    "set_hydraulic_defaults); src/fem/fem_global_model_change_material_.f90:81-93 (model_change_material); "
     "src/materials/saturation_profile_.f90:162-180,195-201 (nodal_evaluation_element, saturation_profile_element); "
     "src/materials/soil_water_retention_curve_.f90:749-759 (nodal_evaluation_law)",
 )
@@ -1842,7 +1844,7 @@ def barodesy_clay(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-122",
     "warning",
     "hca-hypo-isa/igs need *Maximum eps ampl",
-    source="src/database/database.f90:3010,3174,3224 (check_mat_definition)",
+    source="src/database/database.f90:3018,3182,3232 (check_mat_definition)",
 )
 def hca_epsampl(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1870,7 +1872,7 @@ _THERMAL = "solid with temperature"
     "NG-MAT-123",
     "error",
     "thermal_elasticity needs T_ref > 0",
-    source="src/materials/models/material_thermal_elasticity_.f90:65-68; src/database/database.f90:1750-1756",
+    source="src/materials/models/material_thermal_elasticity_.f90:65-68; src/database/database.f90:1758-1764",
 )
 def thermal_tref(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -1896,7 +1898,7 @@ def thermal_tref(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-136",
     "error",
     "u-T solid elements require valid thermal properties and density",
-    source="src/database/database.f90:1718-1749; src/input/read_material_.f90:235-278,299-318",
+    source="src/database/database.f90:1726-1757; src/input/read_material_.f90:235-278,299-318",
 )
 def thermal_properties(ctx: Context) -> Iterator[Finding]:
     """Check heat capacity and conductivity for the actual element types assigned to each material."""
@@ -1943,7 +1945,7 @@ def thermal_properties(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-124",
     "warning",
     "thermal_elasticity acts as linear elasticity on elements without temperature",
-    source="src/database/database.f90:1750-1754 (check_thermal_elements)",
+    source="src/database/database.f90:1758-1762 (check_thermal_elements)",
 )
 def thermal_elements(ctx: Context) -> Iterator[Finding]:
     types = _material_types(ctx)
@@ -1997,7 +1999,7 @@ def _min_pressure(m: Material) -> tuple[Keyword, float] | None:
     "NG-MAT-125",
     "error",
     "*Min pressure must be negative",
-    source="src/database/database.f90:3080-3088,3196-3204,3237-3245 (check_mat_definition)",
+    source="src/database/database.f90:3088-3096,3204-3212,3245-3253 (check_mat_definition)",
 )
 def min_pressure_sign(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -2022,7 +2024,7 @@ def min_pressure_sign(ctx: Context) -> Iterator[Finding]:
     "NG-MAT-126",
     "warning",
     "*Min pressure between -1e-8 and 0 is replaced by -1e-8",
-    source="src/database/database.f90:3080-3088,3196-3204,3237-3245 (check_mat_definition)",
+    source="src/database/database.f90:3088-3096,3204-3212,3245-3253 (check_mat_definition)",
 )
 def min_pressure_small(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
@@ -2500,7 +2502,7 @@ def controls_data(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-109",
     "error",
     "*Pfem write: at most one per job and not with a complete *Restart write",
-    source="src/input/read_step_.f90:3304,3320-3334; src/output/restart_.f90:282",
+    source="src/input/read_step_.f90:3304,3320-3334; src/output/restart_.f90:283",
 )
 def pfem_write(ctx: Context) -> Iterator[Finding]:
     pfem = [(st, kw) for _, st, _, kw in _step_items(ctx.deck) if kw.keyword == "*PFEMWRITE"]
