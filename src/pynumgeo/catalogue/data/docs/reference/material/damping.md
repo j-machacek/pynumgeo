@@ -170,7 +170,7 @@ The components increase the stiffness of the material during vibration, see the 
 | [Beam](../element/elements-beam.md) | axial force, shear forces, bending moments and torsional moment |
 | [Shell](../element/elements-shell.md) | membrane forces, bending and twisting moments, transverse shear forces |
 
-All of these quantities have the same damping ratio ([theory](../../theory/solution-method/material-damping.md#truss-beam-and-shell-elements)).
+All of these quantities have the same damping ratio ([theory](../../theory/solution-method/material-damping.md)).
 
 - The forces, moments and stresses in the output contain the damping part, the strains do not. [`Phantom-viscosity`](../output/print.md) contains the damping part of the stresses: the axial stress of a truss, the mean axial and shear stresses in the cross-section of a beam, the mean stresses over the thickness of a shell.
 - A truss with `tension-only` carries no compressive force with damping either: the sum of the axial stress and of the damping stress is limited to tension.

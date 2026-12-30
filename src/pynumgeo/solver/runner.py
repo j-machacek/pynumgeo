@@ -20,6 +20,7 @@
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src with the Maxwell damping of truss, beam and shell elements
+# 30.12.2026, J. Machacek - Results of wells of an earlier run of the job are deleted like its report files
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Start numgeo for a deck or an input file and judge the outcome.
 
@@ -28,7 +29,7 @@ and output file into it (runtime inventory §3). What goes into the folder:
 
 * a :class:`~pynumgeo.deck.Deck` is written as ``<job>.inp`` with :func:`pynumgeo.io.writer.write`;
 * an input file is copied as ``<job>.inp``. numgeo resolves ``*Include`` names relative to its working
-  directory (input_create_internal_input_.f90:87-110), so includes are resolved relative to the folder
+  directory (input_create_internal_input_.f90:87-109), so includes are resolved relative to the folder
   of the original file and copied **into** ``<job>.inp`` textually, line by line, with numgeo's own rule
   (a line whose upper-cased text before ``**`` starts with ``*INCLUDE`` is replaced by ``<name>.inp``, the
   text after the first ``=``). The input text is not otherwise changed (no reading and re-writing by
@@ -38,8 +39,11 @@ and output file into it (runtime inventory §3). What goes into the folder:
   job folder already.
 
 Before the start, the report files of an earlier run of the same job (``.log .sta .msg .conv
-.conv.fields`` and the console file) are deleted, so a run that stops before numgeo opens them is not
-judged by stale files. numgeo itself deletes ``<job>-out/``, ``<job>-print-out/`` and ``<job>_restart/``.
+.conv.fields`` and the console file) and its results of wells (``<job>-well-<NAME>.res``) are deleted, so a run
+that stops before numgeo opens them is not judged by stale files. numgeo opens the file of a well at the first
+converged increment with this well (fem_global_wells_.f90:2189-2195): the file of a well that the new run does not
+have or does not reach would remain. numgeo itself deletes the folders ``<job>-out/``, ``<job>-print-out/`` and
+``<job>_restart/`` that the run writes into (output.f90:90-134, main.f90:321-323).
 
 The process: ``[exe, "inp=<job>", "out=<job>", "ncpus=<n>", *flags]`` in the job folder, ``stdin``
 closed (no argument would start the guided mode that reads stdin), stdout and stderr merged into
@@ -116,7 +120,7 @@ def run(
         ncpus: number of threads (``ncpus=``; ``OMP_NUM_THREADS`` is set to the same value).
         timeout: seconds after which the process tree is killed (status ``TIMEOUT``); ``None``: no limit.
         check_only: only check the input: stop numgeo as soon as the ``.log`` shows
-            ``-> PREPROCESSING *END*`` (input read and model database built, database.f90:1169) and
+            ``-> PREPROCESSING *END*`` (input read and model database built, database.f90:1176) and
             report ``INPUT_ACCEPTED`` (or ``FAILED`` with the input errors). Errors of the remaining
             setup (constraints, embedded regions, output initialisation) are not reached.
         flags: further numgeo flags (:data:`~pynumgeo.solver.executable.KNOWN_FLAGS`, ``oldjob=<job>``,
@@ -143,8 +147,9 @@ def run(
     _exe.check_job_name(job)
     flag_list = _exe.check_flags(flags)
     if any(f.lower() == f"oldjob={job}".lower() for f in flag_list):
-        # <out>_restart is deleted when the new job initialises its restart output (restart_.f90:128-136,
-        # main.f90:287-289) before <oldjob>_restart is read (main.f90:570-580)
+        # <out>_restart is deleted when the new job initialises its restart output (restart_.f90:203, main.f90:321-323)
+        # before <oldjob>_restart is read (main.f90:669-678); numgeo stops with an error in this case since 23.12.2026
+        # (restart_check_oldjob, main.f90:312)
         raise ValueError(f"oldjob= must name another job than job={job!r}")
     if not isinstance(ncpus, int) or isinstance(ncpus, bool) or ncpus < 1:
         raise ValueError(f"ncpus must be an integer >= 1, got {ncpus!r}")
@@ -179,7 +184,7 @@ def run(
     notes += _licence(exe, wd)
     for d in (f"{job}-out", f"{job}-print-out", f"{job}_restart"):
         if (wd / d).exists():
-            notes.append(f"numgeo deletes the existing folder {d}/ of an earlier run at the start")
+            notes.append(f"numgeo deletes the existing folder {d}/ of an earlier run at the start if it writes into it")
 
     environment = _exe.build_environment(ncpus, env)
     notes += environment.notes
@@ -280,10 +285,17 @@ def _read_deck(path: Path) -> tuple[Deck | None, str | None]:
 
 
 def _clean_reports(workdir: Path, job: str) -> list[str]:
+    """Delete the report files and the results of wells of an earlier run of ``job``, and nothing else."""
+    from pynumgeo.results.wells import _well_of_file
+
     removed = []
     for ext in _REPORT_EXTENSIONS:
         p = workdir / f"{job}{ext}"
         if p.is_file():
+            p.unlink()
+            removed.append(p.name)
+    for p in sorted(workdir.iterdir()):
+        if _well_of_file(p.name, job) is not None and p.is_file():
             p.unlink()
             removed.append(p.name)
     return [f"removed report files of an earlier run: {', '.join(removed)}"] if removed else []

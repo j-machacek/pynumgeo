@@ -15,6 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 25.12.2026, J. Machacek - *Hydraulic evaluation
+# 30.12.2026, J. Machacek - Words compared with ASCII letters in upper case, as in numgeo
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Keyword blocks: the internal lines grouped the way numgeo's readers consume them.
 
@@ -52,7 +53,7 @@ from __future__ import annotations
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
-from pynumgeo.io.lexer import Line, SourcePos
+from pynumgeo.io.lexer import Line, SourcePos, upper_ascii
 
 __all__ = ["KeywordBlock", "Option", "parse_blocks", "split_options"]
 
@@ -174,7 +175,7 @@ class KeywordBlock:
 
     def option(self, key: str) -> Option | None:
         """First option whose key equals ``key`` exactly (upper-case comparison)."""
-        k = key.upper()
+        k = upper_ascii(key)
         for o in self.options:
             if o.key == k:
                 return o

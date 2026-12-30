@@ -73,3 +73,22 @@ RPW
 The sum of `RPW` at the base is -1.5e-3 m³/s per m in the steady state. The volume sources and reactions are verified in the benchmark suite (cases `source-balance-p4` and `source-balance-u8p4`).
 
 The moments are verified in the benchmark [Shell elements: loads](../../benchmark/shell/shell-loads.md#moments-cantilever-strip-and-3d-beam).
+
+## Moving point force
+
+Use an element-based receiver surface on the reference mesh. Select a 2D boundary edge or a 3D solid or shell surface. The component is a fixed global axis. Use X or Y in two dimensions, and X, Y or Z in three. The magnitude is one total force, signed in that axis. In plane strain use the force for the model depth. In axisymmetry the force is the total over a ring. Do not multiply by circumference again.
+
+~~~numgeo
+*Cload, moving
+Road, Z, -12
+0.15
+0, 1, 5, 5, 1
+0.5, 5, 8, 5, 0.5
+1, 9, 5, 5, 1
+~~~
+
+The first row identifies the surface, direction and magnitude. The second row limits positive travel per increment in length units. It is a numerical resolution setting. It does not spread the load. Each later row gives step time, reference coordinates and a factor multiplying the magnitude. Omit Z in 2D. Start at time zero and span the step with strictly increasing times. Use the same column count throughout. Omit angles or use zeros. Prescribe dwell, reversal or unloading with extra rows. Use a separate card for each component. The factor is the entire amplitude.
+
+At each trial time numgeo interpolates the position and factor, inverts the face mapping and distributes the force by its shape functions. On a conforming edge the common nodal trace is counted once. Negative quadratic corner contributions can be correct. A nonzero force requires an unambiguous active receiver at that position. There is no nearest-node snap. Check sharp corners and narrow gaps with refined waypoints and time increments. A singular local stress under a point force should be assessed with a finite contact area if stress is the output of interest.
+
+For a distributed straight segment see [Moving line load](dsload.md#moving-line-load).

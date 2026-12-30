@@ -62,7 +62,7 @@ from pathlib import Path
 import numpy as np
 import numpy.typing as npt
 
-from pynumgeo.io.lexer import upper_ascii
+from pynumgeo.io.lexer import decode_utf8, upper_ascii
 
 __all__ = [
     "TIE_TOLERANCE",
@@ -187,7 +187,7 @@ def read_material_points(path: str | os.PathLike[str]) -> MaterialPoints:
             raise MaterialPointsError(f"{where} contains no material name: {line.strip(' ')[:200]}")
         if len(name) > MAX_NAME:
             raise MaterialPointsError(f"{where} contains a material name with more than {MAX_NAME} characters")
-        key = upper_ascii(name.replace(" ", ""))
+        key = upper_ascii(decode_utf8(name).replace(" ", ""))
         coords.append((xyz[0], xyz[1], xyz[2]))  # type: ignore[arg-type]
         point_name.append(names.setdefault(key, len(names)))
         lines.append(no)

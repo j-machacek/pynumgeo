@@ -17,6 +17,7 @@ History
 26.10.2026, J. Machacek - Initial version
 12.12.2026, J. Machacek - Document the solver and IPS timing fields
 25.12.2026, J. Machacek - Results of wells
+30.12.2026, J. Machacek - ng.run deletes the results of wells of an earlier run
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -57,6 +58,7 @@ for s in ng.open_results("job", "model").well("W1"):
 ```
 
 The discharge is positive for extraction. `node_flow` has one column per node of the screen (`nodes`).
+`ng.run` deletes these files of an earlier run of the same job before it starts numgeo.
 
 ## Reference
 

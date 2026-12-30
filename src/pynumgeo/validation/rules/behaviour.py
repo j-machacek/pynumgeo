@@ -18,9 +18,9 @@
 # 30.10.2026, J. Machacek - *Model change, friction (NG-CONT-125, numgeo-src 60fca8b5)
 # 03.11.2026, J. Machacek - Point files of *Assign material, from-file (NG-MAT-130 to NG-MAT-132)
 # 07.11.2026, J. Machacek - Mohr-Coulomb friction with softening: NG-CONT-110, NG-CONT-125, NG-CONT-126 and
-#                           NG-CONT-127 (uncommitted numgeo-src of 06.11.2026)
+#                           NG-CONT-127 (numgeo-src of 06.11.2026)
 # 13.11.2026, J. Machacek - *Reduction, arc-length (NG-STEP-132, NG-STEP-133); embedded reduction (NG-CONT-117 to 120)
-# 14.11.2026, J. Machacek - Line numbers of arc_length_.f90 in NG-STEP-133 (uncommitted numgeo-src of 14.11.2026)
+# 14.11.2026, J. Machacek - Line numbers of arc_length_.f90 in NG-STEP-133 (numgeo-src of 14.11.2026)
 # 15.11.2026, J. Machacek - Pressure HPi / HP (NG-LOAD-115), water-filled gap also with IPS (NG-CONT-128,
 #                           NG-CONT-129), *PFEM remeshing (NG-STEP-134)
 # 19.11.2026, J. Machacek - Small sliding of IPS contact pairs: sliding=small of *Contact pair and *Model change,
@@ -59,7 +59,7 @@
 #                           nigp of edges up to 12 and 20 points (NG-CONT-136)
 #                         - Beam and shell surfaces in contact pairs (NG-CONT-140 to NG-CONT-145) and the residual
 #                           saturation of *Hydraulic (NG-MAT-140)
-# 25.12.2026, J. Machacek - numgeo-src working tree of 25.12.2026, groundwater: *Well (NG-LOAD-123 to NG-LOAD-127),
+# 25.12.2026, J. Machacek - numgeo of 26.12.2026, groundwater: *Well (NG-LOAD-123 to NG-LOAD-127),
 #                           *Hydraulic evaluation (NG-MAT-141), elements without explicit time integration
 #                           (NG-STEP-142), line numbers of the sources
 #                         - Mesh around wells: neighbouring nodes and permeability (NG-LOAD-128), equivalent radius of
@@ -78,6 +78,16 @@
 #                           numgeo was corrected)
 # 28.12.2026, J. Machacek - Maxwell damping of truss, beam and shell elements (NG-MAT-137), line numbers of the sources
 #                         - CAM-S: bulk_water of a material without phases= (NG-MAT-143)
+# 30.12.2026, J. Machacek - numgeo-src ff1b151: *Reduction, arc-length, bounds, bounds=direct and refine-mesh=
+#                           (NG-STEP-132, NG-STEP-145, NG-STEP-146), Mohr-Coulomb-2-nonlocal (NG-MAT-145, NG-MAT-149,
+#                           NG-MAT-150), HCA2 (NG-MAT-146, NG-MAT-147), *Adaptive strain ampl (NG-MAT-114, NG-MAT-151),
+#                           Concrete: parameters and time dependency (NG-MAT-148, NG-MAT-149), *Embedded region,
+#                           interaction-surface (NG-CONT-146 to NG-CONT-148), section=sheet (NG-CONT-118),
+#                           parameters of BAW-eBSM (NG-MAT-152), *Equation with relative and total (NG-LOAD-131);
+#                           values of the *Step options (NG-STEP-101), integration without a value (NG-CONT-136)
+#                         - Moving loads (NG-LOAD-132 to NG-LOAD-134); inc= outside the range of numgeo's integers
+#                           (NG-STEP-101); decimals of *Frequency (NG-OUT-102) and values below 1 (NG-OUT-107);
+#                           names compared with ASCII letters in upper case
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rules on numgeo's behaviour in particular cases: input that numgeo rejects, ignores, clamps or reads
 differently than the text suggests. Every rule names the solver source it mirrors (``source``).
@@ -125,6 +135,7 @@ from pynumgeo.validation.rules.keywords import (
     is_real_token,
     line_text,
     model_change_branch,
+    moving_load,
     output_type,
 )
 from pynumgeo.validation.rules.well_mesh import WellElements, WellMesh, edge_neighbours, well_mesh
@@ -137,7 +148,7 @@ _C3D20 = ("C3D20", "C3D20R")
 
 
 def _key(name: str | None) -> str:
-    return "" if name is None else name.upper().replace(" ", "").replace("\t", "")
+    return "" if name is None else upper_ascii(name).replace(" ", "").replace("\t", "")
 
 
 def _hash(name: str) -> str:
@@ -256,6 +267,27 @@ def _material_types(ctx: Context) -> dict[str, set[str]]:
             continue
         out.setdefault(_key(s.material), set()).update(types[e] for e in mem if e in types)
     return out
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _assigned_materials(ctx: Context) -> set[str]:
+    """Materials (upper-case names) which numgeo calls for at least one element: assigned to an element set, by a point
+    file or by *Model change, material. A set whose elements numgeo evaluates is taken as not empty."""
+    deck = ctx.deck
+    pairs = [(s.elset, _key(s.material)) for s in deck.sections if s.material is not None]
+    pairs += [(elset, new) for st in deck.steps for _, elset, new in _material_changes(st)]
+    names = {name for elset, name in pairs if _elset_members(deck, elset) != set()}
+    for _, _, f in _from_file(ctx):
+        names |= {_key(n) for n in f.assignment.used_names()} if f.assignment is not None else set()
+    return names
 
 
 def _canon(ctx: Context, name: str) -> str:
@@ -1019,6 +1051,581 @@ def cam_s_void_ratio(ctx: Context) -> Iterator[Finding]:
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 #
 # author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _optional_values(ctx: Context, m: Material) -> dict[str, float]:
+    """Optional mechanical parameters of a material: defaults of the model, replaced by the given values (the last one
+    of a repeated parameter)."""
+    try:
+        spec = ctx.catalogue.material_model(_mech(m))
+    except KeyError:
+        return {}
+    out = {
+        _key(str(o["name"])): v
+        for o in spec.optional_parameters
+        if o.get("name") and (v := _num(str(o.get("default")))) is not None
+    }
+    p = m.property("*Optional mechanical parameter")
+    for r in p.data if p is not None else ():
+        if len(r) > 1 and (v := _num(r[1])) is not None and _key(str(r[0])) in out:
+            out[_key(str(r[0]))] = v
+    return out
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _parameters(m: Material, number: int) -> list[float] | None:
+    """The parameters of *Mechanical, ``None`` if their number or a value is wrong (reported by the core rules)."""
+    p = m.property("*Mechanical")
+    tokens = _flat(p.data) if p is not None else []
+    values = [x for t in tokens if (x := _num(t)) is not None]
+    return values if len(values) == len(tokens) == number else None
+
+
+# Admissible parameters and optional parameters of Mohr-Coulomb-2-nonlocal (check_mohr_coulomb_2_nonlocal_props).
+_MC2_NONLOCAL: tuple[tuple[Callable[[list[float]], bool], str], ...] = (
+    (
+        lambda p: p[0] > 0.0 and 0.0 <= p[1] < 0.5,
+        "Young's modulus E (p1) must be positive and Poisson's ratio nu (p2) must satisfy 0 <= nu < 0.5",
+    ),
+    (
+        lambda p: min(p[2:9]) >= 0.0,
+        "the peak and residual strength parameters (p3 to p9: c, phi, psi, p_t, c_res, phi_res, psi_res) must not be "
+        "negative",
+    ),
+    (
+        lambda p: all(res <= peak for res, peak in zip(p[6:9], p[2:5], strict=True)),
+        "the residual values of c, phi and psi (p7 to p9) must not exceed their peak values (p3 to p5)",
+    ),
+    (lambda p: p[9] > 0.0, "the shear displacement from the peak to the residual strength (p10) must be positive"),
+    (
+        lambda p: p[10] > 0.0,
+        "the internal length l (p11) must be positive (mohr-coulomb-2 is the model without regularisation)",
+    ),
+)
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-145",
+    "error",
+    "Mohr-Coulomb-2-nonlocal parameters and optional parameters outside their admissible ranges",
+    source="src/materials/models/material_mohr_coulomb_2_nonlocal_.f90:171-200 (check_mohr_coulomb_2_nonlocal_props)",
+)
+def mc2_nonlocal_parameters(ctx: Context) -> Iterator[Finding]:
+    for m in ctx.deck.materials:
+        if _mech(m) != "MOHR-COULOMB-2-NONLOCAL":
+            continue
+        where = f"material {m.name}: mohr-coulomb-2-nonlocal"
+        props = _parameters(m, 11)
+        for ok, text in _MC2_NONLOCAL if props is not None else ():
+            if props is not None and not ok(props):
+                yield f"{where}: {text}", _mloc(m)
+        opt = _optional_values(ctx, m)
+        ratio, slip = opt.get("CEP_RATIO_STATIC", 0.0), opt.get("SLIP_PEAK", 0.0)
+        if not 0.0 <= ratio <= 1.0:
+            yield f"{where}: cep_ratio_static = {ratio:g} must be between 0 and 1", _mloc(m)
+        if slip < 0.0:
+            yield f"{where}: slip_peak = {slip:g} must not be negative", _mloc(m)
+
+
+_HCA2_MODELS = ("HCA2", "HCA2-HYPO-IGS", "HCA2-HYPO-ISA", "HCA2-HYPO-GIS")
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _hca2_ranges(p: list[float], o: dict[str, float]) -> Iterator[str]:
+    """Parameters of HCA2 outside their admissible ranges: ``p`` are the 15 parameters behind the ones of the control
+    model (C_N1 to phi_cc), ``o`` the optional parameters."""
+    # numgeo reads the critical friction angle in degrees if it is larger than one, otherwise in radians
+    phi = p[14] * math.pi / 180.0 if p[14] > 1.0 else p[14]
+    if min(p[0:3]) < 0.0:
+        yield "C_N1, C_N2 and C_N3 must not be negative"
+    if p[3] <= 0.0:
+        yield f"C_ampl = {p[3]:g} must be positive"
+    if p[7] <= 0.0:
+        yield f"the atmospheric pressure p_atm = {p[7]:g} must be positive"
+    if abs(p[4] - p[8]) < 1.0e-6:
+        yield f"C_e = {p[4]:g} and the reference void ratio e_ref = {p[8]:g} must differ"
+    if p[9] <= 0.0:
+        yield f"the reference strain amplitude ampl_ref = {p[9]:g} must be positive"
+    if p[10] <= 0.0 or p[11] < 0.0:
+        yield f"elastic stiffness: A = {p[10]:g} must be positive and a_e = {p[11]:g} must not be negative"
+    if not 0.0 <= p[12] <= 1.0:
+        yield f"elastic stiffness: the exponent n_e = {p[12]:g} must satisfy 0 <= n_e <= 1"
+    if not 0.0 <= p[13] < 0.5:
+        yield f"elastic stiffness: Poisson's ratio nu = {p[13]:g} must satisfy 0 <= nu < 0.5"
+    if not 0.0 < phi < math.pi / 3.0:
+        yield f"the critical friction angle phi_cc = {p[14]:g} must be between 0 and 60 degrees"
+    if o["MIN_PRESSURE"] <= 0.0:
+        yield f"min_pressure = {o['MIN_PRESSURE']:g} must be positive (compression)"
+    for name in ("PROJECTION_DEV", "ERASE_GA", "M_FACTOR", "SCALE_FAMPL_MAX", "DIL_D"):
+        if o[name] < 0.0:
+            yield f"{name.lower()} = {o[name]:g} must not be negative"
+    if o["PROJ_ANGLE"] != 0.0 and o["PROJ_ANGLE"] < 1.0:
+        yield f"proj_angle = {o['PROJ_ANGLE']:g} must be 0 or at least 1"
+    if o["PROJ_ANGLE"] * phi >= 0.5 * math.pi:
+        yield f"proj_angle = {o['PROJ_ANGLE']:g} times the critical friction angle must be smaller than 90 degrees"
+    if not 0.0 <= o["DIL_Y0"] < 1.0:
+        yield f"dil_y0 = {o['DIL_Y0']:g} must satisfy 0 <= dil_y0 < 1"
+    if not 0.0 < o["HCA_TOL"] <= 0.1:
+        yield f"hca_tol = {o['HCA_TOL']:g} must satisfy 0 < hca_tol <= 0.1"
+    for name, values in (("INTEGRATOR", (1, 2)), ("TANGENT", (0, 1)), ("N_LAW", (1, 2))):
+        if not any(v - 0.5 <= o[name] < v + 0.5 for v in values):  # nearest integer
+            yield f"{name.lower()} = {o[name]:g} must be {values[0]} or {values[1]}"
+    if 1.5 <= o["N_LAW"] < 2.5 and not (0.0 < p[1] <= 1.0 and p[2] == 0.0):
+        yield "n_law = 2 requires 0 < C_N2 <= 1 and C_N3 = 0"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-146",
+    "error",
+    "HCA2 parameters and optional parameters outside their admissible ranges",
+    source="src/materials/models/material_hca2_.f90:626-660 (check_parameters)",
+)
+def hca2_parameters(ctx: Context) -> Iterator[Finding]:
+    for m in ctx.deck.materials:
+        if _mech(m) not in _HCA2_MODELS:
+            continue
+        spec = ctx.catalogue.material_model(_mech(m))
+        props = _parameters(m, spec.nprops or 0)
+        if props is None:
+            continue
+        for text in _hca2_ranges(props[-15:], _optional_values(ctx, m)):
+            yield f"material {m.name}: {spec.name.lower()}: {text}", _mloc(m)
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-147",
+    "error",
+    "HCA2: every step is an implicit, recording or explicit HCA step, one time of a cycle for each explicit step, no "
+    "*Min pressure and no *HCA recording time",
+    source="src/materials/models/material_hca2_.f90:359-402 (hca2_setup); "
+    "src/materials/models/material_hca2_.f90:684-700 (assign_step_type)",
+)
+def hca2_steps(ctx: Context) -> Iterator[Finding]:
+    steps = {_key(st.name): st.name for st in ctx.deck.steps}
+    for m in ctx.deck.materials:
+        if _mech(m) not in _HCA2_MODELS:
+            continue
+        where = f"material {m.name}: {_mech(m).lower()}"
+        pressure = m.property("*Min pressure")
+        if pressure is not None and any(_num(t) != 0.0 for t in _flat(pressure.data)):
+            yield (
+                f"{where} does not use *Min pressure; give the optional mechanical parameter min_pressure (positive in "
+                "compression)",
+                _loc(pressure, _mloc(m)),
+            )
+        recording = m.property("*HCA recording time")
+        if recording is not None:
+            yield (
+                f"{where} does not support *HCA recording time, the complete recording step is recorded",
+                _loc(recording, _mloc(m)),
+            )
+
+        count: dict[str, int] = {}
+        explicit: list[Token] = []
+        for keyword in ("*Implicit HCA steps", "*Recording HCA steps", "*Explicit HCA steps"):
+            p = m.property(keyword)
+            names = _flat(p.data) if p is not None else []
+            if keyword == "*Explicit HCA steps":
+                explicit = names
+            for name in names:
+                if _key(str(name)) not in steps:
+                    yield f"{where}: {keyword}: there is no step with the name {name}", _mloc(m)
+                count[_key(str(name))] = count.get(_key(str(name)), 0) + 1
+        for key, name in steps.items():
+            if count.get(key, 0) == 0:
+                yield (
+                    f"{where}: step {name} has no HCA analysis type; give its name in *Implicit HCA steps, *Recording "
+                    "HCA steps or *Explicit HCA steps",
+                    _mloc(m),
+                )
+            elif count[key] > 1:
+                yield f"{where}: step {name} is assigned to more than one HCA analysis type", _mloc(m)
+
+        if explicit:
+            cycle = m.property("*HCA cycle time")
+            times = _flat(cycle.data) if cycle is not None else []
+            if cycle is None:
+                yield f"{where}: the time of a cycle in the explicit steps (*HCA cycle time) is missing", _mloc(m)
+            elif len(times) != len(explicit):
+                yield (
+                    f"{where}: *HCA cycle time has {len(times)} value(s) for {len(explicit)} explicit step(s)",
+                    _loc(cycle, _mloc(m)),
+                )
+            elif any(t is not None and t <= 0.0 for t in map(_num, times)):
+                yield f"{where}: the time of a cycle (*HCA cycle time) must be positive", _loc(cycle, _mloc(m))
+
+
+# Parameters of the time dependency of the Concrete model with their defaults (concrete_opt_default).
+_CONCRETE_TIME = {
+    "AGE_0": 0.0,
+    "T_HYDR": 28.0,
+    "E1_E28": 1.0,
+    "FC1_FC28": 1.0,
+    "EPS_CP_1H": 0.0,
+    "EPS_CP_8H": 0.0,
+    "PHI_CR": 0.0,
+    "T50_CR": 0.0,
+    "EPS_SHR": 0.0,
+    "T50_SHR": 0.0,
+}
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _concrete_time(o: dict[str, float]) -> Iterator[str]:
+    """Parameters of the time dependency which numgeo refuses."""
+    given = [n for n, default in _CONCRETE_TIME.items() if o[n] != default]
+    if o["T_DAY"] <= 0.0:
+        if given or o["T_DAY"] < 0.0:
+            names = ", ".join(n.lower() for n in given) or "t_day"
+            yield (
+                f"the time dependency ({names}) requires t_day > 0, the duration of one day in the time unit of the "
+                f"analysis (t_day = {o['T_DAY']:g})"
+            )
+        return
+    if o["AGE_0"] < 0.0:
+        yield f"the age age_0 = {o['AGE_0']:g} must not be negative"
+    if o["T_HYDR"] <= 1.0:
+        yield f"the time of full hydration t_hydr = {o['T_HYDR']:g} must be larger than 1 day"
+    for name in ("E1_E28", "FC1_FC28"):
+        if not 0.0 < o[name] <= 1.0:
+            yield f"the ratio {name.lower()} = {o[name]:g} must satisfy 0 < {name.lower()} <= 1"
+    if o["EPS_CP_1H"] > 0.0 or o["EPS_CP_8H"] > 0.0:
+        yield "the plastic peak strains eps_cp_1h and eps_cp_8h must be negative"
+    if o["PHI_CR"] < 0.0:
+        yield f"the creep factor phi_cr = {o['PHI_CR']:g} must not be negative"
+    if o["T50_CR"] < 0.0 or (o["PHI_CR"] > 0.0 and o["T50_CR"] == 0.0):
+        yield f"the time t50_cr = {o['T50_CR']:g} (days) must be positive"
+    if abs(o["EPS_SHR"]) >= 1.0:
+        yield f"the final shrinkage strain eps_shr = {o['EPS_SHR']:g} must be a fraction with a magnitude below one"
+    if o["T50_SHR"] < 0.0 or (o["EPS_SHR"] != 0.0 and o["T50_SHR"] == 0.0):
+        yield f"the time t50_shr = {o['T50_SHR']:g} (days) must be positive"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _concrete_ranges(p: list[float]) -> Iterator[str]:
+    """Parameters of the Concrete model which numgeo refuses."""
+    e, nu, f_c, f_t, phi, psi, f_c0n, f_cfn, f_cun, g_c, eps, a, f_tun, g_t = p
+    if e <= 0.0:
+        yield f"Young's modulus E (p1) = {e:g} must be positive"
+    if not 0.0 <= nu < 0.5:
+        yield f"Poisson's ratio nu (p2) = {nu:g} must satisfy 0 <= nu < 0.5"
+    if f_c <= 0.0:
+        yield f"the uniaxial compressive strength f_c (p3) = {f_c:g} must be positive"
+    if not 0.0 <= psi <= phi:
+        yield f"the dilatancy angle psi (p6) = {psi:g} must satisfy 0 <= psi <= phi_max"
+    if not 0.0 < phi < 90.0:
+        yield f"the maximum friction angle phi_max (p5) = {phi:g} must satisfy 0 < phi_max < 90 degrees"
+    else:
+        s = math.sin(math.radians(phi))
+        limit = 0.5 * f_c * (1.0 / s - 1.0)
+        if f_c > 0.0 and not 0.0 < f_t < limit:
+            yield (
+                f"the uniaxial tensile strength f_t (p4) = {f_t:g} must satisfy 0 < f_t < f_c/2 (1/sin(phi_max) - 1) = "
+                f"{limit:g}"
+            )
+        if a > 0.0 and e > 0.0 and f_c > 0.0 and eps < 0.0:
+            least = 2.0 * s * (f_c / e) / ((1.0 - s) * (f_c / e - eps))
+            if a < least:
+                yield f"the parameter a (p12) = {a:g} must be 0 or at least {least:g}"
+    if not 0.0 < f_c0n <= 1.0:
+        yield f"the normalised initial yield stress f_c0n (p7) = {f_c0n:g} must satisfy 0 < f_c0n <= 1"
+    if not 0.0 < f_cfn <= 1.0:
+        yield f"the normalised failure strength f_cfn (p8) = {f_cfn:g} must satisfy 0 < f_cfn <= 1"
+    if not 0.0 < f_cun <= f_cfn:
+        yield f"the normalised residual strength f_cun (p9) = {f_cun:g} must satisfy 0 < f_cun <= f_cfn"
+    if g_c <= 0.0:
+        yield f"the compressive fracture energy G_c (p10) = {g_c:g} must be positive"
+    if eps >= 0.0:
+        yield f"the uniaxial plastic peak strain eps_cp^p (p11) = {eps:g} must be negative"
+    if a < 0.0:
+        yield f"the parameter a (p12) = {a:g} must not be negative"
+    if not 0.0 <= f_tun <= 1.0:
+        yield f"the normalised residual tensile strength f_tun (p13) = {f_tun:g} must satisfy 0 <= f_tun <= 1"
+    if g_t <= 0.0:
+        yield f"the tensile fracture energy G_t (p14) = {g_t:g} must be positive"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-148",
+    "error",
+    "Concrete: parameters outside their admissible ranges, time dependency without t_day > 0",
+    source="src/materials/models/material_concrete_.f90:244-260 (concrete); "
+    "src/materials/models/material_concrete_.f90:945-967 (check_time_dependency); "
+    "src/materials/models/material_concrete_.f90:1034-1107 (check_concrete_props)",
+)
+def concrete_parameters(ctx: Context) -> Iterator[Finding]:
+    for m in ctx.deck.materials:
+        if _mech(m) != "CONCRETE":
+            continue
+        props, opt = _parameters(m, 14), _optional_values(ctx, m)
+        texts = list(_concrete_ranges(props)) if props is not None else []
+        # numgeo checks the optional parameters when it calls the model for an element, not when it reads the material
+        optional = list(_concrete_time(opt))
+        if opt["VISCOSITY"] < 0.0:
+            optional.insert(0, f"viscosity = {opt['VISCOSITY']:g} must not be negative")
+        if optional and _key(m.name) in _assigned_materials(ctx):
+            texts += optional
+        for text in texts:
+            yield f"material {m.name}: concrete: {text}", _mloc(m)
+
+
+# Admissible parameters and optional parameters of BAW-eBSM (validate_properties): p are the 40 parameters, o are the
+# optional ones. The friction angle is read in degrees if it is larger than one, otherwise in radians.
+_BAW_EBSM: tuple[tuple[Callable[[list[float], dict[str, float]], bool], str], ...] = (
+    (
+        lambda p, o: all(p[i - 1] in range(n + 1) for i, n in ((19, 3), (23, 3), (30, 3), (37, 1))),
+        "the switches ID_cap (p19), ID_fab (p23) and ID_ss (p30) must be 0, 1, 2 or 3 and ID_min (p37) 0 or 1",
+    ),
+    (lambda p, o: p[0] > 0.0, "the shear modulus G0_ref (p1) must be positive"),
+    (lambda p, o: p[1] != 0.0, "the reference pressure p_ref (p2) must not be zero"),
+    (lambda p, o: -1.0 < p[3] < 0.5, "Poisson's ratio nu (p4) must satisfy -1 < nu < 0.5"),
+    (lambda p, o: p[4] > 0.0, "the opening of the cone m (p5) must be positive"),
+    (lambda p, o: 0.0 < p[5] < 90.0, "the critical friction angle (p6) must lie between 0 and 90 degrees"),
+    (
+        lambda p, o: p[7] > 0.0 and p[8] >= 0.0 and p[9] > 0.0,
+        "the critical state line needs e_cs0 (p8) > 0, lambda (p9) >= 0 and xi (p10) > 0",
+    ),
+    (lambda p, o: p[14] > 0.0, "the oedometric modulus Eoed_ref (p15) must be positive"),
+    (lambda p, o: 0.0 < p[17] < 1.0, "the earth pressure coefficient K0 (p18) must satisfy 0 < K0 < 1"),
+    (
+        lambda p, o: p[18] not in (1.0, 3.0) or (p[19] != 0.0 and p[20] > 0.0 and p[21] > 0.0),
+        "ID_cap (p19) = 1 or 3 needs p_r (p20) other than zero, rho_c (p21) > 0 and omega (p22) > 0",
+    ),
+    (lambda p, o: p[29] <= 0.0 or p[30] >= 1.0, "ID_ss (p30) > 0 needs m_R (p31) >= 1"),
+    (lambda p, o: p[29] != 1.0 or p[31] > 0.0, "ID_ss (p30) = 1 needs R (p32) > 0"),
+    (lambda p, o: p[29] < 2.0 or p[34] > 0.0, "ID_ss (p30) = 2 or 3 needs gamma_lim (p35) > 0"),
+    (
+        lambda p, o: p[36] != 1.0 or (0.0 < p[37] < p[7] and p[38] > 0.0),
+        "ID_min (p37) = 1 needs 0 < e_min0 (p38) < e_cs0 (p8) and b (p39) > 0",
+    ),
+    (lambda p, o: p[39] >= 0.0, "the bulk modulus of the water (p40) must not be negative"),
+    (lambda p, o: not 0.0 < o["CAP_C"] < 1.0, "cap_c must be at least 1 (0: default)"),
+    (
+        lambda p, o: o["CAP_ASSOC"] in (0.0, 1.0) and o["CAP_MODE"] in (0.0, 1.0),
+        "cap_assoc and cap_mode must be 0 or 1",
+    ),
+    (lambda p, o: o["TANGENT"] <= 0.0 or o["TANGENT"] in (1.0, 2.0), "tangent must be 1 or 2 (0: default)"),
+    (
+        lambda p, o: o["MAX_NSUB"] <= 0.0 or (o["MAX_NSUB"] % 1.0 == 0.0 and o["MAX_NSUB"] < 2**31 - 1),
+        "max_nsub must be a positive integer (0: default)",
+    ),
+)
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-152",
+    "error",
+    "BAW-eBSM: parameters and optional parameters outside their admissible ranges",
+    source="src/materials/models/material_baw_ebsm_.f90:3407-3490 (validate_properties)",
+)
+def baw_ebsm_parameters(ctx: Context) -> Iterator[Finding]:
+    """numgeo checks the parameters when it calls the model for an element. It also stops if the steepness of the cap is
+    undefined at the reference pressure, which is not checked here."""
+    for m in ctx.deck.materials:
+        props = _parameters(m, 40) if _mech(m) == "BAW-EBSM" else None
+        if props is None or _key(m.name) not in _assigned_materials(ctx):
+            continue
+        opt = _optional_values(ctx, m)
+        for ok, text in _BAW_EBSM:
+            if not ok(props, opt):
+                yield f"material {m.name}: baw-ebsm: {text}; numgeo stops at the first call of the model", _mloc(m)
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-149",
+    "error",
+    "Concrete and Mohr-Coulomb-2-nonlocal need two- or three-dimensional continuum elements",
+    source="src/materials/models/material_concrete_.f90:234-242 (concrete); "
+    "src/fem/fem_global_nonlocal_strain_.f90:480-488 (setup_neighbourhoods)",
+)
+def continuum_models(ctx: Context) -> Iterator[Finding]:
+    models = {_key(m.name): m for m in ctx.deck.materials if _mech(m) in ("CONCRETE", "MOHR-COULOMB-2-NONLOCAL")}
+    if not models:
+        return
+    for name, types in _material_types(ctx).items():
+        bad = sorted(
+            t
+            for t in types
+            if name in models
+            and (spec := _etype(ctx, t)) is not None
+            and (spec.shape not in _CORNERS or any(x in spec.name for x in ("-SHELL", "-BEAM", "-TRUSS")))
+        )
+        if bad:
+            m = models[name]
+            yield (
+                f"material {m.name}: {_mech(m).lower()} is assigned to elements of type {', '.join(bad).lower()}; the "
+                "model needs two- or three-dimensional continuum elements",
+                _mloc(m),
+            )
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _element_lengths(ctx: Context, elements: set[int]) -> _Array:
+    """Equivalent length of the elements as numgeo computes it from their area or volume
+    (src/fem/fem_equivalent_length_.f90), here with the corners of the elements only."""
+    mesh = ctx.deck.mesh
+    order = np.argsort(mesh.node_labels)
+    labels, xyz = mesh.node_labels[order], mesh.coords[order]
+    wanted = np.fromiter(elements, dtype=np.int64)
+    out = [np.empty(0)]
+    for b in mesh.blocks:
+        e = _etype(ctx, b.type)
+        rows = np.isin(b.labels, wanted)
+        if e is None or not rows.any() or e.shape not in _CORNERS:
+            continue
+        n, d = _CORNERS[e.shape], e.ndim
+        corners = b.connectivity[rows][:, :n]
+        if not np.isin(corners, labels).all():
+            continue  # undefined nodes are reported by the core rules
+        x = xyz[np.searchsorted(labels, corners)][:, :, :d]
+        if n == d + 1:  # triangle, tetrahedron: legs of the right-angled element with the same size
+            out.append(np.abs(np.linalg.det(x[:, 1:] - x[:, :1])) ** (1.0 / d))
+            continue
+        signs = _QUAD if d == 2 else _HEXA
+        size = np.zeros(len(x))
+        for point in signs / math.sqrt(3.0):  # integration points with the weight one
+            f = 1.0 + signs * point
+            dn = np.column_stack([signs[:, k] * np.delete(f, k, axis=1).prod(axis=1) for k in range(d)]) / 2**d
+            size += np.linalg.det(np.einsum("na,enb->eab", dn, x))
+        out.append(np.abs(size) ** (1.0 / d))
+    return np.concatenate(out)
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-150",
+    "warning",
+    "the internal length of Mohr-Coulomb-2-nonlocal is smaller than 1.5 times the element size",
+    source="src/fem/fem_global_nonlocal_strain_.f90:492,572-579 (setup_neighbourhoods)",
+)
+def mc2_nonlocal_mesh(ctx: Context) -> Iterator[Finding]:
+    deck = ctx.deck
+    for m in deck.materials:
+        props = _parameters(m, 11) if _mech(m) == "MOHR-COULOMB-2-NONLOCAL" else None
+        if props is None or props[10] <= 0.0:
+            continue
+        sets = [_elset_members(deck, s.elset) for s in deck.sections if s.material and _key(s.material) == _key(m.name)]
+        size = _element_lengths(ctx, set().union(*(s for s in sets if s)))
+        coarse = int((props[10] < 1.5 * size).sum())
+        if coarse:
+            yield (
+                f"material {m.name}: in {coarse} of {size.size} elements the internal length l = {props[10]:g} is "
+                f"smaller than 1.5 times the element size (up to {size.max():.3g}): softening in these elements "
+                "depends on the mesh. An internal length of at least twice the element size is recommended where shear "
+                "bands are expected",
+                _mloc(m),
+            )
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
 # date: 22.12.2026
 #
 # History
@@ -1515,26 +2122,52 @@ def _opt_names(ctx: Context, model: str) -> list[str] | None:
 #
 # History
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-MAT-114 to db7d9c7
+# 30.12.2026, J. Machacek - Order of the keywords only (numgeo-src ff1b151), models without HCA: NG-MAT-151
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-MAT-114",
     "error",
-    "*Adaptive strain ampl only after an HCA sand model",
-    source="src/input/read_material_.f90:1857-1858 (read_material)",
+    "*Adaptive strain ampl only after *Mechanical",
+    source="src/input/read_material_.f90:1852-1858 (read_material)",
 )
 def adaptive_strain(ctx: Context) -> Iterator[Finding]:
     for m in ctx.deck.materials:
         ks = [p.keyword for p in m.properties]
         if "*ADAPTIVESTRAINAMPL" not in ks:
             continue
-        names = _opt_names(ctx, _mech(m)) or []
         before = "*MECHANICAL" in ks and ks.index("*MECHANICAL") < ks.index("*ADAPTIVESTRAINAMPL")
-        if "GA_DEFINITION" not in names or not before:
+        if not before or _mech(m) in ("USER", "USER_UNSAT"):
             yield (
-                f"material {m.name}: *Adaptive strain ampl needs a preceding *Mechanical of an HCA sand "
-                "model (one "
-                "with the optional parameter ga_definition); numgeo writes the flag without checking",
+                f"material {m.name}: *Adaptive strain ampl needs a preceding *Mechanical of a model of numgeo; numgeo "
+                "looks up the optional parameter ga_definition of the model without checking",
+                _mloc(m),
+            )
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-MAT-151",
+    "warning",
+    "*Adaptive strain ampl has no effect without an HCA model",
+    source="src/input/read_material_.f90:1852-1858 (read_material)",
+)
+def adaptive_strain_unused(ctx: Context) -> Iterator[Finding]:
+    for m in ctx.deck.materials:
+        # HCA2 integrates the preloading variable in closed form and has no parameter ga_definition
+        hca = _mech(m) in _HCA2_MODELS or "GA_DEFINITION" in (_opt_names(ctx, _mech(m)) or [])
+        if m.property("*Adaptive strain ampl") is not None and not hca and _mech(m) not in ("", "USER", "USER_UNSAT"):
+            yield (
+                f"material {m.name}: *Adaptive strain ampl has no effect for {_mech(m).lower()}; it changes the strain "
+                "amplitude of the explicit steps of HCA models",
                 _mloc(m),
             )
 
@@ -2075,18 +2708,37 @@ def solid_bulk_ignored(ctx: Context) -> Iterator[Finding]:
 #
 # History
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-101 to db7d9c7
+# 30.12.2026, J. Machacek - Own message for a known option whose value numgeo cannot read; numbers outside the range of
+#                           numgeo's integers
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-STEP-101",
     "error",
-    "*Step options must be known",
-    source="src/input/read_step_.f90:349-393 (read_step)",
+    "*Step options must be known and have a value numgeo can read",
+    source="src/input/read_step_.f90:349-423 (read_step)",
 )
 def step_options(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
+        # inc= is read into a real and converted (integer with 4 bytes), the other two are read as integers
+        whole = [("maxiter", st.maxiter), ("miniter", st.miniter)]
+        if st.procedure.keyword not in ("*EXPLICITDYNAMIC", "*EXPLICITDYNAMICS", "*REDUCTION"):  # NG-STEP-012
+            whole.append(("inc", st.inc))
+        for k, n in whole:
+            if n is not None and not -(2**31) <= n < 2**31:
+                yield (
+                    f"step {st.name}: {k}={n} is outside the range of numgeo's integers (largest: {2**31 - 1}); "
+                    "numgeo stops",
+                    _sloc(st),
+                )
         for k, v in st.extra_options:
             tok = k if v is None else f"{k}={v}"
+            if _key(k) in ("INC", "NLGEOM", "MAXITER", "MINITER", "SCALEFACTOR"):
+                yield (
+                    f"step {st.name}: numgeo cannot read the value of the *Step option {tok.lower()!r}; it stops",
+                    _sloc(st),
+                )
+                continue
             yield (
                 f"step {st.name}: unknown *Step option {tok.lower()!r}; numgeo stops (known: "
                 "inc, nlgeom, nocutback, maxiter, miniter, scalefactor)",
@@ -3277,13 +3929,15 @@ def reduction_inc(ctx: Context) -> Iterator[Finding]:
             )
 
 
-# Options of *Reduction, arc-length: (integer, smallest value or None for > 0, requirement as numgeo states it).
-_ARC_OPTIONS: dict[str, tuple[bool, int | None, str]] = {
-    "MAX-DISPLACEMENT": (False, None, "a finite positive number"),
-    "PLATEAU-TOLERANCE": (False, None, "a finite positive number"),
-    "PLATEAU-INCREMENTS": (True, 2, "an integer of at least 2"),
-    "ARC-INCREMENTS": (True, 1, "a positive integer"),
-    "PERTURBATION": (False, None, "a finite positive number"),
+# Options of *Reduction, arc-length with a number: (smallest and largest integer, None for a real number > 0;
+# requirement as numgeo states it).
+_ARC_OPTIONS: dict[str, tuple[tuple[int, float] | None, str]] = {
+    "MAX-DISPLACEMENT": (None, "a finite positive number"),
+    "PLATEAU-TOLERANCE": (None, "a finite positive number"),
+    "PLATEAU-INCREMENTS": ((2, math.inf), "an integer of at least 2"),
+    "ARC-INCREMENTS": ((1, math.inf), "a positive integer"),
+    "PERTURBATION": (None, "a finite positive number"),
+    "REFINE-MESH": ((0, 20), "an integer from 0 to 20"),
 }
 
 
@@ -3305,48 +3959,66 @@ def _finite_positive(value: Token) -> bool:
 #
 # History
 # 12.12.2026, J. Machacek - Update the numgeo-src reference for NG-STEP-132 to db7d9c7
+# 30.12.2026, J. Machacek - Options bounds, bounds=direct and refine-mesh= of numgeo-src ff1b151
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
     "NG-STEP-132",
     "error",
-    "*Reduction, arc-length takes max-displacement=, plateau-tolerance=, plateau-increments=, arc-increments= and "
-    "perturbation= with valid values",
-    source="src/input/read_step_.f90:4346-4475 (read_reduction_options, numgeo-src e15b379; lines of numgeo-src "
-    "783321b)",
+    "*Reduction, arc-length takes max-displacement=, plateau-tolerance=, plateau-increments=, arc-increments=, "
+    "perturbation=, bounds, bounds=direct and refine-mesh= with valid values and combinations",
+    source="src/input/read_step_.f90:4346-4475 (read_reduction_options, numgeo-src ff1b151)",
 )
 def reduction_arc_length_options(ctx: Context) -> Iterator[Finding]:
-    # without the option arc-length numgeo does not read the options of *Reduction (NG-KW-011)
     for st in ctx.deck.steps:
         kw = st.procedure
+        loc = _sloc(st, kw)
+        bounds = {"" if v is None else _key(v) for k, v in kw.options if k == "BOUNDS" and v != ""} & {"", "DIRECT"}
         if not arc_length_reduction(kw):
+            # without arc-length numgeo reads bounds only and ignores the other options of *Reduction (NG-KW-011)
+            if kw.keyword == "*REDUCTION" and bounds:
+                yield (
+                    f"step {st.name}: *Reduction: the option bounds needs the arc-length control (*Reduction, "
+                    "arc-length, bounds); numgeo stops",
+                    loc,
+                )
             continue
         where = f"step {st.name}: *Reduction, arc-length"
         for k, v in kw.options:
-            if k == "ARC-LENGTH" and v is None:
+            if k in ("ARC-LENGTH", "BOUNDS") and v is None:
                 continue
             name = k.lower()
             value = "" if v is None else _key(v)
+            if k == "BOUNDS" and value:
+                if value != "DIRECT":
+                    yield (
+                        f"{where}: {name}={v}: use bounds (two further runs) or bounds=direct (limit analysis); numgeo "
+                        "stops",
+                        loc,
+                    )
+                continue
             if not value:
-                yield f"{where}: the option {name} needs a value ({name}=...); numgeo stops", _sloc(st, kw)
+                yield f"{where}: the option {name} needs a value ({name}=...); numgeo stops", loc
                 continue
             spec = _ARC_OPTIONS.get(k)
             if spec is None:
                 yield (
-                    f"{where}: unknown option {name}={v} (options: "
+                    f"{where}: unknown option {name}={v} (options: bounds, bounds=direct, "
                     f"{', '.join(o.lower() + '=' for o in _ARC_OPTIONS)}); numgeo stops",
-                    _sloc(st, kw),
+                    loc,
                 )
                 continue
-            integer, least, text = spec
-            if integer:
+            limits, text = spec
+            if limits is not None:
                 # numgeo accepts digits only (no sign, no decimal point or exponent)
-                ok = re.fullmatch(r"[0-9]+", value) is not None and int(value) >= (least or 1)
+                ok = re.fullmatch(r"[0-9]+", value) is not None and limits[0] <= int(value) <= limits[1]
             else:
                 # numgeo reads the value only if it consists of digits, sign, point and exponent letter
                 ok = re.fullmatch(r"[0-9.+\-DE]+", value) is not None and _finite_positive(value)
             if not ok:
-                yield f"{where}: {name}={v} must be {text}; numgeo stops", _sloc(st, kw)
+                yield f"{where}: {name}={v} must be {text}; numgeo stops", loc
+        if _refine_mesh(kw) > 0 and "DIRECT" not in bounds:
+            yield f"{where}: refine-mesh needs the direct calculation of the bounds (bounds=direct); numgeo stops", loc
 
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
@@ -3390,6 +4062,491 @@ def reduction_data(ctx: Context) -> Iterator[Finding]:
                 f"step {st.name}: *Reduction, arc-length: the data line {_row(row)} (FoS_0, dFoS_0, dFoS_max, "
                 "dFoS_min) needs finite positive values with dFoS_min <= dFoS_0 <= dFoS_max; numgeo stops",
                 _sloc(st, kw),
+            )
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _reduction_bounds(kw: Keyword) -> str:
+    """Bounds of the factor of safety of a *Reduction step: ``RUNS`` (bounds), ``DIRECT`` (bounds=direct), ``""``
+    without them. numgeo compares the complete option (read_reduction_options)."""
+    if not arc_length_reduction(kw):
+        return ""
+    values = {"" if v is None else _key(v) for k, v in kw.options if k == "BOUNDS"}
+    return "DIRECT" if "DIRECT" in values else ("RUNS" if None in [v for k, v in kw.options if k == "BOUNDS"] else "")
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _refine_mesh(kw: Keyword) -> int:
+    """Number of refinements of the mesh of the limit analysis (refine-mesh=)."""
+    values = [_key(v) for k, v in kw.options if k == "REFINE-MESH" and v is not None]
+    return int(values[-1]) if values and re.fullmatch(r"[0-9]+", values[-1]) else 0
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _active_materials(ctx: Context, step: Step, removed: set[int]) -> dict[str, set[int]] | None:
+    """Elements of every material (upper-case name) which are active in a step, ``None`` if the deck does not tell
+    (materials from a file, *Model change, material, unknown sets)."""
+    deck = ctx.deck
+    owner: dict[int, str] = {}
+    for s in deck.sections:
+        members = _elset_members(deck, s.elset)
+        if members is None or s.material is None:
+            return None
+        owner.update(dict.fromkeys(members, _key(s.material)))
+    for st in deck.steps:
+        if _material_changes(st):
+            return None
+        if st is step:
+            break
+    out: dict[str, set[int]] = {}
+    for e, name in owner.items():
+        if e not in removed:
+            out.setdefault(name, set()).add(e)
+    return out
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-STEP-145",
+    "error",
+    "the bounds of the factor of safety (*Reduction, arc-length, bounds) need *Reducible strength of Mohr-Coulomb-2 "
+    "materials",
+    source="src/fem/reduction_bounds_.f90:330-352 (reduction_bounds_check)",
+)
+def reduction_bounds_materials(ctx: Context) -> Iterator[Finding]:
+    materials = {_key(m.name): m for m in ctx.deck.materials}
+    for st, _, removed in _removed_elements(ctx.deck):
+        if not _reduction_bounds(st.procedure):
+            continue
+        used = _active_materials(ctx, st, removed)
+        if used is None:
+            continue
+        reducible = [m for n, m in materials.items() if n in used and m.property("*Reducible strength") is not None]
+        others = [m for m in reducible if _mech(m) != "MOHR-COULOMB-2"]
+        where = f"step {st.name}: *Reduction, arc-length, bounds"
+        for m in others:
+            yield (
+                f"{where}: material {m.name} with *Reducible strength uses {_mech(m).lower()}; the bounds are "
+                "available for reducible materials with mohr-coulomb-2 only; numgeo stops",
+                _sloc(st),
+            )
+        if not reducible:
+            yield (
+                f"{where} needs a mohr-coulomb-2 material with *Reducible strength in an active element; numgeo stops",
+                _sloc(st),
+            )
+
+
+# Loads and nodal loads without a limit analysis are refused by their label, the others are fluxes and temperatures.
+_LIMIT_DLOAD = re.compile(r"H?P[1-6]|SWP[1-4]|HF[1-6]|FILM[1-6]|HV")
+_LIMIT_DSLOAD = re.compile(r"P|[XYZ1-3]|T|HP|SWP|FLOW.*|.*DRAINAGE.*|HF|FILM")
+_FULL_NODES = {"triangular": 6, "rectangular": 8, "tetrahedral": 10, "hexahedral": 20}  # quadratic interpolation
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _limit_loads(st: Step) -> Iterator[tuple[Keyword, list[Token], str, list[str]]]:
+    """Distributed loads which act on the solid: keyword, data line, label, options user, side and moving."""
+    for kw in st.items:
+        if kw.keyword not in ("*DLOAD", "*DSLOAD"):
+            continue
+        options = [k for k, _ in kw.options if k in ("USER", "SIDE", "MOVING")]
+        for r in kw.data[:1] if moving_load(kw) else kw.data:
+            label = _key(str(r[1])) if len(r) > 1 else ""
+            spring = "SPRING" in label or "COMPLIANT" in label
+            values = [_num(t) for t in r[2:]]
+            if not label or label.startswith(("FLOW", "HF", "FILM", "HV")) or "DRAINAGE" in label:
+                continue  # does not act on the solid
+            if "USER" not in options and not spring and values and values[0] == 0.0:
+                continue  # load without a value
+            yield kw, r, label, options
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _limit_model(ctx: Context, st: Step) -> Iterator[str]:
+    """Conditions of the model and of the step which the limit analysis does not contain."""
+    deck = ctx.deck
+    if any(_embedded_method(kw) == "PLATE" for kw in _model_kws(deck, "*EMBEDDEDREGION")):
+        yield "*Embedded region, interaction-surface, section=plate"
+    for kw in st.items:
+        if kw.keyword == "*CONNECTORELEMENT":
+            yield "*Connector element"
+        elif kw.keyword == "*RIGIDBODY":
+            yield "*Rigid body (equations other than equal displacements of two nodes)"
+        elif kw.keyword in ("*BOUNDARY-FLEXIBLE", "*ROBIN"):
+            if any(len(r) > 1 and re.fullmatch(r"[UR][1-3]", _key(str(r[1]))) for r in kw.data):
+                yield f"{display(ctx.catalogue, kw.keyword)} of displacements"
+        elif kw.keyword == "*EQUATION" and "EQUALDOF" not in _opt_text(kw):
+            for r in kw.data:
+                linear = len(r) != 4
+                dofs = [_key(str(t)) for t in (r[1::2] if linear else (r[1], r[3]))]
+                factors = [_num(t) for t in r[2::2]] if linear else [1.0, -1.0]
+                if not any(re.fullmatch(r"[UR][1-3]", d) for d in dofs):
+                    continue
+                f = [x for x in factors if x is not None]
+                if len(dofs) != 2:
+                    yield "*Equation of more than two displacements"
+                elif dofs[0] != dofs[1] or len(f) != 2 or abs(f[0] + f[1]) > 1.0e-9 * abs(f[0]):
+                    yield "*Equation other than equal displacements of two nodes"
+    for kw, r, label, options in _limit_loads(st):
+        name = display(ctx.catalogue, kw.keyword)
+        if options:
+            yield f"{name}, {options[0].lower()} (load {r[1]} on {r[0]})"
+        elif not (_LIMIT_DLOAD if kw.keyword == "*DLOAD" else _LIMIT_DSLOAD).fullmatch(label):
+            yield f"the load {r[1]} of {name} on {r[0]}"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _has_active_face(deck: Deck, name: str, removed: set[int]) -> bool:
+    """True if a face of the surface certainly belongs to an active element."""
+    from pynumgeo.mesh.topology import element_faces
+
+    if not removed:
+        return True
+    faces = _surface_faces(deck, name)
+    if faces is not None:
+        return any(e not in removed for e, _ in faces)
+    nodes = np.fromiter(_surface_node_set(deck, name) or (), dtype=np.int64)  # node-based: all nodes of the face
+    for b in deck.mesh.blocks if nodes.size else ():
+        active = b.connectivity[~np.isin(b.labels, np.fromiter(removed, dtype=np.int64))]
+        try:
+            table = element_faces(b.type).faces
+        except KeyError:
+            continue
+        if any(np.isin(active[:, [n - 1 for n in face]], nodes).all(axis=1).any() for face in table):
+            return True
+    return False
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _limit_pairs(deck: Deck, removed: set[int]) -> list[tuple[str, str, str]]:
+    """Slave surface, master surface and interaction of the contact pairs with active elements on both sides."""
+    if any(model_change_branch(kw) in ("CONTACTPAIR", "FRICTION") for st in deck.steps for kw in st.items):
+        return []  # the pairs and the friction of the step are not known from the model
+    return [
+        (str(r[0]), str(r[1]), _key(kw.option("INTERACTION")))
+        for kw in _model_kws(deck, "*CONTACTPAIR")
+        for r in kw.data
+        if len(r) > 1 and all(_has_active_face(deck, str(s), removed) for s in r[:2])
+    ]
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _limit_contacts(ctx: Context, removed: set[int]) -> Iterator[str]:
+    """Interactions of contact pairs which the limit analysis does not contain."""
+    deck = ctx.deck
+    used = {interaction for _, _, interaction in _limit_pairs(deck, removed)}
+    for kw in _interactions(deck):
+        name = kw.option("NAME")
+        if name is None or _key(name) not in used:
+            continue
+        if _has_option(kw, "NOSEPARATION"):
+            yield f"contact without separation (interaction {name}, noseparation)"
+        fr = _friction(kw)
+        if fr is None:
+            continue
+        model = _friction_model(fr)
+        if model in ("MC", "MOHR-COULOMB"):
+            if len(_flat(fr.data)) > 4:
+                yield f"contact friction with softening (interaction {name})"
+        elif model != "COULOMB":
+            yield f"the contact friction {model.lower()} (interaction {name})"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+class _AbsorbedNodes:
+    """Guest nodes of *Embedded region, absorbed. The limit analysis leaves out the elements whose nodes are all
+    absorbed, before it looks at their type and material (src/fem/limit_model_.f90:583-588)."""
+
+    def __init__(self, ctx: Context) -> None:
+        deck, self.ctx = ctx.deck, ctx
+        self.nodes: set[int] = set()
+        self.regions: list[tuple[set[int], set[int]]] = []  # guest nodes, host elements
+        for kw in _model_kws(deck, "*EMBEDDEDREGION"):
+            for r in kw.data if _embedded_method(kw) == "ABSORBED" else ():
+                if len(r) != 3:
+                    continue
+                nodes, hosts = _nset_members(deck, str(r[1])), _elset_members(deck, str(r[2]))
+                if nodes is None:  # numgeo evaluates the set: all nodes of the guest elements
+                    self.nodes |= _element_nodes(deck, _elset_members(deck, str(r[0])) or set())
+                    continue
+                self.nodes |= nodes
+                self.regions.append((nodes, hosts or set()))
+
+    def one_of(self, nodes: set[int]) -> int | None:
+        """A node which numgeo absorbs, because it lies in the interior of a host element, ``None`` without one."""
+        for guests, hosts in self.regions:
+            found = _host_with_node(self.ctx, hosts, guests & nodes) if guests & nodes else None
+            if found is not None:
+                return found[1]
+        return None
+
+    def split(self, active: set[int]) -> tuple[set[int], int | None]:
+        """The elements whose nodes are all guest nodes, and an active element with displacements of which numgeo
+        absorbs only a part of the nodes."""
+        complete: set[int] = set()
+        divided: list[tuple[np.ndarray[Any, np.dtype[np.int64]], np.ndarray[Any, np.dtype[np.int64]]]] = []
+        guests = np.fromiter(self.nodes, dtype=np.int64)
+        for b in self.ctx.deck.mesh.blocks if self.nodes else ():
+            e = _etype(self.ctx, b.type)
+            inside = np.isin(b.connectivity, guests)
+            whole = inside.all(axis=1)
+            complete.update(b.labels[whole].tolist())
+            part = inside.any(axis=1) & ~whole & np.isin(b.labels, np.fromiter(active, dtype=np.int64))
+            if e is not None and "U1" in e.dofs and part.any():
+                divided.append((b.labels[part], b.connectivity[part]))
+        node = self.one_of({n for _, c in divided for n in np.unique(c).tolist()} & self.nodes) if divided else None
+        rows = [(labels, (c == node).any(axis=1)) for labels, c in divided] if node is not None else []
+        return complete, next((int(labels[hit][0]) for labels, hit in rows if hit.any()), None)
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _limit_absorbed(
+    ctx: Context, st: Step, removed: set[int], active: set[int], absorbed: _AbsorbedNodes
+) -> Iterator[str]:
+    """Contact surfaces and loads on elements of *Embedded region, absorbed."""
+    deck = ctx.deck
+    if not absorbed.nodes:
+        return
+    names = dict.fromkeys(s for a, b, _ in _limit_pairs(deck, removed) for s in (a, b))
+    places = [(f"the contact surface {s}", {e for e, _ in _surface_faces(deck, s) or ()}) for s in names]
+    for kw, r, _, _ in _limit_loads(st):
+        members = _elset_members(deck, str(r[0])) if kw.keyword == "*DLOAD" else None
+        faces = _surface_faces(deck, str(r[0])) if kw.keyword == "*DSLOAD" else None
+        places.append((f"the load {r[1]} on {r[0]}", members or {e for e, _ in faces or ()}))
+    for text, elements in places:
+        if absorbed.one_of(_element_nodes(deck, elements & active) & absorbed.nodes) is not None:
+            yield f"surfaces on elements of *Embedded region, absorbed ({text})"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _limit_elements(ctx: Context, used: dict[str, set[int]]) -> Iterator[str]:
+    """Element types and materials of active elements which the limit analysis does not contain."""
+    types = _element_types(ctx.deck)
+    bad_types: set[str] = set()
+    for m in ctx.deck.materials:
+        solid = False
+        for t in {types[e] for e in used.get(_key(m.name), set()) if e in types}:
+            e = _etype(ctx, t)
+            if e is None or "U1" not in e.dofs:
+                continue  # seepage elements
+            name = _key(e.name)
+            if {"W1", "PA", "CC", "TT"} & set(e.dofs) or any(x in name for x in ("SHELL", "-SW", "-EXT", "U3P2", "PP")):
+                bad_types.add(name)
+            elif "BEAM" not in name and "TRUSS" not in name:
+                solid = True
+        model = _mech(m)
+        if solid and model != "MOHR-COULOMB-2" and "ELASTIC" not in model:
+            yield f"the material {m.name} ({model.lower()}); mohr-coulomb-2 and linear elastic materials are available"
+    if bad_types:
+        yield f"elements of the types {', '.join(sorted(bad_types)).lower()}"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _limit_point_loads(ctx: Context, st: Step, active: set[int]) -> Iterator[str]:
+    """Nodal loads on the soil at nodes to which the limit analysis adds nodes in the neighbourhood (middle nodes of
+    linear elements, refined mesh). Beams, trusses and larger groups of nodes with equal displacements distribute the
+    load, a fixed node needs no resistance of the soil. Also nodal loads at nodes without an element of the limit
+    analysis."""
+    deck = ctx.deck
+    loads = [
+        (r, f"U{'X1Y2Z3'.index(_key(str(r[1]))) // 2 + 1}", members)
+        for kw in st.items
+        if kw.keyword == "*CLOAD" and not moving_load(kw)
+        for r in kw.data
+        if len(r) == 3 and re.fullmatch(r"[XYZ1-3]", _key(str(r[1]))) and _num(r[2]) not in (0.0, None)
+        if (members := _nset_members(deck, str(r[0])))
+    ]
+    if not loads:
+        return
+    solid: set[int] = set()
+    other: dict[str, set[int]] = {}  # displacement: nodes which are fixed or belong to a larger group
+    line: set[int] = set()
+    connected: set[int] = set()  # nodes of all elements of the limit analysis
+    known = True
+    wanted = np.fromiter(active, dtype=np.int64)
+    for b in deck.mesh.blocks:
+        e = _etype(ctx, b.type)
+        rows = np.isin(b.labels, wanted)
+        known = known and (e is not None or not rows.any())
+        if e is None or "U1" not in e.dofs or not rows.any():
+            continue
+        nodes = set(np.unique(b.connectivity[rows]).tolist())
+        connected |= nodes
+        if e.shape not in _FULL_NODES or "BEAM" in _key(e.name) or "TRUSS" in _key(e.name):
+            line |= nodes
+        elif _refine_mesh(st.procedure) > 0 or e.nnodes < _FULL_NODES[e.shape]:
+            solid |= nodes
+    for step, kw in _bcs(deck):
+        if step is st or (step is None and st is deck.steps[0]):
+            for r in kw.data:
+                if len(r) > 1:
+                    other.setdefault(_key(str(r[1])), set()).update(_nset_members(deck, str(r[0])) or ())
+    for kw in st.items:
+        for r in kw.data if kw.keyword == "*EQUATION" else ():
+            names, dof = ((r[0], r[1]), r[2]) if len(r) == 3 else ((r[0], r[2]), r[1]) if len(r) == 4 else ((), "")
+            sets = [_nset_members(deck, str(n)) or set() for n in names]
+            # every node of the larger set is tied to the nearest node of the smaller set
+            if sets and (not all(sets) or max(map(len, sets)) // min(map(len, sets)) + 1 > 2 ** _ndim(ctx)):
+                other.setdefault(_key(str(dof)), set()).update(*sets)
+    for r, dof, members in loads:
+        if (members & solid) - line - other.get(dof, set()):
+            yield (
+                f"*Cload on nodes of solid elements with linear interpolation or together with refine-mesh ({r[0]}, "
+                f"{r[1]}): the load on a point of the soil has no limit; use a surface load (*Dsload)"
+            )
+        if known and members - connected:
+            yield f"*Cload on nodes without an active element of the limit analysis ({r[0]}, {r[1]})"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-STEP-146",
+    "error",
+    "*Reduction, arc-length, bounds=direct: parts of the model which the limit analysis does not contain (not checked: "
+    "linear and quadratic elements with a common edge, *Equation with other groups of nodes in one direction than in "
+    "another, a step without stresses at its beginning)",
+    source="src/fem/limit_model_.f90:286-289 (model_construct); "
+    "src/fem/limit_model_.f90:327-352 (model_check_nodal_loads); "
+    "src/fem/limit_model_.f90:436-491,498-505 (model_read_nodes); src/fem/limit_model_.f90:583-592,749-753 "
+    "(model_read_elements); src/fem/limit_model_.f90:920-944 (model_read_loads); src/fem/limit_model_.f90:965-967 "
+    "(model_add_face); src/fem/limit_model_.f90:1215-1220 (model_number_equations); "
+    "src/fem/limit_model_.f90:2101-2120 (model_add_contacts)",
+)
+def reduction_direct_bounds(ctx: Context) -> Iterator[Finding]:
+    for st, _, removed in _removed_elements(ctx.deck):
+        if _reduction_bounds(st.procedure) != "DIRECT":
+            continue
+        found = [*_limit_model(ctx, st), *_limit_contacts(ctx, removed)]
+        used = _active_materials(ctx, st, removed)
+        if used is not None:
+            active: set[int] = set().union(*used.values())
+            absorbed = _AbsorbedNodes(ctx)
+            complete, part = absorbed.split(active)
+            if part is not None:
+                found.append(
+                    "elements of which only a part of the nodes belongs to *Embedded region, absorbed (e.g. element "
+                    f"{part})"
+                )
+            found += _limit_absorbed(ctx, st, removed, active, absorbed)
+            found += _limit_elements(ctx, {name: elements - complete for name, elements in used.items()})
+            found += _limit_point_loads(ctx, st, active - complete)
+        for text in dict.fromkeys(found):
+            yield (
+                f"step {st.name}: *Reduction, arc-length, bounds=direct: the limit analysis does not contain {text}; "
+                "numgeo stops. The option bounds (without =direct) calculates the bounds with two further runs",
+                _sloc(st),
             )
 
 
@@ -4225,8 +5382,9 @@ def structural_strain(ctx: Context) -> Iterator[Finding]:
 
 
 def _dload_rows(deck: Deck) -> Iterator[tuple[Step, Keyword, list[Token]]]:
+    """Data lines of the distributed loads without the moving loads (NG-LOAD-132)."""
     for _, st, _, kw in _step_items(deck):
-        if kw.keyword in ("*DLOAD", "*DSLOAD"):
+        if kw.keyword in ("*DLOAD", "*DSLOAD") and not moving_load(kw):
             for r in kw.data:
                 yield st, kw, r
 
@@ -4283,7 +5441,7 @@ def load_direction_plane(ctx: Context) -> Iterator[Finding]:
     if _ndim(ctx) == 3 or not ctx.deck.mesh.blocks:
         return
     for _, st, _, kw in _step_items(ctx.deck):
-        for r in kw.data:
+        for r in kw.data if not moving_load(kw) else ():
             label = _key(str(r[1])) if len(r) > 1 else ""
             third = _key(str(r[2])) in ("Z", "3") if len(r) > 2 else False
             if (
@@ -4355,6 +5513,327 @@ def swp_3d(ctx: Context) -> Iterator[Finding]:
             yield (
                 f"step {st.name}: {display(ctx.catalogue, kw.keyword)} {r[1]} is a 2D load; in 3D numgeo "
                 "applies no load and reports no error",
+                _sloc(st, kw),
+            )
+
+
+# Moving loads (*Dsload, moving; *Dsload, moving, line; *Cload, moving): numgeo reads the data lines with
+# read_moving_path (src/input/read_dload_.f90) and limits the time increments so that the path is followed
+# (src/load/load_moving_.f90).
+class _MovingLoad(NamedTuple):
+    """A moving load whose data lines numgeo accepts; ``path`` as numgeo stores it: time, three coordinates, factor and
+    three angles (radian) per line."""
+
+    step: Step
+    kw: Keyword
+    kind: str  # patch, line or point (moving_load)
+    surface: str
+    value: float
+    sizes: list[float]
+    path: _Array
+    t_end: float
+
+
+def _path_values(row: list[Token]) -> list[float] | None:
+    """Numbers of a line of a moving load, ``None`` if numgeo does not accept one of them (text, blank, not finite)."""
+    values = [_num(t) for t in row]
+    out = [v for v in values if v is not None and math.isfinite(v)]
+    return out if len(out) == len(values) else None
+
+
+def _time_data(st: Step) -> tuple[float, float, float] | None:
+    """First time increment, end time and smallest time increment of a step."""
+    values = _path_values(st.procedure.data[0]) if st.procedure.data else None
+    if values is None or len(values) not in (2, 4):
+        return None
+    return values[0], values[1], values[2] if len(values) == 4 else 0.0
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _moving_head(kw: Keyword, kind: str, nd: int) -> Iterator[str]:
+    """Faults of the first two lines: surface, direction and value; sizes."""
+    head = kw.data[0] if kw.data else []
+    if len(head) != 3:
+        yield f"the first line needs a surface, a direction and one value ({_row(head)})"
+    else:
+        allowed = [*("P" if kind == "patch" else ""), *"XYZ"[:nd]]
+        if _key(str(head[1])) not in allowed:
+            yield f"the direction {head[1]} is not one of {', '.join(allowed).lower()}"
+        if _path_values(head[2:]) is None:
+            yield f"the value {head[2]} is not a finite number"
+    what, count = {
+        "patch": (f"the {nd} full sizes of the {'rectangle' if nd == 2 else 'box'}", nd),
+        "line": ("the length of the line and the largest distance it moves in one increment", 2),
+        "point": ("the largest distance the point moves in one increment", 1),
+    }[kind]
+    sizes = _path_values(kw.data[1]) if len(kw.data) > 1 else None
+    if sizes is None or len(sizes) != count or min(sizes) <= 0.0:
+        given = f" ({_row(kw.data[1])})" if len(kw.data) > 1 else ""
+        yield f"the second line needs {what}, {count} positive number{'s' if count > 1 else ''}{given}"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _moving_path(kw: Keyword, kind: str, nd: int, t_end: float | None) -> tuple[list[str], _Array]:
+    """Faults of the path of a moving load, and the path as numgeo stores it (empty if a line cannot be read)."""
+    angles = 1 if nd == 2 else 3
+    out = np.zeros((max(len(kw.data) - 2, 0), 8))
+    for i, row in enumerate(kw.data[2:]):
+        values = _path_values(row)
+        if values is None:
+            return [f"a line of the path has an entry that is not a finite number ({_row(row)})"], out[:0]
+        if len(row) not in (nd + 2, nd + 2 + angles) or len(row) != len(kw.data[2]):
+            text = (
+                f"every line of the path needs the time, {nd} coordinates and the factor, {nd + 2} numbers, or "
+                f"{nd + 2 + angles} with the {'angle' if angles == 1 else 'three angles'} in all lines ({_row(row)})"
+            )
+            return [text], out[:0]
+        out[i, : nd + 1] = values[: nd + 1]
+        out[i, 4] = values[nd + 1]
+        out[i, 5 : 3 + len(values) - nd] = np.radians(values[nd + 2 :])
+    if len(out) < 2:
+        return ["the path needs at least two lines"], out[:0]
+    faults = []
+    if kind == "point" and out[:, 5:].any():
+        faults.append("the angles of a point must be zero")
+    if kind == "line" and out[:, 7].any():
+        faults.append("the third angle of a line (roll) must be zero")
+    time = out[:, 0]
+    if time[0] != 0.0:
+        faults.append(f"the first time of the path must be zero ({time[0]:g})")
+    largest = np.maximum(np.abs(time[1:]), abs(t_end or 0.0))
+    if (np.diff(time) <= 64.0 * np.finfo(float).eps * largest).any():
+        faults.append("the times of the path must increase from line to line")
+    elif t_end is not None and time[-1] < t_end:
+        faults.append(f"the path ends at the time {time[-1]:g}, before the end of the step ({t_end:g})")
+    return faults, out
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _moving_loads(ctx: Context) -> Iterator[tuple[Step, Keyword, list[str], _MovingLoad | None]]:
+    """Every moving load: its step, its keyword, what numgeo refuses and, without such a fault, the load."""
+    nd = _ndim(ctx)
+    if not ctx.deck.mesh.blocks:
+        return
+    for _, st, _, kw in _step_items(ctx.deck):
+        kind = moving_load(kw)
+        if not kind:
+            continue
+        if st.procedure.keyword in ("*GEOSTATIC", "*REDUCTION"):
+            yield st, kw, [f"not available in a {display(ctx.catalogue, st.procedure.keyword)} step"], None
+            continue
+        if kind == "line" and nd == 2:
+            yield st, kw, ["a moving line needs a three-dimensional model"], None
+            continue
+        times = _time_data(st)
+        faults, path = _moving_path(kw, kind, nd, times[1] if times else None)
+        faults = [*_moving_head(kw, kind, nd), *faults]
+        load = None
+        if not faults and times is not None:
+            head, sizes = kw.data[0], _path_values(kw.data[1]) or []
+            load = _MovingLoad(st, kw, kind, str(head[0]), _num(head[2]) or 0.0, sizes, path, times[1])
+        yield st, kw, faults, load
+
+
+@rule(
+    "NG-LOAD-132",
+    "error",
+    "moving loads: step, direction, value, sizes and path",
+    source="src/input/read_step_.f90:1757-1766; src/input/read_dload_.f90:131-151,1345-1482 (read_moving_path)",
+)
+def moving_load_data(ctx: Context) -> Iterator[Finding]:
+    for st, kw, faults, _ in _moving_loads(ctx):
+        name = f"{display(ctx.catalogue, kw.keyword)}, {_opt_text(kw).lower().replace(',', ', ')}"
+        on = f" on {kw.data[0][0]}" if kw.data and kw.data[0] else ""
+        for fault in faults:
+            yield f"step {st.name}: {name}{on}: {fault}; numgeo stops", _sloc(st, kw)
+
+
+def _ends_early(deck: Deck, st: Step) -> bool:
+    """True if a condition can end the step before its end time (*Termination, cyclic laboratory amplitude)."""
+    lab = any(_key(a.type) == "LAB-CYCLIC-STRESS-STRAIN-CONTROL" for a in deck.amplitudes)
+    return lab or any(k.keyword == "*TERMINATION" for k in st.items)
+
+
+def _remeshed(deck: Deck) -> bool:
+    return any(k.keyword in ("*PFEMREMESHING", "*PFEMWRITE") for _, _, _, k in _step_items(deck))
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-LOAD-133",
+    "error",
+    "the time increments must be able to follow the path of a moving load",
+    source="src/load/load_moving_.f90:49-89 (limit_moving_increment)",
+)
+def moving_load_increments(ctx: Context) -> Iterator[Finding]:
+    """numgeo reaches every point of the path and moves the load by at most half of the shortest side of the rectangle
+    or box or by the given distance per increment. It stops if this needs an increment below the smallest one."""
+    if _remeshed(ctx.deck):
+        return
+    for st, kw, _, load in _moving_loads(ctx):
+        times = _time_data(st)
+        if load is None or times is None or times[2] <= 0.0:
+            continue
+        dt0, t_end, dtmin = times
+        margin = 1e-6 * dtmin + 1e-12 * t_end
+        need = f"step {st.name}: the moving load on {load.surface} needs smaller time increments than dtmin={dtmin:g}"
+        if dt0 < dtmin - margin:
+            yield f"{need}: the first increment is dt0={dt0:g}; numgeo stops", _sloc(st, kw)
+            continue
+        half = [0.5 * v for v in load.sizes]
+        for k, (p, q) in enumerate(pairwise(load.path)):
+            if t_end - p[0] <= 1e-9 + 1e-9 * t_end or (k and _ends_early(ctx.deck, st)):
+                break
+            turn = float(np.abs(q[5:] - p[5:]).sum())
+            travel = float(np.linalg.norm(q[1:4] - p[1:4]))
+            if load.kind == "patch":
+                travel, limit = travel + math.hypot(*half) * turn, min(half)
+            else:
+                travel, limit = travel + (half[0] * turn if load.kind == "line" else 0.0), load.sizes[-1]
+            follow = float(q[0] - p[0]) * min(1.0, limit / travel if travel > 0.0 else 1.0)
+            needed = min(follow, min(float(q[0]), t_end) - float(p[0]))
+            if needed < dtmin - margin:
+                yield (
+                    f"{need} between the times {p[0]:g} and {q[0]:g} of its path ({needed:g}); numgeo stops",
+                    _sloc(st, kw),
+                )
+                break
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _moving_outside(ctx: Context, load: _MovingLoad, path: _Array, removed: set[int]) -> str | None:
+    """A position of a point or of the ends of a line which certainly lies on no active face: outside the boxes around
+    the nodes of the faces, enlarged by the size of the face on all sides (curved faces of quadratic elements)."""
+    nd = _ndim(ctx)
+    faces = [f.nodes for f in _contact_faces(ctx, load.surface) or () if f.element not in removed]
+    xyz = _coords(ctx.deck, {n for nodes in faces for n in nodes})
+    if not faces or any(n not in xyz for nodes in faces for n in nodes):
+        return None
+    corners = [np.array([xyz[n][:nd] for n in nodes]) for nodes in faces]
+    low, high = (np.array([f(c, axis=0) for c in corners]) for f in (np.min, np.max))
+    size = (high - low).max(axis=1, keepdims=True) * 1.01
+    half = 0.5 * load.sizes[0] if load.kind == "line" else 0.0
+    for p in path:
+        yaw, pitch = p[5], p[6]
+        axis = np.array([math.cos(yaw) * math.cos(pitch), math.sin(yaw) * math.cos(pitch), -math.sin(pitch)])
+        for x in (p[1:4] - half * axis, p[1:4] + half * axis) if p[4] else ():
+            if not ((x[:nd] >= low - size) & (x[:nd] <= high + size)).all(axis=1).any():
+                what = "the point" if load.kind == "point" else "an end of the line"
+                return f"at the time {p[0]:g} {what} lies at ({', '.join(f'{v:g}' for v in x[:nd])}), outside the"
+    return None
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-LOAD-134",
+    "error",
+    "moving loads need active faces of elements that can take them",
+    source="src/load/load.f90:177-199 (get_distributed_load); src/load/load_moving_.f90:422-487,656-745 (force_face, "
+    "prepare_moving_force)",
+)
+def moving_load_faces(ctx: Context) -> Iterator[Finding]:
+    deck = ctx.deck
+    if _remeshed(deck):
+        return
+    removed = {id(st): elements for st, _, elements in _removed_elements(deck)}
+    types: dict[int, str] = {}
+    for st, kw, _, load in _moving_loads(ctx):
+        faces = _surface_faces(deck, load.surface) if load is not None else None
+        gone = removed.get(id(st))
+        if load is None or faces is None or gone is None or load.value == 0.0:
+            continue
+        # the part of the path which numgeo certainly reaches, the last point at the end of the step
+        last = 1 if _ends_early(deck, st) else int(np.argmax(load.path[:, 0] >= load.t_end))
+        path = load.path[: last + 1].copy()
+        if path[-1, 0] > load.t_end:
+            path[-1] = path[-2] + (path[-1] - path[-2]) * (load.t_end - path[-2, 0]) / (path[-1, 0] - path[-2, 0])
+        if not path[1:, 4].any():  # the load is evaluated at the end of the increments, not at time 0
+            continue
+        types = types or _element_types(deck)
+        name = f"step {st.name}: the moving {'load' if load.kind == 'patch' else load.kind} on {load.surface}"
+        active = {e for e, _ in faces} - gone
+        specs = [_etype(ctx, t) for t in {types[e] for e in active if e in types}]
+        members = sorted(
+            e.name.lower() for e in specs if e and e.shape == "beam" and (load.kind != "patch" or e.ndim == 3)
+        )
+        if members:
+            yield f"{name} acts on faces of {', '.join(members)}, which cannot take it; numgeo stops", _sloc(st, kw)
+        elif load.kind != "patch" and not active:
+            yield f"{name} acts on a surface without active elements; numgeo stops", _sloc(st, kw)
+        elif load.kind != "patch" and not _ends_early(deck, st):
+            outside = _moving_outside(ctx, load, path[1:], gone)
+            if outside is not None:
+                yield f"{name}: {outside} active faces of the surface; numgeo stops", _sloc(st, kw)
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-LOAD-131",
+    "error",
+    "*Equation takes either relative or total",
+    source="src/input/read_equation_.f90:299-309 (parse_formulation_keyword)",
+)
+def equation_formulation(ctx: Context) -> Iterator[Finding]:
+    for _, st, _, kw in _step_items(ctx.deck):
+        if kw.keyword == "*EQUATION" and {"RELATIVE", "TOTAL"} <= {_key(k) for k, v in kw.options if v is None}:
+            yield (
+                f"step {st.name}: *Equation has both formulations, relative and total; give one of them, numgeo stops",
                 _sloc(st, kw),
             )
 
@@ -4542,7 +6021,7 @@ def upp_3d_springs(ctx: Context) -> Iterator[Finding]:
 # author: Jan Machacek
 # date: 25.12.2026
 #
-# *Well (numgeo-src working tree of 25.12.2026). Not checked: the size of the elements at the screen (the equivalent
+# *Well (numgeo since 26.12.2026). Not checked: the size of the elements at the screen (the equivalent
 # radius of the mesh has to be larger than the radius of the well) and the permeability of the soil.
 #
 # History
@@ -5850,7 +7329,7 @@ def _mc_softening_findings(values: list[Token], where: str) -> Iterator[str]:
     "error",
     "Mohr-Coulomb friction with softening needs 0 <= tan(delta_r) <= tan(delta), tan(theta) >= 0 and u_r > 0",
     source="src/input/read_interaction_.f90:477-480,551-577 (read_interaction, check_mc_softening_parameters); "
-    "src/input/read_model_change_.f90:353-360 (read_model_change); uncommitted numgeo-src of 06.11.2026, lines of "
+    "src/input/read_model_change_.f90:353-360 (read_model_change); numgeo-src of 06.11.2026, lines of "
     "read_model_change_.f90 of numgeo-src 1f48283",
 )
 def mc_softening_parameters(ctx: Context) -> Iterator[Finding]:
@@ -6034,11 +7513,14 @@ def hca_friction(ctx: Context) -> Iterator[Finding]:
 
 
 def _embedded_method(kw: Keyword) -> str:
+    """Method numgeo reads: ``ABSORBED``, ``PLATE`` or ``SURFACE`` (interaction-surface with and without
+    section=plate), ``INTERACTION``, ``""`` for none of them."""
     keys = [_key(k) for k, _ in kw.options]
     if any("ABSORBED" in k for k in keys):
         return "ABSORBED"
-    if any(k.startswith("INTERACTION") and k != "INTERACTION" for k in keys):
-        return "OTHER"  # variants the public catalogue does not describe
+    if any("INTERACTION-SURFACE" in k for k in keys):
+        sections = [_key(v) for k, v in kw.options if k == "SECTION" and v is not None]
+        return "PLATE" if sections == ["PLATE"] else "SURFACE"
     if any("INTERACTION" in k for k in keys):
         return "INTERACTION"
     return ""
@@ -6066,8 +7548,8 @@ _EMB_VALUES = {"TYPE": ("CONSTANT", "MOHR-COULOMB"), "SECTION": ("BAR", "SHEET")
 @rule(
     "NG-CONT-118",
     "error",
-    "*Embedded region, interaction: type and section values",
-    source="src/input/read_embedded_region_.f90:754-770 (read_embedded_region)",
+    "*Embedded region, interaction: type and section values, section=sheet only with type=mohr-coulomb",
+    source="src/input/read_embedded_region_.f90:751-775 (read_embedded_region)",
 )
 def embedded_values(ctx: Context) -> Iterator[Finding]:
     for kw in _model_kws(ctx.deck, "*EMBEDDEDREGION"):
@@ -6080,13 +7562,20 @@ def embedded_values(ctx: Context) -> Iterator[Finding]:
                     f"{', '.join(x.lower() for x in _EMB_VALUES[k])} (numgeo matches by substring)",
                     _loc(kw, "model *Embedded region"),
                 )
+        values = {k: _key(v) for k, v in kw.options if v is not None}
+        if values.get("SECTION") == "SHEET" and values.get("TYPE", "CONSTANT") == "CONSTANT":
+            yield (
+                "*Embedded region, interaction, section=sheet requires type=mohr-coulomb (the section selects the "
+                "normal stress of the Mohr-Coulomb capacity); numgeo stops",
+                _loc(kw, "model *Embedded region"),
+            )
 
 
 @rule(
     "NG-CONT-119",
     "error",
     "*Embedded region, interaction takes only type=, section= and reduction",
-    source="src/input/read_embedded_region_.f90:751-779 (read_embedded_region, uncommitted numgeo-src of 13.11.2026)",
+    source="src/input/read_embedded_region_.f90:751-779 (read_embedded_region, numgeo-src of 13.11.2026)",
 )
 def embedded_options(ctx: Context) -> Iterator[Finding]:
     for kw in _model_kws(ctx.deck, "*EMBEDDEDREGION"):
@@ -6121,8 +7610,8 @@ def embedded_method(ctx: Context) -> Iterator[Finding]:
     for kw in _model_kws(ctx.deck, "*EMBEDDEDREGION"):
         if not _embedded_method(kw):
             yield (
-                f"*Embedded region, {_opt_text(kw).lower() or '(no method)'}: unknown method (absorbed or "
-                "interaction; coupled and contact embedding have no reader)",
+                f"*Embedded region, {_opt_text(kw).lower() or '(no method)'}: unknown method (absorbed, interaction or "
+                "interaction-surface; coupled and contact embedding have no reader)",
                 _loc(kw, "model *Embedded region"),
             )
 
@@ -6134,6 +7623,7 @@ def embedded_method(ctx: Context) -> Iterator[Finding]:
 #
 # History
 # 27.12.2026, J. Machacek - Initial version
+# 30.12.2026, J. Machacek - Also for interaction-surface
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 @rule(
@@ -6148,7 +7638,7 @@ def embedded_host(ctx: Context) -> Iterator[Finding]:
     types = _element_types(deck)
     for kw in _model_kws(deck, "*EMBEDDEDREGION"):
         method = _embedded_method(kw)
-        column = {"ABSORBED": 2, "INTERACTION": 1}.get(method)
+        column = {"ABSORBED": 2, "INTERACTION": 1, "SURFACE": 1, "PLATE": 1}.get(method)
         if column is None:
             continue
         for r in kw.data:
@@ -6158,7 +7648,8 @@ def embedded_host(ctx: Context) -> Iterator[Finding]:
             dry = {n for n, e in specs.items() if e is not None and "U1" not in e.dofs}
             if not dry:
                 continue
-            where, loc = f"*Embedded region, {method.lower()}", _loc(kw, "model *Embedded region")
+            name = {"SURFACE": "interaction-surface", "PLATE": "interaction-surface, section=plate"}.get(method)
+            where, loc = f"*Embedded region, {name or method.lower()}", _loc(kw, "model *Embedded region")
             names = ", ".join(sorted(dry)).lower()
             advice = "have no displacements; use coupled or solid elements around the guest elements"
             if dry == set(specs):
@@ -6175,6 +7666,219 @@ def embedded_host(ctx: Context) -> Iterator[Finding]:
                     f"{r[column]}; elements of the type {names} {advice}",
                     loc,
                 )
+
+
+# Options of *Embedded region, interaction-surface with their values and the numbers with their requirements.
+_SURFACE_WORDS = {
+    "TYPE": ("CONSTANT", "MOHR-COULOMB"),
+    "SIGMA": ("INTERFACE", "SOIL"),
+    "TENSION": ("NO", "YES"),
+    "BASELAW": ("ELASTIC-PLASTIC", "HYPERBOLIC"),
+}
+_CIRCULAR_WORDS = {
+    **_SURFACE_WORDS,
+    "SECTION": ("CIRCULAR", "PLATE"),
+    "GHOST": ("YES", "SHAFT", "NO"),
+    "RECOVERY": ("IDW", "GAUSSIAN"),
+}
+_PLATE_WORDS = {
+    **_SURFACE_WORDS,
+    "SECTION": ("CIRCULAR", "PLATE"),
+    "HOST": ("SPLIT", "CONTINUOUS"),
+    "INTEGRATION": ("STANDARD", "MATERIAL"),
+}
+_SURFACE_INTEGERS: dict[str, tuple[Callable[[int], bool], str]] = {
+    "NP": (lambda n: n >= 3, "an integer of at least 3"),
+    "NB": (lambda n: n == 1 or n >= 4, "1 or an integer of at least 4"),
+}
+_SURFACE_REALS: dict[str, tuple[Callable[[float], bool], str]] = {
+    "LREC": (lambda x: x > 0.0, "a positive number"),
+    "PMAX": (lambda x: x > 0.0, "a positive number"),
+    "BFAC": (lambda x: x >= 1.0, "a number of at least 1"),
+    "BEXP": (lambda x: x > 0.0, "a positive number"),
+}
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _surface_options(kw: Keyword, plate: bool) -> Iterator[str]:
+    """Options of *Embedded region, interaction-surface which numgeo refuses."""
+    words = _PLATE_WORDS if plate else _CIRCULAR_WORDS
+    numbers = ("BFAC", "BEXP") if plate else (*_SURFACE_INTEGERS, *_SURFACE_REALS)
+    given: dict[str, str] = {}
+    for k, v in kw.options:
+        if k in ("", "INTERACTION-SURFACE") and v is None:
+            continue  # numgeo skips empty options
+        name, value = k.lower(), "" if v is None else _key(v)
+        flag = plate and k == "REDUCTION"
+        if (k not in words and k not in numbers and not flag) or (flag and v is not None) or (v is None and not flag):
+            allowed = [f"{x.lower()}=" for x in (*words, *numbers)] + (["reduction"] if plate else [])
+            yield f"unknown option {name if v is None else f'{name}={v}'} (options: {', '.join(allowed)})"
+            continue
+        if k in given:
+            yield f"the option {name} is given more than once"
+        given[k] = value
+        if k in words and value not in words[k]:
+            yield f"{name}={v} is not one of {', '.join(x.lower() for x in words[k])}"
+        elif k in _SURFACE_INTEGERS:
+            whole, text = _SURFACE_INTEGERS[k]
+            if re.fullmatch(r"[+-]?[0-9]+", value) is None or not whole(int(value)):
+                yield f"{name}={v} must be {text}"
+        elif k in _SURFACE_REALS:
+            valid, text = _SURFACE_REALS[k]
+            x = _num(value)
+            if x is None or not math.isfinite(x) or not valid(x):
+                yield f"{name}={v} must be {text}"
+
+    friction = given.get("TYPE") == "MOHR-COULOMB"
+    for k in ("SIGMA", "PMAX"):
+        if k in given and not friction:
+            yield f"{k.lower()}= is only available with type=mohr-coulomb"
+    if ("RECOVERY" in given or "LREC" in given) and not (friction and given.get("SIGMA") == "SOIL"):
+        yield "recovery= and lrec= require type=mohr-coulomb and sigma=soil"
+    if "LREC" in given and given.get("RECOVERY") != "GAUSSIAN":
+        yield "lrec= is only available with recovery=gaussian"
+    if ("BFAC" in given or "BEXP" in given) and given.get("BASELAW") != "HYPERBOLIC":
+        yield "bfac= and bexp= require baselaw=hyperbolic"
+    if "INTEGRATION" in given and given.get("HOST") == "CONTINUOUS":
+        yield "integration= is only available with host=split"
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def _surface_row(kw: Keyword, plate: bool, row: list[Token]) -> Iterator[str]:
+    """A data line of *Embedded region, interaction-surface: number and range of the values."""
+    options = {k: "" if v is None else _key(v) for k, v in kw.options}
+    friction = options.get("TYPE") == "MOHR-COULOMB"
+    if plate:
+        extra = options.get("HOST") != "CONTINUOUS" and options.get("INTEGRATION") != "MATERIAL"
+        names = ["guest set", "host set", "toe node set or none", "k_t", "k_n", "k_b"]
+        last = ["E_void", "nu_void"]
+    else:
+        extra = options.get("GHOST") != "NO"
+        names = ["guest set", "host set", "base node set or none", "D", "k_t", "k_n", "k_b"]
+        last = ["E_ghost", "nu_ghost"]
+    names += (["c", "phi"] if friction else ["t_ult"]) + ["sigma_lim"] + (last if extra else [])
+    if len(row) != len(names):
+        yield f"the data line needs {len(names)} values ({', '.join(names)}), {len(row)} given"
+        return
+    values = {n: _num(t) for n, t in zip(names[3:], row[3:], strict=True)}
+    x = {n: v for n, v in values.items() if v is not None and math.isfinite(v)}
+    if len(x) != len(values):
+        yield f"{', '.join(n for n in values if n not in x)} must be finite numbers"
+        return
+    for n in ("D", "k_t"):
+        if x.get(n, 1.0) <= 0.0:
+            yield f"{n} = {x[n]:g} must be positive"
+    if x["k_n"] < 0.0 or (plate and x["k_n"] == 0.0):
+        yield f"k_n = {x['k_n']:g} must {'be positive' if plate else 'not be negative'}"
+    if friction and (x["c"] < 0.0 or not 0.0 <= x["phi"] < 90.0 or x["c"] == x["phi"] == 0.0):
+        yield f"c = {x['c']:g} and phi = {x['phi']:g}: c >= 0 and 0 <= phi < 90 degrees, not both zero, are required"
+    if extra and (x[last[0]] <= 0.0 or not 0.0 <= x[last[1]] < 0.5):
+        yield f"{last[0]} = {x[last[0]]:g} must be positive and {last[1]} = {x[last[1]]:g} must satisfy 0 <= nu < 0.5"
+    if plate and "REDUCTION" in options and not friction and x["t_ult"] <= 0.0:
+        yield "reduction requires a capacity of the faces (type=constant: t_ult > 0)"
+    if _key(str(row[2])) != "NONE":
+        if x["k_b"] <= 0.0:
+            yield f"k_b = {x['k_b']:g} must be positive if a node set of the base or toe is given"
+        if options.get("BASELAW") == "HYPERBOLIC" and x["sigma_lim"] <= 0.0:
+            yield f"baselaw=hyperbolic requires sigma_lim > 0 (sigma_lim = {x['sigma_lim']:g})"
+    elif not plate and "BASELAW" in options:
+        yield "baselaw= requires a node set of the base"
+
+
+def _has_set(deck: Deck, name: Token, nodes: bool) -> bool:
+    """True for the name of a node or element set of the mesh."""
+    try:
+        deck.mesh.nset(str(name)) if nodes else deck.mesh.elset(str(name))
+    except KeyError:
+        return False
+    return True
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-CONT-147",
+    "error",
+    "*Embedded region, interaction-surface: options, data lines and values as numgeo accepts them, 3D models only",
+    source="src/input/read_embedded_region_.f90:228-745 (read_embedded_region), 985-1330 (read_embedded_plate); "
+    "src/database/database_build_embedded_regions_.f90:505-508",
+)
+def embedded_surface(ctx: Context) -> Iterator[Finding]:
+    for kw in _model_kws(ctx.deck, "*EMBEDDEDREGION"):
+        method = _embedded_method(kw)
+        if method not in ("SURFACE", "PLATE"):
+            continue
+        where = "*Embedded region, interaction-surface" + (", section=plate" if method == "PLATE" else "")
+        texts = list(_surface_options(kw, method == "PLATE"))
+        if ctx.deck.mesh.blocks and _ndim(ctx) != 3:
+            texts.append("only available for three-dimensional models")
+        if not kw.data:
+            texts.append("at least one data line is needed")
+        for r in kw.data:
+            texts += _surface_row(kw, method == "PLATE", r)
+            for k, name in enumerate(r[:3]):
+                known = _has_set(ctx.deck, name, nodes=k == 2)
+                if not known and not (k == 2 and _key(str(name)) == "NONE"):
+                    texts.append(f"unknown {'element' if k < 2 else 'node'} set {name}")
+        for text in dict.fromkeys(texts):
+            yield f"{where}: {text}", _loc(kw, "model *Embedded region")
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-CONT-148",
+    "warning",
+    "*Embedded region, interaction-surface, section=plate, integration=standard with a *Reduction step",
+    source="src/database/database_build_embedded_plates_.f90:625-633 (split_host_elements)",
+)
+def embedded_plate_reduction(ctx: Context) -> Iterator[Finding]:
+    steps = [st.name for st in ctx.deck.steps if st.procedure.keyword == "*REDUCTION"]
+    if not steps:
+        return
+    for kw in _model_kws(ctx.deck, "*EMBEDDEDREGION"):
+        options = {k: "" if v is None else _key(v) for k, v in kw.options}
+        if (
+            _embedded_method(kw) == "PLATE"
+            and options.get("HOST") != "CONTINUOUS"
+            and options.get("INTEGRATION") != "MATERIAL"
+        ):
+            yield (
+                f"*Embedded region, interaction-surface, section=plate with the *Reduction step {steps[0]}: with "
+                "integration=standard the factor of safety can be wrong, with thin parts of quadratic elements far too "
+                "low; use integration=material (without E_void and nu_void)",
+                _loc(kw, "model *Embedded region"),
+            )
 
 
 def _element_nodes(deck: Deck, elements: set[int]) -> set[int]:
@@ -6498,7 +8202,7 @@ def _merged_ips_pairs(deck: Deck) -> list[tuple[_IpsPair, _IpsPair]] | None:
     "error",
     "merged IPS contact pairs need Mohr-Coulomb friction all with or all without softening",
     source="src/contacts/contact_.f90:2383-2393,2457-2477 (merged_master_faces, compatible_interactions, "
-    "uncommitted numgeo-src of 06.11.2026; lines of numgeo-src d4f4389)",
+    "numgeo-src of 06.11.2026; lines of numgeo-src d4f4389)",
 )
 def merged_pairs_softening(ctx: Context) -> Iterator[Finding]:
     deck = ctx.deck
@@ -6584,7 +8288,7 @@ def water_gap_penalty(ctx: Context) -> Iterator[Finding]:
     "NG-CONT-129",
     "error",
     "water-filled gap: IPS (without doublepass), element mortar or NTN; frictionless, Coulomb or Mohr-Coulomb friction",
-    source="src/input/read_contact_pairing_.f90:322-347 (read_contact_pairing, uncommitted numgeo-src of 15.11.2026: "
+    source="src/input/read_contact_pairing_.f90:322-347 (read_contact_pairing, numgeo-src of 15.11.2026: "
     "IPS, doublepass; lines of numgeo-src d4f4389)",
 )
 def water_gap_pair(ctx: Context) -> Iterator[Finding]:
@@ -7085,8 +8789,8 @@ _NGP_OF_DIMENSION = {
 @rule(
     "NG-CONT-136",
     "error",
-    "*Contact pair: integration= removed; nigp: IPS, a number allowed for the faces of both surfaces (2D and 3D)",
-    source="src/input/read_contact_pairing_.f90:109-115,153-161,276-285 (read_contact_pairing: INTEGRATION=, NIGP); "
+    "*Contact pair: integration removed; nigp: IPS, a number allowed for the faces of both surfaces (2D and 3D)",
+    source="src/input/read_contact_pairing_.f90:109-115,153-161,276-285 (read_contact_pairing: INTEGRATION, NIGP); "
     "src/contacts/contact_.f90:4313-4333 (initialize_contact_pair); src/contacts/contact_ips_library_.f90:509-667 "
     "(contact_face_type, contact_face_allowed_ngp, contact_face_ngp_message); numgeo-src d4f4389",
 )
@@ -7094,7 +8798,7 @@ def pair_integration(ctx: Context) -> Iterator[Finding]:
     nd = _ndim(ctx)
     for kw in _model_kws(ctx.deck, "*CONTACTPAIR"):
         loc = _loc(kw, "model *Contact pair")
-        if any(t.startswith("INTEGRATION=") for t in _pair_tokens(kw)):
+        if any(t.partition("=")[0] == "INTEGRATION" for t in _pair_tokens(kw)):
             yield (
                 "*Contact pair: the option integration= is not read any more: numgeo chooses the integration of the "
                 "contact faces itself (nigp selects the number of integration points)",
@@ -7673,7 +9377,7 @@ def print_pa(ctx: Context) -> Iterator[Finding]:
 @rule(
     "NG-OUT-102",
     "error",
-    "*Frequency: a positive integer and the option first increment",
+    "*Frequency: an integer and the option first increment",
     source="src/input/read_step_.f90:2013-2024,2169-2178,2434-2443,4848-4892 (read_step, read_output_frequency)",
 )
 def output_frequency(ctx: Context) -> Iterator[Finding]:
@@ -7681,7 +9385,8 @@ def output_frequency(ctx: Context) -> Iterator[Finding]:
         for c in kw.children:
             if c.keyword != "*FREQUENCY":
                 continue
-            if c.value is None or not is_int_token(c.value) or int(c.value) < 1:
+            number = _num(c.value)  # decimals are cut off
+            if number is None or not -(2.0**31) <= number < 2.0**31:  # below 1: NG-OUT-107
                 yield (
                     f"step {st.name}: *Frequency needs =<positive integer>, got {line_text(c).lower()!r}",
                     _sloc(st, c),
@@ -7693,6 +9398,33 @@ def output_frequency(ctx: Context) -> Iterator[Finding]:
                         "the only option is first increment, numgeo stops at others",
                         _sloc(st, c),
                     )
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: J. Machacek
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-OUT-107",
+    "warning",
+    "*Frequency below 1 writes the results of every increment",
+    source="src/output/output.f90:282,352,384 (output)",
+)
+def output_frequency_below_one(ctx: Context) -> Iterator[Finding]:
+    for st, kw in _outputs(ctx.deck):
+        for c in kw.children:
+            number = _num(c.value) if c.keyword == "*FREQUENCY" else None
+            if number is not None and -(2.0**31) <= number < 1.0:
+                yield (
+                    f"step {st.name}: numgeo writes the results of every increment with {line_text(c).lower()!r}, "
+                    "as with *Frequency = 1",
+                    _sloc(st, c),
+                )
 
 
 @rule(

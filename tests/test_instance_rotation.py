@@ -14,6 +14,7 @@
 #
 # History
 # 22.12.2026, J. Machacek - Initial version
+# 30.12.2026, J. Machacek - Own ids for the axis of a rotation (NG-READ-PART-012, NG-READ-PART-013)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Rotation and translation of instances (``*Instance``) in the reader."""
 
@@ -86,8 +87,8 @@ def test_rotation_in_space():
 @pytest.mark.parametrize(
     ("row", "issue"),
     [
-        ("1., 0., 0., 1., 0., 0., 90.", "NG-READ-PART-010"),
-        ("0., 0., 0., 1., 0., 0., 90.", "NG-READ-PART-011"),
+        ("1., 0., 0., 1., 0., 0., 90.", "NG-READ-PART-012"),
+        ("0., 0., 0., 1., 0., 0., 90.", "NG-READ-PART-013"),
     ],
 )
 def test_axis_refused_by_numgeo(row, issue):

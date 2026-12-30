@@ -30,3 +30,7 @@ The following optional statements can be made:
     The frequency in terms of increments at which a smoothing is performed. No subsequent line exists.
 
 Either `time` or `frequency` has to be defined.
+
+!!! note "Regularisation of strain softening"
+
+    `*Non-local` smooths a state variable at given times and overwrites it. It does not regularise strain softening. For this purpose use the material model [Mohr-Coulomb-2-nonlocal](material/mechanical/mohr_coulomb.md#mohr-coulomb-2-nonlocal), which evaluates the mean value of the plastic strain in every iteration and keeps the local value.

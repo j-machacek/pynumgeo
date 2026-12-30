@@ -15,6 +15,7 @@
 # History
 # 27.10.2026, J. Machacek - Initial version
 # 03.11.2026, J. Machacek - Sections with *Assign material, from-file
+# 30.12.2026, J. Machacek - Names compared with ASCII letters in upper case, as in numgeo
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Differences between two decks as numgeo reads them, for people and tests.
 
@@ -41,13 +42,14 @@ import numpy as np
 
 from pynumgeo.deck.deck import Deck, Section
 from pynumgeo.deck.keyword import Keyword, Token
+from pynumgeo.io.lexer import upper_ascii
 from pynumgeo.io.numbers import is_number, parse_real
 
 __all__ = ["diff"]
 
 
 def _up(v: str | None) -> str | None:
-    return None if v is None else v.upper().replace(" ", "")
+    return None if v is None else upper_ascii(v).replace(" ", "")
 
 
 def _feq(a: float, b: float, rtol: float) -> bool:
@@ -141,7 +143,7 @@ def diff(a: Deck, b: Deck, *, rtol: float = 0.0) -> list[str]:
     """
     out: list[str] = []
     _mesh(a, b, rtol, out)
-    if [x.name.upper() for x in a.amplitudes] != [x.name.upper() for x in b.amplitudes]:
+    if [_up(x.name) for x in a.amplitudes] != [_up(x.name) for x in b.amplitudes]:
         out.append(f"amplitudes {[x.name for x in a.amplitudes]} != {[x.name for x in b.amplitudes]}")
     else:
         for aa, ab in zip(a.amplitudes, b.amplitudes, strict=True):
@@ -152,7 +154,7 @@ def diff(a: Deck, b: Deck, *, rtol: float = 0.0) -> list[str]:
                 rtol,
                 out,
             )
-    if [x.name.upper() for x in a.materials] != [x.name.upper() for x in b.materials]:
+    if [_up(x.name) for x in a.materials] != [_up(x.name) for x in b.materials]:
         out.append(f"materials {[x.name for x in a.materials]} != {[x.name for x in b.materials]}")
     else:
         for ma, mb in zip(a.materials, b.materials, strict=True):
@@ -168,7 +170,7 @@ def diff(a: Deck, b: Deck, *, rtol: float = 0.0) -> list[str]:
 
         out.append(f"assignments {[what(s) for s in a.sections]} != {[what(s) for s in b.sections]}")
     _keywords(a.keywords, b.keywords, "model", rtol, out)
-    if [s.name.upper() for s in a.steps] != [s.name.upper() for s in b.steps]:
+    if [_up(s.name) for s in a.steps] != [_up(s.name) for s in b.steps]:
         out.append(f"steps {[s.name for s in a.steps]} != {[s.name for s in b.steps]}")
         return out
     for x, y in zip(a.steps, b.steps, strict=True):

@@ -25,4 +25,14 @@ To define the interaction between two or more bodies in numgeo
     *Contact options, Name=<interaction name>, [clearance=<normal contact distance>], [ Check Disp = <Fraction of contact length>], [ Check Dist = <Fraction of contact length>]
     ```
 
+4. Optionally change the [penalty factors](./contact-penalty.md) in a step:
+
+    ```numgeo
+    *Contact penalty, instant | ramp | amplitude=<name> [, shear]
+    <surface>, <penalty factor>
+    ```
+
+!!! note "Partially saturated soils"
+    Models with contact pairs use the [saturation profile between the nodes](../../theory/solution-method/unsaturated-flow.md#saturation-profile-between-the-nodes) only in 4-node quadrilaterals and 8-node hexahedra whose edges are inclined by up to 45° to the direction of gravity. The other elements are evaluated at the nodes or at the integration points, and the log file contains a warning ([`*Hydraulic evaluation`](../material/hydraulic/index.md#optional-settings)).
+
 The sub-keywords following are given in the following Sections.

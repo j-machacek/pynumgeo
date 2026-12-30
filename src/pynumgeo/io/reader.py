@@ -29,6 +29,14 @@
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Solver, Schwarz, local=
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - Values numgeo cannot read are reported everywhere (inc=, maxiter= and miniter= of *Step,
+#                           generate and find lines of sets, lines of *Instance, labels outside the range of its
+#                           integers); integers with decimals are cut off as in numgeo; number of coordinates of the
+#                           *Node lines and of a translation of *Instance; options of *Material that change
+#                           the name or the phases; own ids for the axis of a rotation (NG-READ-PART-012 and
+#                           NG-READ-PART-013, before NG-READ-PART-010 and NG-READ-PART-011); inc= outside the range
+#                           of numgeo's integers is kept (NG-STEP-101, NG-STEP-012); names compared with ASCII letters
+#                           in upper case
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Read a numgeo input file into a :class:`~pynumgeo.deck.Deck`.
 
@@ -75,6 +83,7 @@ from pynumgeo.io.lexer import (
     _strip_comment,
     preprocess,
     preprocess_text,
+    upper_ascii,
 )
 from pynumgeo.io.numbers import is_number, parse_real, to_token
 from pynumgeo.io.syntax import _ENDS, MATERIAL_CHILDREN, KeywordBlock, Option, parse_blocks, split_options
@@ -140,6 +149,47 @@ def data_tokens(line: str) -> list[Token] | None:
     return [to_token(c) for c in split_options(cased)]
 
 
+_MAX_INT = 2**31 - 1  # numgeo stores labels and counters in 4 bytes (src/tools/precision_.f90:35,40)
+_MAX_GENERATED = 100_000_000  # labels of one generate line
+_GENERATE = "first, last, increment"
+
+
+def _integer(text: str) -> int:
+    """An integer as numgeo reads it (list-directed, 4 bytes): decimals are cut off.
+
+    >>> [_integer(t) for t in ("10", "10.", "2.9", "1e2")]
+    [10, 10, 2, 100]
+
+    Raises:
+        ValueError: if numgeo cannot read the text as an integer.
+    """
+    n = _whole(text)
+    if abs(n) > _MAX_INT:
+        raise ValueError(f"outside the range of numgeo's integers: {n}")
+    return n
+
+
+def _whole(text: str) -> int:
+    """A number without its decimals, of any size.
+
+    Raises:
+        ValueError: if numgeo cannot read the text as a number.
+    """
+    return int(text) if text.isdecimal() else int(_finite(text))
+
+
+def _finite(text: str) -> float:
+    """A real as numgeo reads it.
+
+    Raises:
+        ValueError: if the text is not a number or the number is too large.
+    """
+    x = parse_real(text)
+    if not math.isfinite(x):
+        raise ValueError(f"too large: {text!r}")
+    return x
+
+
 def _rows(b: KeywordBlock) -> list[list[Token]]:
     return [[to_token(c) for c in cased] for _, _, cased in b.data_tokens()]
 
@@ -186,6 +236,8 @@ class _Reader:
         self.flattened = False
         self.pending_assembly_sets: list[tuple[str, NodeSet | ElementSet, str | None]] = []
         self.scope_sections: list[tuple[Section, _Scope]] = []  # sections in a part or instance, owner of the set
+        self.node_widths: dict[int, tuple[str, KeywordBlock]] = {}  # number of coordinates: first *Node line with it
+        self.translations: list[tuple[int, str, str, KeywordBlock]] = []  # number of values, instance, line
 
     def issue(self, id: str, severity: str, msg: str, b: KeywordBlock | None = None, **kw: str) -> None:
         self.issues.append(Issue(id, severity, msg, _loc(b) if b else None, b.keyword if b else None, **kw))  # type: ignore[arg-type]
@@ -214,6 +266,8 @@ class _Reader:
             self.issue("NG-READ-PART-002", "error", "*Part/*Instance without *End assembly")
             self.flatten()
         m = self.deck.mesh
+        self.check_node_widths()
+        self.check_translations()
         if m.node_count and m.coords.shape[1] == 3 and _model_ndim(m, self.cat) == 2:
             # numgeo reads only label, x1, x2 in 2D models (read_nodes_.f90:115-121)
             if np.any(m.coords[:, 2] != 0.0):
@@ -235,7 +289,7 @@ class _Reader:
             return True
         if k == "*PART":
             self.scope = _Scope("part", (b.options[0].value_cased if b.options else "") or "")
-            self.parts[self.scope.name.upper()] = self.scope
+            self.parts[upper_ascii(self.scope.name)] = self.scope
             for c in b.children:
                 if c.keyword != "*ENDPART":
                     self.block(c)
@@ -303,15 +357,54 @@ class _Reader:
         labels, coords = [], []
         for ln, toks, _ in b.data_tokens():
             try:
-                labels.append(int(toks[0]))
-                coords.append([parse_real(t) for t in toks[1:]])
+                label, x = _integer(toks[0]), [_finite(t) for t in toks[1:]]
             except ValueError:
                 self.issue("NG-READ-MESH-012", "error", f"cannot read node line {ln.cased!r}", b)
+                continue
+            self.node_widths.setdefault(len(x), (ln.cased, b))
+            labels.append(label)
+            coords.append(x[:3])
         if not labels:
             return
         width = max(len(c) for c in coords)
         arr = np.array([c + [0.0] * (width - len(c)) for c in coords], dtype=np.float64)
         self.mesh.add_nodes(arr, labels)
+
+    # 30.12.2026, J. Machacek - Initial version
+    def check_node_widths(self) -> None:
+        """Report *Node lines with another number of coordinates than the model has dimensions: missing coordinates stop
+        numgeo, further ones in a 3D model only. A third coordinate in a 2D model is common (NG-READ-MESH-013)."""
+        if not self.deck.mesh.blocks:
+            return
+        nd = _model_ndim(self.deck.mesh, self.cat)
+        for n, (line, b) in sorted(self.node_widths.items()):
+            if n == nd or (nd == 2 and n == 3):
+                continue
+            stops = n < nd or nd == 3
+            self.issue(
+                "NG-READ-MESH-044",
+                "error" if stops else "warning",
+                f"node line {line!r} has {n} coordinates in a {nd}D model"
+                + (" (numgeo stops)" if stops else "; numgeo reads the first two"),
+                b,
+                source="src/input/read_nodes_.f90:111-134",
+            )
+
+    # 30.12.2026, J. Machacek - Initial version
+    def check_translations(self) -> None:
+        """Report translations of *Instance with another number of values than the model has dimensions."""
+        if not self.deck.mesh.blocks:
+            return
+        nd = _model_ndim(self.deck.mesh, self.cat)
+        for n, name, line, b in self.translations:
+            if n != nd:
+                self.issue(
+                    "NG-READ-PART-008",
+                    "error",
+                    f"instance {name}: the translation {line!r} has {n} values in a {nd}D model (numgeo stops)",
+                    b,
+                    source="src/input/read_instance_.f90:90-105",
+                )
 
     def elements(self, b: KeywordBlock) -> None:
         if self.scope is not None:
@@ -357,7 +450,7 @@ class _Reader:
         pending: list[int] | None = None
         for ln, toks, _ in b.data_tokens():
             try:
-                vals = [int(t) for t in toks if t != ""]
+                vals = [_integer(t) for t in toks if t != ""]
             except ValueError:
                 self.issue("NG-READ-MESH-022", "error", f"cannot read element line {ln.cased!r}", b)
                 continue
@@ -433,36 +526,58 @@ class _Reader:
             )
         values: list[float] = []
         members: list[int] = []
+        generated: np.ndarray | None = None
         rows = [toks for _, toks, _ in b.data_tokens()]
         if "FIND" in flags:
             kind = "boundingbox" if "BOUNDINGBOX" in flags else "cylinder" if "CYLINDER" in flags else "find"
-            values = [parse_real(t) for r in rows[:1] for t in r if t != ""]
+            try:
+                values = [_finite(t) for r in rows[:1] for t in r if t != ""]
+            except ValueError:
+                self.issue("NG-READ-MESH-045", "error", f"cannot read the coordinates {b.data[0].cased!r} of {what}", b)
+                return
             if len(rows) > 1:
                 self.issue("NG-READ-MESH-033", "error", "a find set reads one data line; numgeo stops at the second", b)
         elif "GENERATE" in flags:
-            lines = [[int(t) for t in r if t != ""] for r in rows]
+            lines: list[list[int]] = []
+            for ln, r in zip(b.data, rows, strict=True):
+                try:
+                    lines.append([_integer(t) for t in r if t != ""])
+                except ValueError:
+                    self.issue("NG-READ-MESH-034", "error", f"cannot read generate line {ln.cased!r}: {_GENERATE}", b)
+                    return
             if not lines or any(len(v) != 3 for v in lines):
-                self.issue("NG-READ-MESH-034", "error", "generate needs exactly first, last, increment per line", b)
+                self.issue("NG-READ-MESH-034", "error", f"generate needs exactly {_GENERATE} per line", b)
                 return
-            members = [i for a, z, inc in lines if inc > 0 for i in range(a, z + 1, inc)]
+            for a, z, inc in lines:
+                if inc <= 0 or z < a or (z - a) // inc >= _MAX_GENERATED:
+                    self.issue(
+                        "NG-READ-MESH-034",
+                        "error",
+                        f"generate {a}, {z}, {inc}: "
+                        + ("more labels than a model can have" if inc > 0 and z > a else "no labels (numgeo stops)"),
+                        b,
+                        source="src/input/read_generate_set_.f90:53-60",
+                    )
+                    return
+            generated = np.concatenate([np.arange(a, z + 1, inc, dtype=np.int64) for a, z, inc in lines])
             if len(lines) == 1:
                 kind = "generate"
                 values = [float(v) for v in lines[0]]
             else:  # several lines give one list, numgeo uses a repeated member once
-                members = list(dict.fromkeys(members))
+                generated = generated[np.sort(np.unique(generated, return_index=True)[1])]
         else:
             for r in rows:
                 for t in r:
                     if t == "":
                         continue
                     try:
-                        members.append(int(t))
+                        members.append(_integer(t))
                     except ValueError:
                         self.issue("NG-READ-MESH-035", "error", f"set member {t!r} is not a label", b)
         s = cls(
             name=name,
             kind=kind,
-            members=np.array(members, dtype=np.int64),
+            members=np.array(members, dtype=np.int64) if generated is None else generated,
             values=values,
             internal="INTERNAL" in flags,
             instance=instance,
@@ -571,13 +686,21 @@ class _Reader:
             self.issue("NG-READ-PART-001", "error", "*Instance needs name= and part=", b)
             return
         sc = _Scope("instance", name, part)
-        p = self.parts.get(part.upper())
+        p = self.parts.get(upper_ascii(part))
         if p is None:
             self.issue("NG-READ-PART-005", "error", f"*Instance refers to unknown part {part!r}", b)
         elif p.has_mesh:  # meshed on part: the instance gets the part's mesh
             sc.mesh = _copy_mesh(p.mesh)
             sc.has_mesh = True
-        sc.transform = [[parse_real(t) for t in toks if t != ""] for _, toks, _ in b.data_tokens()]
+        for ln, toks, _ in b.data_tokens():
+            try:
+                row = [_finite(t) if t != "" else 0.0 for t in toks]
+            except ValueError:
+                self.issue("NG-READ-PART-014", "error", f"instance {name}: cannot read the line {ln.cased!r}", b)
+                continue
+            sc.transform.append(row)
+            if len(row) in (2, 3):  # other numbers: _transform
+                self.translations.append((len(row), name, ln.cased, b))
         self.instances.append(sc)
         prev, self.scope = self.scope, sc
         for c in b.children:
@@ -635,12 +758,12 @@ class _Reader:
             for sf in m.surfaces:
                 rows = [tuple([prefix + r[0], *r[1:]]) if r else r for r in sf.rows]
                 target.surfaces.append(Surface(sf.name, sf.type, rows))
-            self.offsets[sc.name.upper()] = (node_off, el_off)
+            self.offsets[upper_ascii(sc.name)] = (node_off, el_off)
             node_off += int(m.node_labels.max()) if n else 0
             el_off += int(m.element_labels.max()) if m.element_count else 0
         for section, owner in self.scope_sections:
             for sc in self.instances:
-                if sc is owner or (owner.kind == "part" and (sc.part or "").upper() == owner.name.upper()):
+                if sc is owner or (owner.kind == "part" and upper_ascii(sc.part or "") == upper_ascii(owner.name)):
                     section.elset = f"{sc.name}.{section.elset}"
                     break
         self.scope_sections = []
@@ -651,7 +774,7 @@ class _Reader:
         self.pending_assembly_sets = []
 
     def relabel_assembly_set(self, key: str, s: NodeSet | ElementSet, inst: str) -> None:
-        off = self.offsets.get(inst.upper())
+        off = self.offsets.get(upper_ascii(inst))
         if off is None:
             self.issues.append(Issue("NG-READ-PART-007", "error", f"set {s.name}: unknown instance {inst!r}"))
             return
@@ -687,7 +810,7 @@ class _Reader:
         if not name or not typ:
             self.issue("NG-READ-AMPL-002", "error", "*Amplitude needs name= and type=", b)
             return
-        if name.upper() == "DEFAULT":
+        if upper_ascii(name) == "DEFAULT":
             self.issue("NG-READ-AMPL-003", "error", "the amplitude name DEFAULT is reserved by numgeo", b)
         self.deck.amplitudes.append(Amplitude(name=name, type=typ.lower(), data=_rows(b), source=_loc(b)))
 
@@ -698,15 +821,16 @@ class _Reader:
                 name = o.value_cased
             elif o.key == "PHASES":
                 try:
-                    phases = int(o.value or "")
+                    phases = _integer(o.value or "")
                 except ValueError:
                     self.issue("NG-READ-MAT-002", "error", f"phases must be an integer, got {o.value_cased!r}", b)
             else:
                 extra.append((o.key, o.value_cased))
-                self.issue("NG-READ-MAT-003", "warning", f"unexpected *Material option {o.key_cased!r}", b)
         if not name:
             self.issue("NG-READ-MAT-001", "error", "*Material needs name=", b)
             name = ""
+        else:
+            self.material_options(b, name)
         mat = Material(
             name=name,
             phases=phases,
@@ -715,6 +839,34 @@ class _Reader:
             source=_loc(b),
         )
         self.deck.materials.append(mat)
+
+    # 30.12.2026, J. Machacek - Initial version
+    def material_options(self, b: KeywordBlock, name: str) -> None:
+        """Further options of *Material, and the options in another order than name=, phases=. numgeo does not split
+        them (read_material_.f90:193-216): the name is the text after the first ``=``, with phases= up to the first
+        comma; the number of phases is the text after the ``=`` that follows this comma (also if PHASES is only a part
+        of the name)."""
+        tokens = [o.token for o in b.options]
+        text = ",".join(tokens)
+        phases = "PHASES" in text
+        read = (tokens[0] if phases else text).partition("=")[2]
+        count = ",".join(tokens[1:]).partition("=")[2].partition(",")[0] if phases else "1"
+        given = next((o.value or "" for o in b.options if o.key == "PHASES"), "1")
+        changed = []
+        if read != upper_ascii(name):
+            changed.append(f"the name {read.lower()!r}")
+        if count != given:
+            changed.append(f"the number of phases {count!r}")
+        other = ", ".join(repr(o.key_cased) for o in b.options if o.key not in ("NAME", "PHASES"))
+        if changed or other:
+            self.issue(
+                "NG-READ-MAT-003",
+                "error" if changed else "warning",
+                (f"unexpected *Material option {other}" if other else "*Material takes name=<name>, phases=<number>")
+                + (f": numgeo reads {' and '.join(changed)}" if changed else " (numgeo ignores it)"),
+                b,
+                source="src/input/read_material_.f90:193-216",
+            )
 
     def section(self, b: KeywordBlock) -> None:
         # from-file (numgeo-src 60135dc, read_solid_section_.f90:94-157): the exact token FROM-FILE; the
@@ -749,7 +901,7 @@ class _Reader:
         if self.scope is not None:
             in_part = self.scope.kind == "part"
             scopes = list(reversed(self.parts.values())) if in_part else self.instances
-            key = s.elset.upper().replace(" ", "")
+            key = upper_ascii(s.elset).replace(" ", "")
             owner = next((sc for sc in scopes if any(e.key == key for e in sc.mesh.elsets)), None)
             if owner is not None:
                 self.scope_sections.append((s, owner))
@@ -814,6 +966,7 @@ class _Reader:
     # 12.12.2026, J. Machacek - Cite the current step name check when reading a step
     # 23.12.2026, J. Machacek - Options compared by their names; nlgeom=no is off; unknown options and values are
     #                           errors as in numgeo-src 38dbaf8
+    # 30.12.2026, J. Machacek - Report values of inc=, maxiter= and miniter= that numgeo cannot read
     #
     # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
     def step(self, b: KeywordBlock) -> None:
@@ -833,18 +986,24 @@ class _Reader:
             k, v = o.key, o.value or ""
             if k == "SCALEFACTOR" and v != "" and is_number(v):
                 st["scalefactor"] = parse_real(v)
-            elif k == "MAXITER":
-                st["maxiter"] = int(parse_real(v)) if v else None
-            elif k == "MINITER":
-                st["miniter"] = int(parse_real(v)) if v else None
+            elif k in ("INC", "MAXITER", "MINITER"):
+                try:
+                    st[k.lower()] = _whole(v) if k == "INC" else _integer(v)  # inc= is read into a real
+                except ValueError:
+                    extra.append((k, o.value_cased))
+                    self.issue(
+                        "NG-READ-STEP-008",
+                        "error",
+                        f"{k.lower()}={o.value_cased or ''} is not a number numgeo can read",
+                        b,
+                        source="src/input/read_step_.f90:398-423",
+                    )
             elif k == "NLGEOM" and v in ("", "YES", "ON", "TRUE"):
                 st["nlgeom"] = True
             elif k == "NLGEOM" and v in ("NO", "OFF", "FALSE"):
                 st["nlgeom"] = False
             elif k == "NOCUTBACK":
                 st["nocutback"] = True
-            elif k == "INC":
-                st["inc"] = int(parse_real(v)) if v else None
             elif k:
                 extra.append((k, o.value_cased))
                 if k == "NLGEOM":
@@ -981,12 +1140,12 @@ def _transform(coords: np.ndarray, rows: list[list[float]], issues: list[Issue],
         length = float(np.linalg.norm(axis))
         if length <= 1e-12:
             issues.append(
-                Issue("NG-READ-PART-010", "error", f"instance {name}: the two points of the rotation axis coincide")
+                Issue("NG-READ-PART-012", "error", f"instance {name}: the two points of the rotation axis coincide")
             )
         elif d == 2 and np.any(np.abs(axis[:2] / length) > 1e-9):
             issues.append(
                 Issue(
-                    "NG-READ-PART-011",
+                    "NG-READ-PART-013",
                     "error",
                     f"instance {name}: the rotation axis has to be parallel to the z-axis in a two-dimensional model",
                 )

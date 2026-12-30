@@ -16,6 +16,8 @@
 # 26.10.2026, J. Machacek - Initial version
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - Meaning of terminated and completed for numgeo since 23.12.2026; line numbers of numgeo-src
+#                           ff1b151
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Result types of :func:`pynumgeo.solver.run`: status, step reports and solver messages.
 
@@ -58,8 +60,8 @@ class RunStatus(enum.StrEnum):
     SUCCESS = "SUCCESS"
     #: numgeo reported an error (or exited with a non-zero status, or stopped without its end marker).
     FAILED = "FAILED"
-    #: numgeo ended normally but a step did not reach its end time (e.g. ``inc=`` exhausted in an
-    #: executable older than numgeo-src 38dbaf8, src/main.f90:1461-1472) or a step was not run.
+    #: numgeo ended normally but a step did not reach its end time (e.g. ``inc=`` exhausted in an executable built
+    #: before 23.12.2026; later ones stop with an error, src/main.f90:1461-1472) or a step was not run.
     INCOMPLETE = "INCOMPLETE"
     #: the time limit was reached and the process tree was killed.
     TIMEOUT = "TIMEOUT"
@@ -133,15 +135,16 @@ class StepReport:
         name: step name (as written in the ``.sta``: upper case, blanks removed).
         t_end: end time of the step from the deck (``None`` if unknown or not a time, e.g. ``*Reduction``).
         t_reached: step time of the last accepted increment from the ``.sta`` (4 significant digits,
-            ``g11.4``, report_statistics.f90:248); ``None`` if not reported.
+            ``g11.4``, report_statistics.f90:250); ``None`` if not reported.
         increments: accepted increments.
         cutbacks: rejected attempts (a rejected attempt is followed by a line with the same increment
-            number, src/main.f90:777-816).
-        started: the step block exists in the ``.sta`` (``-> Step = ...``, report_statistics.f90:76).
-        terminated: the ``.sta`` has ``Step sucessfully terminated`` for it (report_statistics.f90:144);
-            numgeo prints it also when ``inc=`` was exhausted before ``t_end``.
+            number, src/main.f90:837-857).
+        started: the step block exists in the ``.sta`` (``-> Step = ...``, report_statistics.f90:77).
+        terminated: the ``.sta`` has ``Step sucessfully terminated`` for it (report_statistics.f90:145);
+            numgeo before 23.12.2026 prints it also when ``inc=`` was exhausted before ``t_end``.
         completed: terminated and (where verifiable) ``t_reached`` equals ``t_end`` (relative tolerance
-            ``1e-3``, the ``.sta`` prints 4 significant digits).
+            ``1e-3``, the ``.sta`` prints 4 significant digits), or the ``.log`` shows that an excess pressure
+            criterion (``PEX``) of ``*Termination`` ended the step.
         iterations: total number of equilibrium iterations (``Total number of iterations``).
         procedure: ``STATIC``, ``TRANSIENT``, ... (``Type =`` line of the ``.sta``, else the deck).
         skipped: not run in this job (restart with ``oldjob=`` continues after it).

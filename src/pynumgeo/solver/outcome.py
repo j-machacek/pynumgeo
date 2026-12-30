@@ -15,7 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 13.11.2026, J. Machacek - Note of a strength reduction step with arc-length control (end of the step, FoS)
-# 14.11.2026, J. Machacek - Line numbers of arc_length_.f90 (uncommitted numgeo-src of 14.11.2026)
+# 14.11.2026, J. Machacek - Line numbers of arc_length_.f90 (numgeo-src of 14.11.2026)
 # 20.11.2026, J. Machacek - Note of an arc-length step without plateau: factor of safety undetermined
 #                           (numgeo-src e15b379); line numbers of read_step_.f90 of numgeo-src 1f48283
 # 12.12.2026, J. Machacek - Update source references for numgeo-src db7d9c7
@@ -27,29 +27,35 @@
 #                           Schwarz, local=
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - The note of a step that ended before its end time names the stress and strain criteria of
+#                           *Termination; explicit dynamic: increments are reported by wall time; line numbers of
+#                           numgeo-src ff1b151; names compared with ASCII letters in upper case; inc= outside the
+#                           range of numgeo's integers
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Judge the outcome of a numgeo run from its files.
 
 The exit status 0 does not prove success: ``report%error`` ends with ``stop 1`` since numgeo-src 38dbaf8
 (src/report/report_error_.f90:64), older executables exit with 0 after an error, and some messages still end
 with a plain ``stop``; ``-> NUMGEO *END*`` is also written right before the dt < dtmin error
-(fem_global_estimate_current_dt_.f90:121-124); executables older than
+(fem_global_estimate_current_dt_.f90:128-133); executables older than
 numgeo-src 38dbaf8 end a step whose ``inc=`` is exhausted without a message and start the next step (now an
 error, src/main.f90:1461-1472). The decision, in this order:
 
 1. ``TIMEOUT`` if the runner killed the process at the time limit.
 2. With ``check_only``: ``INPUT_ACCEPTED`` if the ``.log`` reached ``-> PREPROCESSING *END*``
-   (database.f90:1169) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
+   (database.f90:1176) without an error before it, else ``FAILED`` (input errors) or ``CRASHED``.
 3. ``FAILED`` if numgeo reported an error: an error block or ``ERROR:`` line in the ``.log``, the
    ``Calculation stopped`` line in ``.log``/``.sta``/``.msg``/console, an error on the console, an
    unknown command-line argument or a new ``ERROR_Element_elem_<n>.sta`` (element routine failure,
-   no ``.log`` entry, e.g. element_U_.f90:491-565).
+   no ``.log`` entry, e.g. element_U_.f90:502-588).
 4. ``CRASHED`` if the process was killed by a signal / OS exception or a Fortran runtime error was
    printed.
 5. ``FAILED`` if the exit status is not 0, or the end marker ``-> NUMGEO *END*`` is missing.
 6. ``INCOMPLETE`` if a step did not run, did not terminate, or its last accepted step time is not its
    ``t_end`` (from the deck; the ``.sta`` prints 4 significant digits, so the tolerance is relative
-   ``1e-3``). A verified PEX stop can end a transient step earlier.
+   ``1e-3``). ``*Termination`` can end a step earlier: a stop at an excess pressure (``PEX``) is verified with the
+   record in the ``.log``, and the step counts as completed. For a stress or strain component numgeo writes no record:
+   the step stays incomplete, and its note names the criterion (main.f90:1323-1326,1384).
 7. ``SUCCESS`` otherwise. New ``ERROR_Material_elem_<n>.sta`` files are warnings only (most material
    routines continue with a cutback).
 
@@ -77,14 +83,18 @@ from pathlib import Path
 
 from pynumgeo.deck.deck import Deck
 from pynumgeo.deck.keyword import Keyword
+from pynumgeo.io.lexer import upper_ascii
 from pynumgeo.solver import logs
 from pynumgeo.solver.messages import classify, normalise_text, rules_for_source
 from pynumgeo.solver.result import MessageSeverity, Phase, RunResult, RunStatus, SolverMessage, StepReport
 
 __all__ = ["DeckStep", "RunFacts", "assess", "deck_steps", "judge", "restart_step_of"]
 
-#: Default of ``*Step, inc=`` (src/input/read_step_.f90:400).
+#: Default of ``*Step, inc=`` (src/input/read_step_.f90:404).
 DEFAULT_MAXINC = 1_000_000
+_INT_RANGE = 2**31  # integers of numgeo have 4 bytes (src/tools/precision_.f90:35,40)
+#: Stress and strain components of ``*Termination`` (src/fem/fem_global_early_termination_.f90:349-393).
+_STOP_COMPONENTS = frozenset(q + c for q in "SE" for c in ("11", "22", "33", "12", "13", "23"))
 _ELEMENT_DUMP = "ERROR_Element_elem_"
 _MATERIAL_DUMP = "ERROR_Material_elem_"
 _NTSTATUS = {
@@ -124,14 +134,15 @@ def _num(v: object) -> float | None:
 #
 # History
 # 12.12.2026, J. Machacek - Update the sources of step limits and procedure defaults
+# 30.12.2026, J. Machacek - Line numbers of numgeo-src ff1b151
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def deck_steps(deck: Deck) -> list[DeckStep]:
-    """End time and increment limit of every step (src/input/read_step_.f90:424-706).
+    """End time and increment limit of every step (src/input/read_step_.f90:396-705).
 
     ``t_end`` is the second value of the procedure's data line (``*Static``, ``*Transient``,
-    ``*Transient-critical``, ``*Dynamic``, ``*Explicit dynamic``), 1.0 for ``*Geostatic`` (:369-372) and
-    ``None`` for ``*Reduction`` (its "time" counts increments, :415-418).
+    ``*Transient-critical``, ``*Dynamic``, ``*Explicit dynamic``), 1.0 for ``*Geostatic`` (:435-442) and
+    ``None`` for ``*Reduction`` (its "time" counts increments, :474-478).
     """
     out: list[DeckStep] = []
     for s in deck.steps:
@@ -145,8 +156,10 @@ def deck_steps(deck: Deck) -> list[DeckStep]:
             row = s.procedure.data[0] if s.procedure.data else []
             t_end = _num(row[1]) if len(row) >= 2 else None
         maxinc = int(s.inc) if s.inc is not None else DEFAULT_MAXINC
+        if not -_INT_RANGE <= maxinc < _INT_RANGE:
+            maxinc = -_INT_RANGE  # numgeo reads a real and converts it (read_step_.f90:402-403)
         if proc.startswith("EXPLICITDYNAMIC"):
-            maxinc = max(maxinc, DEFAULT_MAXINC)  # read_step_.f90:587-590
+            maxinc = max(maxinc, DEFAULT_MAXINC)  # read_step_.f90:588-591
         out.append(DeckStep(s.name, proc, t_end, maxinc, bool(s.nocutback)))
     return out
 
@@ -156,7 +169,7 @@ def _procedure_key(kw: Keyword) -> str:
 
 
 def _name_key(name: str) -> str:
-    return name.upper().replace(" ", "")
+    return upper_ascii(name).replace(" ", "")
 
 
 @dataclass
@@ -271,7 +284,7 @@ def judge(workdir: Path, job: str, deck: Deck | None, facts: RunFacts) -> RunRes
                 "Calculation stopped due to an error! :-( (no message text found)",
                 "/".join(where),
                 file="src/report/report_error_.f90",
-                line=43,
+                line=45,
                 routine="report_error",
             )
         )
@@ -525,6 +538,8 @@ def _steps(
         notes.append(f"the .sta has a step {b.name!r} that is not in the deck")
     if log.pex_stops and deck is not None and not no_sta:
         _check_pressure_stops(deck, reports, log.pex_stops)
+    if deck is not None and not no_sta:
+        _note_component_stops(deck, dsteps, reports)
     return reports, notes
 
 
@@ -560,6 +575,33 @@ def _check_pressure_stops(deck: Deck, reports: list[StepReport], stops: list[tup
             i = matches[0]
             note = f"PEX {group}: max absolute excess pressure {peak:g} <= {limit:g} at step time {time:g}"
             reports[i] = replace(reports[i], completed=True, note=note)
+
+
+def _note_component_stops(deck: Deck, dsteps: list[DeckStep], reports: list[StepReport]) -> None:
+    """Name the stress and strain criteria of ``*Termination`` in the note of a step that terminated before its end time
+    with fewer increments than ``inc=`` (src/fem/fem_global_early_termination_.f90). numgeo writes no record of such a
+    stop, so the step is not counted as completed."""
+    for i, (step, ds, report) in enumerate(zip(deck.steps, dsteps, reports, strict=True)):
+        if (
+            report.completed
+            or not report.terminated
+            or report.t_reached is None
+            or report.t_end is None
+            or report.increments is None
+            or report.increments >= ds.maxinc
+        ):
+            continue
+        criteria = [
+            f"{str(row[1]).upper().strip()} of {str(row[0]).strip()}, limit {limit:g}"
+            for item in step.items
+            if isinstance(item, Keyword) and item.keyword == "*TERMINATION"
+            for row in item.data
+            if len(row) >= 3
+            and str(row[1]).upper().strip() in _STOP_COMPONENTS
+            and (limit := logs.fortran_float(str(row[2]))) is not None
+        ]
+        if criteria:
+            reports[i] = replace(report, note=f"{report.note}, by *Termination ({' or '.join(criteria)})")
 
 
 def _not_run(index: int, ds: DeckStep | None, note: str | None, skipped: bool | None) -> StepReport:
@@ -621,6 +663,7 @@ def _align(dsteps: list[DeckStep], blocks: list[logs.StaStep], restart: bool, re
 #
 # History
 # 12.12.2026, J. Machacek - Cite the current explicit increment and end-of-step checks
+# 30.12.2026, J. Machacek - Explicit dynamic: the increments are reported by wall time
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def _step_report(index: int, b: logs.StaStep, ds: DeckStep | None, no_sta: bool) -> StepReport:
@@ -645,8 +688,8 @@ def _step_report(index: int, b: logs.StaStep, ds: DeckStep | None, no_sta: bool)
         cutbacks = None
         completed = b.terminated
         note = (
-            "explicit dynamic: the .sta reports an increment only every 60 s CPU time "
-            "(report_statistics.f90:351); t_reached is a lower bound, the end time was not verified"
+            "explicit dynamic: the .sta reports the first increment and then one after each 60 s of wall time "
+            "(report_statistics.f90:350-355); t_reached is a lower bound, the end time was not verified"
         )
     elif reduction:
         fos = accepted[-1].total_time if accepted else None
@@ -670,8 +713,9 @@ def _step_report(index: int, b: logs.StaStep, ds: DeckStep | None, no_sta: bool)
             note = f"ended at step time {at} of t_end {t_end:g} after {increments} increments"
             if ds is not None and increments is not None and increments >= ds.maxinc:
                 note += (
-                    f": the maximum number of increments (inc={ds.maxinc}) was exhausted; numgeo stops with "
-                    "an error, older executables continue without a message (src/main.f90:1461-1472)"
+                    f": the maximum number of increments (inc={ds.maxinc}) was exhausted; numgeo built since "
+                    "23.12.2026 stops with an error, older executables continue without a message "
+                    "(src/main.f90:1461-1472)"
                 )
     return StepReport(
         index=index,

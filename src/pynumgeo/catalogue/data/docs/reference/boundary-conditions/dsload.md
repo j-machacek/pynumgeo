@@ -13,7 +13,13 @@ Heat flux and film exchange on u-T solids are defined using [`HFi` under `*Dload
 
     Surfaces can contain the faces `F1` and `F2` of shell elements. The labels `P`, `X`, `Y` and `Z` are available for them, see [Shell elements](#shell-elements).
 
+!!! note "Beams and trusses"
+
+    Beams carry only two of the surface loads: the [hydrostatic and triangular pressure](#hydrostatic-and-triangular-pressure) `HP` on the faces `F1` and `F2` of `U2-BEAM` and `U3-BEAM` (element-based surface, see [Plane beam faces](../surface.md#plane-beam-faces)) and the [springs](#springs) `spring-ground-x`, `-y`, `-z` and their `-tabular` variants on `U2-BEAM`, `U3-BEAM` and `U2-BEAM-3D`. Trusses carry no surface load. If a surface with beams or trusses carries another load, numgeo stops with an error message when the input file is read. A uniform pressure $p$ on a beam face is `HP` with $p$ at both coordinates, e.g. `wall, HP, Y, -10.0, 0.0, -10.0, 18.0`.
+
 - `<option>`: Specify how the load should be applied. The load can either be applied:
+
+    - using a [moving footprint](#moving-pressure-and-traction) with time-stamped positions and optional rotations
 
     - instantaneously (without any temporal delay) using `<option> = instant`
 
@@ -59,6 +65,78 @@ Distributed load acting perpendicular to the surface face.
 ```
 
 Positive values for `Pi` act along the outward face normal (mechanical sign convention, tension is positive).
+
+------
+
+## Moving pressure and traction
+
+Use one named surface and a path in step time to move a uniformly loaded footprint through an arbitrary sequence of positions.
+The footprint is the intersection of the selected reference surface with a moving rectangle in 2D or a moving box in 3D.
+Only active faces contribute. Motion, turning, dwell, reversal and changes of magnitude can all occur within one step.
+
+### Input
+
+For plane strain and axisymmetry use
+
+```numgeo
+*Dsload, moving
+<surface>, <P or X or Y>, <signed magnitude>
+<size x>, <size y>
+<step time>, <x>, <y>, <factor> [, <angle>]
+<step time>, <x>, <y>, <factor> [, <angle>]
+```
+
+In three dimensions use
+
+```numgeo
+*Dsload, moving
+<surface>, <P or X or Y or Z>, <signed magnitude>
+<size x>, <size y>, <size z>
+<step time>, <x>, <y>, <z>, <factor> [, <yaw>, <pitch>, <roll>]
+<step time>, <x>, <y>, <z>, <factor> [, <yaw>, <pitch>, <roll>]
+```
+
+* Supply **full positive side lengths** along the footprint's local axes in model length units. Choose sufficient thickness to reach the intended face. The box can load multiple faces of the selected surface at once. Thickness does not multiply the pressure.
+* Supply at least two rows. Start at zero, increase time strictly, and cover the entire step. Times are local to the step. The centre, factor and angles vary linearly between consecutive rows. The instantaneous magnitude is the signed magnitude multiplied by the factor. Repeat a centre to dwell. Enter a zero factor to unload.
+* Omit angles from every row for a fixed global orientation. Otherwise include all angles in every row, in degrees. The 2D angle is positive counterclockwise. In 3D the rotation from local to model axes is $R_z(\mathrm{yaw}) R_y(\mathrm{pitch}) R_x(\mathrm{roll})$. Angles are interpolated as written. For a short positive turn from 350° to 10°, write 350° and 370°.
+* The option uses the **reference configuration**, including in a geometrically nonlinear step. Pressure acts along the reference normal. Prescribe the orientation independently of the direction of travel. Use the factor column for the loading history. Use a separate keyword for each additional footprint.
+* The footprint moves in a static, transient or dynamic step. The time increment is limited at the next waypoint and by a bound on the travel of the box corners (half the shortest side per increment). Allow enough increments and a sufficiently small minimum increment. Use a finer time resolution where required by the mesh, the response or the motion. Compare with a refined run.
+* Repeat the load definition in every step in which it acts. On restarting at a completed step, the next path begins at step time zero. During a retry the load is evaluated at the new trial time.
+
+### Directions and units
+
+The signs follow the corresponding full-face loads. Use pressure units for a solid or shell, with the same model units as the existing surface load.
+
+| Label | Positive direction |
+| --- | --- |
+| `P` | Outward normal of the solid face. For shells, the positive normal on F1 and the opposite normal on F2. Use a negative pressure for compression. |
+| `X`, `Y` in 2D | Positive global axis |
+| `X`, `Y`, `Z` on a 3D continuum | **Negative** global axis, following the [Cartesian traction convention](dload.md#traction-in-global-direction) |
+| `X`, `Y`, `Z` on a shell | Positive global axis on either face |
+
+In plane strain a strip represents a load per unit out-of-plane depth. In axisymmetry x is radius and y is axial position.
+The loaded part of a meridian generates a complete ring or band. The solver includes $2\pi r$. A vehicle passing at a single azimuth requires a 3D model.
+
+### Example of a turn on a horizontal surface
+
+The following example assumes a surface named `Track` in the plane z = 1 m and a step of duration 1 s. The first point is the centre of a 0.18 m by 0.08 m patch. The pressure changes from −12 kPa to −6 kPa and back as the box turns through 90°.
+
+```numgeo
+*Dsload, moving
+Track, P, -12
+0.18, 0.08, 0.20
+0,   0.18, 0.18, 1, 1,   0, 0, 0
+0.5, 0.40, 0.18, 1, 0.5, 45, 0, 0
+1,   0.40, 0.40, 1, 1,  90, 0, 0
+```
+
+For a full footprint on an upward-facing, flat receiver the vertical resultant is −0.1728 kN at both endpoints and −0.0864 kN halfway through the step. Only the overlap contributes when the footprint enters or leaves the surface. Pressure is never rescaled to maintain a total force.
+
+### Integration and limits
+
+The solver locates edge intersections on linear and quadratic 2D faces. In 3D it clips in natural coordinates and integrates the original element shape functions and the reference area vector over the loaded part of triangular and quadrilateral faces. This includes the six-node faces of ten-node tetrahedra. Curved boundary crossings are subdivided using bounds on the mapped coordinates. The geometric tolerance uses one millionth of the corresponding box dimension with a floor for coordinate roundoff. This bounds the clipping approximation locally. It is not a bound on the global solution error.
+
+Shell loads enter the element before any internal centre-node condensation. Split embedded host faces are unsupported. Use separate model changes to remove or add material. Moving pressure does not advance a contact surface, change contact clearance or excavate soil.
 
 ------
 
@@ -150,6 +228,8 @@ ground, HP, X, -40.0, 10.0, 0.0, 14.0
 ```
 
 * `instant`, `ramp` and `amplitude=<amplitude name>` scale the pressure. The options `user` and `side` are not available.
+* For [plane beam faces](../surface.md#plane-beam-faces) use `HP` on the exposed segments of `U2-BEAM` or `U3-BEAM`. A negative pressure acts into the selected face. The load acts through the axis. Two Gauss points on a linear segment and three on a quadratic segment integrate the pressure and its first moment. Split the beam at water levels and excavation levels. Avoid double loading an active wet interface. Use an element-based surface: a node set does not define the loaded side, and numgeo stops if `HP` acts on a node-based surface which covers a beam.
+
 * The load is available for the faces of 2D, axisymmetric and 3D continuum elements. It is not available for shell elements and for faces of elements cut by an [embedded shell](../embedded-regions/interaction-surface-plate.md) (`host=split`); numgeo stops with an error message.
 * The pressure is evaluated at the integration points of the face from their coordinate, with the integration rule of the uniform pressure. **The coordinates `<c1>` and `<c2>` should coincide with element boundaries.** The resultant force is then exact for plane faces, and so is its line of action for elements with full integration. A face which is crossed by one of the two coordinates is loaded at its integration points inside the interval only: with three elements over the loaded height the resultant deviated by 0.3 to 3.6 % in the verification, the more the larger the pressure at the crossed coordinate.
 * Faces with a single integration point (linear triangles and tetrahedra, linear quadrilaterals with reduced integration) carry the pressure of their centre as a uniform pressure: the resultant is exact in plane strain and 3D, its line of action and, in axisymmetric models, the resultant itself deviate by a term which decreases with the square of the element size (4 to 6 % with two to three elements over the loaded length).
@@ -217,7 +297,7 @@ The nodal spring force is obtained by numerical integration of $f = k(\boldsymbo
     Springs that are defined as distributed surface loads (`DSloads`) attach at the integration points of the element edges/faces forming the surface to which they are assigned to. The resulting nodal forces are obtained by means of numerical integration. 
 
     <p align="center" markdown>
-        <img src="./assets/dsload-spring.png" width=100%/><br>
+        <img src="./assets/dsload-spring.webp" width=100%/><br>
         <em> Figure 1: Examples of springs assigned to surfaces using the `DSload` keyword. </em>
     </p>
 
@@ -253,7 +333,7 @@ Appending `-tabular` to a global-direction spring label replaces the constant st
 At every Newton iteration, the current (relative) displacement is looked up in the table; both the interpolated force and the local secant slope of the active table segment are used directly as the spring force and its consistent tangent stiffness, respectively. No additional linearisation step is required, and full quadratic Newton convergence is retained even through table segments of very different local stiffness (e.g. a near-flat, fully mobilised plateau).
 
 <p align="center" markdown id="fig-tabular">
-    <img src="./assets/dsload-spring-beam.png" width=100%/><br>
+    <img src="./assets/dsload-spring-beam.webp" width=100%/><br>
     <em> Figure 2: Tabular (nonlinear) spring assigned to a beam by means of a `SPRING-GROUND-*-tabular` load, reading a force-displacement curve from a text file. Note: the label shown in this figure, <code>spring-n-Fu</code>, reflects an earlier, pre-release naming convention; the current keyword for the case depicted (a beam supported by a nonlinear tabular spring) is <code>spring-ground-y-tabular</code> (or <code>-X</code>/<code>-Z</code>, depending on the direction of action), as described in this section. </em>
 </p>
 
@@ -357,9 +437,13 @@ A special boundary condition is needed if the phreatic surface reaches an open, 
 <surface name>, drainage-w, <magnitude>
 ```
 
-The `<magnitude>` can be approximated as $s_k \dfrac{k^{sat}}{\gamma_w}$
+At nodes with a positive pore water pressure $p^w$, the outflow per area is
 
-Where $s_k$ is a scaling factor usually in the range of $10^3 \leq s_k \leq 10^4$, $k^{sat}$ is the saturated hydraulic conductivity and $\gamma_w$ is the unit weight of water. numgeo divides the `<magnitude>` by the characteristic element size $c$ of the underlying finite element, which is determined automatically from the area (2D) or the volume (3D) of the element.
+$$
+q^w = \frac{\texttt{<magnitude>}}{c}\,(p^w)^2 ,
+$$
+
+at nodes with a negative pore water pressure it is zero. Choose the `<magnitude>` as $s_k \dfrac{k^{sat}}{\gamma_w}$ with the scaling factor $s_k$ in the range of $10^3$ to $10^4$ 1/kPa, the saturated hydraulic conductivity $k^{sat}$ and the unit weight of water $\gamma_w$. The larger the factor, the smaller the pore water pressure that remains at the draining surface. numgeo divides the `<magnitude>` by the characteristic element size $c$ of the underlying finite element, which is determined automatically from the area (2D) or the volume (3D) of the element.
 
 <div class="grid cards" markdown>
 -   :material-lightbulb-on-outline:{ .lg .middle } __Theory Manual__
@@ -367,6 +451,13 @@ Where $s_k$ is a scaling factor usually in the range of $10^3 \leq s_k \leq 10^4
     ---
 
     [:octicons-arrow-right-24: The theory behind the implementation](../../theory/external-loads/drainage-condition.md)
+
+-   :material-school:{ .lg .middle } __Tutorials__
+
+    ---
+
+    [:octicons-arrow-right-24: Muskat problem: seepage face of a dam](../../tutorial/flow/muskat-problem.md)
+
 </div>
 
 ------
@@ -390,6 +481,13 @@ A concentrated volume source [`*Cload, pw`](./cload.md) uses the opposite sign (
     ---
 
     [:octicons-arrow-right-24: The theory behind the implementation](../../theory/external-loads/flow-condition.md)
+
+-   :material-school:{ .lg .middle } __Tutorials__
+
+    ---
+
+    [:octicons-arrow-right-24: 3D groundwater flow with wells: rain on the surface](../../tutorial/flow/groundwater-3d.md)
+
 </div>
 
 ------
@@ -436,3 +534,22 @@ The loads are verified in the benchmark [Shell elements: loads](../../benchmark/
 ## Faces of elements cut by an embedded shell
 
 A surface may contain faces of host elements cut by an [embedded shell](../embedded-regions/interaction-surface-plate.md) with `host=split`. The cut elements are duplicated, one copy for each side of the shell; a surface defined by element sets receives both copies through the element sets of the original, a surface defined by nodes receives them with the face of the original. A load on such a face is shared between the two copies in proportion to the part of the face which lies on their side (face fractions, see [`*Dload`](./dload.md#faces-of-elements-cut-by-an-embedded-shell)). This holds for the labels `P`, `X`, `Y`, `Z`, `FLOW-W`, `DRAINAGE-W` and the ground springs; `T`, `SWP` and the compliant base conditions are not available on cut elements, and a surface with cut elements cannot be used in a [contact pair](../contacts/contact-pair.md). numgeo stops with an error message in these cases. A load which stops at the shell is restricted to the copies of one side with the option `side=`.
+
+## Moving line load
+
+A segment in 3D carries a signed force per unit reference length in a fixed global X, Y or Z direction. Use an element-based receiver with planar, straight-sided convex faces. A segment may cross conforming solid or shell face boundaries. Its entire length must stay on the selected active receiver at each loaded trial position. Point and line forces use the global force sign convention. A negative Z value points down in a model with Z up.
+
+~~~numgeo
+*Dsload, moving, line
+Road, Z, -7.5
+1.6, 0.15
+0,   1, 5, 5, 1,  0, 0, 0
+0.5, 5, 8, 5, 1, 45, 0, 0
+1,   9, 5, 5, 1, 90, 0, 0
+~~~
+
+The second row gives full length and maximum travel per increment. Both must be positive. Waypoints give step time, X, Y, Z of the centre, factor, yaw, pitch and roll. Omit all three angles on every row to align with X. Otherwise use degrees and keep roll at zero. The segment direction is (cos yaw cos pitch, sin yaw cos pitch, −sin pitch). This rotation affects the segment geometry only. Time, centre, factor and angles follow the same interpolation as a moving patch. For a continuous turn through 360 degrees, enter the unwrapped angles. Start at time zero and cover the entire step.
+
+The example gives a total of −12 force units throughout. For a horizontal segment use pitch zero. Refine the time limit to resolve changes of position and rotation. The solver clips the segment against the receiver, integrates shape functions over physical length, checks force conservation and counts a conforming shared edge once. Gaps, ambiguous overlapping receivers and partial coverage of a nonzero line are errors. There is no automatic projection to another body or tracking of a deformed surface. A zero factor allows unloaded travel. Use a moving pressure or traction on the edge in 2D.
+
+See also [Moving point force](cload.md#moving-point-force).

@@ -15,13 +15,16 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
+# 30.12.2026, J. Machacek - numgeo compares the arguments of the command line by their names since 23.12.2026
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Executable, command line and environment of a numgeo run.
 
-numgeo reads its arguments with a substring search for fixed lower- or upper-case literals in a fixed
-order, first match wins (src/input/read_command_prompt_.f90:108-157); unknown arguments only print a help
-text and the run continues (:135-148). pynumgeo therefore passes only literals it knows, one per
-argument: ``inp=<job> out=<job> ncpus=<n>`` plus the flags below.
+numgeo splits each argument at its first ``=`` and compares the name in front of it with the names it knows, in any
+capitalisation, also with a preceding ``-`` or ``--`` (src/input/read_command_prompt_.f90:110-144); an unknown argument
+only prints a help text and the run continues (:145-156). Executables built before 23.12.2026 search for the names, in
+lower or upper case, anywhere in the argument, and the first match in a fixed order wins (``inp=a-out=b`` names the
+output). pynumgeo therefore passes only names it knows, in lower case and one per argument, so that all versions read
+the same: ``inp=<job> out=<job> ncpus=<n>`` plus the flags below.
 
 Examples:
     >>> check_job_name("footing_1")
@@ -57,14 +60,14 @@ __all__ = [
 #: Environment variable naming the numgeo executable.
 ENV_VARIABLE = "NUMGEO_EXE"
 
-#: Flags numgeo understands (src/input/read_command_prompt_.f90:112-143), with what they do.
+#: Flags numgeo understands (src/input/read_command_prompt_.f90:113-144), with what they do.
 #: ``check-memory`` is accepted by numgeo but has no effect.
 KNOWN_FLAGS: dict[str, str] = {
-    "check-sets": "check members of node and element sets (read_set_.f90:446)",
-    "check-material": "error for the first element without a material (read_input.f90:609-643)",
+    "check-sets": "error for a node set with a member that is not defined (read_set_.f90:494, read_input.f90:599)",
+    "check-material": "error for the first element without a material (read_input.f90:652-688)",
     "check-memory": "accepted, no effect",
-    "no-msg": "no convergence report in the .msg, no .conv records (main.f90:542,1038,1048)",
-    "no-sta": "no increment lines in the .sta (main.f90:1126); step end times cannot be verified",
+    "no-msg": "no convergence report in the .msg, no .conv records (main.f90:633,1194,1205)",
+    "no-sta": "no increment lines in the .sta (main.f90:1294); step end times cannot be verified",
     "diagnostics": "<out>-embedded-*.res diagnostic files",
     "debug": "developer trace, consistency checks, element dump + stop instead of a cutback",
 }
@@ -133,8 +136,9 @@ def check_job_name(job: str) -> str:
 
     Allowed: letters, digits, ``_`` and ``-``, not starting with ``-``, not a Windows device name.
     numgeo before 06.12.2026 cuts the name at a ``.`` (now only the ending ``.inp``), a path
-    breaks the VTK output, blanks and shell characters break the unquoted ``rm -rf <out>-out``
-    (VTK_type.f90:1041-1048); a leading ``-`` would be read as an option of ``rm``.
+    breaks the VTK output; before 23.12.2026 it deletes the output folders with an unquoted
+    ``rm -rf <out>-out``, which blanks and shell characters break and which reads a leading ``-`` as an
+    option (now quoted, tools_recreate_directory_.f90).
 
     >>> check_job_name("my job")  # doctest: +ELLIPSIS
     Traceback (most recent call last):
@@ -154,7 +158,7 @@ def check_job_name(job: str) -> str:
 def check_flags(flags: Iterable[str]) -> list[str]:
     """Validate extra command-line flags and return them as a list.
 
-    Known flags: :data:`KNOWN_FLAGS`, ``oldjob=<job name>`` (restart, main.f90:576-580) and
+    Known flags: :data:`KNOWN_FLAGS`, ``oldjob=<job name>`` (restart, main.f90:312,663-677) and
     ``assembly-partitions=<integer >= 0>``. ``inp=``, ``out=`` and ``ncpus=`` are set by
     :func:`pynumgeo.solver.run`; ``check-input`` is requested with ``check_only=True, native_check=True``.
 

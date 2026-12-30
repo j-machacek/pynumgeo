@@ -14,11 +14,11 @@
 #
 # History
 # 25.12.2026, J. Machacek - Initial version
+# 30.12.2026, J. Machacek - Name the numgeo version that writes the file; files of a well of exactly one job
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for the results of wells (``*Well``), ``<job>-well-<NAME>.res`` in the working directory of the job.
 
-Writer: ``src/fem/fem_global_wells_.f90`` (``save_converged_wells``, numgeo-src working tree of
-25.12.2026).
+Writer: ``src/fem/fem_global_wells_.f90`` (``save_converged_wells``), numgeo since 26.12.2026.
 Each step with the well starts with three ``**`` lines (name of the well and of the step, meaning of the status, columns
 with the node labels), followed by one row per converged increment: step, increment, total time, step time, status, water
 level, discharge, volume pumped in the step, flow from the soil to the well at each node. The nodes of the screen can
@@ -42,6 +42,7 @@ Examples:
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -49,6 +50,7 @@ from pathlib import Path
 import numpy as np
 import numpy.typing as npt
 
+from pynumgeo.io.lexer import upper_ascii
 from pynumgeo.results._fortran import parse_result_reals
 
 __all__ = ["WellStep", "read_well_file"]
@@ -90,6 +92,20 @@ class WellStep:
     discharge: FloatArray
     volume: FloatArray
     node_flow: FloatArray
+
+
+def _well_of_file(name: str, job: str) -> str | None:
+    """Name of the well if ``name`` is ``<job>-well-<NAME>.res`` of this job (fem_global_wells_.f90:2189).
+
+    numgeo writes the name of the well in upper case (ASCII) and ``-well-`` in lower case, so the files of a job whose
+    name starts with this one (``<job>-well-b-well-<NAME>.res`` of the job ``<job>-well-b``) are told apart. The job
+    name is compared as the file system does (Windows: without regard to upper and lower case).
+    """
+    head, rest = name[: len(job)], name[len(job) :]
+    if os.path.normcase(head) != os.path.normcase(job) or not (rest.startswith("-well-") and rest.endswith(".res")):
+        return None
+    well = rest[len("-well-") : -len(".res")]
+    return well if well and well == upper_ascii(well) else None
 
 
 def read_well_file(path: str | Path) -> list[WellStep]:

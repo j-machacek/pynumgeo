@@ -24,6 +24,7 @@
 # 26.12.2026, J. Machacek - Line numbers of the numgeo-src working tree with *Solver, Schwarz, local=
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - Messages and options of *Reduction, arc-length, bounds and refine-mesh; *Cload, moving
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """References to ``src/input/read_step_.f90``: one line numbering, that of the build of 22.12.2026.
 
@@ -80,7 +81,8 @@ def _references() -> list[dict]:
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def test_message_ids_are_distinct_and_ordered():
     messages = _messages()
-    assert len(messages) == 225
+    # 225 and the four messages on bounds and refine-mesh of *Reduction, arc-length
+    assert len(messages) == 225 + 4
     lines = [m["line"] for m in messages]
     assert lines == sorted(set(lines))
     assert all(m["id"] == f"{FILE}:{m['line']}" for m in messages)
@@ -125,6 +127,7 @@ def test_references_match_the_source():
     """All entries of read_step_.f90 cite lines of the build of 22.12.2026: their anchors must match it."""
     source = (Path(os.environ["NUMGEO_SRC"]) / FILE).read_text(encoding="latin-1").splitlines()
     references, messages = _references(), _messages()
-    assert len(references) == 310 + 10
+    # 320, the options bounds and refine-mesh of *Reduction and the option moving of *Cload
+    assert len(references) == 310 + 10 + 2 + 1
     for e in references + messages:
         assert hashlib.sha256(source[e["line"] - 1].strip().encode()).hexdigest()[:16] == e["anchor"], e

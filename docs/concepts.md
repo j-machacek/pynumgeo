@@ -28,6 +28,8 @@ History
 25.12.2026, J. Machacek - Results of wells
 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+30.12.2026, J. Machacek - A step that uses up its increments is an error since 23.12.2026; early end of a step by
+                          *Termination; bounds of the factor of safety; names with other letters than a to z
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -68,7 +70,8 @@ numgeo copies the input into an internal file before it parses it
 (`src/input/input_create_internal_input_.f90`). pynumgeo emulates every rule: lines are read into 1024
 characters, `**` starts a comment, a line that starts with `*Include` is an include, ASCII letters
 are upper-cased, blanks are removed (except between `$` signs), a trailing comma is dropped, and the
-line `*AMPLITUDE,NAME=DEFAULT,TYPE=RAMP` is prepended.
+line `*AMPLITUDE,NAME=DEFAULT,TYPE=RAMP` is prepended. Names with letters such as `ü` are read as UTF-8, or as
+Latin-1 if the file is not UTF-8; pynumgeo writes UTF-8.
 
 numgeo stops if a line is too long, and the reader reports it as an error: a line that fills the 1024
 characters without a `**` (`NG-READ-INPUT-LINE-TOO-LONG`), and a line that has more than 256 characters
@@ -108,10 +111,10 @@ the maps from the old labels.
 The writer emits one canonical form per construct, in normal case: keywords in sentence case as in the
 numgeo manual (`*Initial conditions`, `*Solid section`), option keys and words in lower case, names in
 the spelling of the deck (`*Nset, nset=Top`). numgeo upper-cases every line, so the spelling does not
-change the meaning. Reals are written with Python's shortest exact representation (`repr`), so a value
-survives writing and reading unchanged. No line is longer than 256 characters; element records that
-would be longer are split over two lines, as numgeo allows. The same deck gives the same bytes on every
-platform.
+change the meaning. It converts only the letters a to z: `Grün` and `GRÜN` are two names. Reals are
+written with Python's shortest exact representation (`repr`), so a value survives writing and reading
+unchanged. No line is longer than 256 characters; element records that would be longer are split over
+two lines, as numgeo allows. The same deck gives the same bytes on every platform.
 
 Text tokens are tokens as numgeo reads them: `Keyword.make("*Density", data=[["2.0"]])` holds the number
 `2.0`, and option values compare by value (`frequency=1` equals `frequency=1.0`).
@@ -176,10 +179,17 @@ the message inventory of the catalogue, so `RunResult.errors` names the source l
 |---|---|
 | `SUCCESS` | end marker written, no error, every step reached its end time |
 | `FAILED` | numgeo reported an error (or stopped without its end marker) |
-| `INCOMPLETE` | no error, but a step did not reach its end time (for example `inc=` was used up, which numgeo does not report) or was not run |
+| `INCOMPLETE` | no error, but a step did not reach its end time or was not run |
 | `TIMEOUT` | the time limit was reached and the process was stopped |
 | `CRASHED` | the process died abnormally (signal, Fortran runtime error) without a numgeo error |
 | `INPUT_ACCEPTED` | `check_only=True`: numgeo read the input and built the model |
+
+A step that uses up its increments (`inc=`) before its end time is an error of numgeo builds from 23.12.2026 on, and
+the run is `FAILED`. Older builds end such a step without a message and start the next one; `ng.run` finds this in the
+`.sta` and reports `INCOMPLETE`.
+
+A step that a `PEX` criterion of `*Termination` ends early counts as completed if the `.log` confirms it. For a stress
+or strain component numgeo writes no record: the step stays incomplete, and its `note` names the criterion.
 
 ## Results
 
@@ -200,7 +210,8 @@ the end of the step if they agree (`"plateau at the end"`, the normal case), els
 `"undetermined"` and `fos` is `None`; the factor of the last increment (`last_fos`) and the means of the
 windows remain for inspection. (numgeo before 18.11.2026 wrote the mean over the windows at the end of the
 step in this case, `"no plateau"`.) The factor of safety of the step is `fos`, not the factor of the last
-increment.
+increment. With `bounds=direct` numgeo also writes a table of the limit analysis (one row per mesh) into the
+`.sta`, before the first increment; `sta()` skips it.
 
 ## The catalogue
 

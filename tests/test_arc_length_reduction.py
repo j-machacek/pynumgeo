@@ -26,6 +26,7 @@
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Solver, Schwarz, local=
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - Options bounds and refine-mesh, line numbers of numgeo-src ff1b151
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Strength reduction with arc-length control (``*Reduction, arc-length``) and strength reduction of embedded
 interfaces (``*Embedded region, interaction, ..., reduction``), uncommitted numgeo-src of 13.11.2026: catalogue,
@@ -100,14 +101,15 @@ def test_catalogue_reduction_options():
     opts = {o.name: o for o in spec.options}
     assert list(opts) == [
         "ARC-LENGTH", "ARC-INCREMENTS", "MAX-DISPLACEMENT", "PLATEAU-TOLERANCE", "PLATEAU-INCREMENTS", "PERTURBATION",
+        "BOUNDS", "REFINE-MESH",
     ]  # fmt: skip
     assert opts["ARC-LENGTH"].value_type == "flag" and not any(o.required for o in opts.values())
     assert [(o.value_type, o.default) for o in list(opts.values())[1:]] == [
-        ("int", 100), ("real", None), ("real", 0.002), ("int", 5), ("real", 0.001),
+        ("int", 100), ("real", None), ("real", 0.002), ("int", 5), ("real", 0.001), ("enum", None), ("int", 0),
     ]  # fmt: skip
     for o in opts.values():
         assert o.source is not None and o.source["routine"] == "read_reduction_options"
-        assert "Line numbers: numgeo-src 783321b" in o.notes
+        assert "Line numbers: numgeo-src ff1b151" in o.notes
     assert "finite and > 0" in opts["MAX-DISPLACEMENT"].notes and "dFoS_min <= dFoS_0 <= dFoS_max" in spec.notes
     assert "arc-length" in cat.describe("*Reduction", with_docs=False)
     page = cat.load().doc_page(spec.doc)
@@ -188,8 +190,8 @@ def test_arc_length_options_are_accepted():
         ("max-displacement=1.2.3", "max-displacement=1.2.3 must be a finite positive number"),
         (
             "max-disp=0.5",
-            "unknown option max-disp=0.5 (options: max-displacement=, plateau-tolerance=, "
-            "plateau-increments=, arc-increments=, perturbation=)",
+            "unknown option max-disp=0.5 (options: bounds, bounds=direct, max-displacement=, plateau-tolerance=, "
+            "plateau-increments=, arc-increments=, perturbation=, refine-mesh=)",
         ),
         ("fast", "the option fast needs a value (fast=...)"),
         ("plateau-tolerance=", "the option plateau-tolerance needs a value"),

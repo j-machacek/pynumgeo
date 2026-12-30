@@ -16,6 +16,7 @@
 # 26.10.2026, J. Machacek - Initial version
 # 27.10.2026, J. Machacek - Comment above the keyword; text tokens read as numbers; option values compared as numgeo
 #                           reads them
+# 30.12.2026, J. Machacek - Words compared with ASCII letters in upper case, as in numgeo
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """A keyword of an input deck in generic form.
 
@@ -40,6 +41,7 @@ from typing import Any, Union
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from pynumgeo.catalogue import normalise_keyword
+from pynumgeo.io.lexer import upper_ascii
 from pynumgeo.io.numbers import is_number, parse_real, to_token
 
 __all__ = ["Keyword", "OptionInput", "Token"]
@@ -97,7 +99,7 @@ class Keyword(BaseModel):
     @field_validator("options")
     @classmethod
     def _norm_opts(cls, v: list[tuple[str, str | None]]) -> list[tuple[str, str | None]]:
-        return [(k.strip().upper().replace(" ", ""), val) for k, val in v]
+        return [(upper_ascii(k.strip()).replace(" ", ""), val) for k, val in v]
 
     def __eq__(self, other: object) -> bool:  # source position is not part of the identity
         if not isinstance(other, Keyword):
@@ -144,7 +146,7 @@ class Keyword(BaseModel):
 
     def option(self, key: str) -> str | None:
         """Value of the first option whose key equals ``key`` (case-insensitive); ``None`` if absent."""
-        k = key.upper()
+        k = upper_ascii(key)
         for kk, v in self.options:
             if kk == k:
                 return v
@@ -152,7 +154,7 @@ class Keyword(BaseModel):
 
     def has_option(self, key: str) -> bool:
         """True if an option with this key is present (flag or with value)."""
-        k = key.upper()
+        k = upper_ascii(key)
         return any(kk == k for kk, _ in self.options)
 
 
@@ -167,7 +169,7 @@ def _fmt_option(v: Any) -> str:
 
 
 def _up(v: str | None) -> str | None:
-    return None if v is None else v.upper().replace(" ", "")
+    return None if v is None else upper_ascii(v).replace(" ", "")
 
 
 def _ieq(a: str | None, b: str | None) -> bool:
@@ -179,7 +181,7 @@ def _ieq(a: str | None, b: str | None) -> bool:
 
 def _tok_eq(a: Token, b: Token) -> bool:
     if isinstance(a, str) or isinstance(b, str):
-        return isinstance(a, str) and isinstance(b, str) and a.upper() == b.upper()
+        return isinstance(a, str) and isinstance(b, str) and upper_ascii(a) == upper_ascii(b)
     return float(a) == float(b)
 
 

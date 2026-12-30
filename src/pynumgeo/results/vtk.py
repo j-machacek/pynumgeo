@@ -16,6 +16,7 @@
 # 26.10.2026, J. Machacek - Initial version
 # 02.11.2026, J. Machacek - Dataset Integration points in the module documentation
 # 03.11.2026, J. Machacek - Appended data compressed with zlib (*Output, field, vtk, binary-zlib)
+# 30.12.2026, J. Machacek - Line numbers of numgeo-src ff1b151
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Readers for numgeo's VTK field output (``*Output, field, vtk, ascii|binary|binary-zlib``), standard library only.
 
@@ -36,11 +37,11 @@ Encodings as numgeo writes them:
 * ASCII (``VTK_write_DataArray_.f90:41-232``, ``VTK_write_points_.f90:64-76``): values separated by blanks;
   ``Float64`` with ``g14.6`` (**6 significant digits**, also the points), temperature arrays with
   ``es25.16e3``; Fortran drops the ``E`` of 3-digit exponents (``0.123457-100``), which is parsed exactly.
-* BINARY (``VTK_type.f90:1125-1137``, ``VTK_AppendedData_type_.f90:139-175``): ``header_type="UInt64"``,
+* BINARY (``VTK_type.f90:1137``, ``VTK_AppendedData_type_.f90:174-217``): ``header_type="UInt64"``,
   ``byte_order="LittleEndian"``, every array ``format="appended"``; after ``<AppendedData encoding="raw">``
   and ``_`` each block is an 8-byte length followed by the raw data. The reader honours ``header_type``
   (``UInt32`` is the VTK default when absent) and ``byte_order`` as declared in the file.
-* BINARY-ZLIB (numgeo-src 7052b69, ``VTK_type.f90:1143-1144``, ``VTK_AppendedData_type_.f90:380-462``): the
+* BINARY-ZLIB (numgeo-src 7052b69, ``VTK_type.f90:1138``, ``VTK_AppendedData_type_.f90:380-462``): the
   same with ``compressor="vtkZLibDataCompressor"``; each block starts with the header ``[number of blocks,
   block size, size of the last block (0: full), compressed size of every block]`` (``header_type``
   integers), followed by the zlib streams of the blocks (1 MiB uncompressed each). The values are those of
@@ -414,7 +415,7 @@ class _Context:
 
 
 def _split_appended(raw: bytes, path: Path) -> tuple[ET.Element, bytes | None]:
-    """XML part (parsed) and the raw appended data after ``_`` (VTK_type.f90:1159-1164)."""
+    """XML part (parsed) and the raw appended data after ``_`` (VTK_type.f90:1243)."""
     idx = raw.find(b"<AppendedData")
     if idx < 0:
         return ET.fromstring(raw), None

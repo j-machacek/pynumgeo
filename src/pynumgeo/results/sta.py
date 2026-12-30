@@ -21,49 +21,57 @@
 # 12.12.2026, J. Machacek - Read wall time, phase counts, discarded intervals and compact matrix sizes
 # 25.12.2026, J. Machacek - Line numbers of the numgeo source with the groundwater package
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - Table of the limit analysis (*Reduction, bounds=direct) is not read as increments;
+#                           step names with other letters than a to z
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for the status file ``<job>.sta`` and the step headers of ``<job>.msg``.
 
-Writers: ``src/report/report_statistics.f90`` (``report_step`` :49-192, ``report_increment`` :225-380),
-called from ``src/main.f90:377,394`` (step start/end) and ``src/main.f90:1245`` (every increment
+Writers: ``src/report/report_statistics.f90`` (``report_step`` :50-193, ``report_increment`` :227-382),
+called from ``src/main.f90:386,407`` (step start/end) and ``src/main.f90:1295`` (every increment
 attempt). Each executed step starts with ``-> Step = <NAME>`` (upper case) and ``Type = <TYPE>``; one row
 is written per increment **attempt**, also for rejected attempts (cut-back retries keep the increment
-number, ``src/main.f90:777-816``):
+number, ``src/main.f90:837-857``):
 
 =====================  ===============================================================  ============
 step type              row (format)                                                     source
 =====================  ===============================================================  ============
-GEOSTATIC, STATIC,     inc, iterations, total time, step time, dt, rejection text        :248, :370
+GEOSTATIC, STATIC,     inc, iterations, total time, step time, dt, rejection text        :250, :372
 TRANSIENT, DYNAMIC     ``(2x,I8,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,2x,A)``
-REDUCTION              inc, iterations, FoS, dFoS, max. displacement, rejection text     :248, :340
-REDUCTION with         inc, iterations, FoS, dFoS, max. displacement, control ``F`` or   :252, :337
+REDUCTION              inc, iterations, FoS, dFoS, max. displacement, rejection text     :250, :342
+REDUCTION with         inc, iterations, FoS, dFoS, max. displacement, control ``F`` or   :254, :339
 arc-length control     ``A`` (column ``Ctrl``), rejection text
                        ``(2x,I8,6x,I3,7x,g11.4,4x,g11.4,4x,g11.4,4x,A1,2x,A)``
 EXPLICIT DYNAMIC       inc, wall time, total time, step time, dt (first increment, then   :307, :354
                        after each minute of wall time) ``(1x,I8,4x,g11.4,...)``
-TRANSIENT CRITICAL     inc, iterations, total time, step time, dt, critical dt,          :251, :361
+TRANSIENT CRITICAL     inc, iterations, total time, step time, dt, critical dt,          :253, :363
                        critical element, rejection text
 =====================  ===============================================================  ============
 
-Line numbers of numgeo-src db7d9c7. Increment numbers have eight digits since 29.11.2026 (numgeo-src 50f2a4c;
+Line numbers of numgeo-src ff1b151. Increment numbers have eight digits since 29.11.2026 (numgeo-src 50f2a4c;
 before ``4x,I6`` and ``1x,I7,5x``); both layouts are read. Times have 4 significant digits (``g11.4``).
-Overflowing integer fields (``***``) are read as ``None``. The rejection texts are set in :256-274; numgeo before
+Overflowing integer fields (``***``) are read as ``None``. The rejection texts are set in :258-276; numgeo before
 18.11.2026 also printed ``rejected (niter > maxiter)`` for attempts that converged in the last allowed iteration
-(since then ``rejected (iteration limit)`` only marks an actual cutback, :270-271), so :attr:`StaRow.accepted`
+(since then ``rejected (iteration limit)`` only marks an actual cutback, :272-273), so :attr:`StaRow.accepted`
 follows the rule given in :func:`read_sta`.
 
 A strength reduction step with arc-length control (``*Reduction, arc-length``, numgeo-src e15b379 of
-18.11.2026) writes the column ``Ctrl`` (``report_statistics.f90:293,337``), the rejection text
-``rejected (arc-length)`` (:259), its settings and notes at the start of the step
-(``src/fem/arc_length_.f90:305-341``, ``arc_length_initialize``) and a summary at the end of the step
+18.11.2026) writes the column ``Ctrl`` (``report_statistics.f90:295,339``), the rejection text
+``rejected (arc-length)`` (:261), its settings and notes at the start of the step
+(``src/fem/arc_length_.f90:304-344``, ``arc_length_initialize``) and a summary at the end of the step
 (``src/fem/arc_length_.f90:1231-1298``, ``arc_length_write_history``): :func:`read_arc_length_summaries`
 reads it as :class:`ArcLengthSummary`. The summaries of the numgeo-src of 13. and 14.11.2026 are read as well.
 
-``<job>.msg`` starts every executed step with ``Step <n>: <NAME>`` (``src/report/report_convergence_.f90:70``,
-called once per step from ``src/main.f90:598``), the only place that gives the step *number* (restart
+With ``bounds=direct`` numgeo calculates the bounds of the factor of safety by limit analysis before the first
+increment of the step (``src/main.f90:787-792``) and writes a table with one row per mesh (number, elements,
+equations, upper and lower value, time; ``src/fem/limit_analysis_.f90:107-204``) between the settings of the step
+and the header of the increments. Everything between the title of this table and the header ``Inc  Equil. Iters``
+belongs to the limit analysis: its rows are no increments, its notes are kept in :attr:`ArcLengthSummary.notes`.
+
+``<job>.msg`` starts every executed step with ``Step <n>: <NAME>`` (``src/report/report_convergence_.f90:74``,
+called once per step from ``src/main.f90:633``), the only place that gives the step *number* (restart
 runs skip the first steps). :func:`read_msg_steps` reads these headers. The command-line options
-``no-sta``/``no-msg`` suppress the rows/step headers (``src/report/report_start_end.f90:84-94``,
-``src/main.f90:598,1235``); the readers then return no rows/steps.
+``no-sta``/``no-msg`` suppress the rows/step headers (``src/report/report_start_end.f90:85-95``,
+``src/main.f90:633,1294``); the readers then return no rows/steps.
 
 Examples:
     >>> import pathlib, tempfile
@@ -107,6 +115,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Literal
 
+from pynumgeo.io.lexer import decode_utf8
 from pynumgeo.results._fortran import parse_result_real
 
 __all__ = [
@@ -125,7 +134,7 @@ __all__ = [
 
 _STEP_RE = re.compile(r"^-> Step = (?P<name>.*?)\s*$")
 _TYPE_RE = re.compile(r"^\s+Type = (?P<type>[A-Z ]+?)\s*$")
-_END_RE = re.compile(r"^\s+Step sucessfully terminated")  # spelling as written, report_statistics.f90:144
+_END_RE = re.compile(r"^\s+Step sucessfully terminated")  # spelling as written, report_statistics.f90:145
 _STOP_RE = re.compile(r"^-> (Time Statistics|NUMGEO \*END\*)")
 _INT = r"(\d+|\*+)"
 _NUM = r"([-+]?(?:\d+\.?\d*|\.\d+)(?:[EeDd]?[-+]?\d+)?|NaN|[-+]?Infinity|\*+)"
@@ -134,17 +143,21 @@ _ARC_ROW = re.compile(rf"^\s+{_INT}\s+{_INT}\s+{_NUM}\s+{_NUM}\s+{_NUM}\s+([FA])
 _EXPLICIT = re.compile(rf"^\s+{_INT}\s+{_NUM}\s+{_NUM}\s+{_NUM}\s+{_NUM}\s*$")
 _CRITICAL = re.compile(rf"^\s+{_INT}\s+{_INT}\s+{_NUM}\s+{_NUM}\s+{_NUM}\s+{_NUM}\s+{_INT}\s*(.*?)\s*$")
 _NITER_LABEL = "rejected (niter > maxiter)"
+#: Header of the increments, written before the rows of the first increment (report_statistics.f90:292-299).
+_INC_HEADER = re.compile(r"^\s+Inc\s+Equil\. Iters\s")
+#: Title of the table of the limit analysis with bounds=direct (limit_analysis_.f90:107).
+_LIMIT_ANALYSIS = re.compile(r"^\s+Bounds of the factor of safety by limit analysis \(bounds=direct\)\s*$")
 
-# strength reduction with arc-length control: settings at the start of the step (arc_length_.f90:290-317)
+# strength reduction with arc-length control: settings at the start of the step (arc_length_.f90:304-344)
 _ARC_SETTINGS = re.compile(
     rf"^\s+Arc-length control of the factor of safety \(\*Reduction, arc-length\): plateau-tolerance =\s*{_NUM}, "
     rf"plateau-increments = {_INT}, arc-increments = {_INT}, perturbation =\s*{_NUM}\s*$"
 )
 _ARC_MAX_DISP = re.compile(rf"^\s+End of the step at the largest displacement max-displacement =\s*{_NUM}\s*$")
 _ARC_NOTE = re.compile(r"^\s+Note: (?P<text>.*?)\s*$")
-# numgeo-src e15b379: the note on contact interactions with reduction has no "Note:" (arc_length_.f90:308-309)
+# numgeo-src e15b379: the note on contact interactions with reduction has no "Note:" (arc_length_.f90:325-326)
 _ARC_CONTACT_NOTE = re.compile(r"^\s+(?P<text>Contact friction reduction enters the equilibrium residual\..*?)\s*$")
-# summary at the end of the step (arc_length_.f90:1158-1225)
+# summary at the end of the step (arc_length_.f90:1231-1298)
 _ARC_SUMMARY = re.compile(r"^\s+Strength reduction with arc-length control\s*$")
 _ARC_REASON = re.compile(r"^\s+End of the step: (?P<reason>.*?)\s*$")
 _ARC_ENGAGED = re.compile(
@@ -158,7 +171,7 @@ _ARC_WINDOWS = re.compile(
     rf"mean\s*{_NUM} \({_INT} increments\),\s*{_NUM} \({_INT} increments\)\s*$"
 )
 _ARC_AGREE = re.compile(r"^\s+The windows at the end of the step (?P<no>do not )?agree within plateau-tolerance")
-# numgeo-src e15b379 (arc_length_.f90:1171,1187): no plateau confirmed, windows without a plateau
+# numgeo-src e15b379 (arc_length_.f90:1244,1260): no plateau confirmed, windows without a plateau
 _ARC_UNDETERMINED = re.compile(r"^\s+Limiting factor of safety undetermined\.")
 _ARC_NO_AGREEMENT = re.compile(r"^\s+The final windows did not satisfy all displacement, sample count and FoS criteria")
 _ARC_ALL = re.compile(rf"^\s+All {_INT} accepted arc-length increments: mean\s*{_NUM}, min\s*{_NUM}, max\s*{_NUM}\s*$")
@@ -185,7 +198,7 @@ _ARC_FOS_ERROR = re.compile(  # "Estimated FoS error": numgeo-src of 14.11.2026
     rf"^\s+(?:FoS correction|Estimated FoS error) \|dFoS\| of the last accepted iteration:\s*{_NUM}\s*$"
 )
 _ARC_CONSTRAINT = re.compile(rf"^\s+Largest constraint error .*?:\s*{_NUM}\s*$")
-# end reasons of the arc-length control (arc_length_.f90:941,950,967,1144,1146): the end criteria
+# end reasons of the arc-length control (arc_length_.f90:863,1004,1021,1222-1228): the end criteria
 # arc-increments and max-displacement are checked after an accepted increment, the others end the step
 # at a rejected one
 _ENDS_ACCEPTED = ("arc-increments =", "largest displacement reached max-displacement")
@@ -261,8 +274,8 @@ class ArcLengthSummary:
         plateau_tolerance, plateau_increments, arc_increments, perturbation: settings of the step
             (options of ``*Reduction, arc-length`` or their defaults).
         max_displacement: ``max-displacement=`` of the step, ``None`` if not given.
-        notes: notes at the start of the step (contact and embedded interfaces with reduction), without the
-            leading ``Note:``.
+        notes: notes at the start of the step (contact and embedded interfaces with reduction, bounds of the factor
+            of safety and their limit analysis), without the leading ``Note:``.
         end_reason: why the step ended, e.g. ``arc-increments = 100 arc-length increments accepted``,
             ``largest displacement reached max-displacement``, ``no convergence under arc-length control (10
             consecutive rejections)``, ``FoS control: cutback reached dFoS_min`` (before 18.11.2026: ``FoS control:
@@ -471,6 +484,7 @@ class _Block:
     arc: dict[str, object] | None = None  # fields of ArcLengthSummary, None without arc-length control
     notes: list[str] = field(default_factory=list)
     in_summary: bool = False
+    in_limit_analysis: bool = False  # between the title of the limit analysis and the header of the increments
 
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
@@ -480,6 +494,7 @@ class _Block:
 #
 # History
 # 12.12.2026, J. Machacek - Identify the clock separately for each explicit dynamic step
+# 30.12.2026, J. Machacek - Skip the table of the limit analysis (bounds=direct)
 #
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 def _scan(path: str | Path, step_numbers: Sequence[int] | None) -> tuple[list[StaRow], list[int], list[_Block]]:
@@ -493,7 +508,7 @@ def _scan(path: str | Path, step_numbers: Sequence[int] | None) -> tuple[list[St
         if m:
             n = len(blocks)
             number = step_numbers[n] if step_numbers is not None and n < len(step_numbers) else None
-            cur = _Block(m.group("name"), number=number)
+            cur = _Block(decode_utf8(m.group("name")), number=number)
             blocks.append(cur)
             continue
         if _STOP_RE.match(line):
@@ -511,8 +526,15 @@ def _scan(path: str | Path, step_numbers: Sequence[int] | None) -> tuple[list[St
         if _END_RE.match(line):
             cur.ended = True
             continue
-        if cur.step_type == "REDUCTION" and _arc_line(cur, line):
-            continue
+        if cur.step_type == "REDUCTION":
+            if _LIMIT_ANALYSIS.match(line):
+                cur.in_limit_analysis = True
+                continue
+            if _INC_HEADER.match(line):
+                cur.in_limit_analysis = False
+                continue
+            if _arc_line(cur, line) or cur.in_limit_analysis:
+                continue
         try:
             row = _parse_row(line, cur.step, cur.step_type, cur.number, cur.wall_clock)
         except ValueError as exc:
@@ -536,16 +558,17 @@ def read_sta(path: str | Path, *, step_numbers: Sequence[int] | None = None) -> 
     Acceptance, :attr:`StaRow.accepted`:
 
     * a row followed by another row of its step: rejected if that row repeats the increment number (a
-      cut-back keeps the number, ``src/main.f90:777-816``), else accepted, whatever the rejection text
-      (under NOCUTBACK a non-converged attempt is accepted, ``src/main.f90:1347-1376``);
+      cut-back keeps the number, ``src/main.f90:837-857``), else accepted, whatever the rejection text
+      (under NOCUTBACK a non-converged attempt is accepted, ``src/main.f90:1396-1431``);
     * the last row of a step: accepted without rejection text, or with ``rejected (niter > maxiter)``
       when the step ended with ``Step sucessfully terminated`` (the text is also printed for attempts
-      that converged in the last iteration); else ``None``. Not visible in the ``.sta``: a step that ran
-      out of increments ends after a rejected attempt number ``maxinc + 1`` (``src/main.f90:754``),
-      and is still reported as terminated; such a last row is then wrongly taken as accepted.
-      :func:`pynumgeo.run` knows ``maxinc`` from the deck and decides this case correctly;
+      that converged in the last iteration); else ``None``. Not visible in the ``.sta`` of numgeo before
+      18.11.2026, which writes this text: a step that ran out of increments ends after a rejected attempt number
+      ``maxinc + 1`` and is still reported as terminated; such a last row is then wrongly taken as accepted.
+      :func:`pynumgeo.run` knows ``maxinc`` from the deck and decides this case correctly. numgeo since 23.12.2026
+      stops with an error if a step runs out of increments (``src/main.f90:1461-1472``);
     * strength reduction rows: ``None``; the factor-of-safety logic decides
-      (``src/database/step_ty_.f90:352-483``);
+      (``src/database/step_ty_.f90:415-558``);
     * strength reduction rows with arc-length control (column ``Ctrl``; numgeo rejects every increment that
       does not converge, NOCUTBACK is not allowed, and repeats it with the same number; the step ends at a
       rejected increment with the number ``maxinc + 1``): a row followed by a row of its step with the same
@@ -764,13 +787,13 @@ def _arc_accepted(r: StaRow, nxt: StaRow | None, nxt_last: bool, block: _Block) 
 
 
 _MSG_STEP_RE = re.compile(r"^ {3}Step (?P<n>\d+): (?P<name>.*?)\s*$")
-_MSG_RULE = " " * 3 + "=" * 100  # report_convergence_.f90:69
+_MSG_RULE = " " * 3 + "=" * 100  # report_convergence_.f90:73
 
 
 def read_msg_steps(path: str | Path) -> list[tuple[int, str]]:
     """Step numbers and names of the executed steps from a ``.msg`` file, in order.
 
-    Reads the ``Step <n>: <NAME>`` line that follows a rule of 100 ``=`` (report_convergence_.f90:68-70).
+    Reads the ``Step <n>: <NAME>`` line that follows a rule of 100 ``=`` (report_convergence_.f90:73-74).
     """
     out: list[tuple[int, str]] = []
     previous = ""
@@ -778,6 +801,6 @@ def read_msg_steps(path: str | Path) -> list[tuple[int, str]]:
         if previous.rstrip() == _MSG_RULE:
             m = _MSG_STEP_RE.match(line)
             if m:
-                out.append((int(m.group("n")), m.group("name")))
+                out.append((int(m.group("n")), decode_utf8(m.group("name"))))
         previous = line
     return out

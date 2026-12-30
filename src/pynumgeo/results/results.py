@@ -19,6 +19,8 @@
 # 12.12.2026, J. Machacek - Read the time statistics of a job
 # 25.12.2026, J. Machacek - Results.well, Results.well_names (*Well)
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
+# 30.12.2026, J. Machacek - Results.well_names: no wells of another job whose name starts with the name of this job;
+#                           names of sets and wells compared with ASCII letters in upper case, as in numgeo
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """The results of one numgeo run: :func:`open_results`, :class:`Results`, :class:`Frame`.
 
@@ -51,6 +53,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
+from pynumgeo.io.lexer import upper_ascii
 from pynumgeo.results.printfiles import (
     PrintFileInfo,
     PrintKind,
@@ -68,7 +71,7 @@ from pynumgeo.results.sta import (
     read_time_statistics,
 )
 from pynumgeo.results.vtk import VtuData, cell_blocks, read_pvd, read_vtm, read_vtu
-from pynumgeo.results.wells import WellStep, read_well_file
+from pynumgeo.results.wells import WellStep, _well_of_file, read_well_file
 
 __all__ = ["IP_DATASET", "MODEL_BLOCK", "Frame", "Results", "open_results"]
 
@@ -255,22 +258,22 @@ class Results:
 
     @property
     def pvd_path(self) -> Path:
-        """``<job>-all-results.pvd`` (VTK_type.f90:1204)."""
+        """``<job>-all-results.pvd`` (VTK_type.f90:1287)."""
         return self.workdir / f"{self.job}-all-results.pvd"
 
     @property
     def print_dir(self) -> Path:
-        """``<job>-print-out`` (print_type.f90:114)."""
+        """``<job>-print-out`` (print_type.f90:115)."""
         return self.workdir / f"{self.job}-print-out"
 
     @property
     def sta_path(self) -> Path:
-        """``<job>.sta`` (report_construct_.f90:51)."""
+        """``<job>.sta`` (report_construct_.f90:52)."""
         return self.workdir / f"{self.job}.sta"
 
     @property
     def msg_path(self) -> Path:
-        """``<job>.msg`` (report_construct_.f90:53)."""
+        """``<job>.msg`` (report_construct_.f90:54)."""
         return self.workdir / f"{self.job}.msg"
 
     def step_names(self) -> dict[int, str]:
@@ -369,8 +372,8 @@ class Results:
             FileNotFoundError: no such file (the message lists what exists).
             ValueError: ``index`` omitted but the set has several files.
         """
-        key = set_name.strip().casefold()
-        files = [f for f in self.print_files() if f.kind == kind and f.set_name.casefold() == key]
+        key = upper_ascii(set_name.strip())
+        files = [f for f in self.print_files() if f.kind == kind and upper_ascii(f.set_name) == key]
         if not files:
             sets = sorted({f.set_name for f in self.print_files() if f.kind == kind})
             raise FileNotFoundError(f"no {kind} print file for set {set_name!r} in {self.print_dir}; sets: {sets}")
@@ -386,9 +389,8 @@ class Results:
 
     def well_names(self) -> list[str]:
         """Names of the wells with results (upper case), from the files ``<job>-well-<NAME>.res``."""
-        prefix = f"{self.job}-well-"
-        found = (p.name for p in self.workdir.glob("*.res") if p.name.startswith(prefix))
-        return sorted(name[len(prefix) : -len(".res")] for name in found)
+        found = (_well_of_file(p.name, self.job) for p in self.workdir.glob("*.res"))
+        return sorted(name for name in found if name is not None)
 
     def well(self, name: str) -> list[WellStep]:
         """Water level, discharge and flow of the nodes of a well, one entry per step (see
@@ -402,7 +404,7 @@ class Results:
         """
         names = self.well_names()
         for n in names:
-            if n.casefold() == name.strip().casefold():
+            if upper_ascii(n) == upper_ascii(name.strip()):
                 return read_well_file(self.workdir / f"{self.job}-well-{n}.res")
         raise FileNotFoundError(f"no results of the well {name!r} of {self.job!r} in {self.workdir}; wells: {names}")
 

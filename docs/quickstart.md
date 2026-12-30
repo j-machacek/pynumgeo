@@ -28,6 +28,8 @@ History
 23.12.2026, J. Machacek - Show the input file header of pynumgeo 2026.2.0.dev15; example of an unknown option
 27.12.2026, J. Machacek - Show the input file header for numgeo-src 91ee2e9
 28.12.2026, J. Machacek - Show the input file header for numgeo-src ff1b151
+30.12.2026, J. Machacek - Show the input file header of pynumgeo 2026.2.0.dev16; status of a step that uses up its
+                          increments; line numbers of *Static
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -79,8 +81,8 @@ print(ng.catalogue.describe("*Static", with_docs=False))
 
 ```text
 *Static   (context: step-procedure; area: step)
-  data: dt0, t_end, dtmin, dtmax   [narg == 4 (get_num_arguments, 384-389)]
-  notes: Sets calc%static (382).
+  data: dt0, t_end, dtmin, dtmax   [narg == 4 (get_num_arguments, 455-460)]
+  notes: Sets calc%static (453).
 ```
 
 Constitutive models take their parameters by name or in order, checked against the catalogue:
@@ -132,7 +134,7 @@ print("\n".join(text.splitlines()[:5]))
 ```text
 ** =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 **                                            numgeo input file
-**             Created with pynumgeo 2026.2.0.dev15, the Python API for numgeo by Jan Machacek
+**             Created with pynumgeo 2026.2.0.dev16, the Python API for numgeo by Jan Machacek
 **                           Written for numgeo2026-v2 (numgeo source ff1b1510)
 ** =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 ```
@@ -175,9 +177,11 @@ print(res.status, res.reason)
 assert res.status == ng.RunStatus.SUCCESS
 ```
 
-`res.status` is one of `SUCCESS`, `FAILED`, `INCOMPLETE` (a step ran out of increments), `TIMEOUT`,
+`res.status` is one of `SUCCESS`, `FAILED`, `INCOMPLETE` (a step did not reach its end time), `TIMEOUT`,
 `CRASHED` and `INPUT_ACCEPTED` (with `check_only=True`). The decision is taken from numgeo's report
-files; `res.errors` lists the solver's error messages with the source line that wrote them.
+files; `res.errors` lists the solver's error messages with the source line that wrote them. A step that uses up its
+increments is `FAILED` with numgeo builds from 23.12.2026 on, which stop with an error, and `INCOMPLETE` with older
+ones, which continue without a message.
 
 ## Results
 

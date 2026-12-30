@@ -19,6 +19,8 @@
 # 03.11.2026, J. Machacek - Section.from_file and Deck.assign_from_file (*Assign material, from-file)
 # 21.12.2026, J. Machacek - Add contraction and tendon helpers
 # 22.12.2026, J. Machacek - Volumetric contraction of solid elements
+# 30.12.2026, J. Machacek - Description of Deck.safe_names; names compared with ASCII letters in upper case, as in
+#                           numgeo
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """The semantic model of a numgeo input deck.
 
@@ -60,6 +62,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from pynumgeo.deck.keyword import Keyword, OptionInput, Token
+from pynumgeo.io.lexer import upper_ascii
 from pynumgeo.io.numbers import to_token
 from pynumgeo.mesh.mesh import Mesh
 
@@ -67,7 +70,7 @@ __all__ = ["Amplitude", "Deck", "Material", "Section", "Step"]
 
 
 def _key(name: str) -> str:
-    return name.upper().replace(" ", "")
+    return upper_ascii(name).replace(" ", "")
 
 
 def _opt_key(name: str | None) -> str | None:
@@ -387,8 +390,8 @@ class Deck(BaseModel):
         return rename(self, old, new)
 
     def safe_names(self) -> dict[str, str]:
-        """Rename every name numgeo would read as an option (``FindFix``, ``BodenInstance.All``, ...) and
-        return ``{old: new}`` (see :func:`pynumgeo.deck.names.safe_names`)."""
+        """Rename every material whose name contains ``elset`` or ``phases`` (``ElsetSand``, ``PhasesSand``) with all
+        references and return ``{old: new}`` (see :func:`pynumgeo.deck.names.safe_names`)."""
         from pynumgeo.deck.names import safe_names
 
         return safe_names(self)

@@ -6,10 +6,15 @@ The pynumgeo source code is written by Jan Machacek. In addition, the package sh
 numgeo, in src/pynumgeo/catalogue/data/:
 
   * docs/reference/  - the keyword reference pages of the numgeo documentation
-                       (numgeo documentation base a689073e with the solver and controls updates of 12.12.2026
+                       (numgeo documentation base a689073e with the solver and controls updates of 12.12.2026,
                        the element reference and figures from dacec2af, structural loads from c760d584,
-                       the changes up to b2f90ddd, the groundwater pages of 25.12.2026 and the page of CAM-S
-                       from the branch feature/cam-s);
+                       the changes up to b2f90ddd, the groundwater pages of 25.12.2026 and the page of CAM-S;
+                       from f3f43d74 of 28.12.2026: strength reduction, embedded regions, overview of contact and
+                       contact penalty factors, equations, changes of elements, elements for water flow, overview
+                       of the hydraulic properties, minimum pressure, nonlocal averaging, distributed surface
+                       loads, concentrated loads, surfaces, overview of the constitutive models and the pages of
+                       mohr-coulomb, hardening-soil, baw-ebsm and hca2, adapted to the numgeo source ff1b151;
+                       material damping, adapted to the numgeo source ff1b151);
   * catalogue.json,
     messages.json    - keyword, option and message tables derived from the numgeo source code
                        (numgeo source commit ff1b151).

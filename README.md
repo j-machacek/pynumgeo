@@ -48,16 +48,14 @@ History
                           state profiles, Coulomb adhesion and pressure-controlled termination.
 21.12.2026, J. Machacek - Version 2026.2.0.dev13 for numgeo-src 463db620. Saturated quadratic
                           tetrahedra, signed member and shell strain, and tendon prestress.
-22.12.2026, J. Machacek - Version 2026.2.0.dev14 for numgeo-src eefd3b41. Maxwell damping
-                          (*Damping, type=Maxwell), axisymmetric u-T solid elements, volumetric contraction of solid elements,
-                          time dependency of the Concrete model and bulk viscosity of explicit steps
-                          (*Mechanical viscosity=bulk_rate).
-                        - Version 2026.2.0.dev14 with the Soft Soil Creep model.
-23.12.2026, J. Machacek - Version 2026.2.0.dev15 for numgeo-src 38dbaf8. Options are read by their exact
-                          names, unknown options are errors; reference pages of the numgeo
-                          documentation b2f90ddd
-25.12.2026, J. Machacek - Groundwater of the numgeo-src working tree of 25.12.2026: *Well, *Hydraulic evaluation,
-                          three-dimensional flow elements
+22.12.2026, J. Machacek - Version 2026.2.0.dev14 for numgeo-src 463db620 with the Soft Soil Creep model.
+                        - Version 2026.2.0.dev15: numgeo-src eefd3b41 with Maxwell damping
+                          (*Damping, type=Maxwell), axisymmetric u-T solid elements, volumetric contraction of
+                          solid elements, ageing, creep and shrinkage of the Concrete model and bulk viscosity of
+                          explicit steps (*Mechanical viscosity=bulk_rate)
+23.12.2026, J. Machacek - numgeo-src 38dbaf8: options are read by their exact names, unknown options are errors;
+                          reference pages of the numgeo documentation b2f90ddd
+25.12.2026, J. Machacek - Groundwater: *Well, *Hydraulic evaluation, three-dimensional flow elements
                         - *Solver, Schwarz (domain decomposition)
 26.12.2026, J. Machacek - *Hydraulic evaluation = profile, default of 4-node quadrilaterals and 8-node hexahedra
                         - *Solver, Schwarz, local=pardiso|mumps: library which factorizes the subdomains
@@ -70,6 +68,10 @@ History
 28.12.2026, J. Machacek - numgeo-src c2541c2: *Damping, type=Maxwell of truss, beam and shell
                           elements
                         - numgeo-src ff1b151: line numbers of Mohr-Coulomb-2
+30.12.2026, J. Machacek - Version 2026.2.0.dev16: strength reduction with bounds, constitutive models
+                          Mohr-Coulomb-2-nonlocal, HCA2, Hardening-Soil and BAW-eBSM, *Embedded region with an
+                          interaction surface, moving loads, further checks; reference pages of the numgeo
+                          documentation f3f43d74; numgeo builds that the features need
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -113,25 +115,51 @@ The [documentation](https://j-machacek.github.io/pynumgeo/) is built with [Zensi
 from `docs/` (`pip install -e ".[docs]"`, then `zensical serve`); `docs/llms.txt` is a one-page summary for
 agents.
 
-pynumgeo `2026.2.0.dev15` is a pre-release for `numgeo2026-v2` (numgeo-src `ff1b1510`:
-`*Well`, `*Hydraulic evaluation` with `profile` for all element shapes,
-`nodes` and `integration-points`, three-dimensional flow elements, the constitutive model `CAM-S`,
-and Maxwell damping of truss, beam and shell elements).
-The bundled reference pages extend the numgeo documentation at `a689073e` with updates for
-materials, contact, solvers and controls. The element catalogue and its node and face diagrams
-follow numgeo manual `dacec2af`. The structural load reference follows `c760d584`. The changes of the
-numgeo documentation up to `b2f90ddd`, its groundwater pages of 25.12.2026 and the page of `CAM-S` are included.
-The input file header records the pynumgeo version, author and target numgeo build.
+pynumgeo `2026.2.0.dev16` is a pre-release for `numgeo2026-v2` and is developed for numgeo of 28.12.2026
+(source `ff1b1510`).
+
+New in this version:
+
+- strength reduction with bounds of the factor of safety: `*Reduction, arc-length` with `bounds`, `bounds=direct`
+  and `refine-mesh=<n>`
+- constitutive models `Mohr-Coulomb-2-nonlocal`, `HCA2`, `Hardening-Soil` and `BAW-eBSM`
+- beams and shells embedded in the soil with an interaction surface: `*Embedded region, interaction-surface`, for
+  shells with `section=plate`
+- moving loads: `*Dsload, moving`, `*Dsload, moving, line` and `*Cload, moving`
+- further checks of options, names and numbers in the input file
+
+Some features need a recent numgeo build:
+
+| numgeo build from | needed for |
+|---|---|
+| 20.12.2026 | moving loads |
+| 22.12.2026 | `Soft-Soil-Creep`, Maxwell damping and volumetric contraction of solid elements |
+| 26.12.2026 | `*Well`, `*Hydraulic evaluation`, three-dimensional flow elements, `*Solver, Schwarz`, `*Frequency = <n>, first increment` |
+| 27.12.2026 | `*Hydraulic evaluation = profile` for all element shapes |
+| 28.12.2026 | bounds of the factor of safety, `Mohr-Coulomb-2-nonlocal`, `HCA2`, `CAM-S`, `integration=material` and `reduction` of embedded shells, Maxwell damping of truss, beam and shell elements |
+
+Builds before 23.12.2026 misread names that contain option words, for example a node set `FindFix`. pynumgeo does
+not rename such names.
+
+The bundled reference pages come from the numgeo documentation, version `a689073e` with later updates. Among others
+the pages on the strength reduction, embedded regions, contact penalty factors, equations, surface loads,
+concentrated loads, `Mohr-Coulomb`, `Hardening-Soil`, `BAW-eBSM` and `HCA2` have the state of 28.12.2026
+(`f3f43d74`). `NOTICE` lists the origin of the pages. The input file header records the pynumgeo version, author and
+target numgeo build.
 
 Use `Step.contraction()` for signed axial or directional shell strains and
 `Step.tendon_prestress()` to jack a truss to a specified force. Validation checks the
 selected elements and flags conflicting strain and force targets in the same step.
 
-The catalogue includes `CAM-S`, `Soft-Soil`, `Soft-Soil-Creep`, `Hardening-Soil-MC` and `Hardening-Soil-MC-Bricks`.
-Validation covers spatial initial state profiles, directional conductivity tables and
-pressure-dependent Coulomb adhesion. `Soft-Soil-Creep` requires a numgeo build that contains
-the model, such as `38dbaf83`. For transient steps with a `PEX` criterion, the run
-report checks the set, pressure limit and accepted time before recognising early completion.
+The catalogue describes the constitutive models with their parameters, defaults and state variables, among them
+`Mohr-Coulomb-2-nonlocal`, the high-cycle accumulation model `HCA2` (`HCA2-Hypo-IGS`, `HCA2-Hypo-ISA`,
+`HCA2-Hypo-GIS`), `CAM-S`, `Hardening-Soil`, `Hardening-Soil-MC`, `BAW-eBSM`, `Soft-Soil` and `Soft-Soil-Creep`.
+Validation covers spatial initial state profiles, directional conductivity tables and pressure-dependent Coulomb
+adhesion.
+
+A step that `*Termination` ends early at an excess pore pressure (`PEX`) counts as completed if the `.log` confirms
+the set, the limit and the time. For a stress or strain component numgeo writes no record: the step is reported as
+incomplete, and its note names the criterion.
 
 ### Material damping
 

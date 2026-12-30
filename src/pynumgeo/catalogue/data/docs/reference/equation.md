@@ -1,7 +1,7 @@
 # Equation
 
 ```numgeo
-*Equation [, <type>]
+*Equation [, <type>] [, <formulation>]
 [*Penalty = <penalty multiplier>]
 <equation data>
 ```
@@ -18,7 +18,7 @@ The `*Equation` command defines homogeneous linear constraints between active de
 
 Temperature (`tt`) constraints are not supported by `*Equation`. Prescribe temperature with [`*Boundary`](boundary-conditions/boundary.md#temperature).
 
-A non-homogeneous constant term is not supported; all terms must be written on the left-hand side of the equation.
+A user-defined constant term is not supported; all terms must be written on the left-hand side of the equation. With the optional `<formulation>` = `relative` the equation holds for the DOFs relative to their values at the beginning of the step in which it becomes active, see [Relative formulation](#relative-formulation). The default `total` is the homogeneous equation in the total values of the DOFs.
 
 ## Penalty multiplier
 
@@ -110,6 +110,59 @@ This can be used, for example, to suppress displacement in a prescribed directio
 !!! note "Coefficient scaling"
 
     The factors are used exactly as entered and are not normalised internally. Multiplying every factor by a common value leaves the exact homogeneous equation unchanged, but changes the numerical penalty contribution by the square of that value. Coefficients of comparable magnitude, preferably of order unity, should therefore be used. An equation for which all factors are zero is rejected.
+
+## Relative formulation
+
+By default an equation constrains the **total** values of the DOFs, e.g. $d^{(1)}-d^{(2)}=0$ for `EqualDOF`. If such an equation becomes active in a later step, in which the two DOFs already differ, the constraint removes this difference within the first increment of the step: the nodes are pulled together. This is not intended for a connection that is **installed during the analysis**, e.g. the head of an anchor that is tied to a wall after an excavation step has already displaced the wall, while the anchor is activated in its design position.
+
+The optional keyword `<formulation>` on the command line selects the formulation. It is available for the general two-set equation, `EqualDOF` and `linear`:
+
+```numgeo
+*Equation [, <type>], relative
+*Equation [, <type>], total
+```
+
+- `total` (default; omitting the keyword is equivalent): $\sum_k a_k d_k = 0$.
+
+- `relative`: $\sum_k a_k \left(d_k-d_k^{ref}\right)=0$. The reference values $d_k^{ref}$ are the converged values of the DOFs at the beginning of the first step of the definition, i.e. the state at the end of the previous step, after a [`*Reset`](reset.md) of this step and after the positioning of activated nodes ([`*Model change, add, position=deformed`](model-change/elements.md#position-of-the-new-nodes-position)). The activation of the equation does not move the DOFs and causes no constraint forces; from then on the *changes* of the DOFs are coupled. For `EqualDOF` and the general two-set equation the two DOFs keep their difference.
+
+`*Equation` is a step-level command and has to be repeated in every step in which it acts. If the same relative equation (same type, node sets, DOFs and factors) is defined in the following step, it **keeps its reference values**; they are not captured anew at the beginning of every step. If the equation is missing in a step, it is released in this step, and a later definition captures a new reference state.
+
+!!! example "Anchor head tied to a wall after an excavation step"
+
+    ```numgeo
+    ** step 2: excavation, the anchor is not active (removed in step 1)
+    *Step, name=Excavation
+    ...
+    *End step
+    ** step 3: the anchor is activated strain-free and its head is tied to the displaced wall
+    *Step, name=Anchor_installation
+    ...
+    *Model change, add, position=deformed
+    Anchor
+    *Equation, EqualDOF, relative
+    Wall_at_anchor, Anchor_head, u1
+    *Equation, EqualDOF, relative
+    Wall_at_anchor, Anchor_head, u2
+    *End step
+    ** step 4: the same equations keep the reference state of step 3
+    *Step, name=Excavation_2
+    ...
+    *Equation, EqualDOF, relative
+    Wall_at_anchor, Anchor_head, u1
+    *Equation, EqualDOF, relative
+    Wall_at_anchor, Anchor_head, u2
+    *End step
+    ```
+
+    Define the equation from the step in which the anchor is activated, not in the steps before: the DOFs of a node without active elements are frozen ([restrictions of `*Model change`](model-change/elements.md#restrictions)), and an equation on such a node holds the other node against the frozen values.
+
+The log file lists for every step the relative equations whose reference state was captured or kept.
+
+* [`*Reset`](reset.md) of the displacements shifts the reference values by the removed displacements; the constraint and its forces are unchanged.
+* The reference values are not part of the [restart files](restart.md). An analysis can be continued with a step in which a relative equation becomes active. If the first step of the continued analysis repeats a relative equation of the previous step, numgeo stops with an error. A step that is continued after a PFEM remeshing cannot contain relative equations (error).
+* A node of an activated element that is held only by a relative equation is not connected to the active mesh for `position=deformed` and keeps its design position. Its displacement output therefore does not contain the displacement of the node it is tied to at the time of the installation; forces and deformations of the elements are not affected.
+* The keyword is not available for rigid bodies.
 
 !!! note "Prescribed DOFs"
 

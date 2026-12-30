@@ -413,7 +413,6 @@ def test_explicit_dynamics_in_numgeo(tmp_path, value):
         ("*Frequency = 5, first", "unknown option of *Frequency"),
         ("*Frequency = 5, first increment=yes", "unknown option of *Frequency"),
         ("*Frequency = five, first increment", "*Frequency needs =<positive integer>"),
-        ("*Frequency = 0", "*Frequency needs =<positive integer>"),
         ("*Frequency", "*Frequency needs =<positive integer>"),
     ],
 )

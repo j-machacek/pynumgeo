@@ -21,7 +21,7 @@ Partially saturated soils are calculated with the following settings unless the 
 
 | Setting | Option | Partially saturated soils (default) | Other materials |
 |---|---|---|---|
-| Place of evaluation of the retention curve and of the relative permeability | [`*Hydraulic evaluation`](#optional-settings) | `profile` for 4-node quadrilaterals and 8-node hexahedra, `nodes` for the other elements | `integration-points` |
+| Place of evaluation of the retention curve and of the relative permeability | [`*Hydraulic evaluation`](#optional-settings) | `profile` | `integration-points` |
 | Iteration | [`*Hydraulic iteration`](#optional-settings) | `Newton` | `Modified-Picard` |
 | Derivative of the retention curve | [`*Jacobian`](#optional-settings) | `Analytical` | `Smoothed` |
 | Correction of the pore water pressure at a wetting front | part of `profile` and `nodes` ([theory](../../../theory/solution-method/unsaturated-flow.md#correction-of-the-pore-water-pressure)) | yes | no |
@@ -31,25 +31,27 @@ Partially saturated soils are calculated with the following settings unless the 
 
 These defaults apply to materials for which
 
-- all elements have a linear interpolation of the pore water pressure and are intended for partially saturated soils (list: [hydraulic evaluation](#optional-settings)),
+- all elements are [flow elements](../../element/elements-p.md) or [u-p elements for partially saturated soils](../../element/elements-up.md),
 - the retention curve depends on the capillary pressure only (Van Genuchten, Brooks & Corey, Fredlund & Xing and the exponential model), also the one of a material which is replaced by [`*Model change, material`](../../model-change/material.md),
 - no step uses `*Transient-critical` or `*Explicit dynamic`.
+
+Models with [contact pairs](../../contacts/contact-pair.md) or [embedded regions](../../embedded-regions/index.md) use `profile` only for 4-node quadrilaterals and 8-node hexahedra whose edges are inclined by up to 45° to the direction of gravity. The other elements with a linear interpolation of the pore water pressure are calculated with `nodes`, the quadratic ones with `integration-points`. The log file then contains a warning.
 
 The settings of a `*Transient` step change if at least one element of the step is calculated with `profile` or `nodes`. The log file lists the evaluation for every material with a retention curve, and the reason if it is another one than `profile`:
 
 ```
 - Partially saturated soils, evaluation of the retention and relative permeability laws:
    SAND: saturation profile between the nodes
-   SILT: nodes (element type U8P4)
-   CLAY: integration points (element type U8P8)
+   SILT: nodes (input)
+   CLAY: integration points (element type U8PP4)
 ```
 
 `*Hydraulic evaluation=integration-points` in all materials with a retention curve restores all settings of the last column. `*Hydraulic evaluation=nodes` changes the place of evaluation only.
 
-!!! note "Size of the elements"
+!!! note "Size and shape of the elements"
     The defaults are chosen for reliable calculations: a wetting front in dry soil neither stops nor oscillates, and the stored water follows a water table which moves within an element. On coarse meshes the water taken up by dry fine-grained soil is overestimated, see [hydraulic evaluation](#optional-settings). Compare two meshes if the amount of infiltrated water is important.
 
-    Prefer 4-node quadrilaterals and 8-node hexahedra with vertical edges in the zone in which a water table moves. In triangles, tetrahedra and Taylor-Hood elements a slowly moving water table advances from node to node. Its position is then uncertain by up to half the height of the elements if it moves by less than the height of an element ([examples for sand to silt](../../../theory/solution-method/unsaturated-flow.md#element-height-at-a-moving-water-table)), and the log file contains a warning. Choose elements which are lower than the expected movement, about 0.25 m in sand, if the position of the water table or the settlement caused by it is important.
+    Triangles, quadrilaterals, tetrahedra and hexahedra are equally suitable ([comparison of all flow elements](../../../theory/solution-method/unsaturated-flow.md#accuracy)). With quadratic elements in fine-grained soils, check a smooth pressure distribution also with `integration-points`. In models with contact pairs or embedded regions, use 4-node quadrilaterals or 8-node hexahedra with vertical edges where the water table moves, or elements which are lower than its expected movement, about 0.25 m in sand.
 
 ## Soil-water retention models
 
@@ -94,9 +96,9 @@ In addition to the selection of the constitutive model for the soil-water retent
 
     This option selects where the degree of saturation and the relative permeability are evaluated in the flow equation:
 
-    - `profile`: the change of the stored water and the flow are calculated from the pressure profile which the pore water forms between the lower and the upper nodes of the element ([theory](../../../theory/solution-method/unsaturated-flow.md#saturation-profile-between-the-nodes)). [Default](#default-settings) for 4-node quadrilaterals and 8-node hexahedra: `p4`, `p8-3d`, `u4p4` and `u4p4-stab` including the variants `-red` and `-ax`, and `u8p8-3D-stab(-red)`. A calculation with `*Hydraulic evaluation=profile` in the input stops with an error message if the material has no such element. The output variables `SAT` and `SAT_EFF` are mean values of this profile over the height of the element, i.e. the values that are used for the stored water: in an element crossed by the water table, `SAT` lies between the values of the saturated and of the dry part. The degree of saturation at a point follows from the pore water pressure and the retention curve.
-    - `nodes`: both are evaluated at the nodes. The change of the stored water is assigned to the nodes (lumped), the relative permeability is interpolated between the nodes ([theory](../../../theory/solution-method/unsaturated-flow.md#evaluation-at-the-nodes)). Default for the other elements with a linear interpolation of the pore water pressure: `p3`, `p4-3d`, `u3p3`, `u6p3`, `u8p4` and their variants. With `profile`, elements without a vertical edge (inclination of more than 45°) are evaluated at the nodes as well.
-    - `integration-points`: both are evaluated at the integration points. Default for all other elements.
+    - `profile`: the change of the stored water and the flow are calculated from the pressure profile which the pore water forms between the lower and the upper nodes of the element ([theory](../../../theory/solution-method/unsaturated-flow.md#saturation-profile-between-the-nodes)). [Default](#default-settings) for all flow elements and all u-p elements for partially saturated soils: triangles, quadrilaterals, tetrahedra and hexahedra with a linear or quadratic interpolation of the pore water pressure. A calculation with `*Hydraulic evaluation=profile` in the input stops with an error message if no element of the material can use the profile. The output variables `SAT` and `SAT_EFF` are mean values of this profile over the height of the element, i.e. the values that are used for the stored water: in an element crossed by the water table, `SAT` lies between the values of the saturated and of the dry part. The degree of saturation at a point follows from the pore water pressure and the retention curve.
+    - `nodes`: both are evaluated at the nodes. The change of the stored water is assigned to the nodes (lumped), the relative permeability is interpolated between the nodes ([theory](../../../theory/solution-method/unsaturated-flow.md#evaluation-at-the-nodes)). It requires a linear interpolation of the pore water pressure: `p3`, `p4`, `p4-3d`, `p8-3d`, `u3p3`, `u4p4`, `u6p3`, `u8p4`, `u8p8-3D-stab` and their variants. Quadratic elements stop with an error message.
+    - `integration-points`: both are evaluated at the integration points. Default for the elements with the pore air pressure as additional unknown (u-p-p) and for retention models which depend on the void ratio.
 
     `profile` and `nodes` are equal for **sharp wetting fronts** which move downwards, e.g. infiltration into dry sand or gravel. With `integration-points`, the pore water pressure ahead of such a front oscillates, the front can stop, also without a message, or the analysis requires very small time increments or fails. Smaller elements help only for a moderate initial suction (about 10 kPa in dune sand). With `profile` and `nodes`, the time increment can be chosen freely; the front is smeared over one to two elements. In a column of dry dune sand, the depth of the front, 5 m in the exact solution, was 1 %, 3 %, 8 % and 14 % too small with elements of 0.125, 0.25, 0.5 and 1 m, independent of the initial suction. In very dry clay the water infiltrates too fast instead (7 % with elements of 0.25 m, 22 % with 1 m).
 
@@ -113,7 +115,7 @@ In addition to the selection of the constitutive model for the soil-water retent
 
     `integration-points` is more accurate for 20 kPa (elements of 0.1 m: 11 % too small after half a day, exact within 0.1 % after 10 days), but not for 100 kPa (91 % and 28 % too small). All errors vanish with the element size.
 
-    `profile` and `nodes` are available for retention models which depend on the capillary pressure only: Van Genuchten, Brooks & Corey, Fredlund & Xing and the exponential model. Other combinations stop with an error message. Both are not available in `*Transient-critical` steps; use `*Transient`, since they have no lower limit of the time increment. After a [change of the material](../../model-change/material.md) the soil keeps its water content, and the pore water pressure adjusts to the retention curve of the new material. The [FPL stabilisation](../fpl-stabilisation.md) contains no storage of the pore water in this case, since the storage is already lumped.
+    `profile` and `nodes` are available for retention models which depend on the capillary pressure only: Van Genuchten, Brooks & Corey, Fredlund & Xing and the exponential model. Other combinations stop with an error message. Both are not available in models with `*Transient-critical` or `*Explicit dynamic` steps. Use `*Transient` instead of `*Transient-critical`, since they have no lower limit of the time increment. After a [change of the material](../../model-change/material.md) the soil keeps its water content, and the pore water pressure adjusts to the retention curve of the new material. The [FPL stabilisation](../fpl-stabilisation.md) contains no storage of the pore water in this case, since the storage is already lumped.
 
 ---
 
@@ -124,5 +126,15 @@ In addition to the selection of the constitutive model for the soil-water retent
     ---
 
     [:octicons-arrow-right-24: The theory behind the implementation](../../../theory/constitutive-models/hydraulic-models/index.md)
+
+    [:octicons-arrow-right-24: Unsaturated flow and the saturation profile between the nodes](../../../theory/solution-method/unsaturated-flow.md)
+
+-   :material-school:{ .lg .middle } __Tutorials__
+
+    ---
+
+    [:octicons-arrow-right-24: Muskat problem: free surface in a dam](../../../tutorial/flow/muskat-problem.md)
+
+    [:octicons-arrow-right-24: 3D groundwater flow with wells in layered ground](../../../tutorial/flow/groundwater-3d.md)
 
 </div>

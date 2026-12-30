@@ -15,6 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 27.10.2026, J. Machacek - to_token
+# 30.12.2026, J. Machacek - Description of parse_int; names such as 1_2 are no numbers
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Numbers as numgeo reads and writes them.
 
@@ -79,7 +80,9 @@ def parse_real(token: str) -> float:
 
 
 def parse_int(token: str) -> int:
-    """Parse an integer (list-directed input; no decimal point allowed).
+    """Parse an integer written without a decimal point or an exponent.
+
+    numgeo's list-directed input also reads ``10.`` or ``1e1`` into an integer and cuts off the decimals.
 
     Raises:
         ValueError: if the token is not an integer.
@@ -113,13 +116,13 @@ def to_token(text: str) -> int | float | str:
     This is how the reader turns the fields of a data line into tokens; :class:`~pynumgeo.deck.Keyword`
     applies it to text tokens as well, so that ``"2.0"`` and ``2.0`` are the same token.
 
-    >>> to_token("12"), to_token("0.0d0"), to_token("Soil.all")
-    (12, 0.0, 'Soil.all')
+    >>> to_token("12"), to_token("0.0d0"), to_token("Soil.all"), to_token("1_2")
+    (12, 0.0, 'Soil.all', '1_2')
     """
     t = text.strip()
     if _INT.match(t):
         return int(t)
-    if t[:1] in _NUMSTART and not _LETTERS.search(t):
+    if t[:1] in _NUMSTART and "_" not in t and not _LETTERS.search(t):  # float() reads 1_2 as 12
         try:
             return float(t)
         except ValueError:

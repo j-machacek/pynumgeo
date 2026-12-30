@@ -18,6 +18,7 @@
 #                           components 12, 13, 23, names of the integration point columns of element files, no limit of
 #                           the length
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
+# 30.12.2026, J. Machacek - Warning about the element column STRAIN-HENCKY only for files of numgeo before 22.12.2026
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Reader for numgeo's print output (``*Output, print``), ``<job>-print-out/<SET>_<kind>_<n>.dat``.
 
@@ -44,7 +45,7 @@ Node rows (``print_get_output_array_node``, :582-983)::
     RF RF1-3 | RM RM1-3 | CONTACT (2D 5, 3D 7 columns)* (+ Normal water stress*) |
     CONTACT_SDV 13 columns* (+ 6 HCA columns*) | CON_F Connector force | FDYN FDYN1-3
 
-Files of numgeo since 22.12.2026 have the same columns in the header and in the rows, one set for the whole
+Files of numgeo since 23.12.2026 have the same columns in the header and in the rows, one set for the whole
 analysis (all requests of a set combined). The following deviations concern files of earlier versions; the reader
 accepts both (the line numbers refer to the earlier version).
 
@@ -64,8 +65,14 @@ Element rows (``print_get_output_array_element``, :1049-1302): mean over the int
     E STRAIN11 STRAIN22 STRAIN33 STRAIN12 STRAIN13 STRAIN23 | STRAIN-HENCKY 6 | F F11 F12 F13 F21 .. F33 |
     VOID | DELTA-T | DELTA-PW | element and material variables in input order
 
-The element ``STRAIN-HENCKY`` columns are not the mean Hencky strain (:1170-1189); the reader
-adds a warning issue. The header labels the strain shear columns ``STRAIN12 STRAIN23 STRAIN13`` (:1682)
+In files of numgeo before 22.12.2026 the element ``STRAIN-HENCKY`` columns are not the mean of the Hencky strain, but
+the mean of ``E`` plus the Hencky strain of the last integration point, divided by the number of integration points
+(corrected since, :1173-1191). The reader adds a warning issue to such files. It recognises them by their header: the
+old order of the shear strains (see below), or the fixed length of 500 characters without the new order. Builds of 22.
+and 23.12.2026 still wrote the fixed length; without the columns ``E`` their correct files are not distinguishable and
+get the warning as well.
+
+Before 22.12.2026 the header labels the strain shear columns ``STRAIN12 STRAIN23 STRAIN13`` (:1682)
 while the data is numgeo's Voigt order ``[11, 22, 33, 12, 13, 23]``: the reader names the columns
 in data order. ``COORDS_IGP``/``S_IGP`` write 3/6 columns per integration point under one header group,
 ``COORDS_UPD`` without ``COORDS`` has no header group (:1658-1673); such files raise
@@ -127,7 +134,7 @@ FloatArray = npt.NDArray[np.float64]
 
 _SRC = "src/output/print_type.f90"
 _FILE_RE = re.compile(r"^(?P<set>.+)_(?P<kind>node|element|ip)_(?P<index>\d+)\.dat$")
-_HEADER_LENGTH = 500  # length of the header line of files written before 22.12.2026
+_HEADER_LENGTH = 500  # fixed length of the header line, filled with blanks, in files of numgeo before 23.12.2026
 _IP_FIELD = 15  # (A15,*(A15)), print_type.f90:1888-1889
 
 
@@ -441,7 +448,7 @@ _NODE_HEADER: tuple[_Group, ...] = (
     _Group("CONTACT_SDV", _SDV, ("CONTACT_SDV",)),
     _Group("CONTACT_SDV_HCA", _SDV_HCA, ("CONTACT_SDV", "HCA")),
     _Group("CON_F", ("Connector force",)),
-    _Group("FDYN", ("FDYN1", "FDYN2", "FDYN3")),  # position since 22.12.2026
+    _Group("FDYN", ("FDYN1", "FDYN2", "FDYN3")),  # position since 23.12.2026
 )
 #: Data order (print_get_output_array_node): as the header, but FDYN last (:967-983).
 _NODE_DATA_ORDER = [*dict.fromkeys(g.key for g in _NODE_HEADER if g.key != "FDYN"), "FDYN"]
@@ -559,10 +566,12 @@ def _element_columns(p: Path, header_lines: list[str], issues: list[Issue]) -> t
     tokens = tokens[1:]
     header = list(tokens)
     names: list[str] = []
+    old_strain_order = new_strain_order = False
     i = 0
     for group in _ELEMENT_HEADER:
         if tuple(tokens[i : i + len(group)]) == group:
             if group == _STRAIN_HEADER:
+                old_strain_order = True
                 names.extend(_STRAIN_DATA)
                 issues.append(
                     _issue(
@@ -576,16 +585,20 @@ def _element_columns(p: Path, header_lines: list[str], issues: list[Issue]) -> t
                 )
             else:
                 names.extend(group)
-                if group[0] == "STRAIN_HENCKY11":
+                new_strain_order |= group == _STRAIN_DATA
+                # the mean was corrected before the order of the shear strains and the length of the header (22.12.2026)
+                old_file = old_strain_order or (len(line) == _HEADER_LENGTH and not new_strain_order)
+                if group[0] == "STRAIN_HENCKY11" and old_file:
                     issues.append(
                         _issue(
                             "NG-RESULT-006",
                             "warning",
-                            "element STRAIN_HENCKY columns are not the mean Hencky strain: numgeo adds "
-                            "the last integration point to the mean strain; use *Integration point "
-                            "output",
+                            "file of a numgeo build before 22.12.2026: the element STRAIN_HENCKY columns are not the "
+                            "mean of the Hencky strain (they hold the mean of E plus the value of the last "
+                            "integration point, divided by the number of integration points); use *Integration point "
+                            "output or a current build",
                             location=str(p),
-                            source=f"{_SRC}:1170-1189",
+                            source=f"{_SRC}:1173-1191",
                         )
                     )
             i += len(group)

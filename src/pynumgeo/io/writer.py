@@ -16,6 +16,8 @@
 # 26.10.2026, J. Machacek - Initial version
 # 27.10.2026, J. Machacek - Comments as ** lines, include files (write_texts), format_keyword and format_material
 # 03.11.2026, J. Machacek - *Assign material, from-file
+# 30.12.2026, J. Machacek - Names compared with ASCII letters in upper case, as in numgeo; other words with letters
+#                           such as umlauts keep their spelling
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Write a :class:`~pynumgeo.deck.Deck` as a numgeo input file.
 
@@ -77,6 +79,7 @@ from pynumgeo._provenance import input_file_header
 from pynumgeo.deck.deck import Amplitude, Deck, Material, Section, Step
 from pynumgeo.deck.keyword import Keyword, Token
 from pynumgeo.deck.names import named_objects, risky_words
+from pynumgeo.io.lexer import upper_ascii
 from pynumgeo.io.numbers import format_real
 from pynumgeo.mesh.mesh import ElementSet, Mesh, NodeSet
 
@@ -161,10 +164,11 @@ class _Writer:
                 self.out.append(("** " + ln).rstrip())
 
     def word(self, s: str) -> str:
-        """Text value: names defined in the deck keep their spelling, other words become lower case."""
+        """Text value: names defined in the deck keep their spelling, other words become lower case (not those with
+        letters such as umlauts, which numgeo does not change to upper case)."""
         if s == "" or "$" in s:
             return s
-        if s.upper().replace(" ", "") in self.names:
+        if not s.isascii() or upper_ascii(s).replace(" ", "") in self.names:
             return s
         return s.lower()
 
@@ -467,13 +471,13 @@ def format_keyword(kw: Keyword, context: str | None = None, *, names: set[str] |
     *Boundary
     Fix, u1, 0.0
     """
-    w = _Writer(Deck(), True, {n.upper().replace(" ", "") for n in names})
+    w = _Writer(Deck(), True, {upper_ascii(n).replace(" ", "") for n in names})
     w.keyword(kw, context)
     return "\n".join(w.out) + "\n"
 
 
 def format_material(m: Material, *, names: set[str] | frozenset[str] = frozenset()) -> str:
     """A ``*Material`` block as the writer spells it (preview of a material)."""
-    w = _Writer(Deck(), True, {n.upper().replace(" ", "") for n in names} | {m.name.upper().replace(" ", "")})
+    w = _Writer(Deck(), True, {upper_ascii(n).replace(" ", "") for n in names} | {upper_ascii(m.name).replace(" ", "")})
     w.material(m)
     return "\n".join(w.out) + "\n"

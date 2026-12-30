@@ -23,6 +23,12 @@
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
 # 27.12.2026, J. Machacek - Surface of *Contact penalty (NG-REF-002), line numbers of the sources
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - NG-MESH-007: node sets used in any line numgeo looks at (cards of *Output, *Penalty,
+#                           materials, values of keywords); NG-REF-002: amplitude given with ampl= or without a name;
+#                           NG-REF-003: interaction of *Contact options and *Contact pair; NG-STEP-012: numgeo stops
+#                           when the increments are used up, it calculates inc + 1 increments, and inc= can be larger
+#                           than its integers; NG-REF-002: surface of moving loads; names compared with ASCII letters
+#                           in upper case
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Core rules: mesh, names, references, materials, steps.
 
@@ -37,19 +43,24 @@ from collections.abc import Iterator
 
 import numpy as np
 
-from pynumgeo.deck.deck import Material
+from pynumgeo.deck.deck import Deck, Material
 from pynumgeo.deck.keyword import Keyword
 from pynumgeo.deck.names import risky_words
+from pynumgeo.io.lexer import upper_ascii
 from pynumgeo.io.numbers import is_number
 from pynumgeo.mesh.mesh import NodeSet
 from pynumgeo.validation.engine import Context, Finding, rule
+from pynumgeo.validation.rules.keywords import moving_load
 
 # Option words that numgeo's readers find inside a name (substring matching), per kind of name.
 _FORBIDDEN_CHARS = re.compile(r"[,=*$\t\"']")
 
 
+_INT_RANGE = 2**31  # integers of numgeo have 4 bytes (src/tools/precision_.f90:35,40)
+
+
 def _key(s: str) -> str:
-    return s.upper().replace(" ", "")
+    return upper_ascii(s).replace(" ", "")
 
 
 # ----------------------------------------------------------------------------- mesh
@@ -190,14 +201,33 @@ def _undefined_nodes(ctx: Context) -> Iterator[tuple[NodeSet, list[int], str]]:
         yield s, missing, why
 
 
+def _all_keywords(d: Deck) -> Iterator[Keyword]:
+    """Every generic keyword of a deck with its children."""
+    yield from _walk(d.keywords)
+    for m in d.materials:
+        yield from _walk(m.properties)
+    for st in d.steps:
+        yield from _walk([st.procedure, *st.items])
+
+
 def _names_in_use(ctx: Context) -> set[str]:
-    """Entries of the input lines in which numgeo looks for the name of a node set (line_with_node_set): values of
-    options except those that name other objects, and entries of data lines."""
+    """Entries of the input lines in which numgeo looks for the name of a node set (line_with_node_set).
+
+    numgeo reads every line except the ``*Nset`` lines: the values of all options of a command line, also of the
+    keyword itself (``*Mechanical=<value>``), without the options that name other objects, and all entries of a
+    data line.
+    """
     d = ctx.deck
-    names = {_key(x) for sf in d.mesh.surfaces for row in sf.rows for x in row}
-    for kw in [*d.keywords, *(kw for st in d.steps for kw in st.items)]:
+    names = {_key(b.type) for b in d.mesh.blocks}
+    names |= {_key(x) for sf in d.mesh.surfaces for row in (*sf.rows, (sf.type,)) for x in row}
+    names |= {_key(s.from_file.partition("=")[0]) for s in d.sections if s.from_file}
+    rows = [(a.type, *row) for a in d.amplitudes for row in (a.data or [[]])]
+    for kw in _all_keywords(d):
         names |= {_key(v) for k, v in kw.options if v is not None and k not in _OPTIONS_OF_OTHER_OBJECTS}
-        names |= {_key(t.partition("=")[0]) for row in kw.data for t in row if isinstance(t, str)}
+        if kw.value is not None:
+            names.add(_key(kw.value))
+        rows += [tuple(row) for row in kw.data]
+    names |= {_key(t.partition("=")[0]) for row in rows for t in row if isinstance(t, str)}
     return names - {""}
 
 
@@ -351,6 +381,11 @@ def section_refs(ctx: Context) -> Iterator[Finding]:
             yield (f"material {s.material!r} is not defined", f"sections[{i}]")
 
 
+# Keywords that read the amplitude also from the short form ampl= (src/input/read_step_.f90:1615; src/input/
+# read_flexible_bc_.f90:78); at all others it is an unknown option (NG-KW-010, NG-KW-011).
+_SHORT_AMPLITUDE = frozenset({"*BOUNDARY", "*UBOUNDARY", "*BOUNDARY-FLEXIBLE"})
+# amplitude without a name: *Well NG-LOAD-123; *Contact penalty looks for amplitude= only (NG-LOAD-130)
+_NO_AMPLITUDE_ELSEWHERE = frozenset({"*WELL", "*CONTACTPENALTY"})
 _SET_FIRST_KEYWORDS = {
     "*BOUNDARY": "node",
     "*CLOAD": "node",
@@ -373,16 +408,61 @@ def step_refs(ctx: Context) -> Iterator[Finding]:
     for si, st in enumerate(d.steps):
         for ki, kw in enumerate(st.items):
             loc = f"steps[{si}].items[{ki}] {kw.keyword}"
-            a = kw.option("AMPLITUDE")
-            if a is not None and _key(a) not in ampl:
-                yield (f"amplitude {a!r} is not defined", loc)
+            for k, a in kw.options:
+                if k != "AMPLITUDE" and not (k == "AMPL" and kw.keyword in _SHORT_AMPLITUDE):
+                    continue
+                if a:
+                    if _key(a) not in ampl:
+                        yield (f"amplitude {a!r} is not defined", loc)
+                elif kw.keyword not in _NO_AMPLITUDE_ELSEWHERE:
+                    yield (f"the option {k.lower()} needs the name of an amplitude", loc)
             kind = _SET_FIRST_KEYWORDS.get(kw.keyword)
             if kind is None:
                 continue
+            moving = moving_load(kw)
+            if moving:
+                kind = "surface"  # also for *Cload, moving; the lines after the first one hold numbers
             names = {"node": nsets, "element": elsets, "surface": surfs}[kind]
-            for row in kw.data:
+            for row in kw.data[:1] if moving else kw.data:
                 if row and isinstance(row[0], str) and _key(row[0]) not in names:
                     yield (f"{kind} set {row[0]!r} is not defined", loc)
+
+
+# Keywords with the name of an interaction: spelling and option. *Fluid interaction: NG-CONT-111.
+_INTERACTION_OPTION = {
+    "*CONTACTOPTIONS": ("*Contact options", "NAME"),
+    "*CONTACTPAIR": ("*Contact pair", "INTERACTION"),
+}
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+@rule(
+    "NG-REF-003",
+    "error",
+    "*Contact options and *Contact pair must refer to an interaction defined before them",
+    source="src/input/read_contact_options_.f90:67-86; src/input/read_contact_pairing_.f90:294-318",
+)
+def interaction_refs(ctx: Context) -> Iterator[Finding]:
+    names = [_key(kw.option("NAME") or "") for kw in ctx.deck.keywords if kw.keyword == "*INTERACTION"]
+    before: set[str] = set()
+    for i, kw in enumerate(ctx.deck.keywords):
+        if kw.keyword == "*INTERACTION":
+            before.add(_key(kw.option("NAME") or ""))
+        if kw.keyword not in _INTERACTION_OPTION:
+            continue
+        what, option = _INTERACTION_OPTION[kw.keyword]
+        name = kw.option(option)
+        if name and _key(name) not in before:  # no name: NG-KW-012
+            why = "is defined after this line" if _key(name) in names else "is not defined"
+            yield (f"{what}: the interaction {name!r} {why} (numgeo stops)", f"keywords[{i}] {kw.keyword}")
 
 
 # ----------------------------------------------------------------------------- materials
@@ -562,21 +642,43 @@ def field_output_format(ctx: Context) -> Iterator[Finding]:
     "NG-STEP-012",
     "warning",
     "the increment limit must allow the step to finish",
-    source="src/fem/fem_global_.f90 (increment loop ends silently)",
+    source="src/main.f90:817-855,1461-1472; src/input/read_step_.f90:398-406,588-592",
 )
 def increments(ctx: Context) -> Iterator[Finding]:
     for st in ctx.deck.steps:
         p = st.procedure
+        inc = st.inc if st.inc is not None else 1_000_000
+        if not -_INT_RANGE <= inc < _INT_RANGE:  # other procedures: NG-STEP-101
+            effect = {
+                "*EXPLICITDYNAMIC": "numgeo calculates at most 1000000 increments",
+                "*EXPLICITDYNAMICS": "numgeo calculates at most 1000000 increments",
+                "*REDUCTION": "numgeo ends the step without calculating an increment",
+            }.get(p.keyword)
+            if effect is not None:
+                yield (
+                    f"step {st.name}: inc={inc} is outside the range of numgeo's integers (largest: "
+                    f"{_INT_RANGE - 1}); {effect}",
+                    f"step {st.name}",
+                )
+            continue
         if p.keyword in ("*STATIC", "*TRANSIENT", "*DYNAMIC") and p.data and len(p.data[0]) == 4:
             try:
-                _dt0, t_end, _dtmin, dtmax = (float(x) for x in p.data[0])
+                dt0, t_end, dtmin, dtmax = (float(x) for x in p.data[0])
             except (TypeError, ValueError):
                 continue
-            inc = st.inc if st.inc is not None else 1_000_000
-            if dtmax > 0 and t_end / dtmax > inc:
+            # the first increment is dt0, also if it is larger than dtmax; inc further ones follow, which may keep it
+            longest = max(dt0, dtmin, dtmax)
+            if inc < 0:
                 yield (
-                    f"step {st.name}: inc={inc} cannot reach t_end={t_end} with dtmax={dtmax}; numgeo ends the step "
-                    "silently when the increments are used up",
+                    f"step {st.name}: with inc={inc} numgeo calculates no increment and stops with an error",
+                    f"step {st.name}",
+                )
+            elif dtmax > 0 and t_end - dt0 - inc * longest > 1e-10 + 1e-9 * t_end:
+                yield (
+                    f"step {st.name}: inc={inc} cannot reach t_end={t_end}: after the first increment dt0={dt0} numgeo "
+                    f"calculates at most {inc} further increments of at most {longest}; numgeo stops with an "
+                    "error when the increments are used up before the end of the step (builds before 23.12.2026 ended "
+                    "the step silently)",
                     f"step {st.name}",
                 )
 

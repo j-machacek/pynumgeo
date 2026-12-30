@@ -15,6 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 27.10.2026, J. Machacek - Comments above *Node, element blocks, sets and surfaces
+# 30.12.2026, J. Machacek - Names compared with ASCII letters in upper case, as in numgeo
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """The mesh of a deck: nodes, element blocks, node and element sets, surfaces (numpy based).
 
@@ -47,6 +48,8 @@ from typing import Literal
 
 import numpy as np
 import numpy.typing as npt
+
+from pynumgeo.io.lexer import upper_ascii
 
 __all__ = ["ElementBlock", "ElementSet", "Mesh", "NodeSet", "SetKind", "Surface"]
 
@@ -87,8 +90,8 @@ class ElementBlock:
             self.type.upper() == other.type.upper()
             and np.array_equal(self.labels, other.labels)
             and np.array_equal(self.connectivity, other.connectivity)
-            and [(k.upper(), None if v is None else v.upper()) for k, v in self.options]
-            == [(k.upper(), None if v is None else v.upper()) for k, v in other.options]
+            and [(upper_ascii(k), None if v is None else upper_ascii(v)) for k, v in self.options]
+            == [(upper_ascii(k), None if v is None else upper_ascii(v)) for k, v in other.options]
         )
 
 
@@ -110,7 +113,7 @@ class _LabelSet:
     @property
     def key(self) -> str:
         """Name as numgeo compares it (upper case, no blanks)."""
-        return self.name.upper().replace(" ", "")
+        return upper_ascii(self.name).replace(" ", "")
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, type(self)):
@@ -121,7 +124,7 @@ class _LabelSet:
             and np.array_equal(self.members, other.members)
             and [float(v) for v in self.values] == [float(v) for v in other.values]
             and self.internal == other.internal
-            and (self.instance or "").upper() == (other.instance or "").upper()
+            and upper_ascii(self.instance or "") == upper_ascii(other.instance or "")
         )
 
 
@@ -151,7 +154,7 @@ class Surface:
     @property
     def key(self) -> str:
         """Name as numgeo compares it."""
-        return self.name.upper().replace(" ", "")
+        return upper_ascii(self.name).replace(" ", "")
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Surface):
@@ -159,7 +162,7 @@ class Surface:
         return (
             self.key == other.key
             and self.type == other.type
-            and [tuple(x.upper() for x in r) for r in self.rows] == [tuple(x.upper() for x in r) for r in other.rows]
+            and [tuple(map(upper_ascii, r)) for r in self.rows] == [tuple(map(upper_ascii, r)) for r in other.rows]
         )
 
 
@@ -260,7 +263,7 @@ class Mesh:
 
     def nset(self, name: str) -> NodeSet:
         """First node set of that name (numgeo also uses the first one)."""
-        k = name.upper().replace(" ", "")
+        k = upper_ascii(name).replace(" ", "")
         for s in self.nsets:
             if s.key == k:
                 return s
@@ -268,7 +271,7 @@ class Mesh:
 
     def elset(self, name: str) -> ElementSet:
         """First element set of that name."""
-        k = name.upper().replace(" ", "")
+        k = upper_ascii(name).replace(" ", "")
         for s in self.elsets:
             if s.key == k:
                 return s
@@ -276,7 +279,7 @@ class Mesh:
 
     def surface(self, name: str) -> Surface:
         """First surface of that name."""
-        k = name.upper().replace(" ", "")
+        k = upper_ascii(name).replace(" ", "")
         for s in self.surfaces:
             if s.key == k:
                 return s

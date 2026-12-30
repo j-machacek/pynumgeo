@@ -15,7 +15,7 @@
 # History
 # 26.10.2026, J. Machacek - Initial version
 # 27.10.2026, J. Machacek - Names of interactions; words standing with blanks in a name
-# 07.11.2026, J. Machacek - Line numbers of read_interaction_.f90 (uncommitted numgeo-src of 06.11.2026)
+# 07.11.2026, J. Machacek - Line numbers of read_interaction_.f90 (numgeo-src of 06.11.2026)
 # 15.11.2026, J. Machacek - The word INCLUDE in a name is no longer read as an include (numgeo-src aa15af6)
 # 19.11.2026, J. Machacek - Line numbers of read_contact_pairing_.f90 (numgeo-src 1f48283)
 # 10.12.2026, J. Machacek - NLGEOM is no longer an option of *Contact pair (numgeo-src 03d9a10); line numbers of
@@ -26,6 +26,7 @@
 # 26.12.2026, J. Machacek - Line numbers of the numgeo source with *Hydraulic evaluation = profile
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - Names compared with ASCII letters in upper case, as in numgeo
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Names that numgeo reads as options, and renaming them throughout a deck.
 
@@ -52,6 +53,8 @@ import re
 from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING
 
+from pynumgeo.io.lexer import upper_ascii
+
 if TYPE_CHECKING:  # pragma: no cover
     from pynumgeo.deck.deck import Deck
     from pynumgeo.deck.keyword import Keyword
@@ -73,7 +76,7 @@ _SHORT = {"ELSET": "Elst", "PHASES": "Phs"}
 
 
 def _key(name: str) -> str:
-    return name.upper().replace(" ", "")
+    return upper_ascii(name).replace(" ", "")
 
 
 def risky_words(kind: str, name: str) -> list[str]:

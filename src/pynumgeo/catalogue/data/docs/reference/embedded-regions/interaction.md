@@ -141,7 +141,7 @@ which is the capacity with the reduced parameters $c/FoS$ and $\tan\varphi/FoS$.
 Geogrid, Soil, 4.0e4, 1.0e6, 0.0, 28.0, 2.0
 ```
 
-Under [arc-length control](../step/reduction.md#arc-length-control) the interface enters the pseudo-load $\partial\boldsymbol{r}/\partial FoS$ with the derivative of its capacity: at the integration points that slip, the shear traction $t$ changes with the factor of safety by $\partial t/\partial FoS = -t/FoS$ ([Theory Manual](../../theory/solution-method/strength-reduction.md#formulation)).
+Under [arc-length control](../step/reduction.md#arc-length-control) the interface enters the pseudo-load $\partial\boldsymbol{r}/\partial FoS$ with the derivative of its capacity: at the integration points that slip, the shear traction $t$ changes with the factor of safety by $\partial t/\partial FoS = -t/FoS$ ([Theory Manual](../../theory/solution-method/strength-reduction.md#formulation)). `*Embedded region, interaction-surface` has no option `reduction`.
 
 ---
 

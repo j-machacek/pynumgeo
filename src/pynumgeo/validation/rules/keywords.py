@@ -16,8 +16,8 @@
 # 26.10.2026, J. Machacek - Initial version
 # 30.10.2026, J. Machacek - Option FRICTION of *Model change
 # 02.11.2026, J. Machacek - *Integration point of the field output takes no options
-# 07.11.2026, J. Machacek - Line numbers of read_interaction_.f90 and read_model_change_.f90 (uncommitted
-#                           numgeo-src of 06.11.2026)
+# 07.11.2026, J. Machacek - Line numbers of read_interaction_.f90 and read_model_change_.f90 (numgeo-src of
+#                           06.11.2026)
 # 13.11.2026, J. Machacek - *Reduction, arc-length: its options are checked by NG-STEP-132 (arc_length_reduction)
 # 15.11.2026, J. Machacek - Options of *PFEM remeshing (numgeo-src ab1f76b)
 # 19.11.2026, J. Machacek - Option contact pair of *Model change (its other options are checked by NG-CONT-131);
@@ -41,6 +41,15 @@
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 #                         - Options of *Boundary and *Uboundary in a step and their values (NG-KW-010, NG-KW-013)
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - Options of *Contact options, *Restart write, *Hydraulic, *Hourglass and of the material
+#                           keywords given as *Keyword=<value> (NG-KW-010), ignored options of *Permeability, *Adaptive
+#                           strain ampl, *Reducible strength, *Accelerator and *Backward euler (NG-KW-011),
+#                           formulation of *Equation; options without the value numgeo needs (NG-KW-012 to
+#                           NG-KW-014); *Fluid section is not available (NG-KW-001)
+#                         - No errors for values numgeo does not look at or cuts off (NG-KW-011, NG-KW-013, NG-KW-014),
+#                           no NG-KW-011 for a keyword line that numgeo does not accept (NG-KW-002)
+#                         - Moving loads (moving_load; their data lines: NG-LOAD-132); *Dload and *Dsload with side= or
+#                           type= alone are instant loads; only ASCII letters are changed to upper case
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Catalogue-driven checks of every generic keyword of a deck.
 
@@ -55,7 +64,8 @@ material sub-keywords, the procedure of a step and its integrator line, step key
 * options are known for the keyword, with numgeo's matching (substring or exact token): unknown
   options that numgeo rejects are errors (``NG-KW-010``), unknown options it ignores are warnings
   (``NG-KW-011``); required options are present (``NG-KW-012``); enumerated values are valid
-  (``NG-KW-013``); integer and real option values are numbers (``NG-KW-014``);
+  (``NG-KW-013``); integer and real option values are numbers (``NG-KW-014``); options numgeo reads a value
+  of have one (``NG-KW-012`` to ``NG-KW-014``);
 * data lines have the field count of the catalogue's count rule and numbers where numbers are read
   (``NG-KW-020``); data lines on keywords that read none are reported (``NG-KW-020`` / ``NG-KW-021``).
 
@@ -76,6 +86,7 @@ Examples:
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
@@ -84,7 +95,8 @@ from pynumgeo import catalogue as _cat
 from pynumgeo.catalogue import KeywordSpec
 from pynumgeo.deck.deck import Deck, Material, Step
 from pynumgeo.deck.keyword import Keyword, Token
-from pynumgeo.io.numbers import is_number
+from pynumgeo.io.lexer import upper_ascii
+from pynumgeo.io.numbers import is_number, parse_real
 from pynumgeo.validation.engine import Context, Finding, rule
 
 __all__ = [
@@ -95,6 +107,7 @@ __all__ = [
     "is_real_token",
     "line_text",
     "model_change_branch",
+    "moving_load",
     "output_type",
     "sites",
     "spec_for",
@@ -346,7 +359,7 @@ def display(cat: _cat.Catalogue, keyword: str) -> str:
 
 # ----------------------------------------------------------------------------- text helpers
 def _norm(v: str | None) -> str:
-    return "" if v is None else v.upper().replace(" ", "").replace("\t", "")
+    return "" if v is None else upper_ascii(v).replace(" ", "").replace("\t", "")
 
 
 def _token(k: str, v: str | None) -> str:
@@ -412,18 +425,58 @@ def model_change_branch(kw: Keyword) -> str:
     return "ELEMENTS" if "REMOVE" in text or "ADD" in text else ""
 
 
+# Moving loads: numgeo compares the complete option text (src/input/read_step_.f90:1757, read_dload_.f90:131).
+_MOVING_LOADS = {
+    ("*DSLOAD", "MOVING"): "patch",
+    ("*DSLOAD", "MOVING,LINE"): "line",
+    ("*CLOAD", "MOVING"): "point",
+}
+_MOVING_FORMS = {"*DSLOAD": "moving or moving, line", "*CLOAD": "moving"}
+
+
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+#
+# author: Jan Machacek, jan-machacek@outlook.com
+# date: 30.12.2026
+#
+# History
+# 30.12.2026, J. Machacek - Initial version
+#
+# =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
+def moving_load(kw: Keyword) -> str:
+    """The load numgeo moves along a path: ``patch`` (``*Dsload, moving``), ``line`` (``*Dsload, moving, line``) or
+    ``point`` (``*Cload, moving``); ``""`` for every other keyword line.
+
+    The first data line gives the surface, the direction and the value, the second one the sizes, all others the
+    path (src/input/read_dload_.f90:131-151,1345-1482, numgeo-src ff1b151).
+
+    >>> moving_load(Keyword.make("*Dsload", options=["moving", "line"]))
+    'line'
+    >>> moving_load(Keyword.make("*Dsload", options=["moving", "ramp"]))
+    ''
+    """
+    return _MOVING_LOADS.get((kw.keyword, _option_text(kw)), "")
+
+
 def is_real_token(t: Token) -> bool:
     """True if numgeo's list-directed read of a real accepts the token."""
     return not isinstance(t, str) or (t != "" and is_number(t))
 
 
 def is_int_token(t: Token) -> bool:
-    """True if numgeo's list-directed read of an integer accepts the token."""
+    """True if the token is written as an integer. numgeo's list-directed read of an integer accepts every number and
+    cuts off the decimals (:func:`is_real_token`)."""
     if isinstance(t, bool):
         return False
     if isinstance(t, int):
         return True
     return isinstance(t, str) and re.fullmatch(r"\s*[+-]?\d+\s*", t) is not None
+
+
+def _whole_number(v: str) -> str:
+    """The integer numgeo reads from the value: it cuts off the decimals."""
+    number = parse_real(v) if is_real_token(v) else math.nan
+    return str(int(number)) if math.isfinite(number) else ""
 
 
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
@@ -472,6 +525,8 @@ _SOURCES_DISPATCH = (
 
 # Keywords that numgeo only recognises to stop with its own message, reported by a specific rule (model keywords).
 _REMOVED_ELSEWHERE = frozenset({"*CONTACTINTEGRATION"})  # NG-CONT-135 (numgeo-src d4f4389)
+# Model keywords numgeo knows, but stops at (src/input/read_input.f90:460-463).
+_NOT_AVAILABLE = frozenset({"*FLUIDSECTION"})
 
 
 @rule("NG-KW-001", "error", "the keyword must exist in its context", source=_SOURCES_DISPATCH)
@@ -488,6 +543,8 @@ def unknown_keyword(ctx: Context) -> Iterator[Finding]:
                 )
             continue
         if spec_for(cat, s.kw, s.ctx) is not None:
+            if s.ctx == "model" and s.kw.keyword in _NOT_AVAILABLE:
+                yield f"{display(cat, s.kw.keyword)} is not available in numgeo yet; numgeo stops at it", s.loc
             continue
         if s.ctx == "model" and s.kw.keyword in _REMOVED_ELSEWHERE:
             continue
@@ -511,32 +568,35 @@ def unknown_keyword(ctx: Context) -> Iterator[Finding]:
 _FORM_ELSEWHERE = frozenset({"*TERMINATION"})
 
 
+def _accepted_form(cat: _cat.Catalogue, s: Site, spec: KeywordSpec) -> bool:
+    """True if numgeo recognises the keyword of the line, or if the forms are not known."""
+    if s.ctx in ("dynamic", "explicit", "interaction", "equation") or s.kw.keyword in _FORM_ELSEWHERE:
+        return True  # recognised by substring
+    forms = _idx(cat).forms[id(spec)]
+    if forms.substring or not (forms.literal or forms.prefixes):
+        return True
+    head = _head(s.kw, s.ctx)
+    if s.ctx == "procedure":
+        return head in {f.replace(",", "") for f in forms.literal | forms.prefixes} or head in {
+            f.split(",")[0] for f in forms.literal
+        }
+    return head in forms.literal or any(head.startswith(p) for p in forms.prefixes)
+
+
 @rule("NG-KW-002", "error", "the keyword line must have a form numgeo accepts", source=_SOURCES_DISPATCH)
 def keyword_form(ctx: Context) -> Iterator[Finding]:
     cat = ctx.catalogue
     for s in sites(ctx.deck):
-        if s.ctx in ("dynamic", "explicit", "interaction", "equation") or s.kw.keyword in _FORM_ELSEWHERE:
-            continue  # recognised by substring
         spec = spec_for(cat, s.kw, s.ctx)
-        if spec is None:
+        if spec is None or _accepted_form(cat, s, spec):
             continue
         forms = _idx(cat).forms[id(spec)]
-        if forms.substring or not (forms.literal or forms.prefixes):
-            continue
-        head = _head(s.kw, s.ctx)
-        if s.ctx == "procedure":
-            ok = head in {f.replace(",", "") for f in forms.literal | forms.prefixes} or head in {
-                f.split(",")[0] for f in forms.literal
-            }
-        else:
-            ok = head in forms.literal or any(head.startswith(p) for p in forms.prefixes)
-        if not ok:
-            accepted = sorted(forms.literal | {p + "..." for p in forms.prefixes})
-            yield (
-                f"{s.where}: numgeo reads the keyword as {head!r}, which it does not accept (accepted: "
-                f"{', '.join(accepted)}); src {_src(spec.raw.get('handler'))}",
-                s.loc,
-            )
+        accepted = sorted(forms.literal | {p + "..." for p in forms.prefixes})
+        yield (
+            f"{s.where}: numgeo reads the keyword as {_head(s.kw, s.ctx)!r}, which it does not accept (accepted: "
+            f"{', '.join(accepted)}); src {_src(spec.raw.get('handler'))}",
+            s.loc,
+        )
 
 
 def _src(d: object) -> str:
@@ -625,19 +685,24 @@ class _Policy:
     """How numgeo reads the options of one keyword.
 
     ``match``: ``substring`` (a token is recognised if it contains a known name), ``exact`` (the key before
-    ``=`` must equal a known name), ``ignored`` (options are never read). ``unknown``: what numgeo does
-    with an unrecognised option (``error`` / ``warning`` = silently ignored / ``None`` = not checked here).
+    ``=`` must equal a known name), ``text`` (the complete token must equal a known name), ``value`` (there are no
+    options: the whole text after ``=`` of ``*Keyword=<value>`` is the value), ``ignored`` (options are never
+    read). ``unknown``: what numgeo does with an unrecognised option (``error`` / ``warning`` = silently ignored).
     ``one_of``: at least one of these options is required; ``exactly_one``: the keyword takes exactly one
-    option. ``names``: replaces the catalogue's option names (for descriptive entries).
+    option. ``names``: replaces the catalogue's option names (for descriptive entries). ``numbers``: so many further
+    entries may be numbers, which belong to the value of the option before (``time=0.1, 1, 5``). ``whole``: names that
+    must be the complete token also with ``substring``.
     """
 
     match: str
-    unknown: str | None
+    unknown: str
     source: str
     one_of: tuple[str, ...] = ()
     exactly_one: bool = False
     names: tuple[str, ...] = ()
     strip: tuple[str, ...] = ()  # options cut out before the others are evaluated (``SIDE=``)
+    numbers: float = 0
+    whole: tuple[str, ...] = ()
 
 
 _LOAD_OPTIONS = ("INSTANT", "RAMP", "AMPLITUDE")
@@ -725,6 +790,22 @@ _OPTION_POLICY: dict[tuple[str, str], _Policy] = {
     ("material", "*DAMPING"): _Policy(
         "substring", "error", "src/input/read_material_.f90:1753-1781", names=("TYPE", "STIFFNESS")
     ),
+    # swr= after the model; without it the whole text after '=' is the name of the model (_hydraulic_severity)
+    ("material", "*HYDRAULIC"): _Policy("exact", "error", "src/input/read_material_.f90:759-795", names=("SWR",)),
+    # the whole text after '=' is compared with the names of the models or the values
+    ("material", "*MECHANICAL"): _Policy("value", "error", "src/input/read_material_.f90:331-342"),
+    ("material", "*HYDRAULICITERATION"): _Policy("value", "error", "src/input/read_material_.f90:729-738"),
+    ("material", "*HYDRAULICEVALUATION"): _Policy("value", "error", "src/input/read_material_.f90:740-757"),
+    ("material", "*JACOBIAN"): _Policy("value", "error", "src/input/read_material_.f90:866-881,1011-1024"),
+    ("material", "*RELATIVEPERMEABILITY"): _Policy("value", "error", "src/input/read_material_.f90:886-899"),
+    ("material", "*BISHOPEFFECTIVESTRESS"): _Policy("value", "error", "src/input/read_material_.f90:1081-1095"),
+    ("material", "*MECHANICALVISCOSITY"): _Policy("value", "error", "src/input/read_material_.f90:1380-1389"),
+    # names searched in the text after '='; other options are not looked at
+    ("material", "*PERMEABILITY"): _Policy("substring", "warning", "src/input/read_material_.f90:1158-1201"),
+    ("material", "*ADAPTIVESTRAINAMPL"): _Policy(
+        "substring", "warning", "src/input/read_material_.f90:1852-1870", numbers=math.inf
+    ),
+    ("material", "*REDUCIBLESTRENGTH"): _Policy("ignored", "warning", "src/input/read_material_.f90:1872-1888"),
     ("step", "*MODIFY"): _Policy("exact", "error", "src/input/read_modify_.f90:83-111", ("AMPLITUDE",), True),
     ("step", "*CONTACTPENALTY"): _Policy("substring", "warning", "src/input/read_penalty_factor_.f90:92-121"),
     ("step", "*OUTPUT"): _Policy(
@@ -736,13 +817,28 @@ _OPTION_POLICY: dict[tuple[str, str], _Policy] = {
         "src/input/read_model_change_.f90:100,234,288,382,495-501",
         ("CONTACTPAIR", "MATERIAL", "FRICTION", "REMOVE", "ADD"),
     ),
-    ("step", "*EQUATION"): _Policy("substring", "warning", "src/input/read_equation_.f90:48-125"),
+    # relative and total: formulation of the equation, compared as a whole (parse_formulation_keyword)
+    ("step", "*EQUATION"): _Policy(
+        "substring",
+        "warning",
+        "src/input/read_equation_.f90:48-150,300-303",
+        names=("EQUALDOF", "LINEAR", "RELATIVE", "TOTAL"),
+        whole=("RELATIVE", "TOTAL"),
+    ),
+    ("step", "*ACCELERATOR"): _Policy(
+        "substring",
+        "warning",
+        "src/input/read_step_.f90:3133-3249",
+        names=("BACK-LOOKING", "LINEAR", "RELAXATION", "ANDERSON", "DEFAULT"),
+    ),
     ("step", "*EXECUTECOMMAND"): _Policy("substring", "warning", "src/input/read_step_.f90:3809-3832"),
     ("step", "*READSTATE"): _Policy("substring", "warning", "src/input/read_step_.f90:3765-3803"),
     ("step", "*NON-LOCAL"): _Policy("substring", "warning", "src/input/read_step_.f90:4245-4282"),
     ("step", "*SUBMODEL"): _Policy("substring", "warning", "src/input/read_step_.f90:4122-4222"),
     ("step", "*TIMEINTEGRATION"): _Policy("substring", "warning", "src/input/read_step_.f90:3447-3487"),
     ("step", "*RIGIDBODY"): _Policy("substring", "warning", "src/input/read_equation_.f90:337-371"),
+    # the complete option text is compared with '' and 'STRESS'
+    ("step", "*RESTARTWRITE"): _Policy("text", "error", "src/input/read_step_.f90:3293-3317"),
     ("step", "*PFEMWRITE"): _Policy("substring", "warning", "src/input/read_step_.f90:3320-3427"),
     # every option is option=value, compared exactly; unknown options stop numgeo
     ("step", "*PFEMREMESHING"): _Policy("exact", "error", "src/input/read_step_.f90:3856-3977"),
@@ -762,6 +858,7 @@ _OPTION_POLICY: dict[tuple[str, str], _Policy] = {
     ("model", "*INTERACTION"): _Policy(
         "exact", "error", "src/input/read_interaction_.f90:604-713", names=_NORMAL_WORDS
     ),
+    ("model", "*CONTACTOPTIONS"): _Policy("exact", "error", "src/input/read_contact_options_.f90:88-117"),
     ("model", "*CONTACTPAIR"): _Policy(
         "exact", "error", "src/input/read_contact_pairing_.f90:109-325", names=_PAIR_WORDS
     ),
@@ -775,13 +872,15 @@ _OPTION_POLICY: dict[tuple[str, str], _Policy] = {
     ("output-print", "*NODE"): _Policy("exact", "error", "src/input/read_step_.f90:2198-2286"),
     ("output-print", "*ELEMENT"): _Policy("exact", "error", "src/input/read_step_.f90:2293-2344"),
     ("output-print", "*INTEGRATIONPOINT"): _Policy("exact", "error", "src/input/read_step_.f90:2347-2400"),
-    # field card (numgeo-src working tree of 02.11.2026): no options, the field output covers all elements
+    # field card (numgeo-src of 02.11.2026): no options, the field output covers all elements
     ("output-field", "*INTEGRATIONPOINT"): _Policy("exact", "error", "src/input/read_step_.f90:2105-2111"),
     ("output-user", "*NODE"): _Policy("exact", "error", "src/input/read_step_.f90:2449-2502"),
     ("output-user", "*ELEMENT"): _Policy("exact", "error", "src/input/read_step_.f90:2504-2557"),
     ("procedure", "*DYNAMIC"): _Policy("exact", "warning", "src/input/read_step_.f90:653-660"),
+    ("dynamic", "*BACKWARDEULER"): _Policy("ignored", "warning", "src/input/read_step_.f90:700-704"),
+    # everything after the first '=' is read as one or two numbers, other words before it are ignored
     ("material", "*HOURGLASS"): _Policy(
-        "substring", None, "src/input/read_material_.f90:1893-1903", ("STIFFNESS", "SCALING")
+        "substring", "error", "src/input/read_material_.f90:1893-1926", ("STIFFNESS", "SCALING"), numbers=1
     ),
 }
 for _p in ("*STATIC", "*TRANSIENT", "*TRANSIENT-CRITICAL", "*REDUCTION", "*GEOSTATIC", "*EXPLICITDYNAMIC"):
@@ -803,36 +902,99 @@ def _known_names(spec: KeywordSpec, pol: _Policy) -> list[str]:
     return out
 
 
-def _recognised(key: str, val: str | None, names: Sequence[str], match: str) -> str | None:
+def _recognised(key: str, val: str | None, names: Sequence[str], match: str, whole: Sequence[str] = ()) -> str | None:
     """Catalogue option name numgeo recognises in this option, or ``None``."""
     tok = _token(key, val)
     if match == "exact":
         return key if key in names else None
+    if match == "text":
+        return key if tok in names else None
     for n in names:
-        if n in tok:
+        if n == tok or (n in tok and n not in whole):
             return n
     return None
 
 
+def _is_word(spec: KeywordSpec, name: str, pol: _Policy | None) -> bool:
+    """True for an option without values that numgeo searches in the option text: a value has no effect."""
+    if pol is None or pol.match != "substring":
+        return False
+    return any(_bare(o.name) == name and _values(o.values) == {name} for o in spec.options)
+
+
 def _options_of(site: Site, pol: _Policy) -> list[tuple[str, str | None]]:
-    return [(k, v) for k, v in site.kw.options if not any(k.startswith(x) for x in pol.strip)]
+    """The options without those cut out before (``SIDE=<value>``) and without the further numbers of a list."""
+    out: list[tuple[str, str | None]] = []
+    numbers = 0
+    value = False
+    strip = list(pol.strip)
+    for k, v in site.kw.options:
+        cut = next((x for x in strip if v is not None and k.endswith(x)), None)
+        if cut is not None:  # numgeo cuts out the first one only
+            strip.remove(cut)
+            continue
+        if value and v is None and numbers < pol.numbers and is_real_token(k):
+            numbers += 1
+            continue
+        value = value or v is not None
+        out.append((k, v))
+    return out
+
+
+def _hydraulic_severity(kw: Keyword, key: str) -> str:
+    """What numgeo does with an unknown option of ``*Hydraulic``.
+
+    Without ``swr=`` the option belongs to the name of the model, which numgeo does not find. With it the residual
+    degree of saturation is the number after the first ``=`` of the options: an option with a value before
+    ``swr=`` is read instead, every other option is ignored (src/input/read_material_.f90:761-795).
+    """
+    first = next((k for k, v in kw.options if v is not None), None)
+    swr = any("SWR" in _token(k, v) for k, v in kw.options)
+    return "error" if not swr or key == first else "warning"
+
+
+def _hourglass_findings(s: Site, pol: _Policy, name: str, severity: str) -> Iterator[Finding]:
+    """Entries of ``*Hourglass`` that are ignored or stop numgeo: the text after the first ``=`` is read as one or two
+    numbers, and before it only the words stiffness and scaling count. Without ``=``: NG-KW-002."""
+    opts = _options_of(s, pol)
+    first = next((i for i, (_, v) in enumerate(opts) if v is not None), len(opts))
+    for i, (k, v) in enumerate(opts):
+        entry = _token(k, v).lower()
+        if severity == "error" and i > first:
+            yield (
+                f"{s.where}: the entry {entry!r} of {name} stops numgeo, which reads the text after the first '=' as "
+                f"one or two numbers ({pol.source})",
+                s.loc,
+            )
+        elif severity == "warning" and i <= first < len(opts) and _recognised(k, v, pol.one_of, pol.match) is None:
+            known = ", ".join(o.lower() for o in pol.one_of)
+            yield (
+                f"{s.where}: unknown option {entry!r} of {name} (numgeo ignores it; known: {known}; {pol.source})",
+                s.loc,
+            )
 
 
 def _option_findings(ctx: Context, severity: str) -> Iterator[Finding]:
     cat = ctx.catalogue
     for s in sites(ctx.deck):
         spec = spec_for(cat, s.kw, s.ctx)
-        if spec is None:
-            continue
+        if spec is None or (severity == "warning" and not _accepted_form(cat, s, spec)):
+            continue  # numgeo does not read the options of a keyword it stops at (NG-KW-002)
         pol = _policy(s, spec)
-        if pol is None or pol.unknown != severity:
-            continue
+        hydraulic = spec.keyword == "*HYDRAULIC"
         name = display(cat, s.kw.keyword)
+        if pol is not None and spec.keyword == "*HOURGLASS":
+            yield from _hourglass_findings(s, pol, name, severity)
+            continue
+        if pol is None or (pol.unknown != severity and not hydraulic):
+            continue
         opts = _options_of(s, pol)
         if pol.match == "ignored":
             if arc_length_reduction(s.kw):  # numgeo reads the options (NG-STEP-132)
                 continue
             for k, v in opts:
+                if s.kw.keyword == "*REDUCTION" and _token(k, v) in ("BOUNDS", "BOUNDS=DIRECT"):
+                    continue  # numgeo stops (NG-STEP-132)
                 yield (
                     f"{s.where}: option {_token(k, v).lower()!r} of {name} is ignored by numgeo ({pol.source})",
                     s.loc,
@@ -844,8 +1006,14 @@ def _option_findings(ctx: Context, severity: str) -> Iterator[Finding]:
         if spec.keyword == "*MODELCHANGE":  # sliding is read together with contact pair only
             names = [n for n in names if n not in ("CONTACTPAIR", "SLIDING")]
         for k, v in opts:
-            if _recognised(k, v, names, pol.match) is None:
+            if _recognised(k, v, names, pol.match, pol.whole) is None:
+                if hydraulic and _hydraulic_severity(s.kw, k) != severity:
+                    continue
                 what = "numgeo stops" if severity == "error" else "numgeo ignores it"
+                if pol.match == "value":
+                    what = "numgeo reads it as part of the value after '=' and stops"
+                elif hydraulic and severity == "error" and any(key == "SWR" for key, _ in opts):
+                    what = "numgeo reads its value instead of swr="
                 bare = k.upper().replace(" ", "")
                 removed = next((a for (kw, o), a in _REMOVED_OPTIONS.items() if kw == spec.keyword and bare == o), None)
                 if removed is not None:
@@ -854,6 +1022,12 @@ def _option_findings(ctx: Context, severity: str) -> Iterator[Finding]:
                 known = f"known: {', '.join(n.lower() for n in names)}" if names else "it takes no options"
                 yield (
                     f"{s.where}: unknown option {_token(k, v).lower()!r} of {name} ({what}; {known}; {pol.source})",
+                    s.loc,
+                )
+            elif v and _is_word(spec, k, pol):
+                yield (
+                    f"{s.where}: {name}, {_token(k, v).lower()}: numgeo ignores the value of this option "
+                    f"({pol.source})",
                     s.loc,
                 )
 
@@ -887,7 +1061,6 @@ _REQUIRED_ELSEWHERE = frozenset(
         "*ACCELERATOR",
         "*CONTROLS",
         "*EMBEDDEDREGION",
-        "*CONTACTOPTIONS",
         "*FLUIDINTERACTION",
         "*UELPROPERTY",
         "*USERELEMENT",
@@ -895,6 +1068,34 @@ _REQUIRED_ELSEWHERE = frozenset(
         "*MASSSCALING",
         "*PPP-STABILISATION",
         "*TIMEINTEGRATION",
+    }
+)
+
+
+# Options numgeo reads a value of: it stops if the value is missing (``sliding`` instead of ``sliding=small``). Options
+# that are ignored without ``=`` (type of *Damping, position of *Model change, history of *PFEM write) are not listed.
+_NEEDS_VALUE = frozenset(
+    {
+        ("*CONTACTOPTIONS", "NAME"),  # src/input/read_contact_options_.f90:67-86
+        ("*CONTACTPAIR", "INTERACTION"),  # src/input/read_contact_pairing_.f90:294-318
+        ("*CONTACTPAIR", "ALLOCATION"),  # src/input/read_contact_pairing_.f90:198-208
+        ("*CONTACTPAIR", "DISCRETISATION"),  # src/input/read_contact_pairing_.f90:120-134
+        ("*CONTACTPAIR", "SLIDING"),  # src/input/read_contact_pairing_.f90:167-179
+        ("*CONTACTPAIR", "GAP"),  # src/input/read_contact_pairing_.f90:181-193
+        ("*FRICTION", "MODEL"),  # src/input/read_interaction_.f90:375-400
+        ("*BOUNDARY", "OP"),  # src/input/read_step_.f90:1607-1613
+        ("*UBOUNDARY", "OP"),
+        ("*HYDRAULIC", "SWR"),  # src/input/read_material_.f90:779-780
+        ("*NON-LOCAL", "ELSET"),  # src/input/read_step_.f90:4263-4320
+        ("*NON-LOCAL", "LOCAL-LEN"),
+        ("*NON-LOCAL", "STATEV"),
+        ("*NON-LOCAL", "FREQUENCY"),
+        ("*READSTATE", "FREQUENCY"),  # src/input/read_step_.f90:3781-3785
+        ("*EXECUTECOMMAND", "FREQUENCY"),  # src/input/read_step_.f90:3825-3829
+        ("*SUBMODEL", "FREQUENCY"),  # src/input/read_step_.f90:4172-4175
+        ("*NODE", "NSET"),  # src/input/read_step_.f90:2201-2286,2464-2502,4696-4717
+        ("*ELEMENT", "ELSET"),  # src/input/read_step_.f90:2296-2344,2511-2557,4775-4796
+        ("*INTEGRATIONPOINT", "ELSET"),  # src/input/read_step_.f90:2354-2400
     }
 )
 
@@ -922,9 +1123,13 @@ def required_options(ctx: Context) -> Iterator[Finding]:
         match = pol.match if pol is not None and pol.match != "ignored" else "substring"
         found = {_recognised(k, v, names, match) for k, v in opts}
         if pol is not None and pol.exactly_one:
+            if moving_load(s.kw) or (s.kw.options and not opts):  # side= or type= alone: numgeo takes instant
+                continue
             if len(opts) != 1 or not found & set(pol.one_of):
+                moving = _MOVING_FORMS.get(spec.keyword)
                 yield (
-                    f"{s.where}: {name} takes exactly one of {', '.join(o.lower() for o in pol.one_of)} "
+                    f"{s.where}: {name} takes exactly one of {', '.join(o.lower() for o in pol.one_of)}"
+                    f"{f', or {moving} without any other option' if moving else ''} "
                     f"(numgeo stops otherwise; {pol.source})",
                     s.loc,
                 )
@@ -940,6 +1145,12 @@ def required_options(ctx: Context) -> Iterator[Finding]:
                 continue
             if not any(n in str(f) for f in found if f is not None):
                 yield (f"{s.where}: {name} needs the option {n.lower()} ({_src(o.source)})", s.loc)
+        for o in spec.options:  # names; values and numbers: NG-KW-013, NG-KW-014
+            n = _bare(o.name)
+            if o.value_type != "name" or (spec.keyword, n) not in _NEEDS_VALUE:
+                continue
+            if any(k == n and not v for k, v in s.kw.options):
+                yield (f"{s.where}: the option {n.lower()} of {name} needs a value ({_src(o.source)})", s.loc)
 
 
 # Option values with semantics of their own (checked by specific rules or the reader).
@@ -968,7 +1179,8 @@ _VALUES_ELSEWHERE = frozenset(
 _OPTION_VALUES_ELSEWHERE = frozenset(
     {
         ("*MODELCHANGE", "SLIDING"),
-        ("*CONTACTPAIR", "ALLOCATION"),  # NG-CONT-137
+        ("*CONTACTPAIR", "ALLOCATION"),  # NG-CONT-137 (with a value)
+        ("*REDUCTION", "BOUNDS"),  # NG-STEP-132; without arc-length other values are ignored (NG-KW-011)
         ("*BOUNDARY", "TYPE"),  # NG-BC-103
         ("*UBOUNDARY", "TYPE"),
     }
@@ -1023,21 +1235,28 @@ def option_values(ctx: Context) -> Iterator[Finding]:
             if not allowed:
                 continue
             n = _bare(o.name)
-            if (spec.keyword, n) in _OPTION_VALUES_ELSEWHERE:
+            listed = ", ".join(sorted(v.lower() for v in allowed))
+            elsewhere = (spec.keyword, n) in _OPTION_VALUES_ELSEWHERE
+            if (spec.keyword, n) in _NEEDS_VALUE and any(k == n and v is None for k, v in s.kw.options):
+                values = "" if elsewhere else f", one of {listed}"
+                yield (f"{s.where}: the option {n.lower()} of {name} needs a value{values} ({_src(o.source)})", s.loc)
+            if elsewhere or _is_word(spec, n, _policy(s, spec)):  # value of a word: NG-KW-011
                 continue
             if n.startswith("VALUE"):  # '*Keyword=<value>'
                 if s.kw.value is not None and _norm(s.kw.value) not in allowed:
                     yield (
-                        f"{s.where}: {name}={s.kw.value} is not one of "
-                        f"{', '.join(sorted(v.lower() for v in allowed))} ({_src(o.source)})",
+                        f"{s.where}: {name}={s.kw.value} is not one of {listed} ({_src(o.source)})",
                         s.loc,
                     )
                 continue
             for k, v in s.kw.options:
+                if s.ctx == "output-print" and n == "UNWEIGHTED":  # word in the option text, a value has no effect
+                    continue
+                if o.value_type == "int" and v is not None and _whole_number(v) in allowed:
+                    continue
                 if k == n and v is not None and _norm(v) not in allowed:
                     yield (
-                        f"{s.where}: {name}, {n.lower()}={v} is not one of "
-                        f"{', '.join(sorted(x.lower() for x in allowed))} ({_src(o.source)})",
+                        f"{s.where}: {name}, {n.lower()}={v} is not one of {listed} ({_src(o.source)})",
                         s.loc,
                     )
 
@@ -1059,12 +1278,15 @@ def option_types(ctx: Context) -> Iterator[Finding]:
             n = _bare(o.name)
             if o.value_type not in ("int", "real"):
                 continue
+            what = "an integer" if o.value_type == "int" else "a number"
             for k, v in s.kw.options:
-                if k != n or v is None:
+                if k != n:
                     continue
-                ok = is_int_token(v) if o.value_type == "int" else is_real_token(v)
-                if not ok:
-                    what = "an integer" if o.value_type == "int" else "a number"
+                if v is None:
+                    if (spec.keyword, n) in _NEEDS_VALUE:
+                        yield (f"{s.where}: the option {n.lower()} of {name} needs {what} ({_src(o.source)})", s.loc)
+                    continue
+                if not is_real_token(v):  # an integer may have decimals, numgeo cuts them off
                     yield (
                         f"{s.where}: {name}, {n.lower()}={v} must be {what} (numgeo's list-directed read "
                         f"fails; {_src(o.source)})",
@@ -1171,7 +1393,7 @@ def data_lines(ctx: Context) -> Iterator[Finding]:
         if s.ctx in ("procedure", "dynamic", "explicit", "equation"):
             continue  # procedures: NG-STEP-010
         spec = spec_for(cat, s.kw, s.ctx)
-        if spec is None or spec.keyword in _DATA_ELSEWHERE:
+        if spec is None or spec.keyword in _DATA_ELSEWHERE or moving_load(s.kw):  # moving loads: NG-LOAD-132
             continue
         name = display(cat, s.kw.keyword)
         rows = s.kw.data
@@ -1201,7 +1423,7 @@ def data_lines(ctx: Context) -> Iterator[Finding]:
                     s.loc,
                 )
             continue
-        if len(spec.data_lines) != 1:
+        if len(spec.data_lines) != 1 and spec.keyword not in _MOVING_FORMS:
             continue  # option-dependent layouts: specific rules
         dl = spec.data_lines[0]
         cnt = _COUNT_OVERRIDE.get(spec.keyword) or _parse_count(dl.count_rule)
@@ -1238,7 +1460,7 @@ def _field_types(s: Site, name: str, fields: Sequence[dict[str, object]], row: l
         field = fields[min(i, len(fields) - 1)].get("name")
         if t == "real" and not is_real_token(tok):
             yield (f"{s.where}: {name}: field {i + 1} ({field}) must be a number, got {tok!r}", s.loc)
-        elif t == "int" and not is_int_token(tok):
+        elif t == "int" and not is_real_token(tok):
             yield (f"{s.where}: {name}: field {i + 1} ({field}) must be an integer, got {tok!r}", s.loc)
 
 

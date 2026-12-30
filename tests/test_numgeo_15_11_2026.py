@@ -20,6 +20,7 @@
 #                           test_numgeo_19_11_2026.py)
 # 22.12.2026, J. Machacek - One more message of read_step_.f90 names *PFEM REMESHING
 #                         - Soft Soil Creep: ten parameters, nine state variables and their reference page
+# 30.12.2026, J. Machacek - One more message of read_dload_.f90 names the pressure (loads of beams and trusses)
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """numgeo-src working tree of 15.11.2026 and features of earlier commits which the catalogue did not have yet:
 
@@ -428,7 +429,8 @@ def test_catalogue_anchors_match_the_source():
     messages = [m for m in c.messages() if m["template"] and any(t in m["template"] for t in new.get(m["file"], ()))]
     # The MN, MC and Bricks models now share the calibration message and three parameter checks.
     # 33 with the refusal of the volumetric contraction together with *PFEM REMESHING
-    assert len(messages) == 33
+    # 34 with the message on element types that do not carry the load (read_dload_.f90)
+    assert len(messages) == 34
     entries += messages
     for e in entries:
         line = (root / e["file"]).read_text(encoding="latin-1").splitlines()[e["line"] - 1]

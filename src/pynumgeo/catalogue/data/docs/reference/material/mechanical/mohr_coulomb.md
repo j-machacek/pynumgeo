@@ -1,6 +1,6 @@
 # Mohr-Coulomb: 
 
-Linear elastic - perfectly plastic model with Mohr-Coulomb yield and failure criterion available in two different implementations:
+Linear elastic - perfectly plastic model with Mohr-Coulomb yield and failure criterion available in three different implementations, and a variant with regularised strain softening:
 
 <div class="grid cards" markdown>
 -   :material-lightbulb-on-outline:{ .lg .middle } __Mohr-Coulomb__
@@ -20,6 +20,12 @@ Linear elastic - perfectly plastic model with Mohr-Coulomb yield and failure cri
     ---
 
     [:octicons-arrow-right-24: Mohr-Coulomb with exact yield surface and elasto-plastic tangent Jacobian](#mohr-coulomb-3)
+
+-   :material-lightbulb-on-outline:{ .lg .middle } __Mohr-Coulomb-2-nonlocal__
+
+    ---
+
+    [:octicons-arrow-right-24: Mohr-Coulomb-2 with softening from peak to residual strength, regularised by a nonlocal softening variable](#mohr-coulomb-2-nonlocal)
 
 </div>
 
@@ -144,6 +150,105 @@ The `Mohr-Coulomb-2` model features additional state variables. These variables 
 !!! info "Properties as random fields"
 
     You to tell numgeo that properties (friction angle `fric`, cohesion `coh` or/and dilatation angle `dil`) should be read in from a text file, e.g. as random fields (spatially varying distributions) using the [*Initial conditions, type = state variables](../../initial-conditions/state-variables.md). An example is provided in the tutorial [Slope with random field](../../../tutorial/slope-stability-simulations/pruska-2009-rf.md).
+
+---
+
+## Mohr-Coulomb-2-nonlocal
+
+[Mohr-Coulomb-2](#mohr-coulomb-2) with strain softening: cohesion, friction angle, dilatation angle and tension cut-off decrease from their peak to their residual values with the plastic shear strain. The softening is regularised with an internal length $l$ (nonlocal averaging of the plastic strain according to Galavi & Schweiger (2010)[@galavi2010]). With this, the loss of strength no longer depends on the size of the elements, provided that the elements are small enough compared with $l$. Yield surface, non-associated flow rule and stress return are those of Mohr-Coulomb-2. See the [theory](../../../theory/constitutive-models/mechanical-models/mohr-coulomb-2-nonlocal.md) and the [benchmarks](../../../benchmark/constitutive-models/mohr-coulomb-2-nonlocal.md). The numgeo keyword reads:
+
+```numgeo 
+*Mechanical = Mohr-Coulomb-2-nonlocal
+E (F/A), nu (-), c (F/A), phi (deg), psi (deg), p_t (F/A)
+c_res (F/A), phi_res (deg), psi_res (deg), slip_res (L), l (L)
+```
+
+All parameters are mandatory:
+
+* $E$ (F/A), $\nu$ (-), $c$ (F/A), $\varphi$ (deg), $\psi$ (deg), $p_t$ (F/A): as for [Mohr-Coulomb-2](#mohr-coulomb-2); $c$, $\varphi$ and $\psi$ are the peak values.
+* $c_{res}$ (F/A), $\varphi_{res}$ (deg), $\psi_{res}$ (deg): residual values. They must not exceed the peak values. The tension cut-off decreases in proportion to the cohesion.
+* $\delta_{res}$ (L), `slip_res`: shear displacement along a shear band between the start of the softening and the residual strength. It is a property of the soil and can be read from a direct shear or ring shear test.
+* $l$ (L): internal length. It controls the thickness of the shear band in the calculation (about $l$) and is chosen by the size of the elements, see [below](#internal-length-and-mesh).
+
+!!! example "Example"
+
+    Dense sand with a peak friction angle of 40° and a residual friction angle of 33°, which is reached after a shear displacement of 20 mm, elements with an edge length of 0.25 m in the area of the expected shear band:
+
+    ```numgeo
+    *Mechanical = Mohr-Coulomb-2-nonlocal
+    40000, 0.3, 1, 40, 10, 0
+    0.5, 33, 0, 0.02, 0.5
+    ```
+
+!!! tip "Which model?"
+
+    Without a loss of strength use [Mohr-Coulomb-2](#mohr-coulomb-2): there is no softening to be regularised. A strength reduction with Mohr-Coulomb-2 and the peak strength assumes that the peak strength acts along the entire slip surface at the same time. Mohr-Coulomb-2-nonlocal considers that a part of the slip surface has already softened.
+
+### Internal length and mesh
+
+* **Length:** $l \ge 2h$, with the edge length $h$ of the elements in the area of the shear band. Below $l = 1.5\,h$ the averaging contains too few neighbours; numgeo then writes a warning with the number of these elements to the log file. $l$ should be small compared with the dimensions of the structure (slope height, wall height, foundation width).
+* **Influence of the length:** the real thickness of a shear band (about 16 times the mean grain diameter[@muhlhaus1987]) is much smaller than the elements of a geotechnical model. $l$ is therefore a numerical parameter. As $\delta_{res}$ is given as a displacement, the softening of the shear band does not depend on $l$. A larger $l$ allows coarser elements but smears the shear band. Repeat the calculation with a different $l$ to assess its influence.
+* **Elements:** use quadratic elements (`u8-solid-red`, `u6-solid`, `u8-solid-ax-red`, `u20-solid-red`, `u10-solid-3D`). Shear bands inclined to the edges of linear hexahedra (`u8-solid-3D`) are too stiff; in the [specimen test](../../../benchmark/constitutive-models/mohr-coulomb-2-nonlocal.md#two-and-three-dimensional-models) the residual load is 9 % too large.
+* **Neighbourhood:** the averaging considers all active elements with the same material within a radius of $3\,l$, also across thin structures and interfaces. If the soil on both sides of a wall should not be connected, assign two materials with the same parameters.
+
+### Start of the softening
+
+The plastic strains count for the softening from the assignment of the model on. While the self-weight is applied, the soil can yield in large areas without a shear band, e.g. in a slope with a small friction angle. These plastic strains are not a slip, but would already reduce the strength. Therefore apply the initial state with Mohr-Coulomb-2 and the peak strength, and assign the model with softening at the beginning of the following step with [`*Model change, Material`](../../model-change/material.md):
+
+```numgeo
+*Material, name=soil
+*Mechanical = Mohr-Coulomb-2
+40000, 0.3, 10, 28, 0, 5
+*Density
+1.9
+*Reducible strength
+*Material, name=soil-softening
+*Mechanical = Mohr-Coulomb-2-nonlocal
+40000, 0.3, 10, 28, 0, 5
+2, 24, 0, 0.05, 1.0
+*Density
+1.9
+*Reducible strength
+...
+*Step, name=excavation
+*Static
+0.1, 1, 1e-4, 0.1
+*Model change, Material
+all, soil-softening
+...
+```
+
+The change sets `eps_pl_dev` to zero; stresses and the other state variables common to both models are kept. If the softening of the construction stages is to be neglected, change the material in the strength-reduction step.
+
+### Optional parameters
+
+```numgeo 
+*Optional mechanical parameter
+<property 1>, <value 1>...
+<property 2>, ...
+```
+
+* `slip_peak, <value>`: shear displacement (L) at the peak strength before the softening starts. Default is 0: the softening starts with the first plastic strain.
+* `cep_ratio_static, <value>`: ratio $r$ of the elasto-plastic Jacobian in all steps other than strength-reduction steps, $\boldsymbol{C} = (1-r)\,\boldsymbol{C}^{el} + r\,\boldsymbol{C}^{ep}$, $0 \le r \le 1$. Default is 0 (elastic Jacobian, robust). Values up to 0.9 can reduce the number of iterations and are recommended if the equilibrium iteration converges slowly after the peak; with 1.0 it can diverge. Close to a bifurcation the solution may then follow a localised path already in a homogeneous test.
+* `fos-dilatation`, `fos-poisson`, `cep_ratio_reduction`: as for [Mohr-Coulomb-2](#optional-parameters_1).
+
+### Strength reduction
+
+With `*Reducible strength` in the material, [`*Reduction`](../../step/reduction.md) steps divide the current, i.e. softened strength by the factor of safety. The plastic strains of the reduction step soften the soil further. The factor of safety therefore passes a maximum and decreases with increasing displacement: use the arc-length control and evaluate the maximum.
+
+### Additional (material) state variables
+
+* `void_ratio` (1), `fos` (2), `yield-surf` (7): as for Mohr-Coulomb-2.
+* `eps_pl_dev` (3): local equivalent plastic deviatoric strain $\kappa$. Initial values and the plastic strains of previous steps count for the softening.
+* `coh` (4), `fric` (5), `dil` (6): peak values of cohesion, friction angle and dilatation angle, if larger than zero.
+* `eps_pl_nl` (8): nonlocal equivalent plastic deviatoric strain $\bar\kappa$.
+* `softening` (9): softening ratio, 0 at peak strength and 1 at residual strength.
+
+!!! warning "Limits of the regularisation"
+
+    * The model regularises the **loss of strength**. With a dilatation angle much smaller than the friction angle, shear bands also form without any softening, because the flow rule is non-associated. This localisation is not regularised. In a strength reduction with equal peak and residual strength, the factor of safety is therefore that of Mohr-Coulomb-2, with the same influence of the mesh. The scatter between meshes is a few percent for moderate values of $\varphi-\psi$; for $\varphi-\psi > 20°$ the factor of safety can decrease with every refinement, as with Mohr-Coulomb-2. Compare at least two meshes and see the [theory](../../../theory/constitutive-models/mechanical-models/mohr-coulomb-2-nonlocal.md#localisation-without-softening) for two calculations which show the possible range.
+    * In 3D the conversion from strain to shear displacement assumes a shear band which extends at least $3\,l$ beyond the considered point in the third direction. In a model of limited width the displacement up to the residual strength is larger than $\delta_{res}$ (about 10 % for a width of $4\,l$, 23 % in a slice which is thin compared with $l$).
+    * The keyword [`*Non-local`](../../non-local.md) smooths state variables at given times and is not related to this model.
 
 ---
 

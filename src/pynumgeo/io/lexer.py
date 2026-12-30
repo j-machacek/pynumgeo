@@ -16,6 +16,7 @@
 # 26.10.2026, J. Machacek - Initial version
 # 15.11.2026, J. Machacek - Only a line starting with *Include is an include; lines that are too long stop
 #                           numgeo instead of being truncated (numgeo-src aa15af6, 23530eb)
+# 30.12.2026, J. Machacek - Names with other letters than a to z in UTF-8 files
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Emulation of numgeo's preprocessing of an input file.
 
@@ -55,7 +56,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Literal
 
@@ -67,6 +68,7 @@ __all__ = [
     "Preprocessed",
     "Quirk",
     "SourcePos",
+    "decode_utf8",
     "preprocess",
     "preprocess_text",
     "upper_ascii",
@@ -89,6 +91,20 @@ def upper_ascii(text: str) -> str:
     'GRüN-1'
     """
     return text.translate(_UPPER)
+
+
+def decode_utf8(text: str) -> str:
+    """Characters of a text that was read byte by byte (latin-1): UTF-8 if the bytes are valid UTF-8, else unchanged.
+
+    >>> decode_utf8("Grün".encode("utf-8").decode("latin-1")), decode_utf8("Grün")
+    ('Grün', 'Grün')
+    """
+    if text.isascii():
+        return text
+    try:
+        return text.encode("latin-1").decode("utf-8")
+    except UnicodeError:
+        return text
 
 
 @dataclass(frozen=True)
@@ -157,7 +173,8 @@ IncludeResolver = Callable[[str], tuple[str, str]]
 
 
 def _read_text(path: Path) -> str:
-    # numgeo reads bytes; latin-1 maps every byte to one character, so lengths and truncation match.
+    # numgeo reads bytes; latin-1 maps every byte to one character, so lengths and truncation match. The names in
+    # the finished lines are decoded afterwards (decode_utf8).
     return path.read_bytes().decode("latin-1")
 
 
@@ -329,4 +346,11 @@ def preprocess(path: str | os.PathLike[str], workdir: str | os.PathLike[str] | N
             raise FileNotFoundError(f"INCLUDE file not found: {f} (numgeo stops)")
         return str(f), _read_text(f)
 
-    return preprocess_text(_read_text(p), name=str(p), include_resolver=resolve)
+    pre = preprocess_text(_read_text(p), name=str(p), include_resolver=resolve)
+    pre.lines = [
+        ln
+        if ln.cased.isascii() and ln.raw.isascii()
+        else replace(ln, text=decode_utf8(ln.text), cased=decode_utf8(ln.cased), raw=decode_utf8(ln.raw))
+        for ln in pre.lines
+    ]
+    return pre

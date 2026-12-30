@@ -16,6 +16,7 @@
 # 26.10.2026, J. Machacek - Initial version
 # 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 # 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2
+# 30.12.2026, J. Machacek - Line numbers of numgeo-src ff1b151
 # =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 """Numbers in numgeo result files (Fortran formatted output).
 
@@ -24,7 +25,7 @@ numgeo writes reals with ``E``/``G`` edit descriptors and list-directed output. 
 
 * a 3-digit exponent without ``E``: ``0.123457-100`` (``E15.6``/``G14.6`` with ``|exponent| > 99``);
 * no leading zero: ``.100000000E+01`` (``E14.9`` time column of the print files,
-  ``src/output/print_type.f90:393,455``);
+  ``src/output/print_type.f90:446,511``);
 * ``NaN``/``Infinity``/``-Infinity`` for non-finite values (gfortran and ifx spelling).
 
 A field filled with ``*`` (Fortran overflow) is not a number and raises :class:`ValueError`.

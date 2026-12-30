@@ -27,6 +27,7 @@ History
 26.12.2026, J. Machacek - Line numbers in the example of a finding
 27.12.2026, J. Machacek - Line numbers of numgeo-src 91ee2e9
 28.12.2026, J. Machacek - Line numbers of numgeo-src c2541c2 with the Maxwell damping of truss, beam and shell elements
+30.12.2026, J. Machacek - bounds of *Reduction without arc-length; moving loads
 =~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~~=~=~
 -->
 
@@ -116,8 +117,13 @@ file).
   step is `open_results(...).arc_length_summaries()[i].fos` (`fos_basis`: plateau at the end of the step or
   first plateau), not the factor of the last increment. Without a confirmed plateau `fos` is `None` and
   `fos_basis` is `"undetermined"`: run further (`arc-increments`, `max-displacement`) instead of taking the last
-  factor. The options of `*Reduction` are read only together with `arc-length`; the data line then needs finite
-  positive values with dFoS_min <= dFoS_0 <= dFoS_max (`NG-STEP-135`).
+  factor. The options of `*Reduction` are read only together with `arc-length`; `bounds` without `arc-length` is an
+  error (`NG-STEP-132`). With `arc-length` the data line needs finite positive values with
+  dFoS_min <= dFoS_0 <= dFoS_max (`NG-STEP-135`).
+- **Moving loads.** `*Dsload, moving` (pressure or traction on a rectangle or box), `*Dsload, moving, line` (3D) and
+  `*Cload, moving` (point) take no further option. The data lines are: surface, direction, value; sizes; then at least
+  two lines of the path with time, coordinates and factor. The path starts at the time 0 and covers the step
+  (`NG-LOAD-132`); the smallest time increment must be small enough to follow it (`NG-LOAD-133`).
 - **Pressure that varies along a coordinate.** `*Dsload` `HP` and `*Dload` `HPi` need seven fields: set, label,
   coordinate (`x`, `y`, `z` or `1`, `2`, `3`), `p1`, `c1`, `p2`, `c2`. The pressure is zero outside `c1`..`c2`;
   the coordinate is not optional (`NG-LOAD-115`).
